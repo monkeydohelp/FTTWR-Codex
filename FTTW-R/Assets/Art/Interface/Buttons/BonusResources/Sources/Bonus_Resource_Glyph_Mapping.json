@@ -1,0 +1,872 @@
+{
+  "mod": "FTTW-R Test",
+  "source_atlas": "Assets/Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+  "font_codepoint_base": 500,
+  "cell_sequence_offsets_by_file": {
+    "GameFont.tga": [
+      {
+        "from_codepoint": 0,
+        "offset": 69
+      },
+      {
+        "from_codepoint": 415,
+        "offset": 67
+      }
+    ],
+    "GameFont_75.tga": [
+      {
+        "from_codepoint": 0,
+        "offset": 69
+      }
+    ]
+  },
+  "large_atlas_extra_codepoints": [
+    413,
+    414
+  ],
+  "unique_glyph_count": 32,
+  "bonus_type_count": 35,
+  "unused_font_indices_preserved": [
+    10,
+    15,
+    31
+  ],
+  "glyphs": [
+    {
+      "codepoint": 500,
+      "font_button_index": 0,
+      "bonus_types": [
+        "BONUS_ADVANCED_MUNITIONS"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_ADVANCED_MUNITIONS"
+      ],
+      "button_atlas_cell_1_based": [
+        1,
+        12
+      ],
+      "gamefont_cell_interior": [
+        1826,
+        156,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        1411,
+        124,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 501,
+      "font_button_index": 1,
+      "bonus_types": [
+        "BONUS_COAL"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_COAL"
+      ],
+      "button_atlas_cell_1_based": [
+        4,
+        12
+      ],
+      "gamefont_cell_interior": [
+        1848,
+        156,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        1428,
+        124,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 502,
+      "font_button_index": 2,
+      "bonus_types": [
+        "BONUS_MUNITIONS"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_MUNITIONS"
+      ],
+      "button_atlas_cell_1_based": [
+        5,
+        12
+      ],
+      "gamefont_cell_interior": [
+        1870,
+        156,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        1445,
+        124,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 503,
+      "font_button_index": 3,
+      "bonus_types": [
+        "BONUS_HORSE"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_HORSE"
+      ],
+      "button_atlas_cell_1_based": [
+        4,
+        13
+      ],
+      "gamefont_cell_interior": [
+        1892,
+        156,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        1462,
+        124,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 504,
+      "font_button_index": 4,
+      "bonus_types": [
+        "BONUS_JUNK"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_JUNK"
+      ],
+      "button_atlas_cell_1_based": [
+        6,
+        13
+      ],
+      "gamefont_cell_interior": [
+        1914,
+        156,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        1479,
+        124,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 505,
+      "font_button_index": 5,
+      "bonus_types": [
+        "BONUS_BUILDING_MATERIALS"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_BUILDING_MATERIALS"
+      ],
+      "button_atlas_cell_1_based": [
+        8,
+        13
+      ],
+      "gamefont_cell_interior": [
+        1936,
+        156,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        1496,
+        124,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 506,
+      "font_button_index": 6,
+      "bonus_types": [
+        "BONUS_OIL"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_OIL"
+      ],
+      "button_atlas_cell_1_based": [
+        7,
+        15
+      ],
+      "gamefont_cell_interior": [
+        1958,
+        156,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        1513,
+        124,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 507,
+      "font_button_index": 7,
+      "bonus_types": [
+        "BONUS_SCRAP_METAL"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_SCRAP_METAL"
+      ],
+      "button_atlas_cell_1_based": [
+        6,
+        14
+      ],
+      "gamefont_cell_interior": [
+        1980,
+        156,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        1530,
+        124,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 508,
+      "font_button_index": 8,
+      "bonus_types": [
+        "BONUS_URANIUM"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_URANIUM"
+      ],
+      "button_atlas_cell_1_based": [
+        8,
+        14
+      ],
+      "gamefont_cell_interior": [
+        2002,
+        156,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        1547,
+        124,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 509,
+      "font_button_index": 9,
+      "bonus_types": [
+        "BONUS_WILD_HERBS"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_WILD_HERBS"
+      ],
+      "button_atlas_cell_1_based": [
+        2,
+        12
+      ],
+      "gamefont_cell_interior": [
+        0,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        0,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 511,
+      "font_button_index": 11,
+      "bonus_types": [
+        "BONUS_CORN"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_CORN"
+      ],
+      "button_atlas_cell_1_based": [
+        6,
+        12
+      ],
+      "gamefont_cell_interior": [
+        44,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        34,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 512,
+      "font_button_index": 12,
+      "bonus_types": [
+        "BONUS_BRAHMIN"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_BRAHMIN"
+      ],
+      "button_atlas_cell_1_based": [
+        7,
+        12
+      ],
+      "gamefont_cell_interior": [
+        66,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        51,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 513,
+      "font_button_index": 13,
+      "bonus_types": [
+        "BONUS_CRAB"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_CRAB"
+      ],
+      "button_atlas_cell_1_based": [
+        8,
+        12
+      ],
+      "gamefont_cell_interior": [
+        88,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        68,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 514,
+      "font_button_index": 14,
+      "bonus_types": [
+        "BONUS_GECKO"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_GECKO"
+      ],
+      "button_atlas_cell_1_based": [
+        1,
+        15
+      ],
+      "gamefont_cell_interior": [
+        110,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        85,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 516,
+      "font_button_index": 16,
+      "bonus_types": [
+        "BONUS_IGUANA"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_IGUANA"
+      ],
+      "button_atlas_cell_1_based": [
+        8,
+        15
+      ],
+      "gamefont_cell_interior": [
+        154,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        119,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 517,
+      "font_button_index": 17,
+      "bonus_types": [
+        "BONUS_CANNED_FOOD"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_CANNED_FOOD"
+      ],
+      "button_atlas_cell_1_based": [
+        1,
+        14
+      ],
+      "gamefont_cell_interior": [
+        176,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        136,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 518,
+      "font_button_index": 18,
+      "bonus_types": [
+        "BONUS_BIG_HORNER"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_BIG_HORNER"
+      ],
+      "button_atlas_cell_1_based": [
+        2,
+        14
+      ],
+      "gamefont_cell_interior": [
+        198,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        153,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 519,
+      "font_button_index": 19,
+      "bonus_types": [
+        "BONUS_CABBAGE"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_CABBAGE"
+      ],
+      "button_atlas_cell_1_based": [
+        2,
+        16
+      ],
+      "gamefont_cell_interior": [
+        220,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        170,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 520,
+      "font_button_index": 20,
+      "bonus_types": [
+        "BONUS_PRE_WAR_CLOTHING"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_PRE_WAR_CLOTHING"
+      ],
+      "button_atlas_cell_1_based": [
+        3,
+        15
+      ],
+      "gamefont_cell_interior": [
+        242,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        187,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 521,
+      "font_button_index": 21,
+      "bonus_types": [
+        "BONUS_GOLDEN_GECKO"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_GOLDEN_GECKO"
+      ],
+      "button_atlas_cell_1_based": [
+        1,
+        13
+      ],
+      "gamefont_cell_interior": [
+        264,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        204,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 522,
+      "font_button_index": 22,
+      "bonus_types": [
+        "BONUS_PRE_WAR_TECH"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_PRE_WAR_TECH"
+      ],
+      "button_atlas_cell_1_based": [
+        2,
+        13
+      ],
+      "gamefont_cell_interior": [
+        286,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        221,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 523,
+      "font_button_index": 23,
+      "bonus_types": [
+        "BONUS_GOLD"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_GOLD"
+      ],
+      "button_atlas_cell_1_based": [
+        3,
+        13
+      ],
+      "gamefont_cell_interior": [
+        308,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        238,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 524,
+      "font_button_index": 24,
+      "bonus_types": [
+        "BONUS_FUSION_CELLS"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_FUSION_CELLS"
+      ],
+      "button_atlas_cell_1_based": [
+        5,
+        13
+      ],
+      "gamefont_cell_interior": [
+        330,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        255,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 525,
+      "font_button_index": 25,
+      "bonus_types": [
+        "BONUS_FIRE_GECKO"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_FIRE_GECKO"
+      ],
+      "button_atlas_cell_1_based": [
+        7,
+        13
+      ],
+      "gamefont_cell_interior": [
+        352,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        272,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 526,
+      "font_button_index": 26,
+      "bonus_types": [
+        "BONUS_PRE_WAR_GOODS"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_PRE_WAR_GOODS"
+      ],
+      "button_atlas_cell_1_based": [
+        3,
+        14
+      ],
+      "gamefont_cell_interior": [
+        374,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        289,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 527,
+      "font_button_index": 27,
+      "bonus_types": [
+        "BONUS_SILVER"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_SILVER"
+      ],
+      "button_atlas_cell_1_based": [
+        4,
+        14
+      ],
+      "gamefont_cell_interior": [
+        396,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        306,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 528,
+      "font_button_index": 28,
+      "bonus_types": [
+        "BONUS_PRE_WAR_BOOZE"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_PRE_WAR_BOOZE"
+      ],
+      "button_atlas_cell_1_based": [
+        5,
+        14
+      ],
+      "gamefont_cell_interior": [
+        418,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        323,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 529,
+      "font_button_index": 29,
+      "bonus_types": [
+        "BONUS_NUKA_COLA"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_NUKA_COLA"
+      ],
+      "button_atlas_cell_1_based": [
+        7,
+        14
+      ],
+      "gamefont_cell_interior": [
+        440,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        340,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 530,
+      "font_button_index": 30,
+      "bonus_types": [
+        "BONUS_MOONSHINE"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_MOONSHINE"
+      ],
+      "button_atlas_cell_1_based": [
+        3,
+        16
+      ],
+      "gamefont_cell_interior": [
+        462,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        357,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 532,
+      "font_button_index": 32,
+      "bonus_types": [
+        "BONUS_COMBAT_DRUGS"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_COMBAT_DRUGS"
+      ],
+      "button_atlas_cell_1_based": [
+        2,
+        15
+      ],
+      "gamefont_cell_interior": [
+        506,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        391,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 533,
+      "font_button_index": 33,
+      "bonus_types": [
+        "BONUS_JET"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_JET"
+      ],
+      "button_atlas_cell_1_based": [
+        4,
+        16
+      ],
+      "gamefont_cell_interior": [
+        528,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        408,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 534,
+      "font_button_index": 34,
+      "bonus_types": [
+        "BONUS_RECRUITS",
+        "BONUS_RECRUITS_ADVANCED",
+        "BONUS_RECRUITS_VETERAN",
+        "BONUS_BOOKS"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_MOVIES",
+        "ART_DEF_BONUS_BOOKS"
+      ],
+      "button_atlas_cell_1_based": [
+        5,
+        15
+      ],
+      "gamefont_cell_interior": [
+        550,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        425,
+        141,
+        16,
+        16
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "fttwr-stable-release.1",
+  "lane": "FTTW-R",
+  "folder": "FTTW-R",
+  "status": "STABLE_SNAPSHOT",
+  "version": "2026-10-24",
+  "source": {
+    "lane": "FTTW-R Test",
+    "repository": "monkeydohelp/FTTWR-Codex",
+    "branch": "main",
+    "base_commit": "86c28c02ac30a4d1ffc28d5ce43731fd50ef9c01",
+    "worktree_snapshot_includes_uncommitted_test_changes": true
+  },
+  "dll": {
+    "path": "Assets/CvGameCoreDLL.dll",
+    "sha256": "2DE865BDEE7B007E45C696A63625B4A7D609FB4334A7D36DFD7220A70A980C04",
+    "size_bytes": 8916992
+  },
+  "contents": [
+    "Art",
+    "Assets",
+    "PrivateMaps",
+    "Resource",
+    "Settings"
+  ],
+  "naming_contract": {
+    "folder": "FTTW-R",
+    "ini": "FTTW-R.ini",
+    "ini_name": "FTTW-R",
+    "theme_resource_path": "Mods\\FTTW-R\\Resource",
+    "python_mod_name": "FTTW-R"
+  },
+  "excluded_from_install": [
+    "CvGameCoreDLL_Source",
+    "DevKit",
+    ".git",
+    "CvGameCoreDLL.pdb",
+    "AtlasBackups and other backup files"
+  ],
+  "validation": {
+    "test_lane_ui": "Human-confirmed in FTTW-R Test; stable copy still requires launch confirmation.",
+    "xml": "All 258 runtime XML files parse; one legacy Windows-1252 text file was converted to declared UTF-8 in this release copy only.",
+    "civic_xml_sha256": "07C21D04848869C895F2FB6AD4131960AA3C52EAB2AF65CD622EC187FFDF73D0",
+    "civic_revamp": "CIV4CivicInfos.xml includes the Democratic Politician specialist effect and was XDR-validated in the Test lane.",
+    "dll": "Copied from FTTW-R Test and SHA-256 recorded above."
+  }
+}

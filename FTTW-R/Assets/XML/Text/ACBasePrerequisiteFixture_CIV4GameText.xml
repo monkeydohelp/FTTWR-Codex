@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WORKABLE_RADIUS</Tag>
+		<English>[ICON_BULLET]Expands the workable city area to a %d1-tile radius.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CULTURE_FLIP_RESISTANCE</Tag>
+		<English>[ICON_BULLET]Provides %d1%% resistance to cultural conversion.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_CULTURE_FLIP_RESISTED</Tag>
+		<English>%s1 resisted cultural pressure from %s2.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AIR_COMBAT_LIMIT_CHANGE_TEXT</Tag>
+		<English>+%d1%% air damage limit</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_RANGED_COMBAT_STRENGTH_CHANGE_TEXT</Tag>
+		<English>+%d1 ranged strength</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_RANGED_COMBAT_STRENGTH_PERCENT_CHANGE_TEXT</Tag>
+		<English>+%d1%% ranged strength</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_RANGED_COMBAT_RANGE_CHANGE_TEXT</Tag>
+		<English>Ranged combat range change: %d1 tiles</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_RANGED_COMBAT_LIMIT_CHANGE_TEXT</Tag>
+		<English>+%d1%% ranged damage limit</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_COLLATERAL_DAMAGE_LIMIT_CHANGE_TEXT</Tag>
+		<English>+%d1%% collateral damage limit</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_COLLATERAL_DAMAGE_MAX_UNITS_CHANGE_TEXT</Tag>
+		<English>+%d1 collateral targets</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MOVEMENT_BORDER_TIED</Tag>
+		<English>Must remain within friendly borders</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MOVEMENT_CITY_TIED</Tag>
+		<English>Must remain within its home city's workable area</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MOVEMENT_FREED</Tag>
+		<English>Movement restrictions removed</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MOVEMENT_FREED_TEXT</Tag>
+		<English>Removes border and home-city movement limits</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DISABLED_CIVIC</Tag>
+		<English>Disabled - requires %s1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DISABLED_PANEL</Tag>
+		<English>Disabled %s1</English>
+	</TEXT>
+</Civ4GameText>
