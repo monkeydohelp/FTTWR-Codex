@@ -20,3 +20,6 @@ The change is in PrivateMaps/FTTWR_USA.py and does not change the DLL. The deplo
 ## Validation and remaining runtime check
 
 Static source review confirmed that initial placement and the final feature-layer audit share the four-plot threshold, and that a failed relocation removes the conflicting feature. The report does not treat earlier successful runs as verification of this correction: the adjacent-Vault map and the available saves predate it. Generate a new FTTWR_USA map and confirm each pair of Vaults is at least four Civ4 plot steps apart before treating the correction as runtime-verified.
+## Published Test snapshot candidate
+
+The FTTW-R Test GitHub candidate snapshot is commit `115d44d9e47e7a10b08389f9733ca636505008f3` based on `86c28c02ac30a4d1ffc28d5ce43731fd50ef9c01`. It includes 1,111 intentional tracked paths, including the deployed Test DLL. The map correction is static-reviewed; a fresh map generation and minimum-spacing runtime check remain pending.
