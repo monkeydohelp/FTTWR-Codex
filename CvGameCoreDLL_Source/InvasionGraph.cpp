@@ -15,6 +15,19 @@ using std::vector;
 
 namespace
 {
+	scaled saturatingProductionEstimateAdd(scaled rLeft, scaled rRight)
+	{
+		scaled const rMax(scaled::MAX);
+		/*	Production investment is nonnegative; a negative input indicates
+			an earlier fixed-point wraparound. Saturate the estimate. */
+		if (rLeft < 0 || rRight < 0 || rLeft >= rMax ||
+			rRight >= rMax - rLeft)
+		{
+			return rMax;
+		}
+		return rLeft + rRight;
+	}
+
 	__inline scaled powerCorrect(scaled rMultiplier)
 	{
 		static scaled const rPOWER_ORRECTION = per100(GC.getDefineINT(
@@ -589,7 +602,8 @@ void InvasionGraph::Node::predictArmament(int iTurns, bool bNoUpgrading)
 			m_kOuter.m_bPeaceScenario, bNoUpgrading,
 			!m_kOuter.m_bLossesDone, m_kOuter.m_bAllWarPartiesKnown,
 			pTargetCity, productionPortion());
-	m_rProductionInvested += forec.getProductionInvested();
+	m_rProductionInvested = saturatingProductionEstimateAdd(
+			m_rProductionInvested, forec.getProductionInvested());
 #if !DISABLE_UWAI_REPORT
 	logPower("Predicted power");
 	m_kReport.logNewline();

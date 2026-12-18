@@ -68,7 +68,7 @@
 		</SoundData>
 		<SoundData>
 			<SoundID>SONG_ALEXANDER</SoundID>
-			<Filename>Sounds/Soundtrack/Alexander</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
@@ -82,21 +82,21 @@
 		</SoundData>
 		<SoundData>
 			<SoundID>SONG_VIKING</SoundID>
-			<Filename>Sounds/Soundtrack/Viking</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>SONG_ROME</SoundID>
-			<Filename>Sounds/Soundtrack/Rome</Filename>
+			<Filename>Sounds/Soundtrack/7</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>SONG_PELOPONNESIAN</SoundID>
-			<Filename>Sounds/Soundtrack/Peloponnesian</Filename>
+			<Filename>Sounds/Soundtrack/8</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
@@ -117,7 +117,7 @@
 		</SoundData>
 		<SoundData>
 			<SoundID>SONG_OMENS</SoundID>
-			<Filename>Sounds/Soundtrack/Omens</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
@@ -460,28 +460,28 @@
 		</SoundData>
 		<SoundData>
 			<SoundID>SONG_ANCIENT_SOUNDTRACK_1</SoundID>
-			<Filename>Sounds/Soundtrack/Classical/AncientSoundtrack1</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>SONG_ANCIENT_SOUNDTRACK_2</SoundID>
-			<Filename>Sounds/Soundtrack/Classical/AncientSoundtrack2</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>SONG_ANCIENT_SOUNDTRACK_3</SoundID>
-			<Filename>Sounds/Soundtrack/Classical/AncientSoundtrack3</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>SONG_ANCIENT_SOUNDTRACK_4</SoundID>
-			<Filename>Sounds/Soundtrack/Classical/AncientSoundtrack4</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
@@ -1111,56 +1111,56 @@
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_WARDRUMS_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/WarDrums_Early</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_WARDRUMS_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/WarDrums_Middle</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_WARDRUMS_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/WarDrums_Late</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_WASHINGTON_EARLY_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Washington_Early_Intro</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_WASHINGTON_EARLY_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Washington_Early_Lp</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_WASHINGTON_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Washington_Middle</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_WASHINGTON_LATE_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Washington_Late_Intro</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_WASHINGTON_LATE_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Washington_Late_Lp</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
@@ -1307,42 +1307,42 @@
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_MONTEZUMA_EARLY_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Montezuma_Early_Intro</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_MONTEZUMA_EARLY_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Montezuma_Early_Lp</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_MONTEZUMA_MIDDLE_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Montezuma_Middle_Intro</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_MONTEZUMA_MIDDLE_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Montezuma_Middle_Lp</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_MONTEZUMA_LATE_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Montezuma_Middle_Intro</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_MONTEZUMA_LATE_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Montezuma_Middle_Lp</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
@@ -1412,259 +1412,259 @@
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_HATSHEPSUT_EARLY_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Hatshepsut_Early_Intro</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_HATSHEPSUT_EARLY_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Hatshepsut_Early_Lp</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_HATSHEPSUT_MIDDLE_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Hatshepsut_Middle_Intro</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_HATSHEPSUT_MIDDLE_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Hatshepsut_Middle_Lp</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_HATSHEPSUT_LATE_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Hatshepsut_Late_Intro</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_HATSHEPSUT_LATE_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Hatshepsut_Late_Lp</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ELIZABETH_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Elizabeth_Early</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ELIZABETH_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Elizabeth_Middle</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ELIZABETH_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Elizabeth_Late</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_VICTORIA_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Victoria_Early</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_VICTORIA_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Victoria_Middle</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_VICTORIA_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Victoria_Late</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_LOUIS_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Louis_Early</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_LOUIS_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Louis_Middle</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_LOUIS_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Louis_Late</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_NAPOLEON_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Napoleon_Early</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_NAPOLEON_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Napoleon_Middle</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_NAPOLEON_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Napoleon_Late</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_FREDERICK_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Frederick_Early</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_FREDERICK_MIDDLE_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Frederick_Middle_Intro</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_FREDERICK_MIDDLE_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Frederick_Middle_Lp</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_FREDERICK_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Frederick_Late</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_BISMARCK_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Bismarck_Early</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_BISMARCK_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Bismarck_Middle</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_BISMARCK_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Bismarck_Late</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ALEXANDER_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Alexander_Early</Filename>
+			<Filename>Sounds/Soundtrack/7</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ALEXANDER_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Alexander_Middle</Filename>
+			<Filename>Sounds/Soundtrack/7</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ALEXANDER_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Alexander_Late</Filename>
+			<Filename>Sounds/Soundtrack/7</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_HUAYNACAPAC_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/HuaynaCapac_Early</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_HUAYNACAPAC_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/HuaynaCapac_Middle</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_HUAYNACAPAC_LATE_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/HuaynaCapac_Late_Intro</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_HUAYNACAPAC_LATE_LP</SoundID>
-			<Filename>Sounds/Diplomacy/HuaynaCapac_Late_Lp</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ASOKA_EARLY_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Asoka_Early_Intro</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ASOKA_EARLY_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Asoka_Early_Lp</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ASOKA_MIDDLE_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Asoka_Middle_Intro</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ASOKA_MIDDLE_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Asoka_Middle_Lp</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ASOKA_LATE_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Asoka_Late_Intro</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
@@ -1678,595 +1678,595 @@
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_GANDHI_EARLY_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Gandhi_Early_Intro</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_GANDHI_EARLY_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Gandhi_Early_Lp</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_GANDHI_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Gandhi_Middle</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_GANDHI_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Gandhi_Late</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_TOKUGAWA_EARLY_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Tokugawa_Early_Intro</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_TOKUGAWA_EARLY_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Tokugawa_Early_Lp</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_TOKUGAWA_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Tokugawa_Middle</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_TOKUGAWA_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Tokugawa_Late</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_MANSAMUSA_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/MansaMusa_Early</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_MANSAMUSA_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/MansaMusa_Middle</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_MANSAMUSA_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/MansaMusa_Late</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_GENGHISKHAN_EARLY_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/GenghisKahn_Early_Intro</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_GENGHISKHAN_EARLY_LP</SoundID>
-			<Filename>Sounds/Diplomacy/GenghisKahn_Early_Lp</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_GENGHISKHAN_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/GenghisKahn_Middle</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_GENGHISKHAN_LATE_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/GenghisKahn_Late_Intro</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_GENGHISKHAN_LATE_LP</SoundID>
-			<Filename>Sounds/Diplomacy/GenghisKahn_Late_Lp</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_KUBLAIKHAN_EARLY_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/GenghisKahn_Early_Intro</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_KUBLAIKHAN_EARLY_LP</SoundID>
-			<Filename>Sounds/Diplomacy/GenghisKahn_Early_Lp</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_KUBLAIKHAN_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/GenghisKahn_Middle</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_KUBLAIKHAN_LATE_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/GenghisKahn_Late_Intro</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_KUBLAIKHAN_LATE_LP</SoundID>
-			<Filename>Sounds/Diplomacy/GenghisKahn_Late_Lp</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_CYRUS_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Cyrus_Early</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_CYRUS_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Cyrus_Middle</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_CYRUS_LATE_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Cyrus_Late_Intro</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_CYRUS_LATE_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Cyrus_Late_Lp</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_CAESAR_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Caesar_Early</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_CAESAR_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Caesar_Middle</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_CAESAR_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Caesar_Late</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_PETER_EARLY_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Peter_Early_Intro</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_PETER_EARLY_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Peter_Early_Lp</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_PETER_MIDDLE_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Peter_Middle_Intro</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_PETER_MIDDLE_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Peter_Middle_Lp</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_PETER_LATE_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Peter_Late_Intro</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_PETER_LATE_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Peter_Late_Lp</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_CATHERINE_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Catherine_Early</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_CATHERINE_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Catherine_Middle</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_CATHERINE_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Catherine_Late</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ISABELLA_EARLY_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Isabella_Early_Intro</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ISABELLA_EARLY_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Isabella_Early_Lp</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ISABELLA_MIDDLE_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Isabella_Middle_Intro</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ISABELLA_MIDDLE_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Isabella_Middle_Lp</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ISABELLA_LATE_INTRO</SoundID>
-			<Filename>Sounds/Diplomacy/Isabella_Late_Intro</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ISABELLA_LATE_LP</SoundID>
-			<Filename>Sounds/Diplomacy/Isabella_Late_Lp</Filename>
+			<Filename>Sounds/Soundtrack/8</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_WINSTON_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Victoria_Early</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_WINSTON_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Victoria_Middle</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_WINSTON_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Victoria_Late</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_BRENNUS_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Brennus_Early</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_BRENNUS_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Brennus_Middle</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_BRENNUS_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Brennus_Late</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_RAGNAR_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Ragnar_Early</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_RAGNAR_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Ragnar_Middle</Filename>
+			<Filename>Sounds/Soundtrack/8</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_RAGNAR_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Ragnar_Late</Filename>
+			<Filename>Sounds/Soundtrack/7</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_PACAL_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Pacal_Early</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_PACAL_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Pacal_Middle</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_PACAL_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Pacal_Late</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_GILGAMESH_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Gilgamesh_Early</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_GILGAMESH_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Gilgamesh_Middle</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_GILGAMESH_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Gilgamesh_Late</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ZARA_YAQOB_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/ZaraYaqob_Early</Filename>
+			<Filename>Sounds/Soundtrack/8</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ZARA_YAQOB_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/ZaraYaqob_Middle</Filename>
+			<Filename>Sounds/Soundtrack/7</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ZARA_YAQOB_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/ZaraYaqob_Late</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_GERONIMO_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Geronimo_Early</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_GERONIMO_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Geronimo_Middle</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_GERONIMO_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Geronimo_Late</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_CHARLEMAGNE_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Charlemagne_Early</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_CHARLEMAGNE_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Charlemagne_Middle</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_CHARLEMAGNE_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Charlemagne_Late</Filename>
+			<Filename>Sounds/Soundtrack/8</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_LINCOLN_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Lincoln_Early</Filename>
+			<Filename>Sounds/Soundtrack/7</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_LINCOLN_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Lincoln_Middle</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_LINCOLN_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Lincoln_Late</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_JUSTINIANI_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/JustinianI_Early</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_JUSTINIANI_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/JustinianI_Middle</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_JUSTINIANI_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/JustinianI_Late</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_HAMMURABI_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Hammurabi_Early</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_HAMMURABI_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Hammurabi_Middle</Filename>
+			<Filename>Sounds/Soundtrack/8</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_HAMMURABI_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Hammurabi_Late</Filename>
+			<Filename>Sounds/Soundtrack/7</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_SURYAVARAMAN_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Suryavaraman_Early</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_SURYAVARAMAN_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Suryavaraman _Middle</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_SURYAVARAMAN_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/Suryavaraman_ Late</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_WILLEM_VAN_ORANJE_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/WillemVanOranje_Early</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_WILLEM_VAN_ORANJE_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/WillemVanOranje_Middle</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_WILLEM_VAN_ORANJE_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/WillemVanOranje_Late</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_JOHNII_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/JohnII_Early</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_JOHNII_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/JohnII_Middle</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_JOHNII_LATE</SoundID>
-			<Filename>Sounds/Diplomacy/JohnII_Late</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
@@ -3267,77 +3267,77 @@
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_BISMARCK_SFX</SoundID>
-			<Filename>Sounds/Diplomacy/Bismark_SFX</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_GENGHISKHAN_SFX</SoundID>
-			<Filename>Sounds/Diplomacy/GenghisKahn_SFX</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ISABELLA_SFX</SoundID>
-			<Filename>Sounds/Diplomacy/Isabella_SFX</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ELIZABETH_SFX</SoundID>
-			<Filename>Sounds/Diplomacy/Elizabeth_SFX</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_MAOZEDONG_SFX</SoundID>
-			<Filename>Sounds/Diplomacy/Mao_SFX</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_NAPOLEON_SFX</SoundID>
-			<Filename>Sounds/Diplomacy/Napoleon_SFX</Filename>
+			<Filename>Sounds/Soundtrack/3</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_PETER_SFX</SoundID>
-			<Filename>Sounds/Diplomacy/Peter_SFX</Filename>
+			<Filename>Sounds/Soundtrack/4</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_ROOSEVELT_SFX</SoundID>
-			<Filename>Sounds/Diplomacy/Roosevelt_SFX</Filename>
+			<Filename>Sounds/Soundtrack/5</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_RAGNAR_SFX</SoundID>
-			<Filename>Sounds/Diplomacy/Ragnar_SFX</Filename>
+			<Filename>Sounds/Soundtrack/6</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_WARDRUMS_SFX</SoundID>
-			<Filename>Sounds/Diplomacy/WarDrums_SFX</Filename>
+			<Filename>Sounds/Soundtrack/1</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>DIPLO_CATHERINE_SFX</SoundID>
-			<Filename>Sounds/Diplomacy/Catherine_SFX</Filename>
+			<Filename>Sounds/Soundtrack/2</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
@@ -7789,14 +7789,14 @@
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_AMERICA_SELECT</SoundID>
-			<Filename>Sounds/Units/AmericaSelect</Filename>
+			<Filename>Sounds/Units/Enclave/encselect</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_AMERICA_ORDER</SoundID>
-			<Filename>Sounds/Units/AmericaOrder</Filename>
+			<Filename>Sounds/Units/Enclave/encorder</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
@@ -7845,24 +7845,24 @@
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_EGYPT_SELECT</SoundID>
-			<Filename>Sounds/Units/EgyptSelect</Filename>
+			<Filename>Sounds/Units/Ghouls/GhoulSelect</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
-			<bIsCompressed>1</bIsCompressed>
-			<bInGeneric>1</bInGeneric>
+			<bIsCompressed>0</bIsCompressed>
+			<bInGeneric>0</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_EGYPT_ORDER</SoundID>
-			<Filename>Sounds/Units/EgyptOrder</Filename>
+			<Filename>Sounds/Units/Ghouls/GhoulOrder</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
-			<bIsCompressed>1</bIsCompressed>
-			<bInGeneric>1</bInGeneric>
+			<bIsCompressed>0</bIsCompressed>
+			<bInGeneric>0</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_ENGLAND_SELECT</SoundID>
-			<Filename>Sounds/Units/EnglandSelect</Filename>
+			<Filename>Sounds/Units/Bos/BosSelect</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
-			<bIsCompressed>1</bIsCompressed>
-			<bInGeneric>1</bInGeneric>
+			<bIsCompressed>0</bIsCompressed>
+			<bInGeneric>0</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_ENGLAND_ORDER</SoundID>
@@ -7887,21 +7887,21 @@
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_GERMANY_SELECT</SoundID>
-			<Filename>Sounds/Units/GermanySelect</Filename>
+			<Filename>Sounds/Units/Mutants/mutselect</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_GERMANY_ORDER</SoundID>
-			<Filename>Sounds/Units/GermanyOrder</Filename>
+			<Filename>Sounds/Units/Mutants/mutorder</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_GREECE_SELECT</SoundID>
-			<Filename>Sounds/Units/GreeceSelect</Filename>
+			<Filename>Sounds/Units/Raiders/raidselect</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
@@ -7999,14 +7999,14 @@
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_ROME_SELECT</SoundID>
-			<Filename>Sounds/Units/RomeSelect</Filename>
+			<Filename>Sounds/Units/Reno/renoselect</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_ROME_ORDER</SoundID>
-			<Filename>Sounds/Units/RomeOrder</Filename>
+			<Filename>Sounds/Units/Reno/renoorder</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
@@ -8125,28 +8125,28 @@
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_NETHERLANDS_SELECT</SoundID>
-			<Filename>Sounds/Units/NetherlandsSelect</Filename>
+			<Filename>Sounds/Units/NCR/NCRSelect</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_NETHERLANDS_ORDER</SoundID>
-			<Filename>Sounds/Units/NetherlandsOrder</Filename>
+			<Filename>Sounds/Units/NCR/NCRSelect</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_NATIVE_AMERICA_SELECT</SoundID>
-			<Filename>Sounds/Units/NativeAmericaSelect</Filename>
+			<Filename>Sounds/Units/Tribe/tribeselect</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
 			<SoundID>SND_NATIVE_AMERICA_ORDER</SoundID>
-			<Filename>Sounds/Units/NativeAmericaOrder</Filename>
+			<Filename>Sounds/Units/Tribe/tribeorder</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
@@ -10947,6 +10947,720 @@
 		<SoundData>
 			<SoundID>SND_THEIRALLIANCE</SoundID>
 			<Filename>Sounds/TheirAlliance</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_gatlinglaser_fire</SoundID>
+			<Filename>Sounds/units/gatlinglaser_fire</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_gatlinglaser_active</SoundID>
+			<Filename>Sounds/units/gatlinglaser_active</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_libertyprime_fire</SoundID>
+			<Filename>Sounds/units/libertyprime_fire</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_libertyprime_active</SoundID>
+			<Filename>Sounds/units/libertyprime_active</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_libertyprime_heal</SoundID>
+			<Filename>Sounds/units/libertyprime_heal</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_libertyprime_die</SoundID>
+			<Filename>Sounds/units/libertyprime_die</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_laserrifle_fire</SoundID>
+			<Filename>Sounds/units/laserrifle_fire</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_laserrifle_active</SoundID>
+			<Filename>Sounds/units/laserrifle_active</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_robobrain_heal</SoundID>
+			<Filename>Sounds/units/robobrain_heal</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_plasma_fire</SoundID>
+			<Filename>Sounds/units/plasma_fire</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_plasma_active</SoundID>
+			<Filename>Sounds/units/plasma_active</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_minigun_fire</SoundID>
+			<Filename>Sounds/units/minigun_fire</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_minigun_active</SoundID>
+			<Filename>Sounds/units/minigun_active</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_protectron_laser</SoundID>
+			<Filename>Sounds/units/protectron_laser</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_protectron_heal</SoundID>
+			<Filename>Sounds/units/protectron_heal</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_protectron_die</SoundID>
+			<Filename>Sounds/units/protectron_die</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_protectron_active</SoundID>
+			<Filename>Sounds/units/protectron_active</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_VEGAS_SELECT</SoundID>
+			<Filename>Sounds/Units/Vegas/vegasSelect</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_VEGAS_ORDER</SoundID>
+			<Filename>Sounds/Units/Vegas/vegasSelect</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_LEGION_SELECT</SoundID>
+			<Filename>Sounds/Units/Legion/legionSelect</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_LEGION_ORDER</SoundID>
+			<Filename>Sounds/Units/Legion/legionSelect</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_SHELTER</SoundID>
+			<Filename>Sounds/Tech/TECH_SHELTER</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_KNOWLEDGE_EYY</SoundID>
+			<Filename>Sounds/Tech/TECH_EDIBLE_YUM_YUMS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_BUILDING</SoundID>
+			<Filename>Sounds/Tech/TECH_BUILDING</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_WORKSHOP</SoundID>
+			<Filename>Sounds/Tech/TECH_WORKSHOP</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_LAW_GUN</SoundID>
+			<Filename>Sounds/Tech/TECH_LAW_OF_THE_GUN</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_BOOK_GATHERING</SoundID>
+			<Filename>Sounds/Tech/Tech_CodeOfLaws</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_AUTHORITY</SoundID>
+			<Filename>Sounds/Tech/TECH_AUTHORITY</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_MELEE_WEAPONS</SoundID>
+			<Filename>Sounds/Tech/TECH_MELEE_WEAPONS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_HOSPITALITY</SoundID>
+			<Filename>Sounds/Tech/TECH_HOSPITALITY</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_SAFE_HAVEN</SoundID>
+			<Filename>Sounds/Tech/TECH_SAFE_HAVEN</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_METAL_ARMOUR</SoundID>
+			<Filename>Sounds/Tech/TECH_METAL_ARMOUR</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_HOUSING</SoundID>
+			<Filename>Sounds/Tech/Tech_CivilService</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_TRADE_CARAVANS</SoundID>
+			<Filename>Sounds/Tech/Tech_DivineRight</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_PREWAR_ARMOUR</SoundID>
+			<Filename>Sounds/Tech/TECH_PRE_WAR_ARMOUR</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_CONQUEST</SoundID>
+			<Filename>Sounds/Tech/Tech_MilitaryTradition</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_CAPITAL_CITY</SoundID>
+			<Filename>Sounds/Tech/TECH_CAPITAL_CITY</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_MASS_RELIGION</SoundID>
+			<Filename>Sounds/Tech/TECH_MASS_RELIGION</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_DEMOCRATIC_LEADERSHIP</SoundID>
+			<Filename>Sounds/Tech/TECH_DEMOCRATIC_LEADERSHIP</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_GAUSS_WEAPONS</SoundID>
+			<Filename>Sounds/Tech/TECH_GAUSS_WEAPONS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_MILITARY_OUTPOSTS</SoundID>
+			<Filename>Sounds/Tech/TECH_MILITARY_OUT_POSTS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_ESCORTED_CARAVANS</SoundID>
+			<Filename>Sounds/Tech/Tech_Communism</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_ADVANCED_OUTPOSTS</SoundID>
+			<Filename>Sounds/Tech/Tech_MassMedia</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_HYDRO_POWER</SoundID>
+			<Filename>Sounds/Tech/TECH_HYDRO_POWER</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_IMPROVISED_WEAPONS</SoundID>
+			<Filename>Sounds/Tech/Tech_Wheel</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_FORAGING</SoundID>
+			<Filename>Sounds/Tech/TECH_FORAGING</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_ASSIGNED_TASKS</SoundID>
+			<Filename>Sounds/Tech/TECH_ASSIGNED_TASKS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_BARTERING</SoundID>
+			<Filename>Sounds/Tech/TECH_BARTERING</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_GARDENING</SoundID>
+			<Filename>Sounds/Tech/TECH_GARDENING</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_LTAF</SoundID>
+			<Filename>Sounds/Tech/TECH_LIGHTER_THAN_AIR_FLIGHT</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_LOCAL_BUSINESS</SoundID>
+			<Filename>Sounds/Tech/TECH_LOCAL_BUSINESS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_AUTOMATIC_WEAPONS</SoundID>
+			<Filename>Sounds/Tech/TECH_AUTOMATIC_WEAPONS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_ASSAULT_RIFLES</SoundID>
+			<Filename>Sounds/Tech/TECH_ASSAULT_RIFLES</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_GUERILLA_WARFARE</SoundID>
+			<Filename>Sounds/Tech/TECH_GUERILLA_WARFARE</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_HEAVY_WEAPONS</SoundID>
+			<Filename>Sounds/Tech/TECH_HEAVY_WEAPONS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_COMBAT_MEDICINE</SoundID>
+			<Filename>Sounds/Tech/TECH_COMBAT_MEDICINE</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_ENTERTAINMENT</SoundID>
+			<Filename>Sounds/Tech/TECH_ENTERTAINMENT</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_PUGILISM</SoundID>
+			<Filename>Sounds/Tech/TECH_PUGILISM</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_NUCLEAR_POWER</SoundID>
+			<Filename>Sounds/Tech/TECH_NUCLEAR_POWER</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_MARTIAL_ARTS</SoundID>
+			<Filename>Sounds/Tech/TECH_MARTIAL_ARTS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_ADV_MEDICINE</SoundID>
+			<Filename>Sounds/Tech/TECH_ADV_MEDICINE</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_MINING_COMPANIES</SoundID>
+			<Filename>Sounds/Tech/TECH_MINING_COMPANIES</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_ASSAULT_VEHICLES</SoundID>
+			<Filename>Sounds/Tech/TECH_ASSAULT_VEHICLES</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_NUCLEAR_WEAPONS</SoundID>
+			<Filename>Sounds/Tech/TECH_NUCLEAR_WEAPONS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_HEAVY_VEHICLES</SoundID>
+			<Filename>Sounds/Tech/TECH_HEAVY_VEHICLES</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_TRANSPORT_NETWORKS</SoundID>
+			<Filename>Sounds/Tech/TECH_TRANSPORT_NETWORKS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_AIR_TRANSPORT</SoundID>
+			<Filename>Sounds/Tech/TECH_AIR_TRANSPORTATION</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_ADV_FEV</SoundID>
+			<Filename>Sounds/Tech/TECH_ADVANCED_F_E_V</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_ADV_AI</SoundID>
+			<Filename>Sounds/Tech/Tech_FiberOptics</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_TRAPPING</SoundID>
+			<Filename>Sounds/Tech/TECH_TRAPPING</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_GATHERING</SoundID>
+			<Filename>Sounds/Tech/TECH_GATHERING</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_MISSILE_WEAPONS</SoundID>
+			<Filename>Sounds/Tech/TECH_MISSILE_WEAPONS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_BASIC_TOOLS</SoundID>
+			<Filename>Sounds/Tech/TECH_BASIC_TOOLS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_HERBAL_LORE</SoundID>
+			<Filename>Sounds/Tech/TECH_HERBAL_LORE</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_ARTEFACT_STUDYING</SoundID>
+			<Filename>Sounds/Tech/TECH_ARTEFACT_STUDYING</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_WAR_ANIMALS</SoundID>
+			<Filename>Sounds/Tech/TECH_WAR_ANIMALS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_HUNTING_RIFLES</SoundID>
+			<Filename>Sounds/Tech/TECH_HUNTING_RIFLES</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_SEARCH_PARTIES</SoundID>
+			<Filename>Sounds/Tech/TECH_SEARCH_PARTIES</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_DRUGS</SoundID>
+			<Filename>Sounds/Tech/TECH_DRUGS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_ELECTRIC_ENGINES</SoundID>
+			<Filename>Sounds/Tech/TECH_ELECTRIC_ENGINES</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_PRINTED_CURRENCY</SoundID>
+			<Filename>Sounds/Tech/TECH_PRINTED_CURRENCY</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_COMBAT_VEHICLES</SoundID>
+			<Filename>Sounds/Tech/TECH_COMBAT_VEHICLES</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_EMP_WEAPONS</SoundID>
+			<Filename>Sounds/Tech/TECH_EMP_WEAPONS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_ADV_MILITARY_TRAINING</SoundID>
+			<Filename>Sounds/Tech/TECH_ADV_MILITARY_TRAINING</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_BOOK_PUBLISHING</SoundID>
+			<Filename>Sounds/Tech/TECH_BOOK_PUBLISHING</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_ENERGY_DEFENSES</SoundID>
+			<Filename>Sounds/Tech/TECH_ENERGY_DEFENSES</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_HIGH_EXPLOSIVES</SoundID>
+			<Filename>Sounds/Tech/TECH_HIGH_EXPLOSIVES</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_TRADE_CONVOYS</SoundID>
+			<Filename>Sounds/Tech/TECH_TRADE_CONVOYS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_ADV_ROBOTICS</SoundID>
+			<Filename>Sounds/Tech/TECH_ADVANCED_ROBOTICS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_VTOL</SoundID>
+			<Filename>Sounds/Tech/TECH_V_T_O_L</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_SPECIAL_FORCES</SoundID>
+			<Filename>Sounds/Tech/TECH_SPECIAL_FORCES</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_POWER_WEAPONS</SoundID>
+			<Filename>Sounds/Tech/TECH_POWER_WEAPONS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_MP_TECH_KNOWLEDGE_EYY</SoundID>
+			<Filename>Sounds/Tech/Tech_MP_TECH_KNOWLEDGE_EYY</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TECH_MP_TECH_ASSIGNED_TASKS</SoundID>
+			<Filename>Sounds/Tech/Tech_MP_TECH_ASSIGNED_TASKS</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TUTORIAL_RESEARCH_TECH_KNOWLEDGE_EYY_0</SoundID>
+			<Filename>Sounds/Tutorial/Tut_54A</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TUTORIAL_RESEARCH_TECH_KNOWLEDGE_EYY_1</SoundID>
+			<Filename>Sounds/Tutorial/Tut_54B</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TUTORIAL_RESEARCH_TECH_KNOWLEDGE_EYY_2</SoundID>
+			<Filename>Sounds/Tutorial/Tut_54C</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TUTORIAL_RESEARCH_TECH_KNOWLEDGE_EYY_3</SoundID>
+			<Filename>Sounds/Tutorial/Tut_54D</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_TUTORIAL_RESEARCH_TECH_KNOWLEDGE_EYY_4</SoundID>
+			<Filename>Sounds/Tutorial/Tut_54E</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_SLAVE</SoundID>
+			<Filename>Sounds/Units/Slave</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_BUILD_SLAVE_MARKET</SoundID>
+			<Filename>Sounds/Buildings/SlaveMarket</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_libertyprime_SELECT</SoundID>
+			<Filename>Sounds/Units/libertyprimeselect</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>

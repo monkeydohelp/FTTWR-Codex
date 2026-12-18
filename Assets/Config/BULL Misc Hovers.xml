@@ -48,7 +48,7 @@
 		
 		<section id="Net Effects">
 			<option id="BuildingActualEffects" key="Building Actual Effects" 
-					type="boolean" default="False"/>
+					type="boolean" default="True"/>
 			<option id="SpecialistActualEffects" key="Specialist Actual Effects" 
 					type="boolean" default="False"/> <!-- K-Mod added (this was unused, but missing) -->
 		</section>

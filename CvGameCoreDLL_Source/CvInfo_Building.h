@@ -126,6 +126,40 @@ public:
 	BonusTypes getPowerBonus() const { return m_ePowerBonus; }
 	BonusTypes getFreeBonus() const { return m_eFreeBonus; }
 	int getNumFreeBonuses() const { return m_iNumFreeBonuses; }
+	int getFreeBonusGrantCount() const { return m_iFreeBonusGrantCount; }
+	CivicTypes getFreeBonusGrantCivic() const { return m_eFreeBonusGrantCivic; }
+	BonusTypes getFreeBonusGrantResource(int iIndex) const
+	{
+		return (iIndex >= 0 && iIndex < m_iFreeBonusGrantCount &&
+			iIndex < FTTWRP1_MAX_BUILDING_BONUS_GRANTS) ?
+			(BonusTypes)m_aiFreeBonusGrantResource[iIndex] : NO_BONUS;
+	}
+	int getFreeBonusGrantAmount(int iIndex) const
+	{
+		return (iIndex >= 0 && iIndex < m_iFreeBonusGrantCount &&
+			iIndex < FTTWRP1_MAX_BUILDING_BONUS_GRANTS) ?
+			m_aiFreeBonusGrantAmount[iIndex] : 0;
+	}
+	int getFreeBonusGrantAmountForBonus(BonusTypes eBonus) const;
+	void addFreeBonusGrant(int iResource, int iAmount);
+	int getPowerUpUnitCombatCount() const { return m_iPowerUpUnitCombatCount; }
+	UnitCombatTypes getPowerUpUnitCombat(int iIndex) const
+	{
+		return (iIndex >= 0 && iIndex < m_iPowerUpUnitCombatCount &&
+			iIndex < FTTWRP1_MAX_POWERUP_UNITCOMBATS) ?
+			(UnitCombatTypes)m_aiPowerUpUnitCombat[iIndex] : NO_UNITCOMBAT;
+	}
+	int getPowerUpThresholdCount() const { return m_iPowerUpThresholdCount; }
+	int getPowerUpThreshold(int iIndex) const
+	{
+		return (iIndex >= 0 && iIndex < m_iPowerUpThresholdCount &&
+			iIndex < FTTWRP1_MAX_POWERUP_THRESHOLDS) ?
+			m_aiPowerUpThreshold[iIndex] : 0;
+	}
+	int getPowerUpGoldMultiplier() const { return m_iPowerUpGoldMultiplier; }
+	int getPowerUpPromotionPriorityCount(UnitCombatTypes eUnitCombat) const;
+	PromotionTypes getPowerUpPromotionPriority(UnitCombatTypes eUnitCombat,
+		int iIndex) const;
 
 	// ResourceCapacity mechanic: XML-driven outputs whose magnitude is multiplied by
 	// connected, currently available copies, or by an explicit VICINITY scope.
@@ -299,6 +333,8 @@ public:
 	bool isAreaBorderObstacle() const;
 	bool isForceTeamVoteEligible() const { return m_bForceTeamVoteEligible; }
 	bool isCapital() const { return m_bCapital; }
+	bool isNonCapital() const { return m_bNonCapital; }
+	bool isCapitalOnly() const { return m_bCapitalOnly; }
 	bool isGovernmentCenter() const { return m_bGovernmentCenter; }
 	bool isGoldenAge() const { return m_bGoldenAge; }
 	bool isMapCentering() const { return m_bMapCentering; }
@@ -443,6 +479,10 @@ public:
 	DEF_INFO_ENUM2SHORT_MAP(SpecialistYieldModifier, Specialist, Yield, YieldPercentMap, NonDefaultEnumMap);
 	DEF_INFO_ENUM2SHORT_MAP(SpecialistCommerceChange, Specialist, Commerce, CommerceChangeMap, NonDefaultEnumMap);
 	DEF_INFO_ENUM2SHORT_MAP(SpecialistCommerceModifier, Specialist, Commerce, CommercePercentMap, NonDefaultEnumMap);
+	DEF_INFO_ENUM2SHORT_MAP(LocalSpecialistYieldChange, Specialist, Yield, YieldChangeMap, NonDefaultEnumMap);
+	DEF_INFO_ENUM2SHORT_MAP(LocalSpecialistCommerceChange, Specialist, Commerce, CommerceChangeMap, NonDefaultEnumMap);
+	DEF_INFO_ENUM_MAP(LocalSpecialistHealthChange, Specialist, int, short, NonDefaultEnumMap);
+	DEF_INFO_ENUM_MAP(LocalSpecialistHappinessChange, Specialist, int, short, NonDefaultEnumMap);
 	DEF_INFO_ENUM2SHORT_MAP(BonusYieldModifier, Bonus, Yield, YieldPercentMap, NonDefaultEnumMap);
 	// <advc.003w> for convenience
 	bool isWorldWonder() const
@@ -493,6 +533,18 @@ protected:
 	BonusTypes m_ePowerBonus;
 	BonusTypes m_eFreeBonus;
 	int m_iNumFreeBonuses;
+	int m_iFreeBonusGrantCount;
+	CivicTypes m_eFreeBonusGrantCivic;
+	int m_aiFreeBonusGrantResource[FTTWRP1_MAX_BUILDING_BONUS_GRANTS];
+	int m_aiFreeBonusGrantAmount[FTTWRP1_MAX_BUILDING_BONUS_GRANTS];
+	int m_iPowerUpUnitCombatCount;
+	int m_aiPowerUpUnitCombat[FTTWRP1_MAX_POWERUP_UNITCOMBATS];
+	int m_iPowerUpThresholdCount;
+	int m_aiPowerUpThreshold[FTTWRP1_MAX_POWERUP_THRESHOLDS];
+	int m_iPowerUpGoldMultiplier;
+	int m_aiPowerUpPromotionPriorityCount[FTTWRP1_MAX_POWERUP_UNITCOMBATS];
+	int m_aiPowerUpPromotionPriority[FTTWRP1_MAX_POWERUP_UNITCOMBATS]
+		[FTTWRP1_MAX_POWERUP_PRIORITIES];
 	BuildingClassTypes m_eFreeBuildingClass;
 	PromotionTypes m_eFreePromotion;
 	CivicOptionTypes m_eCivicOption;
@@ -596,6 +648,8 @@ protected:
 	bool m_bConditional; // advc.310
 	bool m_bForceTeamVoteEligible;
 	bool m_bCapital;
+	bool m_bNonCapital;
+	bool m_bCapitalOnly;
 	bool m_bGovernmentCenter;
 	bool m_bGoldenAge;
 	bool m_bMapCentering;

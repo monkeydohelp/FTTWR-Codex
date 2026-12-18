@@ -10,6 +10,7 @@
 #include "CvInfo_Terrain.h"
 #include "CvInfo_GameOption.h"
 #include "CvInfo_Civics.h"
+#include "FTTWRCapacityContract.h"
 #include "BBAILog.h" // BETTER_BTS_AI_MOD, AI logging, 10/02/09, jdog5000
 
 namespace
@@ -1660,6 +1661,40 @@ void CvCityAI::AI_chooseProduction()
 					}
 				}
 			} // </advc.300>
+		}
+	}
+
+	// Keep a small Security response where bad specialists are present. Sheriffs
+	// purge them through the city-defense role and also detect Slaver-invisible
+	// Operatives while stationed in cities. Aim for one per ten cities, capped at
+	// three; only this city's crime count triggers production, avoiding a repeated
+	// empire-wide city scan in every city's production evaluation.
+	if (!bFinancialTrouble && getGangsterCount() > 0)
+	{
+		UnitTypes const eSheriff = (UnitTypes)GC.getInfoTypeForString(
+				"UNIT_SHERIFF", true);
+		UnitTypes const ePatrol = (UnitTypes)GC.getInfoTypeForString(
+				"UNIT_PATROL", true);
+		int iPurgeSecurity = 0;
+		if (eSheriff != NO_UNIT)
+		{
+			iPurgeSecurity += kPlayer.getUnitClassCountPlusMaking(
+					GC.getInfo(eSheriff).getUnitClassType());
+		}
+		if (ePatrol != NO_UNIT)
+		{
+			iPurgeSecurity += kPlayer.getUnitClassCountPlusMaking(
+					GC.getInfo(ePatrol).getUnitClassType());
+		}
+		int const iSecurityTarget = std::min(3,
+				(kPlayer.getNumCities() + 9) / 10);
+		if (iPurgeSecurity < iSecurityTarget &&
+			((eSheriff != NO_UNIT && AI_chooseUnit(eSheriff,
+			UNITAI_CITY_DEFENSE)) ||
+			(ePatrol != NO_UNIT && AI_chooseUnit(ePatrol,
+			UNITAI_CITY_DEFENSE))))
+		{
+			return;
 		}
 	}
 
@@ -4060,6 +4095,117 @@ BuildingTypes CvCityAI::AI_bestBuildingThreshold(int iFocusFlags, int iMaxTurns,
 	return AI_buildingValueThreshold(eBuilding, iFocusFlags, 0);
 }*/ // BtS
 
+namespace
+{
+int recruitBonusRank(BonusTypes eBonus)
+{
+	if (eBonus == (BonusTypes)GC.getInfoTypeForString("BONUS_RECRUITS", true))
+		return 1;
+	if (eBonus == (BonusTypes)GC.getInfoTypeForString(
+			"BONUS_RECRUITS_VETERAN", true))
+	{
+		return 2;
+	}
+	if (eBonus == (BonusTypes)GC.getInfoTypeForString(
+			"BONUS_RECRUITS_ADVANCED", true))
+	{
+		return 3;
+	}
+	return 0;
+}
+
+bool buildingHasRecruitGrant(CvBuildingInfo const& kBuilding)
+{
+	for (int i = 0; i < kBuilding.getFreeBonusGrantCount(); ++i)
+	{
+		if (recruitBonusRank(kBuilding.getFreeBonusGrantResource(i)) > 0)
+			return true;
+	}
+	return false;
+}
+
+int recruitGrantCapacityValue(CvCityAI const& kCity,
+	CvPlayerAI const& kOwner, BonusTypes eBonus, int iGrantAmount)
+{
+	if (recruitBonusRank(eBonus) <= 0 || iGrantAmount <= 0)
+		return 0;
+
+	CvCivilization const& kCiv = kOwner.getCivilization();
+	scaled rCityValue;
+	int iUnitsWithValue = 0;
+	int aiBestAreaUnitAIValue[NUM_UNITAI_TYPES];
+	UnitTypes aeBestAreaUnitAI[NUM_UNITAI_TYPES];
+	for (int i = 0; i < NUM_UNITAI_TYPES; ++i)
+	{
+		aiBestAreaUnitAIValue[i] = -1;
+		aeBestAreaUnitAI[i] = NO_UNIT;
+	}
+	for (int i = 0; i < kCiv.getNumUnits(); ++i)
+	{
+		UnitTypes const eUnit = kCiv.unitAt(i);
+		CvUnitInfo const& kUnit = GC.getInfo(eUnit);
+		if (kUnit.getResourceCapacityFamily() !=
+			FTTWR_PROJECT_FAMILY_EXCEPTIONAL ||
+			kUnit.getResourceCapacityHumanCost() <= 0 ||
+			FTTWRRecruitTierRank(kUnit.getResourceCapacityTier()) <= 0)
+		{
+			continue;
+		}
+
+		int const iDeficit = kCity.getResourceCapacityDeficit(eUnit);
+		int const iFutureDeficit = kCity.getResourceCapacityDeficit(
+				eUnit, eBonus, iGrantAmount);
+		int const iCapacityRelief = iDeficit - iFutureDeficit;
+		if (iCapacityRelief <= 0 || !kCity.canTrain(eUnit,
+				false, false, false, false, true, NO_BONUS, true))
+		{
+			continue;
+		}
+
+		UnitAITypes const eUnitAI = kUnit.getDefaultUnitAIType();
+		if (eUnitAI == NO_UNITAI)
+			continue;
+		int const iUnitValue = kOwner.AI_unitValue(eUnit, eUnitAI, NULL);
+		if (iUnitValue <= 0)
+			continue;
+
+		int iCapacityValue = std::max(10,
+			(12 * scaled(kUnit.getPowerValue()).sqrt()).uround());
+		if (aiBestAreaUnitAIValue[eUnitAI] == -1)
+		{
+			aiBestAreaUnitAIValue[eUnitAI] = kOwner.AI_bestAreaUnitAIValue(
+					eUnitAI, NULL, &aeBestAreaUnitAI[eUnitAI]);
+		}
+		int const iBestUnitValue = aiBestAreaUnitAIValue[eUnitAI];
+		UnitTypes const eBestUnit = aeBestAreaUnitAI[eUnitAI];
+		if (iBestUnitValue > 0 && eBestUnit != NO_UNIT)
+		{
+			int iRatio = (120 * iUnitValue) / iBestUnitValue;
+			if (GC.getInfo(eBestUnit).getUnitCombatType() ==
+				kUnit.getUnitCombatType())
+			{
+				iRatio -= 20;
+			}
+			iCapacityValue = (iCapacityValue *
+				std::max(0, std::min(100, iRatio))) / 100;
+		}
+
+		int const iHumanCost = kUnit.getResourceCapacityHumanCost();
+		rCityValue += scaled(iCapacityValue * iCapacityRelief,
+				10 * iHumanCost);
+		++iUnitsWithValue;
+	}
+
+	if (iUnitsWithValue > 1)
+		rCityValue /= scaled(iUnitsWithValue).pow(fixp(1/8.));
+	/*	A Recruit source is shared through the city plot group. The outer
+		building value already scales this city's marginal relief by the empire's
+		city count; evaluating every connected city here would repeat the same
+		unit scan for each construction candidate. */
+	return rCityValue.round();
+}
+}
+
 /*	XXX should some of these count cities, buildings, etc. based on teams
 	(because wonders are shared...)
 	XXX in general, this function needs to be more sensitive to what makes this
@@ -4146,7 +4292,8 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags,
 	// is queued, completed, upgraded, or deleted. Do not freeze a building's
 	// output value in the ordinary construction cache.
 	bool const bUseConstructionValueCache = (bNeutralFlags && iThreshold == 0 &&
-		kBuilding.getResourceCapacityOutputCount() <= 0);
+		kBuilding.getResourceCapacityOutputCount() <= 0 &&
+		!buildingHasRecruitGrant(kBuilding));
 	if (bUseConstructionValueCache && m_aiConstructionValue[eBuildingClass] != -1)
 		return m_aiConstructionValue[eBuildingClass];
 	// </K-Mod>
@@ -4718,6 +4865,34 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags,
 						(iNumCities + //kBuilding.getNumFreeBonuses()
 						// advc.001: Based on the Mongoose Mod changelog (15 Feb 2013)
 						kGame.getNumFreeBonuses(eBuilding));
+			}
+
+			CivicTypes const eRecruitGrantCivic =
+					kBuilding.getFreeBonusGrantCivic();
+			if (eRecruitGrantCivic == NO_CIVIC ||
+				kOwner.isCivic(eRecruitGrantCivic))
+			{
+				for (int iGrant = 0;
+					iGrant < kBuilding.getFreeBonusGrantCount(); ++iGrant)
+				{
+					BonusTypes const eGrantBonus =
+							kBuilding.getFreeBonusGrantResource(iGrant);
+					int const iGrantAmount =
+							kBuilding.getFreeBonusGrantAmount(iGrant);
+					if (recruitBonusRank(eGrantBonus) <= 0 ||
+						iGrantAmount <= 0)
+					{
+						continue;
+					}
+
+					int const iBonusValue = kOwner.AI_bonusVal(
+							eGrantBonus, 1);
+					int const iCapacityValue = recruitGrantCapacityValue(
+							*this, kOwner, eGrantBonus, iGrantAmount);
+					int const iGrantValue = std::max(iBonusValue,
+							iCapacityValue);
+					iValue += iGrantValue * (iNumCities + 1);
+				}
 			}
 
 			if (kBuilding.getNoBonus() != NO_BONUS)
@@ -5939,7 +6114,9 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags,
 					if (!bExpandBorders || eLoopCommerce != COMMERCE_CULTURE)
 					{
 						iTempValue *= kOwner.AI_commerceWeight(eLoopCommerce, this);
-						iTempValue = intdiv::uceil(iTempValue, 100);
+						if (iTempValue >= 0)
+							iTempValue = intdiv::uceil(iTempValue, 100);
+						else iTempValue /= 100; // Signed ceiling; negative commerce changes are valid here.
 					}
 					/*	if this is a limited wonder, and we are not in the top 4
 						of this category, subtract the value - we do _not_ want this here

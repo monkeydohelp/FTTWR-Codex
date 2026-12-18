@@ -2778,7 +2778,9 @@ bool CvDLLButtonPopup::launchFoundReligionPopup(CvPopup* pPopup, CvPopupInfo &in
 	for (int iReligion = 0; iReligion < GC.getNumReligionInfos(); iReligion++)
 	{
 		CvReligionInfo& kReligion = GC.getInfo((ReligionTypes)iReligion);
-		if (!GC.getGame().isReligionFounded((ReligionTypes)iReligion))
+		// Faction Authorities are selected by their building, not by a tech popup.
+		if (kReligion.getTechPrereq() != NO_TECH &&
+			!GC.getGame().isReligionFounded((ReligionTypes)iReligion))
 		{
 			m_kUI.popupAddGenericButton(pPopup,
 					kReligion.getDescription(), kReligion.getButton(), iReligion, WIDGET_GENERAL);

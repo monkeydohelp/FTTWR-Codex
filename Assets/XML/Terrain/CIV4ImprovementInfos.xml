@@ -307,7 +307,7 @@
 					<bBonusTrade>1</bBonusTrade>
 					<iDiscoverRand>0</iDiscoverRand>
 					<YieldChanges>
-						<iYieldChange>3</iYieldChange>
+						<iYieldChange>20</iYieldChange>
 						<iYieldChange>0</iYieldChange>
 						<iYieldChange>0</iYieldChange>
 					</YieldChanges>
@@ -840,106 +840,6 @@
 		<bGraphicalOnly>0</bGraphicalOnly>
 			</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_ACBASE_SPAWN_TEST</Type>
-			<Description>TXT_KEY_IMPROVEMENT_ACBASE_SPAWN_TEST</Description>
-			<Civilopedia>TXT_KEY_IMPROVEMENT_ACBASE_SPAWN_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_FORT</ArtDefineTag>
-			<PrereqTech>NONE</PrereqTech>
-			<YieldChanges>
-				<iYieldChange>1</iYieldChange>
-				<iYieldChange>0</iYieldChange>
-				<iYieldChange>0</iYieldChange>
-			</YieldChanges>
-			<bActsAsCity>0</bActsAsCity>
-			<bHillsMakesValid>0</bHillsMakesValid>
-			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
-			<bRiverSideMakesValid>0</bRiverSideMakesValid>
-			<bNoFreshWater>0</bNoFreshWater>
-			<bRequiresFlatlands>0</bRequiresFlatlands>
-			<bRequiresRiverSide>0</bRequiresRiverSide>
-			<bRequiresIrrigation>0</bRequiresIrrigation>
-			<bCarriesIrrigation>0</bCarriesIrrigation>
-			<bRequiresFeature>0</bRequiresFeature>
-			<bWater>0</bWater>
-			<bGoody>0</bGoody>
-			<bPermanent>0</bPermanent>
-			<bUseLSystem>1</bUseLSystem>
-			<iAdvancedStartCost>60</iAdvancedStartCost>
-			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iTilesPerGoody>0</iTilesPerGoody>
-			<iGoodyRange>0</iGoodyRange>
-			<iFeatureGrowth>0</iFeatureGrowth>
-			<iUpgradeTime>5</iUpgradeTime>
-			<iAirBombDefense>20</iAirBombDefense>
-			<iDefenseModifier>25</iDefenseModifier>
-			<iHappiness>0</iHappiness>
-			<iPillageGold>0</iPillageGold>
-			<PillageCommerces>
-				<iCommerce>3</iCommerce>
-				<iCommerce>0</iCommerce>
-				<iCommerce>0</iCommerce>
-				<iCommerce>0</iCommerce>
-			</PillageCommerces>
-			<PillageYields>
-				<iYield>2</iYield>
-				<iYield>0</iYield>
-				<iYield>0</iYield>
-			</PillageYields>
-			<bOutsideBorders>1</bOutsideBorders>
-			<SpawnUnitType>UNIT_ARMED_SURVIVOR</SpawnUnitType>
-			<iSpawnRatePercentage>100</iSpawnRatePercentage>
-			<bSpawnOnBuild>1</bSpawnOnBuild>
-			<bSpawnBarbarian>0</bSpawnBarbarian>
-			<SpawnRequiresCivics>
-				<SpawnRequiresCivic>
-					<CivicType>CIVIC_CHOSEN_ONE</CivicType>
-					<bRequired>1</bRequired>
-				</SpawnRequiresCivic>
-			</SpawnRequiresCivics>
-			<CivicSpawnRateModifiers>
-				<CivicSpawnRateModifier>
-					<CivicType>CIVIC_CHOSEN_ONE</CivicType>
-					<iSpawnRateModifier>100</iSpawnRateModifier>
-				</CivicSpawnRateModifier>
-			</CivicSpawnRateModifiers>
-			<TerrainMakesValids>
-				<TerrainMakesValid>
-					<TerrainType>TERRAIN_WASTELAND</TerrainType>
-					<bMakesValid>1</bMakesValid>
-				</TerrainMakesValid>
-				<TerrainMakesValid>
-					<TerrainType>TERRAIN_FERTILE_WASTELAND</TerrainType>
-					<bMakesValid>1</bMakesValid>
-				</TerrainMakesValid>
-				<TerrainMakesValid>
-					<TerrainType>TERRAIN_URBAN_WASTELAND</TerrainType>
-					<bMakesValid>1</bMakesValid>
-				</TerrainMakesValid>
-				<TerrainMakesValid>
-					<TerrainType>TERRAIN_DECAYED_URBAN_WASTELAND</TerrainType>
-					<bMakesValid>1</bMakesValid>
-				</TerrainMakesValid>
-				<TerrainMakesValid>
-					<TerrainType>TERRAIN_PARADISE</TerrainType>
-					<bMakesValid>1</bMakesValid>
-				</TerrainMakesValid>
-			</TerrainMakesValids>
-			<FeatureMakesValids/>
-			<ImprovementPillage/>
-			<ImprovementUpgrade>IMPROVEMENT_FORT</ImprovementUpgrade>
-			<UpgradeTech>NONE</UpgradeTech>
-			<TechYieldChanges/>
-			<RouteYieldChanges/>
-									<iCulture>2</iCulture>
-			<iCultureRange>1</iCultureRange>
-			<iVisibilityChange>2</iVisibilityChange>
-			<iSeeFrom>1</iSeeFrom>
-			<iUnique>1</iUnique>
-			<bBombardable>1</bBombardable>
-			<bUpgradeRequiresFortify>1</bUpgradeRequiresFortify>
-			<bGraphicalOnly>0</bGraphicalOnly>
-		</ImprovementInfo>
-		<ImprovementInfo>
 			<Type>IMPROVEMENT_ACBASE_LAIR_TEST</Type>
 			<Description>TXT_KEY_IMPROVEMENT_ACBASE_LAIR_TEST</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_ACBASE_LAIR_TEST_PEDIA</Civilopedia>
@@ -1176,15 +1076,6 @@
 				<iYield>0</iYield>
 				</PillageYields>
 			<bOutsideBorders>0</bOutsideBorders>
-			<SpawnUnitType>UNIT_TOWN_MILITIA</SpawnUnitType>
-			<iSpawnRatePercentage>0</iSpawnRatePercentage>
-			<bSpawnOnBuild>1</bSpawnOnBuild>
-			<SpawnRequiresCivics>
-				<SpawnRequiresCivic>
-					<CivicType>CIVIC_MILITIA</CivicType>
-					<bRequired>1</bRequired>
-				</SpawnRequiresCivic>
-			</SpawnRequiresCivics>
 		<TerrainMakesValids>
 				<TerrainMakesValid>
 					<TerrainType>TERRAIN_FERTILE_WASTELAND</TerrainType>
@@ -2009,6 +1900,52 @@
 			<bGraphicalOnly>0</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
+			<Type>IMPROVEMENT_REFUGEE_CAMP</Type>
+			<Description>TXT_KEY_IMPROVEMENT_REFUGEE_CAMP</Description>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_REFUGEE_CAMP_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_CAMP</ArtDefineTag>
+			<bActsAsCity>0</bActsAsCity>
+			<bHillsMakesValid>0</bHillsMakesValid>
+			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
+			<bRiverSideMakesValid>0</bRiverSideMakesValid>
+			<bNoFreshWater>0</bNoFreshWater>
+			<bRequiresFlatlands>0</bRequiresFlatlands>
+			<bRequiresRiverSide>0</bRequiresRiverSide>
+			<bRequiresIrrigation>0</bRequiresIrrigation>
+			<bCarriesIrrigation>0</bCarriesIrrigation>
+			<bRequiresFeature>0</bRequiresFeature>
+			<bWater>0</bWater>
+			<bGoody>0</bGoody>
+			<bPermanent>0</bPermanent>
+			<iAdvancedStartCost>0</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iTilesPerGoody>0</iTilesPerGoody>
+			<iGoodyRange>0</iGoodyRange>
+			<iFeatureGrowth>0</iFeatureGrowth>
+			<iUpgradeTime>0</iUpgradeTime>
+			<iAirBombDefense>0</iAirBombDefense>
+			<iDefenseModifier>0</iDefenseModifier>
+			<iHappiness>0</iHappiness>
+			<iPillageGold>0</iPillageGold>
+			<iPillageMapProb>0</iPillageMapProb>
+			<iPillageMapRange>0</iPillageMapRange>
+			<PillageCommerces>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+			</PillageCommerces>
+			<PillageYields><iYield>0</iYield><iYield>0</iYield><iYield>0</iYield></PillageYields>
+			<bOutsideBorders>0</bOutsideBorders>
+			<TerrainMakesValids/>
+			<FeatureMakesValids/>
+			<ImprovementPillage/>
+			<ImprovementUpgrade/>
+			<TechYieldChanges/>
+			<RouteYieldChanges/><iMinRange>1</iMinRange>
+			<bGraphicalOnly>0</bGraphicalOnly>
+		</ImprovementInfo>
+		<ImprovementInfo>
 			<Type>IMPROVEMENT_WELL</Type>
 			<Description>TXT_KEY_IMPROVEMENT_WELL</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_WELL_PEDIA</Civilopedia>
@@ -2236,6 +2173,15 @@
 				<iYield>80</iYield>
 				</PillageYields>
 			<bOutsideBorders>1</bOutsideBorders>
+			<SpawnUnitType>UNIT_AUTO_TURRET_MINIGUN</SpawnUnitType>
+			<iSpawnRatePercentage>0</iSpawnRatePercentage>
+			<bSpawnOnBuild>1</bSpawnOnBuild>
+			<SpawnRequiresCivics>
+				<SpawnRequiresCivic>
+					<CivicType>CIVIC_ROBOTIC_ARMIES</CivicType>
+					<bRequired>1</bRequired>
+				</SpawnRequiresCivic>
+			</SpawnRequiresCivics>
 			<TerrainMakesValids>
 				<TerrainMakesValid>
 					<TerrainType>TERRAIN_WASTELAND</TerrainType>
@@ -2317,6 +2263,15 @@
 				<iYield>160</iYield>
 				</PillageYields>
 			<bOutsideBorders>1</bOutsideBorders>
+			<SpawnUnitType>UNIT_AUTO_TURRET_MINIGUN_POPUP</SpawnUnitType>
+			<iSpawnRatePercentage>0</iSpawnRatePercentage>
+			<bSpawnOnBuild>1</bSpawnOnBuild>
+			<SpawnRequiresCivics>
+				<SpawnRequiresCivic>
+					<CivicType>CIVIC_ROBOTIC_ARMIES</CivicType>
+					<bRequired>1</bRequired>
+				</SpawnRequiresCivic>
+			</SpawnRequiresCivics>
 			<TerrainMakesValids>
 				<TerrainMakesValid>
 					<TerrainType>TERRAIN_WASTELAND</TerrainType>

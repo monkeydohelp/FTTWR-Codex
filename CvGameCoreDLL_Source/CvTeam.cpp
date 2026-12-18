@@ -3326,7 +3326,11 @@ void CvTeam::setVassal(TeamTypes eMaster, bool bNewValue, bool bCapitulated)
 				(kPlot.getTeam() == NO_TEAM ||
 				!GET_TEAM(kPlot.getTeam()).isVassal(pLoopUnit->getTeam())))
 			{
-				kLoopPlayer.changeNumOutsideUnits(-1);
+				kLoopPlayer.changeNumOutsideUnits(-1,
+						CvString::format("CvTeam::setVassal before relation change team=%d master=%d newVassal=%d unit=%d owner=%d plot=(%d,%d) plotTeam=%d",
+						(int)getID(), (int)eMaster, bNewValue, pLoopUnit->getID(),
+						(int)pLoopUnit->getOwner(), kPlot.getX(), kPlot.getY(),
+						(int)kPlot.getTeam()).c_str());
 			}
 		}
 	}  // advc: Update war and war plan counters
@@ -3375,7 +3379,11 @@ void CvTeam::setVassal(TeamTypes eMaster, bool bNewValue, bool bCapitulated)
 				(kPlot.getTeam() == NO_TEAM ||
 				!GET_TEAM(kPlot.getTeam()).isVassal(pLoopUnit->getTeam())))
 			{
-				kLoopPlayer.changeNumOutsideUnits(1);
+				kLoopPlayer.changeNumOutsideUnits(1,
+						CvString::format("CvTeam::setVassal after relation change team=%d master=%d newVassal=%d unit=%d owner=%d plot=(%d,%d) plotTeam=%d",
+						(int)getID(), (int)eMaster, bNewValue, pLoopUnit->getID(),
+						(int)pLoopUnit->getOwner(), kPlot.getX(), kPlot.getY(),
+						(int)kPlot.getTeam()).c_str());
 			}
 		}
 	}
@@ -4488,7 +4496,11 @@ void CvTeam::setHasTech(TechTypes eTech, bool bNewValue, PlayerTypes ePlayer,
 		{
 			FOR_EACH_ENUM(Religion)
 			{
-				if (GC.getInfo(eLoopReligion).getTechPrereq() != eTech)
+				TechTypes eReligionTech =
+					GC.getInfo(eLoopReligion).getTechPrereq();
+				// No-tech faction Authorities are founded by their building,
+				// never by generic technology acquisition.
+				if (eReligionTech == NO_TECH || eReligionTech != eTech)
 					continue;
 
 				int iBestValue = MAX_INT;

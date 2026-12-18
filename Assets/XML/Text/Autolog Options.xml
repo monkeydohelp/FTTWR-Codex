@@ -368,7 +368,7 @@
 	<!-- advc.004: Was "City Borders" and German "Stadtgrenzen" -->
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_AUTOLOG__LOGCITYBORDERS_TEXT</Tag>
-		<English>Culture Level</English>
+		<English>Security Level</English>
 		<French>Frontières</French>
 		<German>Kulturstufe</German>
 		<Italian>Confini culturali</Italian>
@@ -376,7 +376,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_AUTOLOG__LOGCITYBORDERS_HOVER</Tag>
-		<English>When checked, will log when one of your cities reaches a new culture level (causing its borders to borders expand).</English>
+		<English>When checked, will log when one of your cities reaches a new Security level (causing its borders to expand).</English>
 		<French>En activant, l'expansion des frontières de vos villes sera noté dans le log.</French>
 		<German>Protokolliert das Erreichen neuer Kulturstufen in Ihren Städten (und damit auch die Ausdehnung der Stadtgrenzen).</German>
 		<Italian>Quando è selezionato, il Registro Automatico registra quando si espandono i confini culturali di una tua Città.</Italian>

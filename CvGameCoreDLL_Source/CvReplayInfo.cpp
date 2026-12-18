@@ -992,10 +992,10 @@ bool CvReplayInfo::checkBounds(int iValue, int iLower, int iUpper) const
 		iUpper *= 2;
 	if(iValue < iLower || iValue > iUpper)
 	{
-		/*  The assertion is only there to warn me when an AdvCiv replay gets
-			rejected. If another mod has changed the replay format, then probably
-			just once, from version 4 to 5, but not to REPLAY_VERSION. */
-		FAssert(m->bDisplayOtherMods || m->iVersionRead < REPLAY_VERSION);
+		/*  Don't assert here. Replay files from different AdvCiv modmods share
+			the same replay version, and their XML info tables can differ. The mod
+			name is stored at the end of the file, so bounds rejection is the only
+			safe way to skip an incompatible replay before identifying its source. */
 		return false;
 	}
 	return true;

@@ -96,8 +96,8 @@ def generatePangaea(): # isenchine changes based on BtS Pangaea map script: def 
    
 def getLargestLandAreaSize(plotTypes, map):
    # Score candidate arrays locally rather than rebuilding native map areas
-   # for each attempt. Bonus placement later asserts if it encounters an
-   # empty CvArea, so keep native area mutation out of this search loop.
+   # for each attempt. Keep retries independent of native CvArea bookkeeping;
+   # later terrain edits can leave empty area records that bonus placement skips.
    iWidth = map.getGridWidth()
    iHeight = map.getGridHeight()
    iNumPlots = iWidth * iHeight

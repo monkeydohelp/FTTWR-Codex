@@ -38,6 +38,14 @@
         <Spanish>Great Protector</Spanish>
     </TEXT>
     <TEXT>
+        <Tag>TXT_KEY_UNIT_GREAT_PROTECTOR_STRATEGY</Tag>
+        <English>Great Protectors can start a Golden Age or create a Great Work that adds substantial Security to their city.</English>
+        <French>Great Protectors can start a Golden Age or create a Great Work that adds substantial Security to their city.</French>
+        <German>Great Protectors can start a Golden Age or create a Great Work that adds substantial Security to their city.</German>
+        <Italian>Great Protectors can start a Golden Age or create a Great Work that adds substantial Security to their city.</Italian>
+        <Spanish>Great Protectors can start a Golden Age or create a Great Work that adds substantial Security to their city.</Spanish>
+    </TEXT>
+    <TEXT>
         <Tag>TXT_KEY_SPECIALIST_GREAT_PROTECTOR</Tag>
         <English>Great Protector</English>
         <French>Great Protector</French>
@@ -54,12 +62,20 @@
         <Spanish>Protector</Spanish>
     </TEXT>
     <TEXT>
-        <Tag>TXT_KEY_UNIT_GREAT_PRIEST</Tag>
+        <Tag>TXT_KEY_UNIT_GREAT_POLITICIAN</Tag>
         <English>Great Politician</English>
         <French>Great Politician</French>
         <German>Great Politician</German>
         <Italian>Great Politician</Italian>
         <Spanish>Great Politician</Spanish>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_UNIT_GREAT_POLITICIAN_STRATEGY</Tag>
+        <English>Great Politicians can start a Golden Age or settle in a city as a Great Politician specialist.</English>
+        <French>Great Politicians can start a Golden Age or settle in a city as a Great Politician specialist.</French>
+        <German>Great Politicians can start a Golden Age or settle in a city as a Great Politician specialist.</German>
+        <Italian>Great Politicians can start a Golden Age or settle in a city as a Great Politician specialist.</Italian>
+        <Spanish>Great Politicians can start a Golden Age or settle in a city as a Great Politician specialist.</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_SPECIALIST_GREAT_POLITICIAN</Tag>
@@ -79,27 +95,27 @@
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_SPECIALIST_PROTECTOR_STRATEGY</Tag>
-        <English>Each Protector adds +1 Research, +4 Safety, and +3 Great Protector points per turn. Fallout labels the COMMERCE_CULTURE slot as Safety; the test mod currently labels that slot Culture.</English>
-        <French>Each Protector adds +1 Research, +4 Safety, and +3 Great Protector points per turn. Fallout labels the COMMERCE_CULTURE slot as Safety; the test mod currently labels that slot Culture.</French>
-        <German>Each Protector adds +1 Research, +4 Safety, and +3 Great Protector points per turn. Fallout labels the COMMERCE_CULTURE slot as Safety; the test mod currently labels that slot Culture.</German>
-        <Italian>Each Protector adds +1 Research, +4 Safety, and +3 Great Protector points per turn. Fallout labels the COMMERCE_CULTURE slot as Safety; the test mod currently labels that slot Culture.</Italian>
-        <Spanish>Each Protector adds +1 Research, +4 Safety, and +3 Great Protector points per turn. Fallout labels the COMMERCE_CULTURE slot as Safety; the test mod currently labels that slot Culture.</Spanish>
+        <English>Each Protector adds +1 Research, +4 Security, and +3 Great Protector points per turn.</English>
+        <French>Each Protector adds +1 Research, +4 Security, and +3 Great Protector points per turn.</French>
+        <German>Each Protector adds +1 Research, +4 Security, and +3 Great Protector points per turn.</German>
+        <Italian>Each Protector adds +1 Research, +4 Security, and +3 Great Protector points per turn.</Italian>
+        <Spanish>Each Protector adds +1 Research, +4 Security, and +3 Great Protector points per turn.</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CONCEPT_GREAT_ARTIST_PEDIA</Tag>
-        <English>Great Protectors can serve as powerful settlement specialists. Fallout describes them as increasing Safety; their configured specialist output is +3 Gold and +12 Safety.</English>
-        <French>Great Protectors can serve as powerful settlement specialists. Fallout describes them as increasing Safety; their configured specialist output is +3 Gold and +12 Safety.</French>
-        <German>Great Protectors can serve as powerful settlement specialists. Fallout describes them as increasing Safety; their configured specialist output is +3 Gold and +12 Safety.</German>
-        <Italian>Great Protectors can serve as powerful settlement specialists. Fallout describes them as increasing Safety; their configured specialist output is +3 Gold and +12 Safety.</Italian>
-        <Spanish>Great Protectors can serve as powerful settlement specialists. Fallout describes them as increasing Safety; their configured specialist output is +3 Gold and +12 Safety.</Spanish>
+        <English>Great Protectors can serve as powerful settlement specialists, adding +3 Gold and +12 Security to their city.</English>
+        <French>Great Protectors can serve as powerful settlement specialists, adding +3 Gold and +12 Security to their city.</French>
+        <German>Great Protectors can serve as powerful settlement specialists, adding +3 Gold and +12 Security to their city.</German>
+        <Italian>Great Protectors can serve as powerful settlement specialists, adding +3 Gold and +12 Security to their city.</Italian>
+        <Spanish>Great Protectors can serve as powerful settlement specialists, adding +3 Gold and +12 Security to their city.</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_SPECIALIST_PROTECTOR_PEDIA</Tag>
-        <English>Protectors improve settlement security and generate Great Protector points. Each assigned Protector adds +1 Research and +4 Safety and contributes +3 Great Protector points per turn. Great Protectors can serve as powerful city specialists or provide a one-time Safety benefit.</English>
-        <French>Protectors improve settlement security and generate Great Protector points. Each assigned Protector adds +1 Research and +4 Safety and contributes +3 Great Protector points per turn. Great Protectors can serve as powerful city specialists or provide a one-time Safety benefit.</French>
-        <German>Protectors improve settlement security and generate Great Protector points. Each assigned Protector adds +1 Research and +4 Safety and contributes +3 Great Protector points per turn. Great Protectors can serve as powerful city specialists or provide a one-time Safety benefit.</German>
-        <Italian>Protectors improve settlement security and generate Great Protector points. Each assigned Protector adds +1 Research and +4 Safety and contributes +3 Great Protector points per turn. Great Protectors can serve as powerful city specialists or provide a one-time Safety benefit.</Italian>
-        <Spanish>Protectors improve settlement security and generate Great Protector points. Each assigned Protector adds +1 Research and +4 Safety and contributes +3 Great Protector points per turn. Great Protectors can serve as powerful city specialists or provide a one-time Safety benefit.</Spanish>
+        <English>Protectors improve settlement security and generate Great Protector points. Each assigned Protector adds +1 Research and +4 Security and contributes +3 Great Protector points per turn. Great Protectors can serve as powerful city specialists or provide a one-time Security benefit.</English>
+        <French>Protectors improve settlement security and generate Great Protector points. Each assigned Protector adds +1 Research and +4 Security and contributes +3 Great Protector points per turn. Great Protectors can serve as powerful city specialists or provide a one-time Security benefit.</French>
+        <German>Protectors improve settlement security and generate Great Protector points. Each assigned Protector adds +1 Research and +4 Security and contributes +3 Great Protector points per turn. Great Protectors can serve as powerful city specialists or provide a one-time Security benefit.</German>
+        <Italian>Protectors improve settlement security and generate Great Protector points. Each assigned Protector adds +1 Research and +4 Security and contributes +3 Great Protector points per turn. Great Protectors can serve as powerful city specialists or provide a one-time Security benefit.</Italian>
+        <Spanish>Protectors improve settlement security and generate Great Protector points. Each assigned Protector adds +1 Research and +4 Security and contributes +3 Great Protector points per turn. Great Protectors can serve as powerful city specialists or provide a one-time Security benefit.</Spanish>
     </TEXT>
     <!-- FTTW Specialists -->
     <TEXT>
@@ -246,11 +262,11 @@
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_SPECIALIST_SHAMAN_STRATEGY</Tag>
-        <English>Each Shaman adds +1 Commerce yield, +2 Gold, and +1 Happiness.</English>
-        <French>Each Shaman adds +1 Commerce yield, +2 Gold, and +1 Happiness.</French>
-        <German>Each Shaman adds +1 Commerce yield, +2 Gold, and +1 Happiness.</German>
-        <Italian>Each Shaman adds +1 Commerce yield, +2 Gold, and +1 Happiness.</Italian>
-        <Spanish>Each Shaman adds +1 Commerce yield, +2 Gold, and +1 Happiness.</Spanish>
+        <English>Each Shaman adds +1 Commerce yield, +2 Gold, +1 Happiness, and +3 Great Prophet points per turn.</English>
+        <French>Each Shaman adds +1 Commerce yield, +2 Gold, +1 Happiness, and +3 Great Prophet points per turn.</French>
+        <German>Each Shaman adds +1 Commerce yield, +2 Gold, +1 Happiness, and +3 Great Prophet points per turn.</German>
+        <Italian>Each Shaman adds +1 Commerce yield, +2 Gold, +1 Happiness, and +3 Great Prophet points per turn.</Italian>
+        <Spanish>Each Shaman adds +1 Commerce yield, +2 Gold, +1 Happiness, and +3 Great Prophet points per turn.</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CONCEPT_SHAMAN_PEDIA</Tag>
@@ -425,14 +441,6 @@
         <Spanish>Each Priest adds +1 Production and +1 Gold and contributes +3 Great Prophet points per turn. This generic religion-era mapping remains until the national-identity pass.</Spanish>
     </TEXT>
     <TEXT>
-        <Tag>TXT_KEY_SPECIALIST_ARTIST_STRATEGY</Tag>
-        <English>Each Artist adds +1 Research and +4 Culture and contributes +3 Great Artist points per turn.</English>
-        <French>Each Artist adds +1 Research and +4 Culture and contributes +3 Great Artist points per turn.</French>
-        <German>Each Artist adds +1 Research and +4 Culture and contributes +3 Great Artist points per turn.</German>
-        <Italian>Each Artist adds +1 Research and +4 Culture and contributes +3 Great Artist points per turn.</Italian>
-        <Spanish>Each Artist adds +1 Research and +4 Culture and contributes +3 Great Artist points per turn.</Spanish>
-    </TEXT>
-    <TEXT>
         <Tag>TXT_KEY_SPECIALIST_SCIENTIST_STRATEGY</Tag>
         <English>Each Scientist adds +5 Research and contributes +3 Great Scientist points per turn.</English>
         <French>Each Scientist adds +5 Research and contributes +3 Great Scientist points per turn.</French>
@@ -465,14 +473,6 @@
         <Spanish>Each Spy adds +1 Research and +4 Espionage and contributes +3 Great Spy points per turn.</Spanish>
     </TEXT>
     <TEXT>
-        <Tag>TXT_KEY_SPECIALIST_GREAT_ARTIST_STRATEGY</Tag>
-        <English>A Great Artist specialist adds +3 Gold and +12 Culture to its city.</English>
-        <French>A Great Artist specialist adds +3 Gold and +12 Culture to its city.</French>
-        <German>A Great Artist specialist adds +3 Gold and +12 Culture to its city.</German>
-        <Italian>A Great Artist specialist adds +3 Gold and +12 Culture to its city.</Italian>
-        <Spanish>A Great Artist specialist adds +3 Gold and +12 Culture to its city.</Spanish>
-    </TEXT>
-    <TEXT>
         <Tag>TXT_KEY_SPECIALIST_GREAT_ENGINEER_STRATEGY</Tag>
         <English>A Great Engineer specialist adds +3 Production and +3 Research to its city.</English>
         <French>A Great Engineer specialist adds +3 Production and +3 Research to its city.</French>
@@ -489,12 +489,16 @@
         <Spanish>A Great Merchant specialist adds +1 Food and +6 Gold to its city.</Spanish>
     </TEXT>
     <TEXT>
+        <Tag>TXT_KEY_SPECIALIST_GREAT_PRIEST</Tag>
+        <English>Great Prophet</English>
+    </TEXT>
+    <TEXT>
         <Tag>TXT_KEY_SPECIALIST_GREAT_PRIEST_STRATEGY</Tag>
-        <English>A Great Priest specialist adds +2 Production and +5 Gold to its city.</English>
-        <French>A Great Priest specialist adds +2 Production and +5 Gold to its city.</French>
-        <German>A Great Priest specialist adds +2 Production and +5 Gold to its city.</German>
-        <Italian>A Great Priest specialist adds +2 Production and +5 Gold to its city.</Italian>
-        <Spanish>A Great Priest specialist adds +2 Production and +5 Gold to its city.</Spanish>
+        <English>A Great Prophet specialist adds +2 Production and +5 Gold to its city.</English>
+        <French>A Great Prophet specialist adds +2 Production and +5 Gold to its city.</French>
+        <German>A Great Prophet specialist adds +2 Production and +5 Gold to its city.</German>
+        <Italian>A Great Prophet specialist adds +2 Production and +5 Gold to its city.</Italian>
+        <Spanish>A Great Prophet specialist adds +2 Production and +5 Gold to its city.</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_SPECIALIST_GREAT_SCIENTIST_STRATEGY</Tag>
@@ -546,18 +550,18 @@
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_SPECIALIST_POLITICIAN_STRATEGY</Tag>
-        <English>Each Politician adds +3 Commerce yield and +2 Gold and contributes +3 Great Person points per turn toward its configured class. It currently uses the Prophet class, a mapping to revisit with the national-identity pass.</English>
-        <French>Each Politician adds +3 Commerce yield and +2 Gold and contributes +3 Great Person points per turn toward its configured class. It currently uses the Prophet class, a mapping to revisit with the national-identity pass.</French>
-        <German>Each Politician adds +3 Commerce yield and +2 Gold and contributes +3 Great Person points per turn toward its configured class. It currently uses the Prophet class, a mapping to revisit with the national-identity pass.</German>
-        <Italian>Each Politician adds +3 Commerce yield and +2 Gold and contributes +3 Great Person points per turn toward its configured class. It currently uses the Prophet class, a mapping to revisit with the national-identity pass.</Italian>
-        <Spanish>Each Politician adds +3 Commerce yield and +2 Gold and contributes +3 Great Person points per turn toward its configured class. It currently uses the Prophet class, a mapping to revisit with the national-identity pass.</Spanish>
+        <English>Each Politician adds +3 Commerce yield and +2 Gold and contributes +3 Great Politician points per turn.</English>
+        <French>Each Politician adds +3 Commerce yield and +2 Gold and contributes +3 Great Politician points per turn.</French>
+        <German>Each Politician adds +3 Commerce yield and +2 Gold and contributes +3 Great Politician points per turn.</German>
+        <Italian>Each Politician adds +3 Commerce yield and +2 Gold and contributes +3 Great Politician points per turn.</Italian>
+        <Spanish>Each Politician adds +3 Commerce yield and +2 Gold and contributes +3 Great Politician points per turn.</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_SPECIALIST_GREAT_PROTECTOR_STRATEGY</Tag>
-        <English>A Great Protector specialist adds +3 Gold and +12 Safety to its city. Fallout labels the COMMERCE_CULTURE slot as Safety; the test mod currently labels that slot Culture.</English>
-        <French>A Great Protector specialist adds +3 Gold and +12 Safety to its city. Fallout labels the COMMERCE_CULTURE slot as Safety; the test mod currently labels that slot Culture.</French>
-        <German>A Great Protector specialist adds +3 Gold and +12 Safety to its city. Fallout labels the COMMERCE_CULTURE slot as Safety; the test mod currently labels that slot Culture.</German>
-        <Italian>A Great Protector specialist adds +3 Gold and +12 Safety to its city. Fallout labels the COMMERCE_CULTURE slot as Safety; the test mod currently labels that slot Culture.</Italian>
-        <Spanish>A Great Protector specialist adds +3 Gold and +12 Safety to its city. Fallout labels the COMMERCE_CULTURE slot as Safety; the test mod currently labels that slot Culture.</Spanish>
+        <English>A Great Protector specialist adds +3 Gold and +12 Security to its city.</English>
+        <French>A Great Protector specialist adds +3 Gold and +12 Security to its city.</French>
+        <German>A Great Protector specialist adds +3 Gold and +12 Security to its city.</German>
+        <Italian>A Great Protector specialist adds +3 Gold and +12 Security to its city.</Italian>
+        <Spanish>A Great Protector specialist adds +3 Gold and +12 Security to its city.</Spanish>
     </TEXT>
 </Civ4GameText>

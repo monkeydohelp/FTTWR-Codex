@@ -71,5 +71,16 @@
 			<Description>TXT_KEY_UNITCOMBAT_ROBOT</Description>
 			<Button>,Art/Interface/Buttons/Promotions/Ambush.dds,Art/Interface/Buttons/Promotions_Atlas.dds,2,1</Button>
 		</UnitCombatInfo>
+		<UnitCombatInfo>
+			<Type>UNITCOMBAT_MILITIA_COMMANDER</Type>
+			<Description>TXT_KEY_UNITCOMBAT_MILITIA_COMMANDER</Description>
+			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+		</UnitCombatInfo>
+		<UnitCombatInfo>
+			<Type>UNITCOMBAT_DRILL_SERGEANT</Type>
+			<Description>TXT_KEY_UNITCOMBAT_DRILL_SERGEANT</Description>
+			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+		</UnitCombatInfo>
 	</UnitCombatInfos>
+
 </Civ4UnitCombatInfos>

@@ -71,6 +71,11 @@ m_eNoBonus(NO_BONUS),
 m_ePowerBonus(NO_BONUS),
 m_eFreeBonus(NO_BONUS),
 m_iNumFreeBonuses(0),
+m_iFreeBonusGrantCount(0),
+	m_eFreeBonusGrantCivic(NO_CIVIC),
+	m_iPowerUpUnitCombatCount(0),
+	m_iPowerUpThresholdCount(0),
+	m_iPowerUpGoldMultiplier(0),
 m_eFreeBuildingClass(NO_BUILDINGCLASS),
 m_eFreePromotion(NO_PROMOTION),
 m_eCivicOption(NO_CIVICOPTION),
@@ -163,6 +168,8 @@ m_bAreaBorderObstacle(false),
 m_bConditional(false), // advc.310
 m_bForceTeamVoteEligible(false),
 m_bCapital(false),
+	m_bNonCapital(false),
+	m_bCapitalOnly(false),
 m_bGovernmentCenter(false),
 m_bGoldenAge(false),
 m_bMapCentering(false),
@@ -198,6 +205,22 @@ m_pbPrereqNotBuildingClass(NULL)
 		m_aiResourceCapacityOutputAmount[i] = 0;
 		m_aiResourceCapacityOutputScope[i] = RESOURCE_CAPACITY_OUTPUT_SCOPE_CITY;
 	}
+	for (int i = 0; i < FTTWRP1_MAX_BUILDING_BONUS_GRANTS; ++i)
+	{
+		m_aiFreeBonusGrantResource[i] = NO_BONUS;
+		m_aiFreeBonusGrantAmount[i] = 0;
+	}
+	for (int i = 0; i < FTTWRP1_MAX_POWERUP_UNITCOMBATS; ++i)
+		m_aiPowerUpUnitCombat[i] = NO_UNITCOMBAT;
+	for (int i = 0; i < FTTWRP1_MAX_POWERUP_THRESHOLDS; ++i)
+		m_aiPowerUpThreshold[i] = 0;
+	for (int iCombat = 0; iCombat < FTTWRP1_MAX_POWERUP_UNITCOMBATS;
+		++iCombat)
+	{
+		m_aiPowerUpPromotionPriorityCount[iCombat] = 0;
+		for (int i = 0; i < FTTWRP1_MAX_POWERUP_PRIORITIES; ++i)
+			m_aiPowerUpPromotionPriority[iCombat][i] = NO_PROMOTION;
+	}
 }
 
 CvBuildingInfo::~CvBuildingInfo()
@@ -207,6 +230,31 @@ CvBuildingInfo::~CvBuildingInfo()
 	SAFE_DELETE_ARRAY(m_pbPrereqVicinityFeature);
 	SAFE_DELETE_ARRAY(m_pbPrereqOrBuildingClass);
 	SAFE_DELETE_ARRAY(m_pbPrereqNotBuildingClass);
+}
+
+int CvBuildingInfo::getPowerUpPromotionPriorityCount(
+	UnitCombatTypes eUnitCombat) const
+{
+	for (int iCombat = 0; iCombat < m_iPowerUpUnitCombatCount; ++iCombat)
+	{
+		if (m_aiPowerUpUnitCombat[iCombat] == (int)eUnitCombat)
+			return std::max(0, std::min(m_aiPowerUpPromotionPriorityCount[iCombat],
+				(int)FTTWRP1_MAX_POWERUP_PRIORITIES));
+	}
+	return 0;
+}
+
+PromotionTypes CvBuildingInfo::getPowerUpPromotionPriority(
+	UnitCombatTypes eUnitCombat, int iIndex) const
+{
+	for (int iCombat = 0; iCombat < m_iPowerUpUnitCombatCount; ++iCombat)
+	{
+		if (m_aiPowerUpUnitCombat[iCombat] == (int)eUnitCombat &&
+			iIndex >= 0 && iIndex < m_aiPowerUpPromotionPriorityCount[iCombat] &&
+			iIndex < FTTWRP1_MAX_POWERUP_PRIORITIES)
+			return (PromotionTypes)m_aiPowerUpPromotionPriority[iCombat][iIndex];
+	}
+	return NO_PROMOTION;
 }
 
 void CvBuildingInfo::addResourceCapacityOutput(int iResource, int iOutputType,
@@ -223,6 +271,36 @@ void CvBuildingInfo::addResourceCapacityOutput(int iResource, int iOutputType,
 		RESOURCE_CAPACITY_OUTPUT_SCOPE_VICINITY :
 		RESOURCE_CAPACITY_OUTPUT_SCOPE_CITY;
 	++m_iResourceCapacityOutputCount;
+}
+
+void CvBuildingInfo::addFreeBonusGrant(int iResource, int iAmount)
+{
+	if (iResource < 0 || iAmount <= 0)
+		return;
+	for (int i = 0; i < m_iFreeBonusGrantCount; ++i)
+	{
+		if (m_aiFreeBonusGrantResource[i] == iResource)
+		{
+			m_aiFreeBonusGrantAmount[i] += iAmount;
+			return;
+		}
+	}
+	if (m_iFreeBonusGrantCount >= FTTWRP1_MAX_BUILDING_BONUS_GRANTS)
+		return;
+	int const iIndex = m_iFreeBonusGrantCount++;
+	m_aiFreeBonusGrantResource[iIndex] = iResource;
+	m_aiFreeBonusGrantAmount[iIndex] = iAmount;
+}
+
+int CvBuildingInfo::getFreeBonusGrantAmountForBonus(BonusTypes eBonus) const
+{
+	int iAmount = 0;
+	for (int i = 0; i < m_iFreeBonusGrantCount; ++i)
+	{
+		if (m_aiFreeBonusGrantResource[i] == eBonus)
+			iAmount += m_aiFreeBonusGrantAmount[i];
+	}
+	return iAmount;
 }
 
 void CvBuildingInfo::addResourceCapacityCost(int iResource, int iCost)
@@ -656,10 +734,94 @@ ProductionTraits().read(stream);
 	SpecialistCommerceChange().read(stream);
 	SpecialistCommerceModifier().read(stream);
 	BonusYieldModifier().read(stream);
+	if ((uiFlag & BUILDING_LOCAL_SPECIALIST_OUTPUT_INFO_SAVE_FLAG) != 0)
+	{
+		LocalSpecialistYieldChange().read(stream);
+		LocalSpecialistCommerceChange().read(stream);
+		LocalSpecialistHealthChange().read(stream);
+		LocalSpecialistHappinessChange().read(stream);
+	}
 	if ((uiFlag & WORKABLE_RADIUS_INFO_SAVE_FLAG) != 0)
 		stream->Read(&m_iWorkableRadius);
 	if ((uiFlag & CULTURE_FLIP_RESISTANCE_INFO_SAVE_FLAG) != 0)
 		stream->Read(&m_iCultureFlipResistance);
+	if ((uiFlag & BUILDING_NON_CAPITAL_INFO_SAVE_FLAG) != 0)
+		stream->Read(&m_bNonCapital);
+	else m_bNonCapital = false;
+	if ((uiFlag & BUILDING_CAPITAL_ONLY_INFO_SAVE_FLAG) != 0)
+		stream->Read(&m_bCapitalOnly);
+	else m_bCapitalOnly = false;
+	if ((uiFlag & BUILDING_FREE_BONUS_GRANTS_INFO_SAVE_FLAG) != 0)
+	{
+		stream->Read(&m_iFreeBonusGrantCount);
+		m_iFreeBonusGrantCount = std::max(0, std::min(
+			m_iFreeBonusGrantCount,
+			(int)FTTWRP1_MAX_BUILDING_BONUS_GRANTS));
+		for (int i = 0; i < FTTWRP1_MAX_BUILDING_BONUS_GRANTS; ++i)
+		{
+			stream->Read(&m_aiFreeBonusGrantResource[i]);
+			stream->Read(&m_aiFreeBonusGrantAmount[i]);
+		}
+	}
+	else
+	{
+		m_iFreeBonusGrantCount = 0;
+		for (int i = 0; i < FTTWRP1_MAX_BUILDING_BONUS_GRANTS; ++i)
+		{
+			m_aiFreeBonusGrantResource[i] = NO_BONUS;
+			m_aiFreeBonusGrantAmount[i] = 0;
+		}
+	}
+	if ((uiFlag & BUILDING_FREE_BONUS_GRANT_CIVIC_SAVE_FLAG) != 0)
+		stream->Read(&m_eFreeBonusGrantCivic);
+	else m_eFreeBonusGrantCivic = NO_CIVIC;
+	if ((uiFlag & BUILDING_POWERUP_INFO_SAVE_FLAG) != 0)
+	{
+		stream->Read(&m_iPowerUpUnitCombatCount);
+		m_iPowerUpUnitCombatCount = std::max(0, std::min(
+			m_iPowerUpUnitCombatCount, (int)FTTWRP1_MAX_POWERUP_UNITCOMBATS));
+		for (int i = 0; i < FTTWRP1_MAX_POWERUP_UNITCOMBATS; ++i)
+			stream->Read(&m_aiPowerUpUnitCombat[i]);
+		stream->Read(&m_iPowerUpThresholdCount);
+		m_iPowerUpThresholdCount = std::max(0, std::min(
+			m_iPowerUpThresholdCount, (int)FTTWRP1_MAX_POWERUP_THRESHOLDS));
+		for (int i = 0; i < FTTWRP1_MAX_POWERUP_THRESHOLDS; ++i)
+			stream->Read(&m_aiPowerUpThreshold[i]);
+		stream->Read(&m_iPowerUpGoldMultiplier);
+	}
+	else
+	{
+		m_iPowerUpUnitCombatCount = 0;
+		m_iPowerUpThresholdCount = 0;
+		m_iPowerUpGoldMultiplier = 0;
+		for (int i = 0; i < FTTWRP1_MAX_POWERUP_UNITCOMBATS; ++i)
+			m_aiPowerUpUnitCombat[i] = NO_UNITCOMBAT;
+		for (int i = 0; i < FTTWRP1_MAX_POWERUP_THRESHOLDS; ++i)
+			m_aiPowerUpThreshold[i] = 0;
+	}
+	if ((uiFlag & BUILDING_POWERUP_PRIORITY_SAVE_FLAG) != 0)
+	{
+		for (int iCombat = 0; iCombat < FTTWRP1_MAX_POWERUP_UNITCOMBATS;
+			++iCombat)
+		{
+			stream->Read(&m_aiPowerUpPromotionPriorityCount[iCombat]);
+			m_aiPowerUpPromotionPriorityCount[iCombat] = std::max(0,
+				std::min(m_aiPowerUpPromotionPriorityCount[iCombat],
+					(int)FTTWRP1_MAX_POWERUP_PRIORITIES));
+			for (int i = 0; i < FTTWRP1_MAX_POWERUP_PRIORITIES; ++i)
+				stream->Read(&m_aiPowerUpPromotionPriority[iCombat][i]);
+		}
+	}
+	else
+	{
+		for (int iCombat = 0; iCombat < FTTWRP1_MAX_POWERUP_UNITCOMBATS;
+			++iCombat)
+		{
+			m_aiPowerUpPromotionPriorityCount[iCombat] = 0;
+			for (int i = 0; i < FTTWRP1_MAX_POWERUP_PRIORITIES; ++i)
+				m_aiPowerUpPromotionPriority[iCombat][i] = NO_PROMOTION;
+		}
+	}
 	// </advc.003t>
 }
 
@@ -672,7 +834,14 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 		BUILDING_RESOURCE_CAPACITY_COST_INFO_SAVE_FLAG |
 	CIVIC_PREREQ_INFO_SAVE_FLAG | VAULT_PREREQ_INFO_SAVE_FLAG |
 		FOUND_RELIGION_INFO_SAVE_FLAG | WORKABLE_RADIUS_INFO_SAVE_FLAG |
-		CULTURE_FLIP_RESISTANCE_INFO_SAVE_FLAG;
+		CULTURE_FLIP_RESISTANCE_INFO_SAVE_FLAG |
+		BUILDING_NON_CAPITAL_INFO_SAVE_FLAG |
+		BUILDING_CAPITAL_ONLY_INFO_SAVE_FLAG |
+		BUILDING_FREE_BONUS_GRANTS_INFO_SAVE_FLAG |
+	BUILDING_FREE_BONUS_GRANT_CIVIC_SAVE_FLAG |
+		BUILDING_POWERUP_INFO_SAVE_FLAG |
+		BUILDING_POWERUP_PRIORITY_SAVE_FLAG |
+		BUILDING_LOCAL_SPECIALIST_OUTPUT_INFO_SAVE_FLAG;
 	stream->Write(uiFlag);
 
 	stream->Write(m_eBuildingClassType);
@@ -875,8 +1044,35 @@ ProductionTraits().write(stream);
 	SpecialistCommerceChange().write(stream);
 	SpecialistCommerceModifier().write(stream);
 	BonusYieldModifier().write(stream);
+	LocalSpecialistYieldChange().write(stream);
+	LocalSpecialistCommerceChange().write(stream);
+	LocalSpecialistHealthChange().write(stream);
+	LocalSpecialistHappinessChange().write(stream);
 	stream->Write(m_iWorkableRadius);
 	stream->Write(m_iCultureFlipResistance);
+	stream->Write(m_bNonCapital);
+	stream->Write(m_bCapitalOnly);
+	stream->Write(m_iFreeBonusGrantCount);
+	for (int i = 0; i < FTTWRP1_MAX_BUILDING_BONUS_GRANTS; ++i)
+	{
+		stream->Write(m_aiFreeBonusGrantResource[i]);
+		stream->Write(m_aiFreeBonusGrantAmount[i]);
+	}
+	stream->Write(m_eFreeBonusGrantCivic);
+	stream->Write(m_iPowerUpUnitCombatCount);
+	for (int i = 0; i < FTTWRP1_MAX_POWERUP_UNITCOMBATS; ++i)
+		stream->Write(m_aiPowerUpUnitCombat[i]);
+	stream->Write(m_iPowerUpThresholdCount);
+	for (int i = 0; i < FTTWRP1_MAX_POWERUP_THRESHOLDS; ++i)
+		stream->Write(m_aiPowerUpThreshold[i]);
+	stream->Write(m_iPowerUpGoldMultiplier);
+	for (int iCombat = 0; iCombat < FTTWRP1_MAX_POWERUP_UNITCOMBATS;
+		++iCombat)
+	{
+		stream->Write(m_aiPowerUpPromotionPriorityCount[iCombat]);
+		for (int i = 0; i < FTTWRP1_MAX_POWERUP_PRIORITIES; ++i)
+			stream->Write(m_aiPowerUpPromotionPriority[iCombat][i]);
+	}
 	// </advc.003t>
 }
 #endif
@@ -1195,7 +1391,140 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetInfoIDFromChildXmlVal(m_eFreeBonus, "FreeBonus");
 
 	pXML->GetChildXmlValByName(&m_iNumFreeBonuses, "iNumFreeBonuses");
+	m_eFreeBonusGrantCivic = NO_CIVIC;
+	m_iFreeBonusGrantCount = 0;
+	for (int i = 0; i < FTTWRP1_MAX_BUILDING_BONUS_GRANTS; ++i)
+	{
+		m_aiFreeBonusGrantResource[i] = NO_BONUS;
+		m_aiFreeBonusGrantAmount[i] = 0;
+	}
+	{
+		CvString szGrants = "";
+		if (pXML->GetChildXmlValByName(szGrants, "FreeBonusGrants", "") &&
+			!szGrants.IsEmpty())
+		{
+			std::vector<CvString> aGrantTokens;
+			szGrants.getTokens(";,", aGrantTokens);
+			for (std::vector<CvString>::const_iterator it = aGrantTokens.begin();
+				it != aGrantTokens.end() &&
+				m_iFreeBonusGrantCount < FTTWRP1_MAX_BUILDING_BONUS_GRANTS; ++it)
+			{
+				std::vector<CvString> aFields;
+				it->getTokens(":=", aFields);
+				if (aFields.size() < 2)
+					continue;
+				int const iResource = pXML->FindInInfoClass(aFields[0]);
+				int const iAmount = atoi(aFields[1].c_str());
+				addFreeBonusGrant(iResource, iAmount);
+			}
+		}
+	}
 
+	pXML->SetInfoIDFromChildXmlVal(m_eFreeBonusGrantCivic, "FreeBonusGrantCivic");
+	m_iPowerUpUnitCombatCount = 0;
+	m_iPowerUpThresholdCount = 0;
+	m_iPowerUpGoldMultiplier = 0;
+	for (int i = 0; i < FTTWRP1_MAX_POWERUP_UNITCOMBATS; ++i)
+		m_aiPowerUpUnitCombat[i] = NO_UNITCOMBAT;
+	for (int i = 0; i < FTTWRP1_MAX_POWERUP_THRESHOLDS; ++i)
+		m_aiPowerUpThreshold[i] = 0;
+	for (int iCombat = 0; iCombat < FTTWRP1_MAX_POWERUP_UNITCOMBATS;
+		++iCombat)
+	{
+		m_aiPowerUpPromotionPriorityCount[iCombat] = 0;
+		for (int i = 0; i < FTTWRP1_MAX_POWERUP_PRIORITIES; ++i)
+			m_aiPowerUpPromotionPriority[iCombat][i] = NO_PROMOTION;
+	}
+	{
+		CvString szCombats = "";
+		if (pXML->GetChildXmlValByName(szCombats, "PowerUpUnitCombatList", "") &&
+			!szCombats.IsEmpty())
+		{
+			std::vector<CvString> aTokens;
+			szCombats.getTokens(";,", aTokens);
+			for (std::vector<CvString>::const_iterator it = aTokens.begin();
+				it != aTokens.end() && m_iPowerUpUnitCombatCount <
+				FTTWRP1_MAX_POWERUP_UNITCOMBATS; ++it)
+			{
+				int const iCombat = pXML->FindInInfoClass(*it);
+				if (iCombat < 0)
+					continue;
+				m_aiPowerUpUnitCombat[m_iPowerUpUnitCombatCount++] = iCombat;
+			}
+		}
+	}
+	{
+		CvString szThresholds = "";
+		if (pXML->GetChildXmlValByName(szThresholds, "PowerUpThresholdSchedule", "") &&
+			!szThresholds.IsEmpty())
+		{
+			std::vector<CvString> aTokens;
+			szThresholds.getTokens(";,", aTokens);
+			int iPrevious = 0;
+			for (std::vector<CvString>::const_iterator it = aTokens.begin();
+				it != aTokens.end() && m_iPowerUpThresholdCount <
+				FTTWRP1_MAX_POWERUP_THRESHOLDS; ++it)
+			{
+				int const iThreshold = atoi(it->c_str());
+				if (iThreshold <= iPrevious)
+					continue;
+				m_aiPowerUpThreshold[m_iPowerUpThresholdCount++] = iThreshold;
+				iPrevious = iThreshold;
+			}
+		}
+	}
+	pXML->GetChildXmlValByName(&m_iPowerUpGoldMultiplier,
+		"PowerUpGoldMultiplier", 0);
+	{
+		CvString szPriorityList = "";
+		if (pXML->GetChildXmlValByName(szPriorityList,
+			"PowerUpPromotionPriorityList", "") && !szPriorityList.IsEmpty())
+		{
+			std::vector<CvString> aCombatLists;
+			szPriorityList.getTokens(";", aCombatLists);
+			for (std::vector<CvString>::const_iterator it = aCombatLists.begin();
+				it != aCombatLists.end(); ++it)
+			{
+				std::string::size_type const iSeparator = it->find('=');
+				if (iSeparator == std::string::npos)
+					continue;
+				CvString const szCombat = it->substr(0, iSeparator);
+				int const iCombatType = pXML->FindInInfoClass(szCombat);
+				int iCombatIndex = -1;
+				for (int i = 0; i < m_iPowerUpUnitCombatCount; ++i)
+				{
+					if (m_aiPowerUpUnitCombat[i] == iCombatType)
+						iCombatIndex = i;
+				}
+				if (iCombatIndex < 0)
+					continue;
+				CvString szPromotions = it->substr(iSeparator + 1);
+				std::vector<CvString> aPromotions;
+				szPromotions.getTokens(",", aPromotions);
+				for (std::vector<CvString>::const_iterator itPromo =
+					aPromotions.begin(); itPromo != aPromotions.end() &&
+					m_aiPowerUpPromotionPriorityCount[iCombatIndex] <
+						FTTWRP1_MAX_POWERUP_PRIORITIES; ++itPromo)
+				{
+					int const iPromotion = pXML->FindInInfoClass(*itPromo);
+					if (iPromotion < 0)
+						continue;
+					bool bDuplicate = false;
+					for (int i = 0;
+						i < m_aiPowerUpPromotionPriorityCount[iCombatIndex]; ++i)
+					{
+						if (m_aiPowerUpPromotionPriority[iCombatIndex][i] ==
+							iPromotion)
+							bDuplicate = true;
+					}
+					if (!bDuplicate)
+						m_aiPowerUpPromotionPriority[iCombatIndex]
+							[m_aiPowerUpPromotionPriorityCount[iCombatIndex]++] =
+								iPromotion;
+				}
+			}
+		}
+	}
 	pXML->SetInfoIDFromChildXmlVal(m_eFreeBuildingClass, "FreeBuilding");
 	pXML->SetInfoIDFromChildXmlVal(m_eFreePromotion, "FreePromotion");
 	pXML->SetInfoIDFromChildXmlVal(m_eCivicOption, "CivicOption");
@@ -1213,6 +1542,8 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bConditional, "bConditional", false); // advc.310
 	pXML->GetChildXmlValByName(&m_bForceTeamVoteEligible, "bForceTeamVoteEligible");
 	pXML->GetChildXmlValByName(&m_bCapital, "bCapital");
+	pXML->GetChildXmlValByName(&m_bNonCapital, "bNonCapital", false);
+	pXML->GetChildXmlValByName(&m_bCapitalOnly, "bCapitalOnly", false);
 	pXML->GetChildXmlValByName(&m_bGovernmentCenter, "bGovernmentCenter");
 	pXML->GetChildXmlValByName(&m_bGoldenAge, "bGoldenAge");
 	pXML->GetChildXmlValByName(&m_bAllowsNukes, "bAllowsNukes");
@@ -1441,6 +1772,14 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 			"SpecialistCommerceChange", "SpecialistType", "CommerceChanges");
 	pXML->SetVariableListTagRate(this->SpecialistCommerceModifier(),
 			"SpecialistCommerceModifier", "SpecialistType", "CommerceModifiers");
+	pXML->SetVariableListTagRate(this->LocalSpecialistYieldChange(),
+			"LocalSpecialistYieldChange", "SpecialistType", "YieldChanges");
+	pXML->SetVariableListTagRate(this->LocalSpecialistCommerceChange(),
+			"LocalSpecialistCommerceChange", "SpecialistType", "CommerceChanges");
+	pXML->SetVariableListTagPair(LocalSpecialistHealthChange(),
+			"LocalSpecialistHealthChanges");
+	pXML->SetVariableListTagPair(LocalSpecialistHappinessChange(),
+			"LocalSpecialistHappinessChanges");
 	pXML->SetVariableListTagRate(BonusYieldModifier(),
 			"BonusYieldModifier", "BonusType", "YieldModifiers");
 	// Legacy FTTW/K-Mod aliases.  They are optional input spellings only;

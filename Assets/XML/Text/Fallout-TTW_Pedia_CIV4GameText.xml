@@ -512,19 +512,39 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PEDIA_CATEGORY_CULTURE_LEVEL</Tag>
-		<English>Safety Level</English>
-		<French>Safety Level</French>
-		<German>Safety Level</German>
-		<Italian>Safety Level</Italian>
-		<Spanish>Safety Level</Spanish>
+		<English>Security Level</English>
+		<French>Security Level</French>
+		<German>Security Level</German>
+		<Italian>Security Level</Italian>
+		<Spanish>Security Level</Spanish>
+	</TEXT>
+<TEXT>
+		<Tag>TXT_KEY_CULTURELEVEL_NONE</Tag>
+		<English>Unsecured</English>
+	</TEXT>
+<TEXT>
+		<Tag>TXT_KEY_CULTURELEVEL_POOR</Tag>
+		<English>Exposed</English>
 	</TEXT>
 <TEXT>
 		<Tag>TXT_KEY_CULTURELEVEL_FLEDGLING</Tag>
-		<English>Vulnerable</English>
+		<English>Patrolled</English>
+	</TEXT>
+<TEXT>
+		<Tag>TXT_KEY_CULTURELEVEL_DEVELOPING</Tag>
+		<English>Guarded</English>
 	</TEXT>
 <TEXT>
 		<Tag>TXT_KEY_CULTURELEVEL_REFINED</Tag>
-		<English>Strong</English>
+		<English>Secure</English>
+	</TEXT>
+<TEXT>
+		<Tag>TXT_KEY_CULTURELEVEL_INFLUENTIAL</Tag>
+		<English>Fortified</English>
+	</TEXT>
+<TEXT>
+		<Tag>TXT_KEY_CULTURELEVEL_LEGENDARY</Tag>
+		<English>Bastion</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PEDIA_CATEGORY_GAME_SPEED</Tag>
@@ -678,11 +698,11 @@
 
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_CULTURE</Tag>
-		<English>Safety</English>
+		<English>Security</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ADVISOR_CULTURE</Tag>
-		<English>Safety</English>
+		<English>Security</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_CIVICS</Tag>
@@ -815,5 +835,21 @@
 		<German>Bauernhöfe ohne Bewässerung</German>
 		<Italian>Ignora l'irrigazione</Italian>
 		<Spanish>Ignora el riego</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMERCE_CULTURE</Tag>
+		<English>Security</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_CULTURE_PEDIA</Tag>
+		<English>[H1]Security[\H1][PARAGRAPH:2]Security represents a settlement's ability to maintain order and exert control over the surrounding region. Each city accumulates Security through buildings, specialists, Great Works, and other effects.[PARAGRAPH:2][H2]Security and City Defense[\H2][PARAGRAPH:2]A city's Security level contributes to its defensive bonus.[PARAGRAPH:2][H2]Security and Borders[\H2][PARAGRAPH:2]A city's Security determines how far it projects control over nearby territory. Cities with greater Security can extend their borders and press their influence into neighboring areas.[PARAGRAPH:2][H2]Contested Settlements[\H2][PARAGRAPH:2]When cities compete for territory, a large Security advantage can create unrest and may eventually cause a city to change hands. Garrison units reduce the likelihood of revolt.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VICTORY_CULTURAL</Tag>
+		<English>Security Victory</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VICTORY_CULTURAL_PEDIA</Tag>
+		<English>[H1]Security Victory[\H1][PARAGRAPH:2]Win by bringing three cities to the Bastion level. Base requirements per city are 40,000 (Quick), 60,000 (Normal), 90,000 (Epic), and 133,333 (Marathon) Security points. Difficulty and starting era can modify these thresholds. The Victory Conditions screen (F8) shows the progress of each city and the current threshold.</English>
 	</TEXT>
 </Civ4GameText>

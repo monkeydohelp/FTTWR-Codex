@@ -2902,14 +2902,6 @@
 		<Spanish>La [COLOR_TECH_TEXT]Est&#233;tica[COLOR_REVERT] permite la construcci&#243;n de las maravillas del [COLOR_BUILDING_TEXT]Parten&#243;n[COLOR_REVERT], de la [COLOR_BUILDING_TEXT]Estatua de Zeus[COLOR_REVERT] y del [COLOR_BUILDING_TEXT]Shwedagon Paya[COLOR_REVERT].</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_PRIVATEER_STRATEGY</Tag>
-		<English>The [COLOR_UNIT_TEXT]Privateer[COLOR_REVERT] is a mid-game naval unit that bears no marking of nationality. This allows you to harass your foes without the need to declare war.</English>
-		<French>Les [COLOR_UNIT_TEXT]corsaires[COLOR_REVERT] sont une unit&#233; navale de milieu de jeu qui ne porte aucune marque de nationalit&#233;, ce qui vous permet d'attaquer vos ennemis sans avoir &#224; d&#233;clarer la guerre.</French>
-		<German>Der [COLOR_UNIT_TEXT]Freibeuter[COLOR_REVERT] ist eine Marineeinheit, die in der mittleren Phase des Spiels zur Verf&#252;gung steht und keinerlei Nationalit&#228;tskennzeichnung tr&#228;gt. Dadurch kann eine Zivilisation, die einen Freibeuter besitzt, ihre Feinde angreifen, ohne ihnen den Krieg erkl&#228;ren zu m&#252;ssen.</German>
-		<Italian>La [COLOR_UNIT_TEXT]Nave corsara[COLOR_REVERT] &#232; un'unit&#224; navale senza indicazione di nazionalit&#224;. Il che ti permette di attaccare gli avversari senza bisogno di dichiarare guerra.</Italian>
-		<Spanish>El [COLOR_UNIT_TEXT]Corsario[COLOR_REVERT] es una unidad naval de mediados del juego que no lleva pabell&#243;n. Esto permite hostigar a los enemigos sin necesidad de declararles la guerra.</Spanish>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_PARATROOPER_STRATEGY</Tag>
 		<English>The [COLOR_UNIT_TEXT]Paratrooper[COLOR_REVERT] is a late-game gunpowder unit that is able to [COLOR_HIGHLIGHT_TEXT]Paradrop[COLOR_REVERT] into any visible tile unoccupied by enemy units within its range. Watch for enemy aircraft, as Paratroopers on a Paradrop mission can be intercepted.</English>
 		<French>Le [COLOR_UNIT_TEXT]parachutiste[COLOR_REVERT] est une unit&#233; &#233;quip&#233;e d'armes &#224; feu qui peut &#234;tre [COLOR_HIGHLIGHT_TEXT]parachut&#233;e[COLOR_REVERT] dans n'importe quelle case visible, inoccup&#233;e par l'ennemi, dans son rayon d'action. Prenez garde aux avions ennemis, car ils peuvent intercepter les parachutistes pendant leur saut.</French>
@@ -4047,11 +4039,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_55</Tag>
-		<English>During wartime, your ships may sever all naval trade routes entering an enemy city by using the "Blockade" Mission within range of the opposing metropolis. Using a Privateer to blockade a city during peace time will even allow you to plunder gold from your enemy's treasury!</English>
-		<French>En temps de guerre, vos navires peuvent couper toutes les routes commerciales maritimes rejoignant une ville ennemie, en ex&#233;cutant la mission Blocus pr&#232;s de la m&#233;tropole adverse. Utiliser des Corsaires pour bloquer une ville en tant de paix vous permet m&#234;me de piller l'or du tr&#233;sor ennemi !</French>
-		<German>Zu Kriegszeiten k&#246;nnen Ihre Schiffe alle Marinehandelswege zu einer gegnerischen Stadt mittels der Blockade-Mission innerhalb der Reichweite der gegnerischen Stadt blockieren. Wenn Sie eine Stadt zu Friedenszeiten mit Freibeutern blockieren, k&#246;nnen Sie sogar Gold aus der Schatzkammer des Gegners pl&#252;ndern!</German>
-		<Italian>In tempo di guerra, le tue navi possono bloccare tutte le rotte commerciali navali dirette verso una citt&#224; nemica compiendo la missione "Embargo" nel raggio della citt&#224;. Effettuando l'embargo con una nave corsara in tempo di pace potrai sottrarre oro al tesoro nemico!</Italian>
-		<Spanish>En tiempos de guerra, tus barcos pueden cortar todas las rutas comerciales que pasen por una ciudad enemiga si usan la misi&#243;n "Bloqueo" dentro del alcance de la metr&#243;polis contraria. Usar un corsario para bloquear una ciudad en tiempos de paz te permitir&#225; incluso saquear oro de la tesorer&#237;a de tu enemigo.</Spanish>
+		<English>During wartime, your ships may sever all naval trade routes entering an enemy city by using the "Blockade" Mission within range of the opposing metropolis.</English>
+		<French>En temps de guerre, vos navires peuvent couper toutes les routes commerciales maritimes rejoignant une ville ennemie, en ex&#233;cutant la mission Blocus pr&#232;s de la m&#233;tropole adverse.</French>
+		<German>Zu Kriegszeiten k&#246;nnen Ihre Schiffe alle Marinehandelswege zu einer gegnerischen Stadt mittels der Blockade-Mission innerhalb der Reichweite der gegnerischen Stadt blockieren.</German>
+		<Italian>In tempo di guerra, le tue navi possono bloccare tutte le rotte commerciali navali dirette verso una citt&#224; nemica compiendo la missione "Embargo" nel raggio della citt&#224;.</Italian>
+		<Spanish>En tiempos de guerra, tus barcos pueden cortar todas las rutas comerciales que pasen por una ciudad enemiga si usan la misi&#243;n "Bloqueo" dentro del alcance de la metr&#243;polis contraria.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_57</Tag>

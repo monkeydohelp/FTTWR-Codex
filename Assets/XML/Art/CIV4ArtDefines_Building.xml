@@ -1775,7 +1775,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Builds/BuildCamp.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,1,7</Button>
+			<Button>Art/Interface/Buttons/Buildings/Barracks.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_CAPITAL_GROUNDS</Type>
@@ -1865,7 +1865,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Cottage/Cottage.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Builds/BuildCottage.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,7</Button>
+			<Button>Art/Interface/Buttons/Buildings/Bunker.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_DINER</Type>
@@ -1995,7 +1995,7 @@
 			<fInterfaceScale>0.45</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/CorporationHQ/CorporationHQ_Cereal.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,2,9</Button>
+			<Button>Art/Interface/Buttons/Corporations/GunRunners.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HEAVY_WALLS</Type>
@@ -2015,7 +2015,7 @@
 			<fInterfaceScale>0.45</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/CorporationHQ/CorporationHQ_Construction.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,5,9</Button>
+			<Button>Art/Interface/Buttons/Corporations/Hubologists.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_IGUANA_BOB_S_BITES</Type>
@@ -2025,7 +2025,7 @@
 			<fInterfaceScale>0.45</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/CorporationHQ/CorporationHQ_Ethanol.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,4,9</Button>
+			<Button>Art/Interface/Buttons/Corporations/IguanaBobsBites.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_LEGION_CAMPAIGN_OFFICE</Type>
@@ -2065,7 +2065,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Mine/Mine.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Builds/BuildMine.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,6,7</Button>
+			<Button>Art/Interface/Buttons/Buildings/Forge.dds</Button>
 		</BuildingArtInfo>	
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_MOTOR_POOL</Type>
@@ -2095,7 +2095,7 @@
 			<fInterfaceScale>0.45</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/CorporationHQ/CorporationHQ_Jewelry.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,9</Button>
+			<Button>,Art/Interface/Buttons/Corporations/NewClassicNukaCola.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_NEW_VEGAS_CAMPAIGN_OFFICE</Type>
@@ -2125,7 +2125,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Hamlet/Hamlet.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Builds/BuildHamlet.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,10</Button>
+			<Button>Art/Interface/Buttons/Buildings/Granary.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_POLLING_STATION</Type>
@@ -2185,7 +2185,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Hamlet/Hamlet.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Builds/BuildHamlet.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,10</Button>
+			<Button>Art/Interface/Buttons/Buildings/Hospital.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_RENO_CAMPAIGN_OFFICE</Type>
@@ -2257,7 +2257,7 @@
 			<fInterfaceScale>0.45</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/CorporationHQ/CorporationHQ_Aluminum.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,7,9</Button>
+			<Button>,Art/Interface/Buttons/Corporations/TalonCompanyMercenaries.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_TEMPLE</Type>
@@ -2307,7 +2307,7 @@
 			<fInterfaceScale>0.45</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/CorporationHQ/CorporationHQ_Sushi.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,3,9</Button>
+			<Button>Art/Interface/Buttons/Corporations/VinniesAncientWonders.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_V_ADVANCED_GUN_LOCKER</Type>
@@ -2317,7 +2317,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Workshop/Workshop.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Builds/BuildWorkshop.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,8,8</Button>
+			<Button>Art/Interface/Buttons/Buildings/WestPoint.dds</Button>
 		</BuildingArtInfo>	
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_V_ARMOURY</Type>
@@ -2327,7 +2327,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Workshop/Workshop.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Builds/BuildWorkshop.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,8,8</Button>
+			<Button>Art/Interface/Buttons/Buildings/Pentagon.dds</Button>
 		</BuildingArtInfo>	
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_V_CHARGING_STATION</Type>
@@ -2337,7 +2337,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Quarry/Quarry.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Builds/BuildQuarry.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,9</Button>
+			<Button>Art/Interface/Buttons/Buildings/CoalPlant.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_V_GUN_LOCKER</Type>
@@ -2347,7 +2347,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Workshop/Workshop.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Builds/BuildWorkshop.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,8,8</Button>
+			<Button>Art/Interface/Buttons/Buildings/Barracks.dds</Button>
 		</BuildingArtInfo>	
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_WANNAMINGO_MINING_CONSORTIUM</Type>

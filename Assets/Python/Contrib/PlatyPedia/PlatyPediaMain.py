@@ -3,6 +3,7 @@ import string
 import CvUtil
 import ScreenInput
 import CvScreenEnums
+import GameFontDisplay
 import CvPediaScreen
 import PlatyPediaTech
 import PlatyPediaUnit
@@ -41,7 +42,8 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 		self.PLATYPEDIA_BUILDING	= self.PLATYPEDIA_PROMOTION + 1
 		self.PLATYPEDIA_WONDER		= self.PLATYPEDIA_BUILDING + 1
 		self.PLATYPEDIA_B_CHART		= self.PLATYPEDIA_WONDER + 1
-		self.PLATYPEDIA_PROJECT		= self.PLATYPEDIA_B_CHART + 1
+		self.PLATYPEDIA_U_CHART		= self.PLATYPEDIA_B_CHART + 1
+		self.PLATYPEDIA_PROJECT		= self.PLATYPEDIA_U_CHART + 1
 		self.PLATYPEDIA_PROCESS		= self.PLATYPEDIA_PROJECT + 1
 		self.PLATYPEDIA_TERRAIN		= self.PLATYPEDIA_PROCESS + 1
 		self.PLATYPEDIA_FEATURE		= self.PLATYPEDIA_TERRAIN + 1
@@ -72,6 +74,13 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 		self.pediaLeader = PlatyPediaLeader.CvPediaLeader(self)
 		self.pediaHistorical = PlatyPediaHistory.CvPediaHistory(self)
 		self.nWidgetCount = 0
+		self.iUnitChartColumnOffset = 0
+		self.iBuildingChartColumnOffset = 0
+		self.iUnitChartGroup = -2
+		self.szUnitChartTableName = None
+		self.szBuildingChartTableName = None
+		self.szUnitChartSliderName = None
+		self.szBuildingChartSliderName = None
 
 		self.pediaHistory = []
 		self.pediaFuture = []
@@ -116,13 +125,14 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 			self.PLATYPEDIA_INDEX		: self.placeIndex,
 			self.PLATYPEDIA_GAMEOPTION	: self.placeGameOptions,
 			self.PLATYPEDIA_B_CHART		: self.placeBuildingChart,
+			self.PLATYPEDIA_U_CHART		: self.placeUnitChart,
 			self.PLATYPEDIA_TREE		: self.placeUpgradeTree,
 			}
 ########################################### Customization Start ################################
 		self.bLeft = False
 ## Sort Type ##
 		self.iSortTechs = 1		#	0: Alphabetic Order	1: Era		2: Advisor	3: Abilities
-		self.iSortUnits = 2		#	0: Alphabetic Order	1: Combat Class	2: Era		3: Domain	4: Limit Class	5: Advisor
+		self.iSortUnits = 2		#	0: Alphabetic Order	1: Combat Class	2: Era		3: Domain	4: Limit Class	5: Advisor	6: Class
 		self.iSortPromotions = 0	#	0: Alphabetic Order	1: Combat Class
 		self.iSortBuildings = 1		#	0: Alphabetic Order	1: Era		2: Advisor
 		self.iSortWonders = 1		#	0: Alphabetic Order	1: Limit Class	2: Era		3: Great People	4: Advisor
@@ -299,6 +309,7 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 					CyTranslator().getText(self.sBuildingIcon, ()) + CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_BUILDING", ()),
 					CyTranslator().getText(self.sWonderIcon, ()) + CyTranslator().getText("TXT_KEY_CONCEPT_WONDERS", ()),
 					CyTranslator().getText(self.sUnitCombatIcon, ()) + CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_BCHART", ()),
+					CyTranslator().getText(self.sUnitIcon, ()) + CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_UCHART", ()),
 					CyTranslator().getText(self.sProjectIcon, ()) + CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_PROJECT", ()),
 					CyTranslator().getText(self.sProcessIcon, ()) + CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_PROCESS", ()),
 					CyTranslator().getText(self.sTerrainIcon, ()) + CyTranslator().getText("TXT_KEY_CONCEPT_TERRAIN", ()),
@@ -326,14 +337,14 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 		screen.setScreenGroup(1)
 		screen.showScreen(PopupStates.POPUPSTATE_IMMEDIATE, False)
 
-		# Use a native, resolution-sized dark panel instead of the source mod's
-		# fixed artwork background. The old image was stretched across the UI.
-		screen.addPanel("PediaMainBackground", u"", u"", True, False, 0, 0, screen.getXResolution(), screen.getYResolution(), PanelStyles.PANEL_STYLE_MAIN_BLACK50)
+		# Use an opaque, resolution-sized dark fill so the map does not show through.
+		screen.addPanel("PediaMainBackground", u"", u"", True, False, 0, 0, screen.getXResolution(), screen.getYResolution(), PanelStyles.PANEL_STYLE_SOLID)
 		screen.setPanelColor("PediaMainBackground", 8, 17, 10)
 		screen.addPanel("PediaMainTopPanel", u"", u"", True, False, 0, 0, screen.getXResolution(), 55, PanelStyles.PANEL_STYLE_TOPBAR )
 		screen.addPanel("PediaMainBottomPanel", u"", u"", True, False, 0, screen.getYResolution() - 55, screen.getXResolution(), 55, PanelStyles.PANEL_STYLE_BOTTOMBAR )
 
 		screen.setText("PediaMainExitWidget", "Background", self.EXIT_TEXT, CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 30, screen.getYResolution() - 42, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1)
+		screen.setText("PediaFontDebug", "Background", u"<font=4>" + self.color4 + u"ICON DEBUG</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, screen.getXResolution() - 125, screen.getYResolution() - 42, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		screen.setText("PediaMainBack", "Background", self.BACK_TEXT, CvUtil.FONT_LEFT_JUSTIFY, self.X_BACK, screen.getYResolution() - 42, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_PEDIA_BACK, 1, -1)
 		screen.setText("PediaMainForward", "Background", self.FORWARD_TEXT, CvUtil.FONT_LEFT_JUSTIFY, self.X_FORWARD, screen.getYResolution() - 42, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_PEDIA_FORWARD, 1, -1)
 
@@ -506,6 +517,7 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 		screen.addPullDownString("PlatySort",  CyTranslator().getText("TXT_KEY_PEDIA_DOMAIN", ()), 3, 3, 3 == self.iSortUnits)
 		screen.addPullDownString("PlatySort",  CyTranslator().getText("TXT_KEY_SPACE_SHIP_SCREEN_TYPE_BUTTON", ()), 4, 4, 4 == self.iSortUnits)
 		screen.addPullDownString("PlatySort",  CyTranslator().getText("TXT_KEY_PEDIA_ADVISOR", ()), 5, 5, 5 == self.iSortUnits)
+		screen.addPullDownString("PlatySort",  CyTranslator().getText("TXT_KEY_PEDIA_UNIT_CLASS", ()), 6, 6, 6 == self.iSortUnits)
 
 		listSorted = self.sortUnits(self.iSortUnits)
 		self.setNewTable(self.iSortUnits, listSorted)
@@ -553,6 +565,11 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 		screen.addPullDownString("PlatySort", CyTranslator().getText("TXT_KEY_PEDIA_TEAM_WONDER", ()), 1, 1, self.iSortBChart == 1)
 		screen.addPullDownString("PlatySort", CyTranslator().getText("TXT_KEY_PEDIA_WORLD_WONDER", ()), 2, 2, self.iSortBChart == 2)
 		PlatyPediaBuildingChart.CvPediaBuildingChart(self).interfaceScreen()
+
+	def placeUnitChart(self):
+		screen = self.getScreen()
+		if CyGame().isFinalInitialized(): screen.show("HideInactive")
+		PlatyPediaUnitChart.CvPediaUnitChart(self).placeAllUnitsChart()
 
 	def placeWonders(self):
 		screen = self.getScreen()
@@ -1186,7 +1203,14 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 			screen.deleteWidget(szWidgetName + "_darkUnderlay")
 			screen.deleteWidget(szWidgetName + "_monitorFrame")
 			screen.deleteWidget(szWidgetName + "_monitorScreen")
+		# Ignore any queued slider notification from a chart that was just closed.
 		self.nWidgetCount = 0
+		self.iUnitChartColumnOffset = 0
+		self.iBuildingChartColumnOffset = 0
+		self.szUnitChartTableName = None
+		self.szBuildingChartTableName = None
+		self.szUnitChartSliderName = None
+		self.szBuildingChartSliderName = None
 		screen.deleteWidget("PlatySort")
 		screen.deleteWidget("TreeSort")
 		screen.hide("HideInactive")
@@ -1249,6 +1273,25 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 		self.showScreen(self.iCategory)
 
 	def handleInput (self, inputClass):
+		if inputClass.getFunctionName() == "PediaFontDebug":
+			GameFontDisplay.GameFontDisplay().interfaceScreen()
+			return 1
+		if inputClass.getNotifyCode() == NotifyCode.NOTIFY_SLIDER_NEWSTOP:
+			szWidgetName = inputClass.getFunctionName() + str(inputClass.getID())
+			if ((self.iCategory == self.PLATYPEDIA_U_CHART or self.iLastScreen == CvScreenEnums.PEDIA_UNIT_CHART) and self.szUnitChartSliderName is not None and szWidgetName == self.szUnitChartSliderName):
+				iOffset = inputClass.getData()
+				if iOffset != self.iUnitChartColumnOffset:
+					self.iUnitChartColumnOffset = iOffset
+					pediaChart = PlatyPediaUnitChart.CvPediaUnitChart(self)
+					pediaChart.iGroup = self.iUnitChartGroup
+					pediaChart.placeUnitTable(False)
+				return 1
+			if (self.iCategory == self.PLATYPEDIA_B_CHART and self.szBuildingChartSliderName is not None and szWidgetName == self.szBuildingChartSliderName):
+				iOffset = inputClass.getData()
+				if iOffset != self.iBuildingChartColumnOffset:
+					self.iBuildingChartColumnOffset = iOffset
+					PlatyPediaBuildingChart.CvPediaBuildingChart(self).placeBuildingTable(False)
+				return 1
 		if inputClass.getFunctionName() == "PlatySort":
 			self.handlePlatySort()
 			return
@@ -1510,6 +1553,32 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 						sDescription = CyTranslator().getText(self.lAdvisors[iAdvisor], ())
 					lSorted.append([sDescription, "", lTemp])
 			lSorted.sort()
+		elif iType == 6:
+			lCategories = [
+				("UNITCATEGORY_MILITARY", "TXT_KEY_UNITCATEGORY_MILITARY"),
+				("UNITCATEGORY_SECURITY", "TXT_KEY_UNITCATEGORY_SECURITY"),
+				("UNITCATEGORY_OPERATIVE", "TXT_KEY_PEDIA_UNIT_CLASS_DENIABLE_OPS"),
+				("UNITCATEGORY_CIVILIAN", "TXT_KEY_UNITCATEGORY_CIVILIAN")]
+			aiCategoryTypes = []
+			for szCategoryType, szDescriptionKey in lCategories:
+				iCategory = gc.getInfoTypeForString(szCategoryType)
+				aiCategoryTypes.append(iCategory)
+				lTemp = []
+				for item in lItems:
+					ItemInfo = gc.getUnitInfo(item[1])
+					if ItemInfo.getUnitCategoryType() == iCategory:
+						lTemp.append(item)
+				if lTemp:
+					sDescription = CyTranslator().getText(szDescriptionKey, ())
+					lSorted.append([sDescription, "", lTemp])
+			lUnclassified = []
+			for item in lItems:
+				ItemInfo = gc.getUnitInfo(item[1])
+				if ItemInfo.getUnitCategoryType() not in aiCategoryTypes:
+					lUnclassified.append(item)
+			if lUnclassified:
+				sDescription = CyTranslator().getText("TXT_KEY_MAIN_MENU_NONE", ())
+				lSorted.append([sDescription, "", lUnclassified])
 		if iType > 0 and not lSorted[0][0]:
 			lSorted[0][0] = CyTranslator().getText("TXT_KEY_MAIN_MENU_NONE", ())
 		return lSorted

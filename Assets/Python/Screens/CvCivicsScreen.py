@@ -6,7 +6,6 @@ import ScreenInput
 import CvScreenEnums
 import string
 import CvScreensInterface
-from LayoutDict import gRect # advc.002b
 import CivicSpawnHelp
 
 # globals
@@ -69,22 +68,27 @@ class CvCivicsScreen:
 		self.m_paeCurrentCivics = []
 		self.m_paeDisplayCivics = []
 		self.m_paeOriginalCivics = []
+		self.m_aiCivicTableRows = []
+		self.iSelectedCivic = -1
 
 	def getScreen(self):
 		return CyGInterfaceScreen(self.SCREEN_NAME, CvScreenEnums.CIVICS_SCREEN)
 
 	def setActivePlayer(self, iPlayer):
-
+		if iPlayer < 0 or iPlayer >= gc.getMAX_PLAYERS():
+			return False
 		self.iActivePlayer = iPlayer
 		activePlayer = gc.getPlayer(iPlayer)
 
 		self.m_paeCurrentCivics = []
 		self.m_paeDisplayCivics = []
 		self.m_paeOriginalCivics = []
+		self.iSelectedCivic = -1
 		for i in range (gc.getNumCivicOptionInfos()):
 			self.m_paeCurrentCivics.append(activePlayer.getCivics(i));
 			self.m_paeDisplayCivics.append(activePlayer.getCivics(i));
 			self.m_paeOriginalCivics.append(activePlayer.getCivics(i));
+		return True
 
 	def interfaceScreen (self):
 
@@ -94,36 +98,38 @@ class CvCivicsScreen:
 		screen.setRenderInterfaceOnly(True);
 		screen.showScreen( PopupStates.POPUPSTATE_IMMEDIATE, False)
 
-		# <advc.002b> Moved from __init__
-		# Set the margin based on the position of the end-turn button;
-		# that leaves the scoreboard visible in the background.
-		lEndTurnButton = gRect("EndTurnButton")
-		self.HORIZONTAL_MARGIN = screen.getXResolution() - lEndTurnButton.x() - lEndTurnButton.width() / 2
-		self.W_SCREEN = screen.getXResolution() - 2 * self.HORIZONTAL_MARGIN # was 1024
-		if self.W_SCREEN < 1024:
-			self.HORIZONTAL_MARGIN -= (1024 - self.W_SCREEN) / 2
-			self.W_SCREEN = 1024
-		self.BOTTOM_LINE_WIDTH = self.W_SCREEN - 10
-		self.X_EXIT = self.W_SCREEN - 30
-		# Was shifted to the right by 40. Let's place it in the dead center.
-		self.X_CANCEL = self.W_SCREEN / 2
-		# Used for title, revolution help, maintenance. Was shifted to the left by 12.
-		self.X_SCREEN = self.W_SCREEN / 2
-		self.HEADINGS_WIDTH = (self.W_SCREEN - self.HEADINGS_SPACING) / gc.getNumCivicOptionInfos() - self.HEADINGS_SPACING
-		# </advc.002b>
-	
-		# Set the background and exit button, and show the screen
-		# advc.002b: First param was screen.centerX(0)
-		screen.setDimensions(self.HORIZONTAL_MARGIN, screen.centerY(0), self.W_SCREEN, self.H_SCREEN)
-		# advc.002b (note): The background image has 2:1 dimensions, so the increased W_SCREEN value makes it less distorted than in BtS. (Except maybe on very high resolutions.)
-		screen.addDDSGFC(self.BACKGROUND_ID, ArtFileMgr.getInterfaceArtInfo("MAINMENU_SLIDESHOW_LOAD").getPath(), 0, 0, self.W_SCREEN, self.H_SCREEN, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		screen.addPanel( "CivicsTopPanel", u"", u"", True, False, 0, 0, self.W_SCREEN, 55, PanelStyles.PANEL_STYLE_TOPBAR )
-		screen.addPanel( "CivicsBottomPanel", u"", u"", True, False, 0, 713, self.W_SCREEN, 55, PanelStyles.PANEL_STYLE_BOTTOMBAR )
+		# Fallout-TTW's advisor uses the full resolution so the civic list,
+		# change summary, and old/new comparison panes remain visible together.
+		iScreenWidth = screen.getXResolution()
+		iScreenHeight = screen.getYResolution()
+		self.BOTTOM_LINE_HEIGHT = 60
+		self.BOTTOM_LINE_TOP = iScreenHeight - self.BOTTOM_LINE_HEIGHT - 55 - 10
+		self.CIVIC_TABLE_X = 20
+		self.BOTTOM_LINE_WIDTH = iScreenWidth - self.CIVIC_TABLE_X * 2
+		self.CIVIC_TABLE_WIDTH = iScreenWidth / 5
+		self.CIVIC_TABLE_Y = 70
+		self.CIVIC_TABLE_HEIGHT = self.BOTTOM_LINE_TOP - self.CIVIC_TABLE_Y - 20
+		self.CHANGES_TABLE_X = self.CIVIC_TABLE_X + self.CIVIC_TABLE_WIDTH + 10
+		self.ORIGINAL_CIVIC_X = self.CHANGES_TABLE_X + self.CIVIC_TABLE_WIDTH + 20
+		self.COMPARISON_WIDTH = (iScreenWidth - self.ORIGINAL_CIVIC_X - 30) / 2
+		self.X_SCREEN = iScreenWidth / 2
+		self.X_EXIT = iScreenWidth - 30
+		self.Y_EXIT = iScreenHeight - 42
+		self.Y_CANCEL = iScreenHeight - 35
+		self.Z_TEXT = -6.3
+
+		# Cover the game world with the same opaque dark panel used by the
+		# advisor panes, so the Fallout terminal background is not transparent.
+		# Overscan the rounded panel so its transparent corner pixels stay
+		# outside the viewport and the game HUD cannot show through at the edges.
+		screen.addPanel("CivicsTerminalBackdrop", u"", u"", True, False, -32, -32, iScreenWidth + 64, iScreenHeight + 64, PanelStyles.PANEL_STYLE_MAIN)
+		screen.addPanel( "CivicsTopPanel", u"", u"", True, False, 0, 0, iScreenWidth, 55, PanelStyles.PANEL_STYLE_TOPBAR )
+		screen.addPanel( "CivicsBottomPanel", u"", u"", True, False, 0, iScreenHeight - 55, iScreenWidth, 55, PanelStyles.PANEL_STYLE_BOTTOMBAR )
 		screen.showWindowBackground(False)
-		screen.setText(self.CANCEL_NAME, "Background", u"<font=4>" + localText.getText("TXT_KEY_SCREEN_CANCEL", ()).upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.X_CANCEL, self.Y_CANCEL, self.Z_TEXT, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, 1, 0)
+		screen.setText(self.CANCEL_NAME, "Background", u"<font=4>" + localText.getText("TXT_KEY_SCREEN_CANCEL", ()).upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, iScreenWidth / 2, self.Y_CANCEL, -6.3, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, 1, 0)
 
 		# Header...
-		screen.setText(self.TITLE_NAME, "Background", u"<font=4b>" + localText.getText("TXT_KEY_CIVICS_SCREEN_TITLE", ()).upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.X_SCREEN, self.Y_TITLE, self.Z_TEXT, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setText(self.TITLE_NAME, "Background", u"<font=4b>" + localText.getText("TXT_KEY_CIVICS_SCREEN_TITLE", ()).upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.X_SCREEN, 8, -6.3, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		
 		self.setActivePlayer(gc.getGame().getActivePlayer())						
 
@@ -134,7 +140,7 @@ class CvCivicsScreen:
 				if (gc.getPlayer(j).isAlive()):
 					screen.addPullDownString(self.szDropdownName, gc.getPlayer(j).getName(), j, j, False )
 
-		screen.addPanel("CivicsBottomLine", "", "", True, True, self.HEADINGS_SPACING, self.BOTTOM_LINE_TOP, self.BOTTOM_LINE_WIDTH, self.BOTTOM_LINE_HEIGHT, PanelStyles.PANEL_STYLE_MAIN)
+		screen.addPanel("CivicsBottomLine", "", "", True, True, self.CIVIC_TABLE_X, self.BOTTOM_LINE_TOP, self.BOTTOM_LINE_WIDTH, self.BOTTOM_LINE_HEIGHT, PanelStyles.PANEL_STYLE_MAIN)
 
 		# Draw Contents
 		self.drawContents()
@@ -143,15 +149,108 @@ class CvCivicsScreen:
 
 	# Draw the contents...
 	def drawContents(self):
-	
-		# Draw the radio buttons
-		self.drawAllButtons()
-				
-		# Draw Help Text
-		self.drawAllHelpText()
-		
-		# Update Maintenance/anarchy/etc.
+		self.drawComparison()
+		self.drawCivics()
+		self.drawChanges()
 		self.updateAnarchy()
+
+	def drawCivics(self):
+		screen = self.getScreen()
+		pPlayer = gc.getPlayer(self.iActivePlayer)
+		screen.addTableControlGFC("CivicsTable", 1, self.CIVIC_TABLE_X + 10, self.CIVIC_TABLE_Y + 30, self.CIVIC_TABLE_WIDTH, self.CIVIC_TABLE_HEIGHT - 20, False, False, 24, 24, TableStyles.TABLE_STYLE_EMPTY)
+		screen.setTableColumnHeader("CivicsTable", 0, "", self.CIVIC_TABLE_WIDTH)
+		iMaxRow = (gc.getNumCivicOptionInfos() * 2 - 1) + gc.getNumCivicInfos()
+		self.m_aiCivicTableRows = [-1] * iMaxRow
+		for i in range(iMaxRow):
+			screen.appendTableRow("CivicsTable")
+
+		iRow = 0
+		for i in range(gc.getNumCivicOptionInfos()):
+			sColor = localText.getText("[COLOR_SELECTED_TEXT]", ())
+			screen.setTableText("CivicsTable", 0, iRow, sColor + "<font=3>" + gc.getCivicOptionInfo(i).getDescription() + "</font></color>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+			iRow += 1
+			for j in range(gc.getNumCivicInfos()):
+				if gc.getCivicInfo(j).getCivicOptionType() != i:
+					continue
+				sColor = ""
+				if not pPlayer.canDoCivics(j):
+					sColor = localText.getText("[COLOR_WARNING_TEXT]", ())
+				if self.m_paeDisplayCivics[i] == j or self.iSelectedCivic == j:
+					sColor = localText.getText("[COLOR_HIGHLIGHT_TEXT]", ())
+				if pPlayer.isCivic(j):
+					sColor = localText.getText("[COLOR_POSITIVE_TEXT]", ())
+				screen.setTableText("CivicsTable", 0, iRow, sColor + "<font=3>" + gc.getCivicInfo(j).getDescription() + "</font></color>", gc.getCivicInfo(j).getButton(), WidgetTypes.WIDGET_PYTHON, 8205, j, CvUtil.FONT_LEFT_JUSTIFY)
+				self.m_aiCivicTableRows[iRow] = j
+				iRow += 1
+			if i < gc.getNumCivicOptionInfos() - 1:
+				iRow += 1
+
+	def drawChanges(self):
+		screen = self.getScreen()
+		screen.addTableControlGFC("ChangesTable", 1, self.CHANGES_TABLE_X, self.CIVIC_TABLE_Y + 30, self.CIVIC_TABLE_WIDTH, self.CIVIC_TABLE_HEIGHT - 20, False, False, 24, 24, TableStyles.TABLE_STYLE_EMPTY)
+		screen.setTableColumnHeader("ChangesTable", 0, "", self.CIVIC_TABLE_WIDTH)
+		bFirst = True
+		pPlayer = gc.getPlayer(self.iActivePlayer)
+		for i in range(gc.getNumCivicOptionInfos()):
+			iCivic = self.m_paeDisplayCivics[i]
+			if pPlayer.isCivic(iCivic):
+				continue
+			if bFirst:
+				bFirst = False
+			else:
+				screen.appendTableRow("ChangesTable")
+			iRow = screen.appendTableRow("ChangesTable")
+			sColor = localText.getText("[COLOR_SELECTED_TEXT]", ())
+			screen.setTableText("ChangesTable", 0, iRow, sColor + "<font=3>" + gc.getCivicOptionInfo(i).getDescription() + "</font></color>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+			iRow = screen.appendTableRow("ChangesTable")
+			iOriginalCivic = pPlayer.getCivics(i)
+			sColor = localText.getText("[COLOR_POSITIVE_TEXT]", ())
+			screen.setTableText("ChangesTable", 0, iRow, sColor + "<font=3>" + gc.getCivicInfo(iOriginalCivic).getDescription() + "</font></color>", gc.getCivicInfo(iOriginalCivic).getButton(), WidgetTypes.WIDGET_PYTHON, 8206, iOriginalCivic, CvUtil.FONT_LEFT_JUSTIFY)
+			iRow = screen.appendTableRow("ChangesTable")
+			sColor = localText.getText("[COLOR_HIGHLIGHT_TEXT]", ())
+			screen.setTableText("ChangesTable", 0, iRow, sColor + "<font=3>" + gc.getCivicInfo(iCivic).getDescription() + "</font></color>", gc.getCivicInfo(iCivic).getButton(), WidgetTypes.WIDGET_PYTHON, 8206, iCivic, CvUtil.FONT_LEFT_JUSTIFY)
+
+	def getCivicHelpText(self, iCivic, iCivicOption, pPlayer):
+		if ((gc.getCivicInfo(iCivic).getUpkeep() != -1) and not pPlayer.isNoCivicUpkeep(iCivicOption)):
+			szHelpText = gc.getUpkeepInfo(gc.getCivicInfo(iCivic).getUpkeep()).getDescription()
+		else:
+			szHelpText = localText.getText("TXT_KEY_CIVICS_SCREEN_NO_UPKEEP", ())
+		szHelpText += CyGameTextMgr().parseCivicInfo(iCivic, False, True, True)
+		szHelpText += CivicSpawnHelp.getCivicSpawnHelp(iCivic)
+		szHelpText += CivicSpawnHelp.getCivicSlaveryHelp(iCivic)
+		return szHelpText
+
+	def drawComparison(self):
+		screen = self.getScreen()
+		pPlayer = gc.getPlayer(self.iActivePlayer)
+		self.NEW_CIVIC_X = self.ORIGINAL_CIVIC_X + self.COMPARISON_WIDTH + 10
+		screen.addPanel("CivicsBottomLine", "", "", True, True, self.CIVIC_TABLE_X, self.BOTTOM_LINE_TOP, self.BOTTOM_LINE_WIDTH, self.BOTTOM_LINE_HEIGHT, PanelStyles.PANEL_STYLE_MAIN)
+		screen.addPanel("CivicPanel", "", "", True, True, self.CIVIC_TABLE_X, self.CIVIC_TABLE_Y, self.CIVIC_TABLE_WIDTH * 2 + 20, self.CIVIC_TABLE_HEIGHT + 20, PanelStyles.PANEL_STYLE_MAIN)
+		screen.addPanel("ComparisonPanel1", "", "", True, True, self.ORIGINAL_CIVIC_X, self.CIVIC_TABLE_Y, self.COMPARISON_WIDTH, self.CIVIC_TABLE_HEIGHT + 20, PanelStyles.PANEL_STYLE_MAIN)
+		screen.addPanel("ComparisonPanel2", "", "", True, True, self.NEW_CIVIC_X, self.CIVIC_TABLE_Y, self.COMPARISON_WIDTH, self.CIVIC_TABLE_HEIGHT + 20, PanelStyles.PANEL_STYLE_MAIN)
+		screen.setLabel("CivicsTableLabel", "Background", u"<font=3b>" + localText.getText("TXT_KEY_PEDIA_CATEGORY_CIVIC", ()) + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.ORIGINAL_CIVIC_X + self.COMPARISON_WIDTH / 2, self.CIVIC_TABLE_Y + 10, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel("ChangesTableLabel", "Background", u"<font=3b>Change Doctrines</font>", CvUtil.FONT_CENTER_JUSTIFY, self.NEW_CIVIC_X + self.COMPARISON_WIDTH / 2, self.CIVIC_TABLE_Y + 10, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+
+		iCivicOption = 0
+		if self.iSelectedCivic > -1:
+			iCivicOption = gc.getCivicInfo(self.iSelectedCivic).getCivicOptionType()
+		iOriginalCivic = pPlayer.getCivics(iCivicOption)
+		szHelpText = self.getCivicHelpText(iOriginalCivic, iCivicOption, pPlayer)
+		screen.setLabel("OriginalCivicName", "Background", u"<font=3>" + gc.getCivicInfo(iOriginalCivic).getDescription().upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.ORIGINAL_CIVIC_X + self.COMPARISON_WIDTH / 2, self.CIVIC_TABLE_Y + self.BIG_BUTTON_SIZE + 40, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setImageButton("OriginalCivicButton", gc.getCivicInfo(iOriginalCivic).getButton(), self.ORIGINAL_CIVIC_X + self.COMPARISON_WIDTH / 2 - self.BIG_BUTTON_SIZE / 2, self.CIVIC_TABLE_Y + 40, self.BIG_BUTTON_SIZE, self.BIG_BUTTON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, iOriginalCivic, 1)
+		screen.addMultilineText("OriginalCivicEffects", szHelpText, self.ORIGINAL_CIVIC_X + 5, self.CIVIC_TABLE_Y + self.BIG_BUTTON_SIZE + 60, self.COMPARISON_WIDTH - 7, self.CIVIC_TABLE_HEIGHT - self.BIG_BUTTON_SIZE - 40, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+
+		iNewCivic = self.m_paeDisplayCivics[iCivicOption]
+		# The clicked civic is the preview target even if its prerequisite has
+		# not been researched. m_paeDisplayCivics remains the actionable choice,
+		# so unavailable civics are never submitted in a revolution.
+		if (self.iSelectedCivic >= 0 and
+				gc.getCivicInfo(self.iSelectedCivic).getCivicOptionType() == iCivicOption):
+			iNewCivic = self.iSelectedCivic
+		szHelpText = self.getCivicHelpText(iNewCivic, iCivicOption, pPlayer)
+		screen.setLabel("NewCivicName", "Background", u"<font=3>" + gc.getCivicInfo(iNewCivic).getDescription().upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.NEW_CIVIC_X + self.COMPARISON_WIDTH / 2, self.CIVIC_TABLE_Y + self.BIG_BUTTON_SIZE + 40, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setImageButton("NewCivicButton", gc.getCivicInfo(iNewCivic).getButton(), self.NEW_CIVIC_X + self.COMPARISON_WIDTH / 2 - self.BIG_BUTTON_SIZE / 2, self.CIVIC_TABLE_Y + 40, self.BIG_BUTTON_SIZE, self.BIG_BUTTON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, iNewCivic, 1)
+		screen.addMultilineText("NewCivicEffects", szHelpText, self.NEW_CIVIC_X + 5, self.CIVIC_TABLE_Y + self.BIG_BUTTON_SIZE + 60, self.COMPARISON_WIDTH - 7, self.CIVIC_TABLE_HEIGHT - self.BIG_BUTTON_SIZE - 40, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 	def drawCivicOptionButtons(self, iCivicOption):
 
@@ -377,6 +476,7 @@ class CvCivicsScreen:
 			for i in range (gc.getNumCivicOptionInfos()):
 				self.m_paeCurrentCivics[i] = self.m_paeOriginalCivics[i]
 				self.m_paeDisplayCivics[i] = self.m_paeOriginalCivics[i]
+			self.iSelectedCivic = -1
 			
 			self.drawContents()
 			
@@ -389,12 +489,77 @@ class CvCivicsScreen:
 		return szName
 
 	# Will handle the input for this screen...
+	def setCivicPreview(self, iCivic):
+		if iCivic < 0 or iCivic >= gc.getNumCivicInfos():
+			return 0
+		if self.iActivePlayer < 0 or self.iActivePlayer >= gc.getMAX_PLAYERS():
+			iActivePlayer = gc.getGame().getActivePlayer()
+			if iActivePlayer < 0 or iActivePlayer >= gc.getMAX_PLAYERS():
+				return 0
+			self.setActivePlayer(iActivePlayer)
+		pPlayer = gc.getPlayer(self.iActivePlayer)
+		iCivicOption = gc.getCivicInfo(iCivic).getCivicOptionType()
+		self.iSelectedCivic = iCivic
+		# Keep civic browsing/preview available even when the player cannot
+		# currently start a revolution. The Revolution button remains gated by
+		# canRevolution in updateAnarchy().
+		if pPlayer.canDoCivics(iCivic):
+			self.m_paeDisplayCivics[iCivicOption] = iCivic
+			self.m_paeCurrentCivics[iCivicOption] = iCivic
+		self.drawContents()
+		return 1
+
 	def handleInput(self, inputClass):
-		if (inputClass.getNotifyCode() == NotifyCode.NOTIFY_LISTBOX_ITEM_SELECTED):
+		# Civ4 table controls report their selected row through getData(), while
+		# getData1/getData2 remain zero even when a cell was created with a
+		# WIDGET_PYTHON payload. Route the row through the map built in drawCivics.
+		if (inputClass.getFunctionName() == "CivicsTable" and
+				inputClass.getNotifyCode() in (NotifyCode.NOTIFY_LISTBOX_ITEM_SELECTED, 11)):
+			iRow = inputClass.getData()
+			if iRow >= 0 and iRow < len(self.m_aiCivicTableRows):
+				iCivic = self.m_aiCivicTableRows[iRow]
+				if iCivic >= 0:
+					return self.setCivicPreview(iCivic)
+			return 0
+
+		# The table cells carry explicit WIDGET_PYTHON payloads (8205: choose a
+		# civic; 8206: restore the current civic). Do not treat generic listbox
+		# selection notifications as clicks: their data fields are not stable
+		# across Civ4 table controls and can otherwise swallow the real event.
+		if (inputClass.getData1() in (8205, 8206) and
+				(inputClass.getButtonType() == WidgetTypes.WIDGET_PYTHON or
+				inputClass.getNotifyCode() in (NotifyCode.NOTIFY_CLICKED,
+						NotifyCode.NOTIFY_LISTBOX_ITEM_SELECTED))):
+			if self.iActivePlayer < 0 or self.iActivePlayer >= gc.getMAX_PLAYERS():
+				# A prior invalid debug-dropdown event could leave this persistent
+				# screen object with -1. Recover from the actual active player so
+				# subsequent civic clicks are not silently swallowed.
+				iActivePlayer = gc.getGame().getActivePlayer()
+				if iActivePlayer < 0 or iActivePlayer >= gc.getMAX_PLAYERS():
+					return 0
+				self.setActivePlayer(iActivePlayer)
+			pPlayer = gc.getPlayer(self.iActivePlayer)
+			iCivic = inputClass.getData2()
+			if iCivic < 0 or iCivic >= gc.getNumCivicInfos():
+				return 1
+			if inputClass.getData1() == 8205:
+				return self.setCivicPreview(iCivic)
+			else:
+				iCivicOption = gc.getCivicInfo(iCivic).getCivicOptionType()
+				iOriginalCivic = pPlayer.getCivics(iCivicOption)
+				self.iSelectedCivic = iOriginalCivic
+				self.m_paeDisplayCivics[iCivicOption] = iOriginalCivic
+				self.m_paeCurrentCivics[iCivicOption] = iOriginalCivic
+				self.drawContents()
+			return 1
+		elif (inputClass.getFunctionName() == self.DEBUG_DROPDOWN_ID):
 			screen = self.getScreen()
 			iIndex = screen.getSelectedPullDownID(self.DEBUG_DROPDOWN_ID)
-			self.setActivePlayer(screen.getPullDownData(self.DEBUG_DROPDOWN_ID, iIndex))
-			self.drawContents()
+			if iIndex >= 0:
+				iPlayer = screen.getPullDownData(self.DEBUG_DROPDOWN_ID, iIndex)
+				if iPlayer >= 0 and iPlayer < gc.getMAX_PLAYERS():
+					self.setActivePlayer(iPlayer)
+					self.drawContents()
 			return 1
 		elif (self.CivicsScreenInputMap.has_key(inputClass.getFunctionName())):	
 			'Calls function mapped in CvCivicsScreen'

@@ -69,6 +69,7 @@ CvPlot::CvPlot() // advc: Merged with the deleted reset function
 	m_iOwnershipDuration = 0;
 	m_iImprovementDuration = 0;
 	m_iUpgradeProgress = 0;
+    m_iRefugeeCampProgress = 0;
 	m_iDefenseDamage = 0;
 	m_bBombarded = false;
 	m_iForceUnownedTimer = 0;
@@ -472,13 +473,86 @@ void CvPlot::doSpawn()
 		GET_PLAYER(eOwner).initUnit((UnitTypes)iSpawnUnit, getX(), getY(), NO_UNITAI);
 }
 
+void CvPlot::spawnUnitOnImprovementBuild(ImprovementTypes eImprovement,
+	PlayerTypes eActor, ImprovementTypes ePreviousImprovement)
+{
+	(void)ePreviousImprovement;
+	if (eImprovement == NO_IMPROVEMENT || eActor == NO_PLAYER)
+		return;
+
+	CvImprovementInfo const& kImprovement = GC.getInfo(eImprovement);
+	if (!kImprovement.isSpawnOnBuild())
+		return;
+
+	int const iSpawnUnit = kImprovement.getSpawnUnitType();
+	if (iSpawnUnit == NO_UNIT)
+		return;
+
+	// Requirements use the player who completed the improvement. For automatic
+	// improvement upgrades, the plot owner is passed as the actor.
+	for (CivicTypes eCivic = (CivicTypes)0;
+		eCivic < GC.getNumCivicInfos(); eCivic = (CivicTypes)(eCivic + 1))
+	{
+		if (!kImprovement.getSpawnRequiresCivic(eCivic))
+			continue;
+		CivicOptionTypes const eOption = (CivicOptionTypes)
+			GC.getCivicInfo(eCivic).getCivicOptionType();
+		if (GET_PLAYER(eActor).getCivics(eOption) != eCivic)
+			return;
+	}
+
+	// Avoid creating a unit on a plot its domain cannot occupy. This check
+	// mirrors CvUnit::isValidDomainForAction without creating then deleting it.
+	CvUnitInfo const& kUnit = GC.getInfo((UnitTypes)iSpawnUnit);
+	bool bValidDomain = false;
+	switch (kUnit.getDomainType())
+	{
+	case DOMAIN_SEA:
+		bValidDomain = (isWater() || kUnit.isCanMoveAllTerrain());
+		break;
+	case DOMAIN_LAND:
+		bValidDomain = (!isWater() || kUnit.isCanMoveAllTerrain() ||
+			isCanMoveLandUnits());
+		break;
+	case DOMAIN_IMMOBILE:
+		bValidDomain = (!isWater() || kUnit.isCanMoveAllTerrain());
+		break;
+	case DOMAIN_AIR:
+	default:
+		break;
+	}
+	if (!bValidDomain)
+		return;
+
+	PlayerTypes const eSpawnOwner = kImprovement.isSpawnBarbarian() ?
+		BARBARIAN_PLAYER : (getOwner() != NO_PLAYER ? getOwner() : eActor);
+	GET_PLAYER(eSpawnOwner).initUnit((UnitTypes)iSpawnUnit,
+		getX(), getY(), NO_UNITAI);
+}
+
 void CvPlot::doImprovement()
 {
 	PROFILE_FUNC();
 
 	FAssert(isBeingWorked());
-	CvPlayer const& kOwner = GET_PLAYER(getOwner());
+	CvPlayer& kOwner = GET_PLAYER(getOwner());
 	FAssert(!kOwner.isAnarchy()); // advc
+    static ImprovementTypes eRefugeeCamp = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_REFUGEE_CAMP", true);
+    static CivicTypes eRefuge = (CivicTypes)GC.getInfoTypeForString("CIVIC_REFUGE", true);
+    static UnitTypes eImmigrant = (UnitTypes)GC.getInfoTypeForString("UNIT_IMMIGRANT", true);
+    CvCity* pWorkingCity = getWorkingCity();
+    if (eRefugeeCamp != NO_IMPROVEMENT && getImprovementType() == eRefugeeCamp &&
+        isBeingWorked() && pWorkingCity != NULL &&
+        pWorkingCity->getOwner() == getOwner() && eRefuge != NO_CIVIC &&
+        kOwner.isCivic(eRefuge) && eImmigrant != NO_UNIT)
+    {
+        m_iRefugeeCampProgress++;
+        if (m_iRefugeeCampProgress >= 10)
+        {
+            m_iRefugeeCampProgress = 0;
+            kOwner.initUnit(eImmigrant, getX(), getY(), NO_UNITAI);
+        }
+    }
 
 	if (isImproved() && getBonusType() == NO_BONUS)
 	{
@@ -563,11 +637,16 @@ void CvPlot::doImprovementUpgrade()
 	if (!bUpgrade)
 		return;
 
-	CvPlayer const& kOwner = GET_PLAYER(getOwner());
+	CvPlayer& kOwner = GET_PLAYER(getOwner());
 	changeUpgradeProgress(kOwner.getImprovementUpgradeRate());
 	int const iUpgradeTime = GC.getGame().getImprovementUpgradeTime(getImprovementType());
 	if (iUpgradeTime <= 0 || getUpgradeProgress() >= iUpgradeTime * 100)
+	{
+		ImprovementTypes const ePreviousImprovement = getImprovementType();
 		setImprovementType(eImprovementUpgrade);
+		spawnUnitOnImprovementBuild(eImprovementUpgrade, getOwner(),
+				ePreviousImprovement);
+	}
 }
 
 /*	advc (caveat): When this function is called in a loop for a range of plots,
@@ -2467,6 +2546,18 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 	TeamTypes const ePlotTeam = (bIgnoreFoW ? getTeam() :
 			getRevealedTeam(eTeam, false)); // </advc.181>
 	ImprovementTypes const eImprovement = GC.getInfo(eBuild).getImprovement();
+    static BuildTypes eBuildRefugeeCamp = (BuildTypes)GC.getInfoTypeForString("BUILD_REFUGEE_CAMP", true);
+    if (eBuild == eBuildRefugeeCamp)
+    {
+        static CivicTypes eRefuge = (CivicTypes)GC.getInfoTypeForString("CIVIC_REFUGE", true);
+        CvCity* pWorkingCity = getWorkingCity();
+        if (eRefuge == NO_CIVIC || ePlayer == NO_PLAYER ||
+            !GET_PLAYER(ePlayer).isCivic(eRefuge) || isCity() ||
+            getOwner() != ePlayer ||
+            getBonusType() != NO_BONUS || pWorkingCity == NULL ||
+            pWorkingCity->getOwner() != ePlayer)
+            return false;
+    }
 	if (eImprovement != NO_IMPROVEMENT)
 	{
 		if (!canHaveImprovement(eImprovement, eTeam, bTestVisible,
@@ -4464,6 +4555,9 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 	if(getOwner() == eNewValue)
 		return;
 	PlayerTypes eOldOwner = getOwner(); // advc.ctr
+    static ImprovementTypes eRefugeeCamp = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_REFUGEE_CAMP", true);
+    if (eRefugeeCamp != NO_IMPROVEMENT && getImprovementType() == eRefugeeCamp)
+        m_iRefugeeCampProgress = 0; // capture starts a fresh camp cycle
 	GC.getGame().addReplayMessage(*this, REPLAY_MESSAGE_PLOT_OWNER_CHANGE, eNewValue);
 
 	CvCity* pOldCity = getPlotCity();
@@ -4564,7 +4658,10 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 
 			if (isImproved())
 			{
-				GET_PLAYER(getOwner()).changeImprovementCount(getImprovementType(), -1);
+				GET_PLAYER(getOwner()).changeImprovementCount(getImprovementType(), -1,
+						CvString::format("CvPlot::setOwner remove old owner plot=(%d,%d) player=%d improvement=%d newOwner=%d",
+						getX(), getY(), (int)getOwner(), (int)getImprovementType(),
+						(int)eNewValue).c_str());
 				if (GC.getInfo(getImprovementType()).isActsAsCity())
 					changeCultureRangeFortsWithinRange(getOwner(), -1,
 							GC.getInfo(getImprovementType()).getCultureRange(), false);
@@ -4577,7 +4674,10 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 			if (pUnit->getTeam() != getTeam() && (getTeam() == NO_TEAM ||
 				!GET_TEAM(getTeam()).isVassal(pUnit->getTeam())))
 			{
-				GET_PLAYER(pUnit->getOwner()).changeNumOutsideUnits(-1);
+				GET_PLAYER(pUnit->getOwner()).changeNumOutsideUnits(-1,
+						CvString::format("CvPlot::setOwner old ownership unit=%d owner=%d unitTeam=%d plot=(%d,%d) oldTeam=%d newOwner=%d",
+						pUnit->getID(), (int)pUnit->getOwner(), (int)pUnit->getTeam(),
+						getX(), getY(), (int)getTeam(), (int)eNewValue).c_str());
 			}
 
 			if (pUnit->isBlockading() &&
@@ -4613,7 +4713,10 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 
 			if (isImproved())
 			{
-				GET_PLAYER(getOwner()).changeImprovementCount(getImprovementType(), 1);
+				GET_PLAYER(getOwner()).changeImprovementCount(getImprovementType(), 1,
+						CvString::format("CvPlot::setOwner add new owner plot=(%d,%d) player=%d improvement=%d oldOwner=%d",
+						getX(), getY(), (int)getOwner(), (int)getImprovementType(),
+						(int)eOldOwner).c_str());
 				if (GC.getInfo(getImprovementType()).isActsAsCity())
 					changeCultureRangeFortsWithinRange(getOwner(), 1,
 							GC.getInfo(getImprovementType()).getCultureRange(), true);
@@ -4626,7 +4729,10 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 			if (pUnit->getTeam() != getTeam() && (getTeam() == NO_TEAM ||
 				!GET_TEAM(getTeam()).isVassal(pUnit->getTeam())))
 			{
-				GET_PLAYER(pUnit->getOwner()).changeNumOutsideUnits(1);
+				GET_PLAYER(pUnit->getOwner()).changeNumOutsideUnits(1,
+						CvString::format("CvPlot::setOwner new ownership unit=%d owner=%d unitTeam=%d plot=(%d,%d) newTeam=%d",
+						pUnit->getID(), (int)pUnit->getOwner(), (int)pUnit->getTeam(),
+						getX(), getY(), (int)getTeam()).c_str());
 			}
 		}
 
@@ -5050,7 +5156,9 @@ BonusTypes CvPlot::getNonObsoleteBonusType(TeamTypes eTeam,
 	bool bCheckConnected) const // K-Mod
 {
 	FAssert(eTeam != NO_TEAM);
-	FAssertMsg(GET_TEAM(eTeam).isAlive(), "advc.064d: OK if eTeam has just died"); // K-Mod
+	// Team elimination can trigger plot-group cleanup after its last player dies.
+	if (!GET_TEAM(eTeam).isAlive())
+		return NO_BONUS;
 
 	BonusTypes eBonus = getBonusType(eTeam);
 	if (eBonus == NO_BONUS)
@@ -5124,7 +5232,11 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue,
 {
 	ImprovementTypes const eOldImprovement = getImprovementType();
 	if (getImprovementType() == eNewValue)
-		return;
+        return;
+    static ImprovementTypes eRefugeeCamp = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_REFUGEE_CAMP", true);
+    if (eRefugeeCamp != NO_IMPROVEMENT &&
+        (eOldImprovement == eRefugeeCamp || eNewValue == eRefugeeCamp))
+        m_iRefugeeCampProgress = 0;
 	// <advc.183>
 	bool const bActedAsCity = (eOldImprovement != NO_IMPROVEMENT &&
 			GC.getInfo(eOldImprovement).isActsAsCity()); // </advc.183>
@@ -5137,7 +5249,10 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue,
 		/*if (area())
 			getArea().changeNumImprovements(eOldImprovement, -1);*/
 		if (isOwned())
-			GET_PLAYER(getOwner()).changeImprovementCount(eOldImprovement, -1);
+			GET_PLAYER(getOwner()).changeImprovementCount(eOldImprovement, -1,
+				CvString::format("CvPlot::setImprovementType remove plot=(%d,%d) player=%d oldImprovement=%d newImprovement=%d",
+				getX(), getY(), (int)getOwner(), (int)eOldImprovement,
+				(int)eNewValue).c_str());
 	}
 
 	// Remove cached fort culture before replacing the improvement.
@@ -5184,7 +5299,10 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue,
 		/*if (area())
 			getArea().changeNumImprovements(getImprovementType(), 1);*/
 		if (isOwned())
-			GET_PLAYER(getOwner()).changeImprovementCount(getImprovementType(), 1);
+			GET_PLAYER(getOwner()).changeImprovementCount(getImprovementType(), 1,
+				CvString::format("CvPlot::setImprovementType add plot=(%d,%d) player=%d oldImprovement=%d newImprovement=%d",
+				getX(), getY(), (int)getOwner(), (int)eOldImprovement,
+				(int)getImprovementType()).c_str());
 	}
 
 	updateIrrigated();
@@ -5713,11 +5831,24 @@ int CvPlot::calculateImprovementYieldChange(
 		iYield += GET_TEAM(eYieldPlayer).
 				getImprovementYieldChange(eImprovement, eYield);
 	}
+	BonusTypes const eBonus = getBonusType(eObs/*TEAMID(ePlayer)*/); // advc.182
 	//if (ePlayer != NO_PLAYER) // advc.182
 	{
-		BonusTypes eBonus = getBonusType(eObs/*TEAMID(ePlayer)*/); // advc.182
 		if (eBonus != NO_BONUS)
 			iYield += kImpr.getImprovementBonusYield(eBonus, eYield);
+	}
+	static ImprovementTypes const eFishingBoats = (ImprovementTypes)
+			GC.getInfoTypeForString("IMPROVEMENT_FISHING_BOATS", true);
+	static BonusTypes const eCrab = (BonusTypes)
+			GC.getInfoTypeForString("BONUS_CRAB", true);
+	static CivicTypes const eSurvivalism = (CivicTypes)
+			GC.getInfoTypeForString("CIVIC_SURVIVALISM", true);
+	if (eYield == YIELD_FOOD && eImprovement == eFishingBoats &&
+		eBonus == eCrab && eYieldPlayer != NO_PLAYER &&
+		eSurvivalism != NO_CIVIC && GET_PLAYER(eYieldPlayer).isCivic(eSurvivalism))
+	{
+		// Survivalist fishing crews obtain an additional food yield from crab.
+		iYield += 20;
 	}
 	return iYield;
 }
@@ -7701,6 +7832,8 @@ void CvPlot::read(FDataStreamBase* pStream)
 		m_iUpgradeProgress *= 100;
 	} // </advc.912f>
 	else pStream->Read(&m_iUpgradeProgress);
+    if (uiFlag >= 15) pStream->Read(&m_iRefugeeCampProgress);
+    else m_iRefugeeCampProgress = 0;
 	// SuperForts save flag 14: dedicated fort defense state.
 	if (uiFlag >= 14)
 	{
@@ -7972,7 +8105,9 @@ void CvPlot::write(FDataStreamBase* pStream)
 	//uiFlag = 11; // advc.enum (sparse maps 2)
 	//uiFlag = 12; // advc.opt (m_iPlotNum)
 	//uiFlag = 14; // SuperForts: dedicated fort state and culture map
-	uiFlag = 14; // advc.enum + SuperForts serialized state
+	//uiFlag = 14; // SuperForts: dedicated fort state and culture map
+    //uiFlag = 15; // Refugee Camp worked-turn progress
+    uiFlag = 15; // advc.enum + SuperForts + Refugee Camp state
 	pStream->Write(uiFlag);
 	REPRO_TEST_BEGIN_WRITE(CvString::format("Plot pt1(%d,%d)", getX(), getY()).GetCString());
 	pStream->Write(m_iX);
@@ -7984,6 +8119,7 @@ void CvPlot::write(FDataStreamBase* pStream)
 	pStream->Write(m_iOwnershipDuration);
 	pStream->Write(m_iImprovementDuration);
 	pStream->Write(m_iUpgradeProgress);
+    pStream->Write(m_iRefugeeCampProgress);
 	// SuperForts dedicated fort defense state.
 	pStream->Write(m_iDefenseDamage);
 	pStream->Write(m_bBombarded);
@@ -8628,6 +8764,24 @@ bool CvPlot::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible,
 	}
 	if (bRequiresOrBuildingClass && !bHasOrBuildingClass)
 		return false;
+	for (int iGroup = 0; iGroup < kUnit.getNumPrereqOrBuildingClassGroups(); ++iGroup)
+	{
+		bool bHasGroupBuilding = false;
+		for (int iClass = 0; iClass < kUnit.getNumPrereqOrBuildingClasses(iGroup);
+			++iClass)
+		{
+			BuildingClassTypes eBuildingClass =
+				kUnit.getPrereqOrBuildingClass(iGroup, iClass);
+			if (eBuildingClass != NO_BUILDINGCLASS && bCity &&
+				pCity->getNumBuilding(eBuildingClass) > 0)
+			{
+				bHasGroupBuilding = true;
+				break;
+			}
+		}
+		if (!bHasGroupBuilding)
+			return false;
+	}
 	if (kUnit.isPrereqPower() && (!bCity || !pCity->isPower()))
 		return false;
 

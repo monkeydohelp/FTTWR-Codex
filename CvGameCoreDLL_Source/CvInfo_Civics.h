@@ -39,6 +39,7 @@ public: // The const functions are exposed to Python except those added by AdvCi
 	int getWorkerSpeedModifier() const { return m_iWorkerSpeedModifier; }
 	int getImprovementUpgradeRateModifier() const { return m_iImprovementUpgradeRateModifier; }
 	int getMilitaryProductionModifier() const { return m_iMilitaryProductionModifier; }
+	int getImprovementPillageGoldModifier() const { return m_iImprovementPillageGoldModifier; }
 	int getBaseFreeUnits() const { return m_iBaseFreeUnits; }
 	int getBaseFreeMilitaryUnits() const { return m_iBaseFreeMilitaryUnits; }
 	int getFreeUnitsPopulationPercent() const { return m_iFreeUnitsPopulationPercent; }
@@ -94,9 +95,11 @@ public: // The const functions are exposed to Python except those added by AdvCi
 	int getPillageCommerceModifier(int i) const;
 	int getUnitCategoryProductionModifier(int i) const;
 	int getUnitRaceProductionModifier(int i) const;
+	DEF_INFO_ENUM_MAP(UnitCombatStrengthModifier, UnitCombat, int, char, NonDefaultEnumMap);
 	DEF_INFO_ENUM2SHORT_MAP(SpecialistYieldChange, Specialist, Yield, YieldChangeMap, NonDefaultEnumMap);
 	DEF_INFO_ENUM_MAP(SpecialistHappinessChange, Specialist, int, char, NonDefaultEnumMap);
 	DEF_INFO_ENUM_MAP(SpecialistHealthChange, Specialist, int, char, NonDefaultEnumMap);
+	DEF_INFO_ENUM_MAP(SpecialistExperienceChange, Specialist, int, char, NonDefaultEnumMap);
 	DEF_INFO_ENUM2SHORT_MAP(SpecialistYieldModifier, Specialist, Yield, YieldPercentMap, NonDefaultEnumMap);
 	DEF_INFO_ENUM2SHORT_MAP(SpecialistCommerceChange, Specialist, Commerce, CommerceChangeMap, NonDefaultEnumMap);
 	DEF_INFO_ENUM2SHORT_MAP(SpecialistCommerceModifier, Specialist, Commerce, CommercePercentMap, NonDefaultEnumMap);
@@ -136,6 +139,7 @@ protected:
 	int m_iWorkerSpeedModifier;
 	int m_iImprovementUpgradeRateModifier;
 	int m_iMilitaryProductionModifier;
+	int m_iImprovementPillageGoldModifier;
 	int m_iBaseFreeUnits;
 	int m_iBaseFreeMilitaryUnits;
 	int m_iFreeUnitsPopulationPercent;

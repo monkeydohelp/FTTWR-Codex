@@ -188,9 +188,16 @@ bool checkEnumBounds(E eIndex)
 namespace enum_traits_detail
 {
 	template<typename E>
-	void assertEnumBounds(E eIndex)
+	void assertEnumBounds(E eIndex, char const* szCaller)
 	{
-		FAssertBounds(0, enum_traits<E>::length(), eIndex);
+		if (!checkEnumBounds(eIndex))
+		{
+			char acOut[256];
+			snprintf(acOut, 256, "Enum index %d outside [0, %d). Caller: %.170s",
+				static_cast<int>(eIndex),
+				static_cast<int>(enum_traits<E>::length()), szCaller);
+			FAssertMsg(checkEnumBounds(eIndex), acOut);
+		}
 	}
 	template<typename E>
 	void assertInfoEnum(E eIndex)
@@ -199,7 +206,7 @@ namespace enum_traits_detail
 	}
 };
 #ifdef FASSERT_ENABLE
-#define FAssertEnumBounds(eIndex) enum_traits_detail::assertEnumBounds(eIndex)
+#define FAssertEnumBounds(eIndex) enum_traits_detail::assertEnumBounds(eIndex, __FUNCSIG__)
 #define FAssertInfoEnum(eIndex) enum_traits_detail::assertInfoEnum(eIndex)
 #else
 #define FAssertEnumBounds(eIndex) (void)0

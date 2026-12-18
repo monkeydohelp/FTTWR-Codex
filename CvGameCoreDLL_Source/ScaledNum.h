@@ -6,6 +6,10 @@
 // advc.fract: Header-only class template for fixed-point fractional numbers
 
 #include "FixedPointPowTables.h"
+#ifdef FASSERT_ENABLE
+#include <rtcapi.h>
+#pragma intrinsic(_ReturnAddress)
+#endif
 /*	Other non-BtS dependencies (precompiled):
  +	The whole TypeChoice.h header.
  +	The whole IntegerConversion.h header. Two uses of enum_traits in that header
@@ -237,7 +241,11 @@ public:
 	/*	Only for signed IntType. Non-branching, expect this to get inlined always,
 		but only works on non-negative numbers. Asserts non-negativity, so using
 		this over round may also help uncover bugs. */
+	#ifdef FASSERT_ENABLE
+	__declspec(noinline) int uround() const;
+	#else
 	int uround() const;
+	#endif
 	int floor() const
 	{
 		return static_cast<int>(m_i / SCALE);
@@ -323,7 +331,7 @@ public:
 	}
 	ScaledNum exp() const
 	{
-		return fromRational<27182818,10000000>().pow(*this);
+		return _exp<bSIGNED>();
 	}
 	void exponentiate(int iExp)
 	{
@@ -698,6 +706,27 @@ private:
 		unsigned IntType. */
 	template<bool bSigned>
 	ScaledNum _pow(ScaledNum rExp) const;
+	template<bool bSigned>
+	ScaledNum _exp() const;
+	template<>
+	ScaledNum _exp<true>() const
+	{
+		if (isNegative())
+		{
+			/*	Compute e^x as (1/e)^(-x) for negative x. Taking the reciprocal
+				after computing e^(-x) can overflow even when e^x is representable
+				(and may round to zero), e.g. exp(-15) with the default scale. */
+			if (m_i == INTMIN)
+				return 0;
+			return fromRational<10000000,27182818>().pow(-(*this));
+		}
+		return fromRational<27182818,10000000>().pow(*this);
+	}
+	template<>
+	ScaledNum _exp<false>() const
+	{
+		return fromRational<27182818,10000000>().pow(*this);
+	}
 	template<>
 	ScaledNum _pow<true>(ScaledNum rExp) const
 	{
@@ -880,7 +909,10 @@ int ScaledNum_T::uround() const
 {
 	BOOST_STATIC_ASSERT(bSIGNED); // Use round() instead
 	BOOST_STATIC_ASSERT(INTMAX >= SCALE);
-	FAssert(m_i >= 0 && m_i <= static_cast<IntType>(INTMAX - SCALE / 2));
+	FAssertMsg(m_i >= 0 && m_i <= static_cast<IntType>(INTMAX - SCALE / 2),
+		CvString::format("ScaledNum::uround invalid input: raw=%d scale=%d max=%d caller=%p",
+			static_cast<int>(m_i), static_cast<int>(SCALE),
+			static_cast<int>(INTMAX - SCALE / 2), _ReturnAddress()).GetCString());
 	return (m_i + SCALE / 2) / SCALE;
 }
 
@@ -1271,6 +1303,33 @@ bool operator>(double d, ScaledNum_T r)
 // Scale 2048 leads to MAX=1048575, i.e. 1024*1024-1.
 typedef ScaledNum<2048,int> scaled;
 typedef ScaledNum<2048,uint> uscaled;
+
+/*  FTTW-R yield values and accumulated bonus counts can be much larger than
+	those assumed by AdvCiv's AI heuristics. Keep the high end of their 1.5-power
+	curve below ScaledNum's representable range instead of changing pow() for all
+	callers. 8000^1.5 is about 715542, below scaled::MAX (1048575); callers with
+	further multipliers can request a lower result ceiling. */
+enum { MAX_AI_YIELD_POWER_INPUT = 8000 };
+inline scaled aiYieldPower15Capped(scaled rYieldValue,
+	scaled rMaxResult = scaled(800000))
+{
+	FAssert(rMaxResult >= 0);
+	if (rYieldValue <= 0 || rMaxResult <= 0)
+		return scaled();
+	rYieldValue.decreaseTo(MAX_AI_YIELD_POWER_INPUT);
+	scaled rResult = rYieldValue.pow(scaled::fromRational<3,2>());
+	rResult.decreaseTo(rMaxResult);
+	return rResult;
+}
+inline scaled aiYieldPower15Capped(int iYieldValue,
+	scaled rMaxResult = scaled(800000))
+{
+	if (iYieldValue <= 0)
+		return scaled();
+	// Clamp before conversion; scaled(int) itself has a smaller integer range.
+	return aiYieldPower15Capped(scaled(std::min(iYieldValue,
+			static_cast<int>(MAX_AI_YIELD_POWER_INPUT))), rMaxResult);
+}
 
 #define TYPEDEF_SCALED_ENUM(iScale,IntType,TypeName) \
 	enum TypeName##Types {}; /* Not really supposed to be used anywhere else */ \

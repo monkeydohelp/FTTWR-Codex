@@ -96,7 +96,7 @@
 			<bHighlightPlot>0</bHighlightPlot>
 			<bSelectType>0</bSelectType>
 			<bSelectAll>0</bSelectAll>
-			<Button>,Art/Interface/Buttons/Actions/GoTo.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,5</Button>
+			<Button>Art/Interface/Buttons/Actions/GoTo.dds</Button>
 		</InterfaceModeInfo>
 		<InterfaceModeInfo>
 			<Type>INTERFACEMODE_GO_TO_TYPE</Type>

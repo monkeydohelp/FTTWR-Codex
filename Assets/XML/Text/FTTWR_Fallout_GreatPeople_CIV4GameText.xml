@@ -1,0 +1,979 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<!-- Fallout-TTW Great People names -->
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_JOSHUA_GRAHAM</Tag>
+		<English>Joshua Graham</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ULYSSES</Tag>
+		<English>Ulysses</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_FATHER_ELIJAH</Tag>
+		<English>Father Elijah</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CONFESSOR_CROMWELL</Tag>
+		<English>Confessor Cromwell</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MORPHEUS</Tag>
+		<English>Morpheus</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_JAIN</Tag>
+		<English>Jain</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_LAURA</Tag>
+		<English>Laura</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_NICOLE</Tag>
+		<English>Nicole</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_KATJA</Tag>
+		<English>Katja</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_JULIE_FARKAS</Tag>
+		<English>Julie Farkas</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DANIEL</Tag>
+		<English>Daniel</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_WAKING_CLOUD</Tag>
+		<English>Waking Cloud</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_HIGH_CONFESSOR_TEKTUS</Tag>
+		<English>High Confessor Tektus</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_GRAND_ZEALOT_RICHTER</Tag>
+		<English>Grand Zealot Richter</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MOTHER_ISOLDE</Tag>
+		<English>Mother Isolde</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SISTER_GWYNETH</Tag>
+		<English>Sister Gwyneth</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_BROTHER_DEVIN</Tag>
+		<English>Brother Devin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DIMA</Tag>
+		<English>DiMA</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MOTHER_PEARL</Tag>
+		<English>Mother Pearl</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CONFESSOR_MARTIN</Tag>
+		<English>Confessor Martin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_FATHER_GABE</Tag>
+		<English>Father Gabe</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_THE_FORECASTER</Tag>
+		<English>The Forecaster</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_THE_CHOSEN_ONE</Tag>
+		<English>The Chosen One</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_THE_VAULT_DWELLER</Tag>
+		<English>The Vault Dweller</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_THE_LONE_WANDERER</Tag>
+		<English>The Lone Wanderer</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_THE_COURIER</Tag>
+		<English>The Courier</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_THE_SOLE_SURVIVOR</Tag>
+		<English>The Sole Survivor</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MARCUS</Tag>
+		<English>Marcus</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_TABITHA</Tag>
+		<English>Tabitha</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_THE_ANTAGONIZER</Tag>
+		<English>The AntAgonizer</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_LILY_BOWEN</Tag>
+		<English>Lily Bowen</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_KILLIAN_DARKWATER</Tag>
+		<English>Killian Darkwater</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_TYCHO</Tag>
+		<English>Tycho</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_IAN</Tag>
+		<English>Ian</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SULIK</Tag>
+		<English>Sulik</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_GARL_DEATH_HAND</Tag>
+		<English>Garl Death-Hand</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_RHOMBUS</Tag>
+		<English>Rhombus</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_FRANK_HORRIGAN</Tag>
+		<English>Frank Horrigan</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_LUCAS_SIMMS</Tag>
+		<English>Lucas Simms</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SHERIFF_MEYERS</Tag>
+		<English>Sheriff Meyers</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DEPUTY_BEAGLE</Tag>
+		<English>Deputy Beagle</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_STAR_PALADIN_CROSS</Tag>
+		<English>Star Paladin Cross</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_OWYN_LYONS</Tag>
+		<English>Owyn Lyons</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SARAH_LYONS</Tag>
+		<English>Sarah Lyons</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PALADIN_TRISTAN</Tag>
+		<English>Paladin Tristan</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PALADIN_CASDIN</Tag>
+		<English>Paladin Casdin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PALADIN_HARDIN</Tag>
+		<English>Paladin Hardin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_FAWKES</Tag>
+		<English>Fawkes</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CHARON</Tag>
+		<English>Charon</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CRAIG_BOONE</Tag>
+		<English>Craig Boone</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MANNY_VARGAS</Tag>
+		<English>Manny Vargas</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_RANGER_GHOST</Tag>
+		<English>Ranger Ghost</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_RANGER_JACKSON</Tag>
+		<English>Ranger Jackson</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CHIEF_HANLON</Tag>
+		<English>Chief Hanlon</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_COLONEL_CASSANDRA_MOORE</Tag>
+		<English>Colonel Cassandra Moore</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_GENERAL_LEE_OLIVER</Tag>
+		<English>General Lee Oliver</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_LEGATE_LANIUS</Tag>
+		<English>Legate Lanius</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_LUCIUS</Tag>
+		<English>Lucius</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_AURELIUS_OF_PHOENIX</Tag>
+		<English>Aurelius of Phoenix</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SENIOR_PALADIN_RAMOS</Tag>
+		<English>Senior Paladin Ramos</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_VERONICA_SANTANGELO</Tag>
+		<English>Veronica Santangelo</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_RAUL_TEJADA</Tag>
+		<English>Raul Tejada</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ROSE_OF_SHARON_CASSIDY</Tag>
+		<English>Rose of Sharon Cassidy</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PALADIN_DANSE</Tag>
+		<English>Paladin Danse</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ARTHUR_MAXSON</Tag>
+		<English>Arthur Maxson</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PRESTON_GARVEY</Tag>
+		<English>Preston Garvey</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_RONNIE_SHAW</Tag>
+		<English>Ronnie Shaw</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_THE_KING</Tag>
+		<English>The King</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MADISON_LI</Tag>
+		<English>Dr. Madison Li</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_JAMES</Tag>
+		<English>Dr. James</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_JONAS</Tag>
+		<English>Dr. Jonas</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_STANISLAUS_BRAUN</Tag>
+		<English>Dr. Stanislaus Braun</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ROBERT_LESKO</Tag>
+		<English>Dr. Robert Lesko</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ZIMMERMAN</Tag>
+		<English>Dr. Zimmer</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_HENRY</Tag>
+		<English>Dr. Henry</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_USANAGI</Tag>
+		<English>Dr. Usanagi</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MITCHELL</Tag>
+		<English>Dr. Mitchell</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DOCTOR_8</Tag>
+		<English>Dr. 8</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DALA</Tag>
+		<English>Dr. Dala</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_BOROUS</Tag>
+		<English>Dr. Borous</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_KLEIN</Tag>
+		<English>Dr. Klein</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MOBIUS</Tag>
+		<English>Dr. Mobius</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DOCTOR_0</Tag>
+		<English>Dr. 0</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CALVERT</Tag>
+		<English>Professor Calvert</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_AMARI</Tag>
+		<English>Dr. Amari</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CARRINGTON</Tag>
+		<English>Dr. Carrington</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_BRIAN_VIRGIL</Tag>
+		<English>Dr. Brian Virgil</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ROSALIND_ORMAN</Tag>
+		<English>Dr. Rosalind Orman</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ALAN_BINET</Tag>
+		<English>Dr. Alan Binet</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_JUSTIN_AYO</Tag>
+		<English>Dr. Justin Ayo</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CLAYTON_HOLDREN</Tag>
+		<English>Dr. Clayton Holdren</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ALLIE_FILMORE</Tag>
+		<English>Dr. Allie Filmore</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MAX_LOKEN</Tag>
+		<English>Dr. Max Loken</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PENSKE</Tag>
+		<English>Dr. Penske</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_HUDSON</Tag>
+		<English>Dr. Hudson</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_FORSYTHE</Tag>
+		<English>Dr. Forsythe</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ADA_STRAUSS</Tag>
+		<English>Dr. Ada Strauss</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_EVAN_WATSON</Tag>
+		<English>Dr. Evan Watson</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SCRIBE_ROTHCHILD</Tag>
+		<English>Scribe Rothchild</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SCRIBE_JAMESON</Tag>
+		<English>Scribe Jameson</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SCRIBE_HAYLEN</Tag>
+		<English>Scribe Haylen</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SCRIBE_NERIAH</Tag>
+		<English>Scribe Neriah</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PROCTOR_QUINLAN</Tag>
+		<English>Proctor Quinlan</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SCRIBE_TAGGERDY</Tag>
+		<English>Scribe Taggerdy</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SCRIBE_BOWDITCH</Tag>
+		<English>Scribe Bowditch</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SCRIBE_BIGSLEY</Tag>
+		<English>Scribe Bigsley</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_FREDERICK_SINCLAIR</Tag>
+		<English>Frederick Sinclair</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ARCADE_GANNON</Tag>
+		<English>Arcade Gannon</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_IGNACIO_RIVAS</Tag>
+		<English>Ignacio Rivas</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_HARKNESS</Tag>
+		<English>Harkness</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ALICE_MCLAFFERTY</Tag>
+		<English>Alice McLafferty</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_RINGO</Tag>
+		<English>Ringo</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DALE_BARTON</Tag>
+		<English>Dale Barton</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_RUBY_NASH</Tag>
+		<English>Ruby Nash</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_OLD_LADY_GIBSON</Tag>
+		<English>Old Lady Gibson</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CLIFF_BRISCOE</Tag>
+		<English>Cliff Briscoe</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_BLAKE</Tag>
+		<English>Blake</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_GLORIA_VAN_GRAFF</Tag>
+		<English>Gloria Van Graff</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ISAAC</Tag>
+		<English>Isaac</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MICK</Tag>
+		<English>Mick</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_RALPH</Tag>
+		<English>Ralph</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MOIRA_BROWN</Tag>
+		<English>Moira Brown</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CROW</Tag>
+		<English>Crow</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DOC_HOFF</Tag>
+		<English>Doc Hoff</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_LUCKY_HARITH</Tag>
+		<English>Lucky Harith</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CRAZY_WOLFGANG</Tag>
+		<English>Crazy Wolfgang</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DANIEL_LITTLEHORN</Tag>
+		<English>Daniel Littlehorn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SEAGRAVE_HOLMES</Tag>
+		<English>Seagrave Holmes</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CRICKET</Tag>
+		<English>Cricket</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_TRASHCAN_CARLA</Tag>
+		<English>Trashcan Carla</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ARTURO_RODRIGUEZ</Tag>
+		<English>Arturo Rodriguez</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MYRNA</Tag>
+		<English>Myrna</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_KLEO</Tag>
+		<English>KLEO</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DAISY</Tag>
+		<English>Daisy</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SHELBIE_CHASE</Tag>
+		<English>Shelbie Chase</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_KESSLER</Tag>
+		<English>Kessler</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PURVEYOR_MURMRGH</Tag>
+		<English>Purveyor Murmrgh</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_GRAHM</Tag>
+		<English>Grahm</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DUCHESS</Tag>
+		<English>Duchess</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_VENDORTRON</Tag>
+		<English>Vendortron</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DOC_WEATHERS</Tag>
+		<English>Doc Weathers</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PINKERTON</Tag>
+		<English>Pinkerton</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_TINKER_JOE</Tag>
+		<English>Tinker Joe</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_TINKER_TOM</Tag>
+		<English>Tinker Tom</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_WALTER</Tag>
+		<English>Walter</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_STURGES</Tag>
+		<English>Sturges</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PROCTOR_INGRAM</Tag>
+		<English>Proctor Ingram</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_THE_MECHANIST</Tag>
+		<English>The Mechanist</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ISABEL_CRUZ</Tag>
+		<English>Isabel Cruz</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ADA</Tag>
+		<English>Ada</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CODSWORTH</Tag>
+		<English>Codsworth</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CURIE</Tag>
+		<English>Curie</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ED_E</Tag>
+		<English>ED-E</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_LOYAL</Tag>
+		<English>Loyal</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CHRIS_HAVERSAM</Tag>
+		<English>Chris Haversam</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ELIJAH</Tag>
+		<English>Elijah</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CHRISTINE_ROYCE</Tag>
+		<English>Christine Royce</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DEAN_DOMINO</Tag>
+		<English>Dean Domino</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MYRON</Tag>
+		<English>Myron</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_VIC</Tag>
+		<English>Vic</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_JACK</Tag>
+		<English>Jack</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_FANTASTIC</Tag>
+		<English>Fantastic</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PENELOPE_HORNWRIGHT</Tag>
+		<English>Penelope Hornwright</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DEACON</Tag>
+		<English>Deacon</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DESDEMONA</Tag>
+		<English>Desdemona</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_GLORY</Tag>
+		<English>Glory</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_X6_88</Tag>
+		<English>X6-88</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_KELLOGG</Tag>
+		<English>Kellogg</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_VICTORIA_WATTS</Tag>
+		<English>Victoria Watts</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MISTER_BURKE</Tag>
+		<English>Mister Burke</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_COLONEL_AUTUMN</Tag>
+		<English>Colonel Autumn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_JOHN_HENRY_EDEN</Tag>
+		<English>John Henry Eden</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ROGER_WARWICK</Tag>
+		<English>Roger Warwick</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_Z1_14</Tag>
+		<English>Z1-14</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_K1_98</Tag>
+		<English>K1-98</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_TOMMY_WHISPERS</Tag>
+		<English>Tommy Whispers</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MAYOR_MCDONOUGH</Tag>
+		<English>Mayor McDonough</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_BENNY</Tag>
+		<English>Benny</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_VULPES_INCULTA</Tag>
+		<English>Vulpes Inculta</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DR_DALA</Tag>
+		<English>Dr. Dala</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DR_BOROUS</Tag>
+		<English>Dr. Borous</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DR_KLEIN</Tag>
+		<English>Dr. Klein</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DR_0</Tag>
+		<English>Dr. 0</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DR_MOBIUS</Tag>
+		<English>Dr. Mobius</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DECKER</Tag>
+		<English>Decker</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_KANE</Tag>
+		<English>Kane</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_GIZMO</Tag>
+		<English>Gizmo</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SALVATORE</Tag>
+		<English>Salvatore</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_LENNY</Tag>
+		<English>Lenny</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MISTER_CROWLEY</Tag>
+		<English>Mister Crowley</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_THREE_DOG</Tag>
+		<English>Three Dog</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SYDNEY</Tag>
+		<English>Sydney</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MACCREADY</Tag>
+		<English>MacCready</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MODUS</Tag>
+		<English>MODUS</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PALADIN_KODIAK</Tag>
+		<English>Paladin Kodiak</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_LANCER_CAPTAIN_KELLS</Tag>
+		<English>Lancer-Captain Kells</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ELIZABETH_TAGGERDY</Tag>
+		<English>Elizabeth Taggerdy</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_GENERAL_ELLEN_SANTIAGO</Tag>
+		<English>General Ellen Santiago</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_COLONEL_CYPRESS</Tag>
+		<English>Colonel Cypress</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_GENERAL_BECKER</Tag>
+		<English>General Becker</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_GENERAL_CHASE</Tag>
+		<English>General Chase</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_COLONEL_ROYEZ</Tag>
+		<English>Colonel Royez</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_COLONEL_HSU</Tag>
+		<English>Colonel Hsu</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MAJOR_DHATRI</Tag>
+		<English>Major Dhatri</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_CAPTAIN_RONALD_CURTIS</Tag>
+		<English>Captain Ronald Curtis</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MAJOR_KNIGHT</Tag>
+		<English>Major Knight</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SERGEANT_GRANITE</Tag>
+		<English>Sergeant Granite</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_RANGER_GRANT</Tag>
+		<English>Ranger Grant</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PORTER_GAGE</Tag>
+		<English>Porter Gage</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MAGS_BLACK</Tag>
+		<English>Mags Black</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SLAG</Tag>
+		<English>Slag</English>
+	</TEXT>
+
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ARADESH</Tag>
+		<English>Aradesh</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_AARON_KIMBALL</Tag>
+		<English>Aaron Kimball</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_JOANNA_TIBBETT</Tag>
+		<English>Joanna Tibbett</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_WENDELL_PETERSON</Tag>
+		<English>Wendell Peterson</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ROGER_WESTIN</Tag>
+		<English>Roger Westin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_FRANK_CARLSON</Tag>
+		<English>Frank Carlson</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_DENNIS_CROCKER</Tag>
+		<English>Dennis Crocker</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SENATOR_MORALES</Tag>
+		<English>Senator Morales</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PHILLIP_GRANGER</Tag>
+		<English>Phillip Granger</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SUSANNA_EDITH</Tag>
+		<English>Susanna Edith</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_FIRST_CITIZEN_LYNETTE</Tag>
+		<English>First Citizen Lynette</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_JOHN_HANCOCK</Tag>
+		<English>John Hancock</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SAM_BLACKWELL</Tag>
+		<English>Sam Blackwell</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SENATOR_CLARK</Tag>
+		<English>Senator Clark</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SENATOR_JON_MCDOUGALL</Tag>
+		<English>Senator Jon McDougall</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SENATOR_JODY_SORRELL</Tag>
+		<English>Senator Jody Sorrell</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_REPRESENTATIVE_DIANE_WELCH</Tag>
+		<English>Representative Diane Welch</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SENATOR_CALVERT</Tag>
+		<English>Senator Calvert</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_SENATOR_BURK</Tag>
+		<English>Senator Burk</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_THOMAS_ECKHART</Tag>
+		<English>Thomas Eckhart</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ELDER_OWYN_LYONS</Tag>
+		<English>Elder Owyn Lyons</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ELDER_ELIJAH</Tag>
+		<English>Elder Elijah</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ELDER_MCNAMARA</Tag>
+		<English>Elder McNamara</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PAIGE</Tag>
+		<English>Paige</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PAPA_KHAN</Tag>
+		<English>Papa Khan</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_REGIS</Tag>
+		<English>Regis</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_PEARL</Tag>
+		<English>Pearl</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MEG_GROBERG</Tag>
+		<English>Meg Groberg</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_ALLISTAIR_TENPENNY</Tag>
+		<English>Allistair Tenpenny</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_MAYOR_MAROWSKI</Tag>
+		<English>Mayor Marowski</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GREAT_PERSON_FALLOUT_WISEMAN</Tag>
+		<English>Wiseman</English>
+	</TEXT>
+</Civ4GameText>

@@ -889,8 +889,13 @@ void CvSelectionGroup::startMission()
 		case MISSION_HURRY:
 		case MISSION_TRADE:
 		case MISSION_SELL_SLAVE:
+		case MISSION_REMOVE_AUTHORITY:
 		case MISSION_GREAT_WORK:
 		case MISSION_INFILTRATE:
+		case MISSION_GANG_INFILTRATE:
+		case MISSION_PURGE_GANGSTER:
+		case MISSION_FORAGE:
+		case MISSION_SENTENCE_CHAIN_GANG:
 		case MISSION_GOLDEN_AGE:
 			break;
 		case MISSION_PILLAGE:
@@ -1153,6 +1158,22 @@ void CvSelectionGroup::startMission()
 				if (pUnit->sellSlaves())
 					bAction = true;
 				break;
+			case MISSION_SENTENCE_CHAIN_GANG:
+				if (pUnit->sentenceChainGangs())
+					bAction = true;
+				break;
+			case MISSION_REMOVE_AUTHORITY:
+				if (pUnit->removeForeignAuthority())
+					bAction = true;
+				break;
+			case MISSION_PURGE_GANGSTER:
+				if (pUnit->purgeGangster())
+					bAction = true;
+				break;
+			case MISSION_FORAGE:
+				if (pUnit->forage())
+					bAction = true;
+				break;
 			case MISSION_GREAT_WORK:
 				if (pUnit->greatWork())
 					bAction = true;
@@ -1161,6 +1182,10 @@ void CvSelectionGroup::startMission()
 				if (pUnit->infiltrate())
 					bAction = true;
 				break;
+			case MISSION_GANG_INFILTRATE:
+				if (pUnit->infiltrate())
+					bAction = true;
+				goto exit_unit_loop;
 			case MISSION_GOLDEN_AGE:
 				//just play animation, not golden age - JW
 				if (iData1 != -1)
@@ -1364,6 +1389,8 @@ bool CvSelectionGroup::continueMission_bulk(int iSteps)
 			else
 			{
 				bDone = true;
+				bool const bFailedFoundMove =
+						(AI().AI_getMissionAIType() == MISSIONAI_FOUND);
 				/*	<advc.pf> Failure to find a path here can be normal if the move
 					was scheduled on an earlier turn; it's probably also normal for
 					units ready to defend. If the unit doesn't get stuck in a loop
@@ -1374,13 +1401,30 @@ bool CvSelectionGroup::continueMission_bulk(int iSteps)
 					to fail, specifically when a worker retreats from enemy units.
 					If indeed very rare, then probably not worth trying to fix. */
 				if (missionData.iPushTurn >= GC.getGame().getGameTurn() &&
-					(!canFight() || (missionData.eFlags & MOVE_AVOID_DANGER)) &&
-					!hasMoved())
+					(bFailedFoundMove || !canFight() ||
+					(missionData.eFlags & MOVE_AVOID_DANGER)) &&
+					(bFailedFoundMove || !hasMoved()))
 				{
+					if (bFailedFoundMove)
+					{
+						CvUnit const* pHeadUnit = getHeadUnit();
+						CvPlot const* pFoundPlot = AI().AI_getMissionAIPlot();
+						char szOut[256];
+						std::sprintf(szOut,
+								"Settler move path failed: turn=%d slice=%d owner=%d group=%d head=%d from=%d,%d moveTo=%d,%d foundAt=%d,%d flags=%d units=%d\n",
+								GC.getGame().getGameTurn(), GC.getGame().getTurnSlice(),
+								(int)getOwner(), getID(),
+								(pHeadUnit == NULL ? -1 : pHeadUnit->getID()),
+								getX(), getY(), missionData.iData1, missionData.iData2,
+								(pFoundPlot == NULL ? -1 : pFoundPlot->getX()),
+								(pFoundPlot == NULL ? -1 : pFoundPlot->getY()),
+								(int)missionData.eFlags, getNumUnits());
+						gDLL->logMsg("UnitStuck.log", szOut, false, false);
+					}
 				#ifdef FASSERT_ENABLE
 					// Ad-hoc cache to avoid repeating the assertion popup
 					static int iLastGroupID = FFreeList::INVALID_INDEX;
-					if (iLastGroupID != getID())
+					if (!bFailedFoundMove && iLastGroupID != getID())
 					{
 						FErrorMsg("Danger-averse unit failed to move?");
 						iLastGroupID = getID();
@@ -1500,8 +1544,13 @@ bool CvSelectionGroup::continueMission_bulk(int iSteps)
 		case MISSION_HURRY:
 		case MISSION_TRADE:
 		case MISSION_SELL_SLAVE:
+		case MISSION_SENTENCE_CHAIN_GANG:
+		case MISSION_REMOVE_AUTHORITY:
 		case MISSION_GREAT_WORK:
 		case MISSION_INFILTRATE:
+		case MISSION_GANG_INFILTRATE:
+		case MISSION_PURGE_GANGSTER:
+		case MISSION_FORAGE:
 		case MISSION_GOLDEN_AGE:
 		case MISSION_LEAD:
 		case MISSION_ESPIONAGE:
@@ -1593,8 +1642,13 @@ bool CvSelectionGroup::continueMission_bulk(int iSteps)
 		case MISSION_HURRY:
 		case MISSION_TRADE:
 		case MISSION_SELL_SLAVE:
+		case MISSION_SENTENCE_CHAIN_GANG:
+		case MISSION_REMOVE_AUTHORITY:
 		case MISSION_GREAT_WORK:
 		case MISSION_INFILTRATE:
+		case MISSION_GANG_INFILTRATE:
+		case MISSION_PURGE_GANGSTER:
+		case MISSION_FORAGE:
 		case MISSION_GOLDEN_AGE:
 		case MISSION_LEAD:
 		case MISSION_ESPIONAGE:
@@ -3624,6 +3678,16 @@ bool CvSelectionGroup::canDoMission(MissionTypes eMission, int iData1, int iData
 			}
 			break;
 
+		case MISSION_SENTENCE_CHAIN_GANG:
+			if (pUnit->canSentenceChainGang(pUnit->plot()))
+				return true;
+			break;
+
+		case MISSION_REMOVE_AUTHORITY:
+			// The city-local operation consumes the unit's movement.
+			if (pUnit->canRemoveAuthority(pUnit->plot()))
+				return true;
+			break;
 		case MISSION_GREAT_WORK:
 			if (pUnit->canGreatWork(pPlot) &&
 				(!bCheckMoves || pUnit->canMove()))
@@ -3633,7 +3697,35 @@ bool CvSelectionGroup::canDoMission(MissionTypes eMission, int iData1, int iData
 			break;
 
 		case MISSION_INFILTRATE:
-			if (pUnit->canInfiltrate(pPlot, bTestVisible) &&
+			if (pUnit->getUnitType() != (UnitTypes)
+					GC.getInfoTypeForString("UNIT_GANG_INFILTRATOR", true) &&
+				pUnit->canInfiltrate(pPlot, bTestVisible) &&
+				(!bCheckMoves || pUnit->canMove()))
+			{
+				return true;
+			}
+			break;
+
+		case MISSION_GANG_INFILTRATE:
+			if (pUnit->getUnitType() == (UnitTypes)
+					GC.getInfoTypeForString("UNIT_GANG_INFILTRATOR", true) &&
+				pUnit->canInfiltrate(pPlot, bTestVisible) &&
+				(!bCheckMoves || pUnit->canMove()))
+			{
+				return true;
+			}
+			break;
+
+		case MISSION_PURGE_GANGSTER:
+			if (pUnit->canPurgeGangster(pPlot, bTestVisible) &&
+				(!bCheckMoves || pUnit->canMove()))
+			{
+				return true;
+			}
+			break;
+
+		case MISSION_FORAGE:
+			if (pUnit->canForage(pUnit->plot()) &&
 				(!bCheckMoves || pUnit->canMove()))
 			{
 				return true;
@@ -3902,7 +3994,19 @@ bool CvSelectionGroup::generatePath(CvPlot const& kFrom, CvPlot const& kTo,
 		I might be able to reduce OOS bugs.
 		advc.706 (note): Can trigger after defeat of active player in R&F game.
 		advc.128: MAX_MOVES: The AI may use this function to anticipate human moves. */
-	FAssert(isAIControlled() || (eFlags & MOVE_MAX_MOVES));
+	/*	Strategic/helper callers can reach this entry point with default flags
+		while querying an active human-controlled group. Such queries must use
+		the full movement allowance; current moves are not a stable basis for
+		anticipating the human's next order. Normalize at the boundary so a
+		missed flag cannot abort an Assert build or produce a stale path. */
+	if (getOwner() != NO_PLAYER && !isAIControlled() &&
+		!GET_PLAYER(getOwner()).isHumanDisabled() &&
+		GET_PLAYER(getOwner()).isAlive())
+	{
+		eFlags = (MovementFlags)(eFlags | MOVE_MAX_MOVES);
+	}
+	FAssert(isAIControlled() || GET_PLAYER(getOwner()).isHumanDisabled() ||
+		!GET_PLAYER(getOwner()).isAlive() || (eFlags & MOVE_MAX_MOVES));
 	// <advc.128>
 	FAssert(!bUseTempFinder || !bReuse);
 	/*	Not getClearPathFinder -- want bTempFinder to work correctly even when called

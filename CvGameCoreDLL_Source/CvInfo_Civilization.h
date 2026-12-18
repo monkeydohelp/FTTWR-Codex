@@ -410,6 +410,7 @@ public:
 	int getPillageCommerceModifier(int i) const;
 	int getUnitCategoryProductionModifier(int i) const;
 	int getUnitRaceProductionModifier(int i) const;
+	bool isSpecialistValid(int i) const;
 	DEF_INFO_ENUM2SHORT_MAP(SpecialistYieldChange, Specialist, Yield, YieldChangeMap, NonDefaultEnumMap);
 	DEF_INFO_ENUM_MAP(SpecialistHappinessChange, Specialist, int, char, NonDefaultEnumMap);
 	DEF_INFO_ENUM_MAP(SpecialistHealthChange, Specialist, int, char, NonDefaultEnumMap);
@@ -448,6 +449,7 @@ protected:
 	int* m_paiUnitCategoryProductionModifier;
 	int* m_paiUnitRaceProductionModifier;
 
+	bool* m_pabSpecialistValid;
 	bool* m_pabFreePromotion;
 	bool* m_pabFreePromotionUnitCombat;
 };

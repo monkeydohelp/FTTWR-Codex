@@ -709,24 +709,106 @@ bool GroupStepMetric::updatePathData(Node& kNode, Node const& kParent,
 			}
 			iMoves = MAX_INT;
 			bool const bMaxMoves = (pStartNode->getMoves() == 0 || (eFlags & MOVE_MAX_MOVES));
+			std::vector<CvUnit const*> unitList;
+			std::vector<int> unitMoves;
 			for (pUnitNode = kGroup.headUnitNode(); pUnitNode != NULL;
 				pUnitNode = kGroup.nextUnitNode(pUnitNode))
 			{
 				CvUnit const* pLoopUnit = ::getUnit(pUnitNode->m_data);
-				int iUnitMoves = (bMaxMoves ? pLoopUnit->maxMoves() : pLoopUnit->movesLeft());
-				for (size_t i = plotList.size() - 1; i > 0; i--)
+				unitList.push_back(pLoopUnit);
+				unitMoves.push_back(bMaxMoves ? pLoopUnit->maxMoves() : pLoopUnit->movesLeft());
+			}
+			for (size_t i = plotList.size() - 1; i > 0; i--)
+			{
+				/*	A group path has one shared turn boundary, but members can have
+					different costs for the same step. If one member exhausts its
+					movement before the segment ends, the rest of the segment belongs
+					to the next turn. This can occur in large groups with heterogeneous
+					movement costs; don't keep charging movement past zero or assert on
+					an otherwise recoverable path. */
+				bool bBoundaryBeforeStep = false;
+				for (size_t j = 0; j < unitMoves.size(); j++)
 				{
-					iUnitMoves -= plotList[i-1]->movementCost(*pLoopUnit, *plotList[i],
+					if (unitMoves[j] <= 0)
+					{
+						bBoundaryBeforeStep = true;
+						break;
+					}
+				}
+				if (bBoundaryBeforeStep)
+				{
+					iPathTurns++;
+					for (size_t j = 0; j < unitList.size(); j++)
+						unitMoves[j] = unitList[j]->maxMoves();
+				}
+
+				CvPlot const& kStepFrom = *plotList[i];
+				CvPlot const& kStepTo = *plotList[i-1];
+				bool bMovementExhausted = false;
+				CvUnit const* pExhaustedUnit = NULL;
+				int iMovesBefore = 0;
+				int iMoveCost = 0;
+				int iMovesAfter = 0;
+				for (size_t j = 0; j < unitList.size(); j++)
+				{
+					CvUnit const* pLoopUnit = unitList[j];
+					int const iUnitMovesBefore = unitMoves[j];
+					int const iUnitMoveCost = kStepTo.movementCost(*pLoopUnit, kStepFrom,
 							false, // advc.001i
 							// <advc.001t>
-							((eFlags & MOVE_DECLARE_WAR) && plotList[i-1]->isOwned() &&
+							((eFlags & MOVE_DECLARE_WAR) && kStepTo.isOwned() &&
 							GET_TEAM(kGroup.getHeadTeam()).AI_isSneakAttackReady(
-							plotList[i-1]->getTeam()))); // </advc.001t>
-					FAssert(iUnitMoves > 0 || i == 1);
+							kStepTo.getTeam()))); // </advc.001t>
+					unitMoves[j] = std::max(0, iUnitMovesBefore - iUnitMoveCost);
+					if (unitMoves[j] == 0 && i > 1)
+					{
+						bMovementExhausted = true;
+						if (pExhaustedUnit == NULL)
+						{
+							pExhaustedUnit = pLoopUnit;
+							iMovesBefore = iUnitMovesBefore;
+							iMoveCost = iUnitMoveCost;
+							iMovesAfter = unitMoves[j];
+						}
+					}
 				}
-				iUnitMoves = std::max(iUnitMoves, 0);
-				iMoves = std::min(iMoves, iUnitMoves);
+				if (bMovementExhausted)
+				{
+					/*	Keep the diagnostic useful during AI path searches without
+						logging every candidate path on dense maps. */
+					static int iLastLoggedTurn = -1;
+					static int iLogsThisTurn = 0;
+					int const iGameTurn = GC.getGame().getGameTurn();
+					if (iLastLoggedTurn != iGameTurn)
+					{
+						iLastLoggedTurn = iGameTurn;
+						iLogsThisTurn = 0;
+					}
+					if (iLogsThisTurn < 64)
+					{
+						char szOut[512];
+						std::sprintf(szOut,
+								"Path movement boundary repaired: turn=%d slice=%d owner=%d group=%d units=%d pathTurns=%d flags=%d unit=%d type=%d at=%d,%d movesBefore=%d maxMoves=%d edge=%d/%d from=%d,%d to=%d,%d cost=%d movesAfter=%d\n",
+								iGameTurn, GC.getGame().getTurnSlice(),
+								(int)kGroup.getOwner(), kGroup.getID(),
+								kGroup.getNumUnits(), iPathTurns, (int)eFlags,
+								pExhaustedUnit->getID(),
+								(int)pExhaustedUnit->getUnitType(),
+								pExhaustedUnit->getX(), pExhaustedUnit->getY(),
+								iMovesBefore, pExhaustedUnit->maxMoves(),
+								(int)(plotList.size() - i), (int)(plotList.size() - 1),
+								kStepFrom.getX(), kStepFrom.getY(), kStepTo.getX(),
+								kStepTo.getY(), iMoveCost, iMovesAfter);
+						gDLL->logMsg("PathMovement.log", szOut, false, false);
+						++iLogsThisTurn;
+					}
+					++iPathTurns;
+					for (size_t j = 0; j < unitList.size(); j++)
+						unitMoves[j] = unitList[j]->maxMoves();
+				}
 			}
+			for (size_t j = 0; j < unitMoves.size(); j++)
+				iMoves = std::min(iMoves, unitMoves[j]);
 		}
 		// K-Mod end
 	}

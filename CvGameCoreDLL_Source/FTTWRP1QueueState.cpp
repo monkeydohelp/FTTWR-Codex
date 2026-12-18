@@ -114,8 +114,7 @@ bool FTTWRP1QueueState::isCostContractValid(int iProjectFamily,
 
 	if (iProjectFamily == 1) // EXCEPTIONAL
 	{
-		return (iRecruitTier >= FTTWRP1_HUMAN_TIER_BASIC &&
-			iRecruitTier <= FTTWRP1_HUMAN_TIER_VETERAN &&
+		return (FTTWRRecruitTierRank(iRecruitTier) > 0 &&
 			iHumanCapacityCost > 0 &&
 			iRobotCapacityCost == 0);
 	}
@@ -245,8 +244,8 @@ bool FTTWRP1QueueState::allocateHumanCapacity(int iRecruitTier,
 
 	if (iHumanCapacityCost <= 0)
 		return true;
-	if (iRecruitTier < FTTWRP1_HUMAN_TIER_BASIC ||
-		iRecruitTier > FTTWRP1_HUMAN_TIER_VETERAN)
+	int const iRequiredRank = FTTWRRecruitTierRank(iRecruitTier);
+	if (iRequiredRank <= 0)
 		return false;
 
 	int aiAvailable[FTTWRP1_HUMAN_TIER_COUNT];
@@ -254,16 +253,17 @@ bool FTTWRP1QueueState::allocateHumanCapacity(int iRecruitTier,
 	aiAvailable[1] = std::max(0, iHumanAdvancedAvailable);
 	aiAvailable[2] = std::max(0, iHumanVeteranAvailable);
 	int iRemaining = iHumanCapacityCost;
-	for (int iTier = FTTWRP1_HUMAN_TIER_BASIC;
-		iTier <= FTTWRP1_HUMAN_TIER_VETERAN; ++iTier)
+	for (int iRank = 1; iRank <= FTTWRP1_HUMAN_TIER_COUNT; ++iRank)
 	{
-		if (iTier < iRecruitTier)
+		if (iRank < iRequiredRank)
 			continue;
-		int iTake = std::min(iRemaining, aiAvailable[iTier - 1]);
+		int const iTier = FTTWRRecruitTierAtRank(iRank);
+		int const iTierSlot = iTier - FTTWRP1_HUMAN_TIER_BASIC;
+		int iTake = std::min(iRemaining, aiAvailable[iTierSlot]);
 		if (iTake > 0)
 		{
 			if (aiHumanAllocation != NULL)
-				aiHumanAllocation[iTier - 1] = iTake;
+				aiHumanAllocation[iTierSlot] = iTake;
 			iRemaining -= iTake;
 		}
 		if (iRemaining == 0)

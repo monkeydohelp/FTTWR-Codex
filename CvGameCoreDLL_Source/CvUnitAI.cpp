@@ -15,6 +15,16 @@
 #include "CvInfo_Building.h" // advc.003x: Only needed for the special buildings that GP can construct
 #include "BBAILog.h" // BETTER_BTS_AI_MOD, AI logging, 10/02/09, jdog5000
 
+static bool isSurvivalismHunterTarget(CvUnit const& kTarget)
+{
+	static RaceTypes const eHuman = (RaceTypes)GC.getInfoTypeForString(
+			"RACE_HUMAN", true);
+	RaceTypes const eTargetRace = kTarget.getRaceType();
+	bool const bNonHumanCreature = kTarget.isAnimal() ||
+		(eTargetRace != NO_RACE && eTargetRace != eHuman);
+	return !kTarget.isMechUnit() && bNonHumanCreature;
+}
+
 //#define FOUND_RANGE (7) // advc: unused
 
 // <advc.003u>
@@ -64,6 +74,50 @@ bool CvUnitAI::AI_update()
 
 	if (GC.getPythonCaller()->AI_update(*this))
 		return false;
+	static UnitTypes const eForager = (UnitTypes)GC.getInfoTypeForString(
+			"UNIT_SURVIVALISM_FORAGER", true);
+	if (eForager != NO_UNIT && getUnitType() == eForager)
+	{
+		if (isCivicPrereqMet())
+		{
+			if (canForage(plot()))
+			{
+				getGroup()->pushMission(MISSION_FORAGE);
+				return true;
+			}
+			CvPlot* pBestPlot = NULL;
+			int iBestTurns = MAX_INT;
+			for (int iPlot = 0; iPlot < GC.getMap().numPlots(); ++iPlot)
+			{
+				CvPlot& kPlot = *GC.getMap().plotByIndex(iPlot);
+				if (!canForage(&kPlot))
+					continue;
+				int iPathTurns = -1;
+				if (!generatePath(kPlot, MOVE_SAFE_TERRITORY | MOVE_AVOID_DANGER,
+						false, &iPathTurns))
+				{
+					continue;
+				}
+				if (iPathTurns < iBestTurns)
+				{
+					iBestTurns = iPathTurns;
+					pBestPlot = &kPlot;
+				}
+			}
+			if (pBestPlot != NULL)
+			{
+				pushGroupMoveTo(*pBestPlot,
+						MOVE_SAFE_TERRITORY | MOVE_AVOID_DANGER);
+				return true;
+			}
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return false;
+	}
+	// Any AI unit carrying captured people can deliver them to the processing
+	// building enabled by its owner's active labor civic.
+	if (!isHuman() && getSlaveCountTotal() > 0 && AI_sellSlaves())
+		return true;
 	// <advc.128>
 	m_iSearchRangeRandPercent = syncRand().get(101, "SearchRangeRand",
 			getX() * 1000 + getY(), getID()); // </advc.128>
@@ -176,6 +230,10 @@ bool CvUnitAI::AI_update()
 			if (AI_getUnitAIType() == UNITAI_MISSIONARY)
 				AI_missionaryMove();
 			break;
+		case AUTOMATE_HUNT:
+			if (!AI_huntMove())
+				getGroup()->pushMission(MISSION_SKIP);
+			break;
 		default:
 			FAssert(false);
 			break;
@@ -185,6 +243,14 @@ bool CvUnitAI::AI_update()
 	}
 	// Generic ranged-capable AI units get a first-class attack opportunity before their specialized movement routine.
 	// This keeps the XML ranged channel usable for defensive/counter unit roles too.
+	static UnitTypes const eSurvivalismHunter = (UnitTypes)
+			GC.getInfoTypeForString("UNIT_SURVIVALISM_HUNTER", true);
+	if (!isHuman() && eSurvivalismHunter != NO_UNIT &&
+		getUnitType() == eSurvivalismHunter &&
+		!GET_TEAM(getTeam()).AI_isAnyWarPlan() && AI_huntMove())
+	{
+		return false;
+	}
 	if (rangedCombatStrength() > 0 && rangedCombatRange() > 0)
 	{
 		if (gUnitLogLevel >= 2)
@@ -1399,6 +1465,54 @@ void CvUnitAI::AI_settleMove()
 	PROFILE_FUNC();
 
 	CvPlayerAI const& kOwner = GET_PLAYER(getOwner()); // K-Mod
+	// Immigrants use the existing synchronized join-city mission rather than
+	// settler founding logic. Choose the nearest safe, legal city; stable city
+	// iteration and path length are the only tie-breakers (no local RNG).
+	if (getUnitInfo().getJoinCityPopulationChange() > 0)
+	{
+		SpecialistTypes const eSpecialist =
+			getUnitInfo().getJoinCityPopulationSpecialist();
+		CvCityAI const* pBestCity = NULL;
+		CvPlot* pBestPathPlot = NULL;
+		int iBestFoodSurplus = -MAX_INT;
+		int iBestPathTurns = MAX_INT;
+		MovementFlags const eMoveFlags = MOVE_NO_ENEMY_TERRITORY;
+		FOR_EACH_CITYAI(pLoopCity, kOwner)
+		{
+			int const iFoodSurplus = pLoopCity->getYieldRate(YIELD_FOOD) -
+					pLoopCity->foodConsumption();
+			if (!pLoopCity->AI_isSafe() ||
+				!AI_canEnterByLand(pLoopCity->getArea()) ||
+				!canJoin(pLoopCity->plot(), eSpecialist) || iFoodSurplus < 2)
+			{
+				continue;
+			}
+			int iPathTurns;
+			if (generatePath(pLoopCity->getPlot(), eMoveFlags, true,
+				&iPathTurns) && (iFoodSurplus > iBestFoodSurplus ||
+				(iFoodSurplus == iBestFoodSurplus &&
+				iPathTurns < iBestPathTurns)))
+			{
+				pBestCity = pLoopCity;
+				pBestPathPlot = &getPathEndTurnPlot();
+				iBestFoodSurplus = iFoodSurplus;
+				iBestPathTurns = iPathTurns;
+			}
+		}
+		if (pBestCity != NULL)
+		{
+			if (at(*pBestCity->plot()))
+				getGroup()->pushMission(MISSION_JOIN, eSpecialist);
+			else
+				pushGroupMoveTo(*pBestPathPlot, eMoveFlags, false,
+					false, MISSIONAI_JOIN_CITY);
+			return;
+		}
+		if (AI_retreatToCity())
+			return;
+		getGroup()->pushMission(MISSION_SKIP);
+		return;
+	}
 	/*	advc (note): This was MOVE_SAFE_TERRITORY in BtS, which had prevented
 		passage through foreign (open) borders. */
 	MovementFlags const eMoveFlags = MOVE_NO_ENEMY_TERRITORY; // K-Mod
@@ -1809,6 +1923,57 @@ void CvUnitAI::AI_workerMove(/* advc.113b: */ bool bUpdateWorkersHave)
 	bool bNextCity = false;
 	bool bCanRetreat = true; // advc.opt: Try only once (uses of this variable not marked with comments)
 	CvPlayerAI const& kOwner = GET_PLAYER(getOwner());
+	static UnitTypes const eAidWorker = (UnitTypes)
+		GC.getInfoTypeForString("UNIT_AID_WORKER", true);
+	if (eAidWorker != NO_UNIT && getUnitType() == eAidWorker &&
+		isCivicPrereqMet())
+	{
+		static BuildTypes const eBuildCamp = (BuildTypes)
+			GC.getInfoTypeForString("BUILD_REFUGEE_CAMP", true);
+		if (eBuildCamp != NO_BUILD && canBuild(getPlot(), eBuildCamp))
+		{
+			getGroup()->pushMission(MISSION_BUILD, eBuildCamp, -1,
+				MOVE_SAFE_TERRITORY, false, false, MISSIONAI_BUILD,
+				&getPlot());
+			return;
+		}
+		CvPlot* pBestCamp = NULL;
+		CvPlot* pBestPathPlot = NULL;
+		int iBestPathTurns = MAX_INT;
+		MovementFlags const eCampFlags = MOVE_SAFE_TERRITORY |
+				MOVE_AVOID_DANGER;
+		for (int iPlot = 0; iPlot < GC.getMap().numPlots(); ++iPlot)
+		{
+			CvPlot& kPlot = *GC.getMap().plotByIndex(iPlot);
+			CvCity* pWorkingCity = kPlot.getWorkingCity();
+			if (kPlot.getOwner() != getOwner() || pWorkingCity == NULL ||
+				pWorkingCity->getOwner() != getOwner() ||
+				!pWorkingCity->canWork(kPlot) ||
+				pWorkingCity->getYieldRate(YIELD_FOOD) -
+				pWorkingCity->foodConsumption() + kPlot.getYield(YIELD_FOOD) < 15 ||
+				kOwner.AI_plotTargetMissionAIs(kPlot, MISSIONAI_BUILD,
+				getGroup(), 1) || !canBuild(kPlot, eBuildCamp))
+			{
+				continue;
+			}
+			int iPathTurns;
+			if (generatePath(kPlot, eCampFlags, true, &iPathTurns) &&
+				iPathTurns < iBestPathTurns)
+			{
+				pBestCamp = &kPlot;
+				pBestPathPlot = &getPathEndTurnPlot();
+				iBestPathTurns = iPathTurns;
+			}
+		}
+		if (pBestCamp != NULL)
+		{
+			pushGroupMoveTo(*pBestPathPlot, eCampFlags, false, false,
+				MISSIONAI_BUILD, pBestCamp);
+			return;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return;
+	}
 
 	// XXX could be trouble...
 	if (getPlot().getOwner() != getOwner())
@@ -3888,7 +4053,11 @@ void CvUnitAI::AI_collateralMove()
 	PROFILE_FUNC();
 
 	// K-Mod!
-	if (AI_defensiveCollateral(51, 3))
+	// Collateral-capable units can be assigned this role before promotions
+	// grant them any secondary targets. Don't send a zero-capacity unit into
+	// the collateral-specific defensive search; its regular attack behavior
+	// below remains available while it gains veterancy.
+	if (collateralDamageMaxUnits() > 0 && AI_defensiveCollateral(51, 3))
 		return;
 	// K-Mod end
 
@@ -3930,6 +4099,11 @@ void CvUnitAI::AI_collateralMove()
 	if (AI_anyAttack(1, 20, 5))
 		return;*/ // BtS
 	// K-Mod
+	// A zero current target count is an intentional pre-veterancy state for
+	// units that can gain collateral targets from promotions. Keep the ordinary
+	// attack/defence behavior below, but only run this collateral-stack sizing
+	// logic once the unit can actually hit secondary targets.
+	if (collateralDamageMaxUnits() > 0)
 	{
 		// count our collateral damage units on this plot
 		int iTally = 0;
@@ -4628,6 +4802,10 @@ void CvUnitAI::AI_cityDefenseMove()
 			return;
 		}
 	}
+	else if (AI_purgeGangsterMove())
+	{
+		return;
+	}
 
 	if (AI_guardCityBestDefender())
 	{
@@ -4655,6 +4833,8 @@ void CvUnitAI::AI_cityDefenseMove()
 	{
 		return;
 	}
+	if (!bDanger && AI_purgeGangsterMove(true))
+		return;
 
 	if (!bDanger)
 	{
@@ -4798,6 +4978,8 @@ void CvUnitAI::AI_cityDefenseExtraMove()
 	{
 		return;
 	}
+	if (AI_purgeGangsterMove())
+		return;
 
 	if (AI_guardCityBestDefender())
 	{
@@ -4808,6 +4990,8 @@ void CvUnitAI::AI_cityDefenseExtraMove()
 	{
 		return;
 	}
+	if (AI_purgeGangsterMove(true))
+		return;
 
 	if (AI_group(UNITAI_SETTLE, /*iMaxGroup*/ 1, -1, -1, false, false, false,
 		/*iMaxPath*/ 2, /*bAllowRegrouping*/ true))
@@ -4871,9 +5055,74 @@ void CvUnitAI::AI_cityDefenseExtraMove()
 }
 
 
+bool CvUnitAI::AI_purgeGangsterMove(bool bMoveToTarget)
+{
+	UnitCategoryTypes const eSecurity = (UnitCategoryTypes)
+			GC.getInfoTypeForString("UNITCATEGORY_SECURITY", true);
+	if (eSecurity == NO_UNITCATEGORY || getUnitCategoryType() != eSecurity ||
+		getGangsterPurgeChance() <= 0 || !isCivicPrereqMet() ||
+		getGroup() == NULL || getGroup()->getNumUnits() != 1)
+	{
+		return false;
+	}
+	if (GET_PLAYER(getOwner()).AI_isAnyPlotDanger(getPlot(), 3))
+		return false;
+	CvCity const* pCurrentCity = getPlot().getPlotCity();
+	if (pCurrentCity != NULL && pCurrentCity->getOwner() == getOwner() &&
+		canPurgeGangster(plot()))
+	{
+		getGroup()->pushMission(MISSION_PURGE_GANGSTER);
+		return true;
+	}
+	if (!bMoveToTarget)
+		return false;
+
+	CvCityAI const* pBestCity = NULL;
+	int iBestValue = 0;
+	CvPlayerAI const& kOwner = GET_PLAYER(getOwner());
+	FOR_EACH_CITYAI(pLoopCity, kOwner)
+	{
+		int const iGangsterCount = pLoopCity->getGangsterCount();
+		if (iGangsterCount <= 0 || !pLoopCity->AI_isSafe() ||
+			!AI_canEnterByLand(pLoopCity->getArea()))
+		{
+			continue;
+		}
+		int iPathTurns;
+		if (!generatePath(pLoopCity->getPlot(), MOVE_AVOID_DANGER, true,
+			&iPathTurns))
+		{
+			continue;
+		}
+		int const iValue = iGangsterCount * 1000 / (1 + iPathTurns);
+		if (iValue > iBestValue)
+		{
+			iBestValue = iValue;
+			pBestCity = pLoopCity;
+		}
+	}
+	if (pBestCity == NULL ||
+		!generatePath(pBestCity->getPlot(), MOVE_AVOID_DANGER, true))
+	{
+		return false;
+	}
+	pushGroupMoveTo(getPathEndTurnPlot(), MOVE_AVOID_DANGER, false, false,
+			MISSIONAI_GUARD_CITY, pBestCity->plot());
+	return true;
+}
+
+
 void CvUnitAI::AI_exploreMove()
 {
 	PROFILE_FUNC();
+	// Older saves may already have an AI spy assigned to exploration. Restore its
+	// dedicated espionage role and let it use the normal spy behavior immediately.
+	if (!isHuman() && isSpy())
+	{
+		AI_setUnitAIType(UNITAI_SPY);
+		AI_spyMove();
+		return;
+	}
 
 	if (!isHuman() && canAttack())
 	{
@@ -5071,6 +5320,12 @@ void CvUnitAI::AI_missionaryMove()
 void CvUnitAI::AI_generalMove()
 {
 	PROFILE_FUNC();
+	if (getUnitInfo().getCommandAuraCombatPercent() > 0 ||
+		getUnitInfo().getCommandAuraExperiencePercent() > 0)
+	{
+		AI_commandAuraMove();
+		return;
+	}
 
 	std::vector<UnitAITypes> aeUnitAITypes;
 	bool const bOffenseWar = (getArea().getAreaAIType(getTeam()) == AREAAI_OFFENSIVE);
@@ -5159,6 +5414,68 @@ void CvUnitAI::AI_generalMove()
 	getGroup()->pushMission(MISSION_SKIP);
 }
 
+bool CvUnitAI::AI_commandAuraMove()
+{
+	if (getCommandAuraCombatPercent() <= 0 &&
+		getCommandAuraExperiencePercent() <= 0)
+	{
+		if (AI_safety())
+			return true;
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	CvPlayerAI const& kOwner = GET_PLAYER(getOwner());
+	CvUnitAI const* pBestUnit = NULL;
+	int iBestGroupSize = 0;
+	int iBestDistance = MAX_INT;
+	FOR_EACH_UNITAI(pLoopUnit, kOwner)
+	{
+		if (pLoopUnit == this || pLoopUnit->isDead() ||
+			pLoopUnit->isDelayedDeath() || pLoopUnit->isCargo() ||
+			pLoopUnit->getTeam() != getTeam() ||
+			pLoopUnit->getDomainType() != DOMAIN_LAND ||
+			pLoopUnit->baseCombatStr() <= 0 ||
+			pLoopUnit->getGroup() == NULL ||
+			pLoopUnit->getGroup() == getGroup() ||
+			pLoopUnit->getGroup()->getHeadUnit() != pLoopUnit)
+		{
+			continue;
+		}
+		int const iGroupSize = pLoopUnit->getGroup()->getNumUnits();
+		int const iDistance = plotDistance(plot(), pLoopUnit->plot());
+		if (iGroupSize > iBestGroupSize ||
+			(iGroupSize == iBestGroupSize && iDistance < iBestDistance))
+		{
+			pBestUnit = pLoopUnit;
+			iBestGroupSize = iGroupSize;
+			iBestDistance = iDistance;
+		}
+	}
+	if (pBestUnit == NULL)
+	{
+		if (AI_safety())
+			return true;
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	if (iBestDistance <= getCommandAuraRadius())
+	{
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	if (!generatePath(pBestUnit->getPlot(), MOVE_AVOID_DANGER, true))
+	{
+		if (AI_safety())
+			return true;
+		getGroup()->pushMission(MISSION_SKIP);
+		return true;
+	}
+	pushGroupMoveTo(getPathEndTurnPlot(), MOVE_AVOID_DANGER, false, false,
+		MISSIONAI_GROUP, &pBestUnit->getPlot(), pBestUnit);
+	return true;
+}
+
 /*	K-Mod. For most great people, the AI needs to do similar checks and calculations.
 	I've made this general function to do those calculations for all types of GP.
 	advc: Now handles the entire GP move (except Great General). */
@@ -5189,7 +5506,51 @@ void CvUnitAI::AI_greatPersonMove()
 			NO_MOVEMENT_FLAGS : MOVE_NO_ENEMY_TERRITORY);
 	bool bCanHurry = (getUnitInfo().getBaseHurry() > 0 ||
 			getUnitInfo().getHurryMultiplier() > 0);
-
+	UnitTypes const eCivilEngineer = (UnitTypes)GC.getInfoTypeForString(
+			"UNIT_CIVIL_ENGINEER", true);
+	if (getUnitType() == eCivilEngineer)
+	{
+		CvPlot* pHurryPlot = NULL;
+		CvCity const* pHurryCity = NULL;
+		int iBestValue = 0;
+		int iBestPathTurns = MAX_INT;
+		FOR_EACH_CITYAI(pLoopCity, kOwner)
+		{
+			if (!pLoopCity->AI_isSafe() ||
+				!canHurry(pLoopCity->plot()))
+			{
+				continue;
+			}
+			int iPathTurns;
+			if (!AI_canEnterByLand(pLoopCity->getArea()) ||
+				!generatePath(pLoopCity->getPlot(), eMoveFlags, true,
+				&iPathTurns))
+			{
+				continue;
+			}
+			int const iTurnsLeft = pLoopCity->getProductionTurnsLeft();
+			if (iTurnsLeft == MAX_INT)
+				continue;
+			int const iValue = 1000 / (1 + std::min(999, iTurnsLeft));
+			if (iValue > iBestValue ||
+				(iValue == iBestValue && iPathTurns < iBestPathTurns))
+			{
+				iBestValue = iValue;
+				iBestPathTurns = iPathTurns;
+				pHurryPlot = &getPathEndTurnPlot();
+				pHurryCity = pLoopCity;
+			}
+		}
+		if (pHurryCity != NULL && pHurryPlot != NULL)
+		{
+			if (at(pHurryCity->getPlot()))
+				getGroup()->pushMission(MISSION_HURRY);
+			else
+				pushGroupMoveTo(*pHurryPlot, eMoveFlags, false, false,
+						MISSIONAI_HURRY, pHurryCity->plot());
+		}
+		return;
+	}
 	FOR_EACH_CITYAI(pLoopCity, kOwner)
 	{	// <advc.139>
 		if (!pLoopCity->AI_isSafe())
@@ -5620,6 +5981,114 @@ void CvUnitAI::AI_spyMove()
 
 	const CvTeamAI& kTeam = GET_TEAM(getTeam());
 	const CvPlayerAI& kOwner = GET_PLAYER(getOwner());
+	UnitTypes const eGangInfiltrator = (UnitTypes)GC.getInfoTypeForString(
+			"UNIT_GANG_INFILTRATOR", true);
+	if (getUnitType() == eGangInfiltrator)
+	{
+		if (getGroup()->getNumUnits() > 1)
+			joinGroup(NULL);
+		if (!canMove())
+		{
+			getGroup()->pushMission(MISSION_SKIP);
+			return;
+		}
+		CvCityAI const* pBestCity = NULL;
+		int iBestGold = 0;
+		int iBestPathTurns = MAX_INT;
+		for (PlayerAIIter<MAJOR_CIV> itFaction; itFaction.hasNext(); ++itFaction)
+		{
+			if (itFaction->getTeam() == getTeam())
+				continue;
+			FOR_EACH_CITYAI(pLoopCity, *itFaction)
+			{
+				int const iGold = pLoopCity->getCommerceRate(COMMERCE_GOLD);
+				if (iGold <= 0 || !canInfiltrate(pLoopCity->plot()) ||
+					!AI_canEnterByLand(pLoopCity->getArea()))
+				{
+					continue;
+				}
+				int iPathTurns;
+				if (!generatePath(pLoopCity->getPlot(), MOVE_AVOID_DANGER, true,
+					&iPathTurns))
+				{
+					continue;
+				}
+				if (iGold > iBestGold ||
+					(iGold == iBestGold && iPathTurns < iBestPathTurns))
+				{
+					iBestGold = iGold;
+					iBestPathTurns = iPathTurns;
+					pBestCity = pLoopCity;
+				}
+			}
+		}
+		if (pBestCity != NULL)
+		{
+			if (at(pBestCity->getPlot()))
+				getGroup()->pushMission(MISSION_INFILTRATE);
+			else if (generatePath(pBestCity->getPlot(), MOVE_AVOID_DANGER, true))
+			{
+				pushGroupMoveTo(getPathEndTurnPlot(), MOVE_AVOID_DANGER, false,
+						false, MISSIONAI_ATTACK_SPY, pBestCity->plot());
+			}
+			else
+				getGroup()->pushMission(MISSION_SKIP);
+		}
+		else getGroup()->pushMission(MISSION_SKIP);
+		return;
+	}
+	UnitTypes const eSecretService = (UnitTypes)GC.getInfoTypeForString(
+			"UNIT_SECRET_SERVICE", true);
+	if (getUnitType() == eSecretService)
+	{
+		// Secret Service units act independently; detach before path searches so
+		// a later group change cannot invalidate the selected path endpoint.
+		if (getGroup()->getNumUnits() > 1)
+			joinGroup(NULL);
+		CvCityAI const* pBestCity = NULL;
+		int iBestPriority = -1;
+		int iBestPathTurns = MAX_INT;
+		for (PlayerAIIter<MAJOR_CIV> itFaction; itFaction.hasNext(); ++itFaction)
+		{
+			FOR_EACH_CITYAI(pLoopCity, *itFaction)
+			{
+				if (!canRemoveAuthority(pLoopCity->plot()))
+					continue;
+				ReligionTypes const eAuthority =
+						getAuthorityTargetReligion(pLoopCity->plot());
+				int iPathTurns;
+				if (eAuthority == NO_RELIGION ||
+					!generatePath(pLoopCity->getPlot(), NO_MOVEMENT_FLAGS,
+					true, &iPathTurns))
+				{
+					continue;
+				}
+				int const iPriority = getAuthorityRemovalPriority(eAuthority);
+				if (iPriority > iBestPriority ||
+					(iPriority == iBestPriority && iPathTurns < iBestPathTurns))
+				{
+					iBestPriority = iPriority;
+					iBestPathTurns = iPathTurns;
+					pBestCity = pLoopCity;
+				}
+			}
+		}
+		if (pBestCity != NULL)
+		{
+			if (at(pBestCity->getPlot()))
+				getGroup()->pushMission(MISSION_REMOVE_AUTHORITY);
+			else if (generatePath(pBestCity->getPlot(), NO_MOVEMENT_FLAGS, true))
+			{
+				pushGroupMoveTo(getPathEndTurnPlot(), NO_MOVEMENT_FLAGS, false,
+						false, MISSIONAI_ATTACK_SPY, pBestCity->plot());
+			}
+			else
+				getGroup()->pushMission(MISSION_SKIP);
+			return;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return;
+	}
 
 	// First, let us finish any missions that we were part way through doing
 	{
@@ -9415,6 +9884,25 @@ int CvUnitAI::AI_promotionValue(PromotionTypes ePromotion)
 		else iValue += (iTemp / 8);
 	}
 
+	// Promotions can unlock collateral attacks by adding the first target,
+	// even when the unit's base target count is zero. Value the effective
+	// target-count change so AI units can pursue that veterancy progression.
+	int iTargetCountBefore = collateralDamageMaxUnits();
+	int iTargetCountAfter = std::max(0, iTargetCountBefore +
+			kPromotion.getCollateralDamageMaxUnitsChange());
+	int iTargetCountChange = iTargetCountAfter - iTargetCountBefore;
+	if (iTargetCountChange != 0 && collateralDamage() > 0)
+	{
+		int iTargetValue = iTargetCountChange * collateralDamage() / 10;
+		if (iTargetValue == 0)
+			iTargetValue = (iTargetCountChange > 0 ? 1 : -1);
+		if (AI_getUnitAIType() == UNITAI_COLLATERAL)
+			iValue += iTargetValue;
+		else if (AI_getUnitAIType() == UNITAI_ATTACK_CITY)
+			iValue += (2 * iTargetValue) / 3;
+		else iValue += (iTargetValue / 4);
+	}
+
 	iTemp = GC.getInfo(ePromotion).getBombardRateChange();
 	if (AI_getUnitAIType() == UNITAI_ATTACK_CITY)
 	{
@@ -9963,7 +10451,10 @@ bool CvUnitAI::AI_omniGroup(UnitAITypes eUnitAI, int iMaxGroup, int iMaxOwnUnitA
 			pLoopGroup->getPlot().AI_getPlotCity()->AI_minDefenders())
 			)
 		{
-			FAssert(!kLoopPlot.isVisibleEnemyUnit(this));
+			// A regrouping move must not target a group on a tile with a visible enemy.
+			// In particular, bSafeOnly is not always enabled for offensive group roles.
+			if (kLoopPlot.isVisibleEnemyUnit(this))
+				continue;
 			//if (iOurMaxImpassableCount > 0 || AI_getUnitAIType() == UNITAI_ASSAULT_SEA) { ...
 			{	// <advc.057> Check their impassable count even if ours is 0
 				CLLNode<IDInfo> const* pUnitNode = pLoopGroup->headUnitNode();
@@ -10999,6 +11490,37 @@ bool CvUnitAI::AI_guardYield()
 		pCity = getPlot().getWorkingCity();
 	if(pCity == NULL || pCity->getOwner() != getOwner())
 		return false;
+	// This runs before AI_guardBonus in the reserve-unit role dispatcher. Keep
+	// the active guard destination here too, or yield re-scoring can replace it
+	// before AI_guardBonus gets a chance to preserve it.
+	if(AI_getGroup()->AI_getMissionAIType() == MISSIONAI_GUARD_BONUS)
+	{
+		CvPlot* pGuardPlot = AI_getGroup()->AI_getMissionAIPlot();
+		if(pGuardPlot != NULL && pGuardPlot->getOwner() == getOwner() &&
+			pGuardPlot->isImproved() && !pGuardPlot->isWater() &&
+			pGuardPlot->getPlotCity() == NULL &&
+			(!pGuardPlot->isUnit() || at(*pGuardPlot)) &&
+			!pGuardPlot->isVisibleEnemyUnit(this) &&
+			pGuardPlot->nearestInvisiblePlot(true, 5, getTeam()) != NULL)
+		{
+			int iPathTurns;
+			if(generatePath(*pGuardPlot, NO_MOVEMENT_FLAGS, true, &iPathTurns) &&
+				iPathTurns <= 1)
+			{
+				if(at(*pGuardPlot))
+				{
+					getGroup()->pushMission(eStayPut, -1, -1, NO_MOVEMENT_FLAGS,
+							false, false, MISSIONAI_GUARD_BONUS, pGuardPlot);
+				}
+				else
+				{
+					pushGroupMoveTo(*pGuardPlot, NO_MOVEMENT_FLAGS, false, false,
+							MISSIONAI_GUARD_BONUS, pGuardPlot);
+				}
+				return true;
+			}
+		}
+	}
 	int iBestValue = 6;
 	if(!GC.getGame().isOption(GAMEOPTION_RAGING_BARBARIANS))
 		iBestValue = 8;
@@ -11006,9 +11528,13 @@ bool CvUnitAI::AI_guardYield()
 	for (CityPlotIter it(getPlot()); it.hasNext(); ++it)
 	{
 		CvPlot& kLoopPlot = *it;
+		// Don't reject the guard's current plot just because the guard itself is
+		// there; it needs to remain a valid target so it can settle instead of
+		// switching between adjacent yield plots.
 		if(kLoopPlot.getOwner() != getOwner() ||
 			!kLoopPlot.isImproved() || kLoopPlot.isWater() ||
-			kLoopPlot.getPlotCity() != NULL || kLoopPlot.isUnit())
+			kLoopPlot.getPlotCity() != NULL ||
+			(kLoopPlot.isUnit() && !at(kLoopPlot)))
 		{
 			continue;
 		}
@@ -14492,7 +15018,7 @@ bool CvUnitAI::AI_anyAttack(int iRange, int iOddsThreshold, MovementFlags eFlags
 }
 
 
-bool CvUnitAI::AI_rangeAttack(int iRange)
+bool CvUnitAI::AI_rangeAttack(int iRange, bool bHuntAnimalsOnly)
 {
 	PROFILE_FUNC();
 	FAssert(canMove());
@@ -14507,6 +15033,8 @@ bool CvUnitAI::AI_rangeAttack(int iRange)
 
 	CvPlot* pBestPlot = NULL;
 	int iBestValue = 0;
+	static ImprovementTypes const eDeathclawDen = (ImprovementTypes)
+			GC.getInfoTypeForString("IMPROVEMENT_DEATHCLAW_DEN", true);
 	//int iSearchRange = AI_searchRange(iRange);
 	/*  advc.rstr: MISSION_RANGE_ATTACK doesn't currently cause the unit to
 		move toward the target. AI_searchRange and iRange are no help then. */
@@ -14533,6 +15061,27 @@ bool CvUnitAI::AI_rangeAttack(int iRange)
 							getOwner(), this, true);
 					if (pDefender == NULL)
 						continue;
+					if (bHuntAnimalsOnly &&
+						(!isSurvivalismHunterTarget(*pDefender) ||
+						(kLoopPlot.getImprovementType() == eDeathclawDen &&
+						 iValue < 70)))
+					{
+						continue;
+					}
+					if (bHuntAnimalsOnly && pDefender->canRangedCounterFireAt(this))
+					{
+						int const iDamageRoom = std::max(0,
+								rangedCombatLimit() - pDefender->getDamage());
+						int const iExpectedDamage = std::min(
+								rangedCombatDamage(pDefender), iDamageRoom);
+						bool const bDefeatedBeforeCounterFire =
+							(iExpectedDamage >= pDefender->currHitPoints());
+						if (!bDefeatedBeforeCounterFire &&
+							pDefender->rangedCombatDamage(this) >= currHitPoints())
+						{
+							continue;
+						}
+					}
 
 int const iMaxHitPoints = std::max(1, pDefender->maxHitPoints());
 int const iRawDamage = std::max(0, rangedCombatDamage(pDefender));
@@ -14575,6 +15124,107 @@ logBBAI("    %S selects ranged target (%d,%d) with score %d (range %d, limit %d)
 getGroup()->pushMission(MISSION_RANGE_ATTACK, pBestPlot->getX(), pBestPlot->getY());
 return true;
 }
+	return false;
+}
+
+
+bool CvUnitAI::AI_huntMove()
+{
+	static UnitTypes const eSurvivalismHunter = (UnitTypes)
+			GC.getInfoTypeForString("UNIT_SURVIVALISM_HUNTER", true);
+	static CivicTypes const eSurvivalism = (CivicTypes)
+			GC.getInfoTypeForString("CIVIC_SURVIVALISM", true);
+	static ImprovementTypes const eDeathclawDen = (ImprovementTypes)
+			GC.getInfoTypeForString("IMPROVEMENT_DEATHCLAW_DEN", true);
+	if (eSurvivalismHunter == NO_UNIT || getUnitType() != eSurvivalismHunter ||
+		eSurvivalism == NO_CIVIC || !GET_PLAYER(getOwner()).isCivic(eSurvivalism) ||
+		!canMove())
+	{
+		return false;
+	}
+
+	if (getPlot().getImprovementType() == eDeathclawDen &&
+		getPlot().getNumVisibleEnemyDefenders(this) == 0 && canPillage(getPlot()))
+	{
+		getGroup()->pushMission(MISSION_PILLAGE);
+		return true;
+	}
+
+	if (AI_rangeAttack(0, true))
+		return true;
+
+	CvPlot* pBestDirectAttack = NULL;
+	int iBestDirectOdds = 59;
+	CvPlot* pBestApproach = NULL;
+	int iBestApproachTurns = MAX_INT;
+	int iBestApproachOdds = 0;
+	int const iSearchRange = AI_searchRange(2);
+	int const iSafeAttackOdds = 60;
+
+	for (SquareIter itTarget(*this, iSearchRange, false);
+		itTarget.hasNext(); ++itTarget)
+	{
+		CvPlot& kTargetPlot = *itTarget;
+		if (!kTargetPlot.isVisibleEnemyUnit(this))
+			continue;
+		CvUnit* pDefender = kTargetPlot.getBestDefender(NO_PLAYER,
+				getOwner(), this, true);
+		if (pDefender == NULL || !isSurvivalismHunterTarget(*pDefender))
+			continue;
+
+		int const iOdds = AI_getGroup()->AI_getWeightedOdds(&kTargetPlot, false);
+		bool const bDeathclawDen =
+			(kTargetPlot.getImprovementType() == eDeathclawDen);
+		if (bDeathclawDen && iOdds < 70)
+			continue;
+
+		int const iRequiredOdds = bDeathclawDen ? 70 : iSafeAttackOdds;
+		if (plotDistance(plot(), &kTargetPlot) == 1 && iOdds >= iRequiredOdds &&
+			getGroup()->canMoveOrAttackInto(kTargetPlot, false, true, false) &&
+			iOdds > iBestDirectOdds)
+		{
+			iBestDirectOdds = iOdds;
+			pBestDirectAttack = &kTargetPlot;
+		}
+
+		for (SquareIter itApproach(kTargetPlot, rangedCombatRange(), false);
+			itApproach.hasNext(); ++itApproach)
+		{
+			CvPlot& kApproachPlot = *itApproach;
+			if (&kApproachPlot == &kTargetPlot || &kApproachPlot == plot() ||
+				kApproachPlot.isVisibleEnemyUnit(this) ||
+				!canRangeStrikeAt(&kApproachPlot, kTargetPlot.getX(),
+						kTargetPlot.getY()))
+			{
+				continue;
+			}
+			int iPathTurns = MAX_INT;
+			if (!generatePath(kApproachPlot, MOVE_AVOID_DANGER, true,
+					&iPathTurns, 2))
+			{
+				continue;
+			}
+			if (std::make_pair(iPathTurns, -iOdds) <
+				std::make_pair(iBestApproachTurns, -iBestApproachOdds))
+			{
+				iBestApproachTurns = iPathTurns;
+				iBestApproachOdds = iOdds;
+				pBestApproach = &kApproachPlot;
+			}
+		}
+	}
+
+	if (pBestDirectAttack != NULL)
+	{
+		pushGroupMoveTo(*pBestDirectAttack,
+				MOVE_DIRECT_ATTACK | MOVE_SINGLE_ATTACK);
+		return true;
+	}
+	if (pBestApproach != NULL)
+	{
+		pushGroupMoveTo(*pBestApproach, MOVE_AVOID_DANGER);
+		return true;
+	}
 	return false;
 }
 
@@ -15489,12 +16139,31 @@ bool CvUnitAI::AI_seaBombardRange(int iMaxRange)
 }
 
 
+static bool isDeniableBanditImprovementTarget(CvUnit const& kUnit,
+	CvPlot const& kPlot)
+{
+	static UnitTypes const eNomadBandit = (UnitTypes)GC.getInfoTypeForString(
+			"UNIT_NOMAD_BANDIT", true);
+	static PromotionTypes const eRaidersInstinct = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_RAIDERS_INSTINCT", true);
+	return eNomadBandit != NO_UNIT && kUnit.getUnitType() == eNomadBandit &&
+		kUnit.getUnitInfo().isHiddenNationality() &&
+		eRaidersInstinct != NO_PROMOTION &&
+		kUnit.isHasPromotion(eRaidersInstinct) && kPlot.isOwned() &&
+		kPlot.isImproved() && kPlot.getTeam() != kUnit.getTeam() &&
+		!GET_TEAM(kUnit.getTeam()).isAtWar(kPlot.getTeam()) &&
+		!GET_TEAM(kPlot.getTeam()).isVassal(kUnit.getTeam()) &&
+		!GET_TEAM(kUnit.getTeam()).isVassal(kPlot.getTeam());
+}
+
+
 bool CvUnitAI::AI_pillage(int iBonusValueThreshold, MovementFlags eFlags)
 {
 	PROFILE_FUNC();
 
 	CvPlot const* pBestPlot = NULL;
 	CvPlot const* pBestPillagePlot = NULL;
+	MovementFlags eBestFlags = eFlags;
 	int iBestValue = 0;
 	for (int i = 0; i < GC.getMap().numPlots(); i++)
 	{
@@ -15504,7 +16173,9 @@ bool CvUnitAI::AI_pillage(int iBonusValueThreshold, MovementFlags eFlags)
 
 		// BETTER_BTS_AI_MOD, Unit AI, Efficiency, 02/22/10, jdog5000: START
 		//if (AI_mayAttack(*pLoopPlot))
-		if (kPlot.isOwned() && isEnemy(kPlot))
+		bool const bDeniableBanditRaid =
+				isDeniableBanditImprovementTarget(*this, kPlot);
+		if (kPlot.isOwned() && (isEnemy(kPlot) || bDeniableBanditRaid))
 		{
 			CvCity* pWorkingCity = kPlot.getWorkingCity();
 			if (pWorkingCity == NULL)
@@ -15528,7 +16199,10 @@ bool CvUnitAI::AI_pillage(int iBonusValueThreshold, MovementFlags eFlags)
 						if (iValue > iBestValue)
 						{
 							int iPathTurns;
-							if (generatePath(kPlot, eFlags, true, &iPathTurns,
+							MovementFlags ePathFlags = eFlags;
+							if (bDeniableBanditRaid)
+								ePathFlags |= MOVE_AVOID_DANGER;
+							if (generatePath(kPlot, ePathFlags, true, &iPathTurns,
 								8)) // advc.083: Don't move in arbitrarily deep
 							{
 								iValue /= (iPathTurns + 1);
@@ -15537,6 +16211,7 @@ bool CvUnitAI::AI_pillage(int iBonusValueThreshold, MovementFlags eFlags)
 									iBestValue = iValue;
 									pBestPlot = &getPathEndTurnPlot();
 									pBestPillagePlot = &kPlot;
+									eBestFlags = ePathFlags;
 								}
 							}
 						}
@@ -15550,7 +16225,8 @@ bool CvUnitAI::AI_pillage(int iBonusValueThreshold, MovementFlags eFlags)
 	{
 		if (at(*pBestPillagePlot))
 		{
-			if (isEnemy(*pBestPillagePlot))
+			if (isEnemy(*pBestPillagePlot) ||
+				isDeniableBanditImprovementTarget(*this, *pBestPillagePlot))
 			{
 				getGroup()->pushMission(MISSION_PILLAGE, -1, -1, NO_MOVEMENT_FLAGS,
 						false, false, MISSIONAI_PILLAGE, pBestPillagePlot);
@@ -15566,7 +16242,7 @@ bool CvUnitAI::AI_pillage(int iBonusValueThreshold, MovementFlags eFlags)
 		}
 		else
 		{
-			pushGroupMoveTo(*pBestPlot, eFlags, false, false,
+			pushGroupMoveTo(*pBestPlot, eBestFlags, false, false,
 					MISSIONAI_PILLAGE, pBestPillagePlot);
 			return true;
 		}
@@ -15609,6 +16285,7 @@ bool CvUnitAI::AI_pillageRange(int iRange, int iBonusValueThreshold, MovementFla
 
 	CvPlot* pBestPlot = NULL;
 	CvPlot* pBestPillagePlot = NULL;
+	MovementFlags eBestFlags = eFlags;
 	int iBestValue = 0;
 	for (SquareIter it(*this, AI_searchRange(iRange)); it.hasNext(); ++it)
 	{
@@ -15624,7 +16301,10 @@ bool CvUnitAI::AI_pillageRange(int iRange, int iBonusValueThreshold, MovementFla
 			continue;
 		} // </advc.033>
 		CvCity* pWorkingCity = p.getWorkingCity();
-		if(pWorkingCity == NULL || !AI_mayAttack(p)) // advc.opt: Attack check moved down
+		bool const bDeniableBanditRaid =
+				isDeniableBanditImprovementTarget(*this, p);
+		if(pWorkingCity == NULL ||
+			(!bDeniableBanditRaid && !AI_mayAttack(p))) // advc.opt: Attack check moved down
 			continue;
 		if ((pWorkingCity != getArea().AI_getTargetCity(getOwner()) ||
 			/*  advc.001: Barbarians should not exclude any city from pillaging.
@@ -15633,10 +16313,13 @@ bool CvUnitAI::AI_pillageRange(int iRange, int iBonusValueThreshold, MovementFla
 			canPillage(p))
 		{
 			int iPathTurns;
+			MovementFlags ePathFlags = eFlags;
+			if (bDeniableBanditRaid)
+				ePathFlags |= MOVE_AVOID_DANGER;
 			if(p.isVisibleEnemyUnit(this) ||
 				GET_PLAYER(getOwner()).AI_isAnyPlotTargetMissionAI(
 				p, MISSIONAI_PILLAGE, getGroup()) ||
-				!generatePath(p, eFlags, true, &iPathTurns, iRange))
+				!generatePath(p, ePathFlags, true, &iPathTurns, iRange))
 			{
 				continue;
 			}
@@ -15658,6 +16341,7 @@ bool CvUnitAI::AI_pillageRange(int iRange, int iBonusValueThreshold, MovementFla
 					iBestValue = iValue;
 					pBestPlot = &getPathEndTurnPlot();
 					pBestPillagePlot = &p;
+					eBestFlags = ePathFlags;
 				}
 			}
 		}
@@ -15665,7 +16349,8 @@ bool CvUnitAI::AI_pillageRange(int iRange, int iBonusValueThreshold, MovementFla
 
 	if (pBestPlot != NULL && pBestPillagePlot != NULL)
 	{
-		if (atPlot(pBestPillagePlot) && !isEnemy(*pBestPillagePlot))
+		if (atPlot(pBestPillagePlot) && !isEnemy(*pBestPillagePlot) &&
+			!isDeniableBanditImprovementTarget(*this, *pBestPillagePlot))
 		{
 			//getGroup()->groupDeclareWar(pBestPillagePlot, true);
 			// rather than declare war, just find something else to do, since we may already be deep in enemy territory
@@ -15674,7 +16359,8 @@ bool CvUnitAI::AI_pillageRange(int iRange, int iBonusValueThreshold, MovementFla
 
 		if (at(*pBestPillagePlot))
 		{
-			if (isEnemy(*pBestPillagePlot))
+			if (isEnemy(*pBestPillagePlot) ||
+				isDeniableBanditImprovementTarget(*this, *pBestPillagePlot))
 			{
 				getGroup()->pushMission(MISSION_PILLAGE, -1, -1, NO_MOVEMENT_FLAGS,
 						false, false, MISSIONAI_PILLAGE, pBestPillagePlot);
@@ -15683,7 +16369,7 @@ bool CvUnitAI::AI_pillageRange(int iRange, int iBonusValueThreshold, MovementFla
 		}
 		else
 		{
-			pushGroupMoveTo(*pBestPlot, eFlags, false, false,
+			pushGroupMoveTo(*pBestPlot, eBestFlags, false, false,
 					MISSIONAI_PILLAGE, pBestPillagePlot);
 			return true;
 		}
@@ -22046,13 +22732,25 @@ bool CvUnitAI::AI_canConnectBonus(CvPlot const& p, BuildTypes eBuild) const
 
 bool CvUnitAI::AI_sellSlaves(bool bForce)
 {
-	if (getSlaveCountTotal() <= 0 || !GET_PLAYER(getOwner()).isAllowsSlavery())
+	if (getSlaveCountTotal() <= 0)
+		return false;
+	static CivicTypes const eSlavery = (CivicTypes)
+		GC.getInfoTypeForString("CIVIC_SLAVERY", true);
+	static CivicTypes const ePenalSystem = (CivicTypes)
+		GC.getInfoTypeForString("CIVIC_PENAL_SYSTEM", true);
+	bool const bSlaveryActive = eSlavery != NO_CIVIC &&
+		GET_PLAYER(getOwner()).isCivic(eSlavery);
+	bool const bPenalActive = ePenalSystem != NO_CIVIC &&
+		GET_PLAYER(getOwner()).isCivic(ePenalSystem);
+	if (!bSlaveryActive && !bPenalActive)
 		return false;
 
 	int const iCapacity = getMaxSlaves();
 	CvCity* pCurrentCity = plot()->getPlotCity();
 	bool const bAtMarketWithHalfLoad = (pCurrentCity != NULL &&
-		pCurrentCity->getTeam() == getTeam() && pCurrentCity->isSlaveMarket() &&
+		pCurrentCity->getTeam() == getTeam() &&
+		(bSlaveryActive ? pCurrentCity->isSlaveMarket() :
+		pCurrentCity->isPrisonWorkCamp()) &&
 		2 * getSlaveCountTotal() >= iCapacity);
 	if (!bForce && getSlaveCountTotal() < iCapacity && !bAtMarketWithHalfLoad)
 		return false;
@@ -22064,7 +22762,8 @@ bool CvUnitAI::AI_sellSlaves(bool bForce)
 	for (CvCityAI* pCity = kOwner.AI_firstCity(&iLoop); pCity != NULL;
 		pCity = kOwner.AI_nextCity(&iLoop))
 	{
-		if (!pCity->isSlaveMarket())
+		if (!(bSlaveryActive ? pCity->isSlaveMarket() :
+			pCity->isPrisonWorkCamp()))
 			continue;
 		int iTurns = 0;
 		if (!generatePath(*pCity->plot(), NO_MOVEMENT_FLAGS, true, &iTurns))
@@ -22081,7 +22780,8 @@ bool CvUnitAI::AI_sellSlaves(bool bForce)
 	if (getGroup()->getNumUnits() > 1)
 		joinGroup(NULL);
 	if (plot() == pBestPlot)
-		getGroup()->pushMission(MISSION_SELL_SLAVE);
+		getGroup()->pushMission(bSlaveryActive ? MISSION_SELL_SLAVE :
+			MISSION_SENTENCE_CHAIN_GANG);
 	else
 		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX(), pBestPlot->getY());
 	return true;
@@ -22090,6 +22790,19 @@ bool CvUnitAI::AI_sellSlaves(bool bForce)
 
 void CvUnitAI::AI_slaverMove()
 {
+	// Older saves and earlier AI production could assign Security purgers to the
+	// Slaver role. Move them into city security so they run gangster purging,
+	// invisible-Operative detection, and ordinary garrison behavior instead.
+	UnitCategoryTypes const eSecurity = (UnitCategoryTypes)
+			GC.getInfoTypeForString("UNITCATEGORY_SECURITY", true);
+	if (!isHuman() && eSecurity != NO_UNITCATEGORY &&
+		getUnitCategoryType() == eSecurity && getGangsterPurgeChance() > 0)
+	{
+		AI_setUnitAIType(UNITAI_CITY_DEFENSE);
+		AI_cityDefenseMove();
+		return;
+	}
+
 	CvPlayerAI const& kOwner = GET_PLAYER(getOwner());
 	bool const bDanger = kOwner.AI_isPlotThreatened(plot(), 3);
 	if (!kOwner.isAllowsSlavery())
@@ -22153,8 +22866,7 @@ bool CvUnitAI::AI_enslave(int iRange, int iOddsThreshold)
 			{
 				CvUnit* pDefender = ::getUnit(pUnitNode->m_data);
 				if (pDefender != NULL && GET_TEAM(getTeam()).isAtWar(pDefender->getTeam()) &&
-					!pDefender->isAnimal() && !pDefender->isMechUnit() &&
-					!pDefender->isSlave())
+					!pDefender->isAnimal() && !pDefender->isMechUnit())
 				{
 					bCapturableDefender = true;
 					break;

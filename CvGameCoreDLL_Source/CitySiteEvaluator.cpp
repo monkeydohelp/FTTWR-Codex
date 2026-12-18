@@ -1,8 +1,10 @@
 #include "CvGameCoreDLL.h"
 #include "CitySiteEvaluator.h"
+#include "CvDLLLogger.h"
 #include "CoreAI.h"
 #include "CvCityAI.h"
 #include "CvCivilization.h"
+#include "CvPlotGroup.h"
 #include "PlotRange.h"
 #include "CvArea.h"
 #include "CvInfo_City.h"
@@ -142,6 +144,8 @@ CitySiteEvaluator::CitySiteEvaluator(CvPlayerAI const& kPlayer, int iMinRivalRan
 			std::min(2, GC.getNumCultureLevelInfos() - 1));
 	// note: plot culture is roughly 10x city culture (cf. CvCity::doPlotCultureTimes100)
 	FAssert(m_iClaimThreshold > 0);
+	if (!m_bStartingLoc && !m_bNormalize && !kPlayer.isBarbarian())
+		cacheResourceCapacityGroupValues();
 
 	if (m_bAdvancedStart)
 	{
@@ -150,6 +154,211 @@ CitySiteEvaluator::CitySiteEvaluator(CvPlayerAI const& kPlayer, int iMinRivalRan
 			m_bAdvancedStart = false;
 	}
 	IFLOG logSettings();
+}
+
+
+int CitySiteEvaluator::getResourceCapacityPlotGroup(CvPlot const& kSite) const
+{
+	PlayerTypes const ePlayer = m_kPlayer.getID();
+	CvPlotGroup* pSiteGroup = kSite.getPlotGroup(ePlayer);
+	if (pSiteGroup != NULL)
+		return pSiteGroup->getID();
+
+	/* A founded city can join a currently connected network on its own plot or
+		an adjacent plot. Do not award speculative value when it would have to
+		merge separate networks. */
+	int iPlotGroup = -1;
+	for (int i = 0; i < NUM_DIRECTION_TYPES; ++i)
+	{
+		CvPlot const* pAdjacent = plotDirection(kSite.getX(), kSite.getY(),
+				(DirectionTypes)i);
+		if (pAdjacent == NULL)
+			continue;
+		CvPlotGroup* pAdjacentGroup = pAdjacent->getPlotGroup(ePlayer);
+		if (pAdjacentGroup == NULL)
+			continue;
+		if (iPlotGroup >= 0 && iPlotGroup != pAdjacentGroup->getID())
+			return -1;
+		iPlotGroup = pAdjacentGroup->getID();
+	}
+	return iPlotGroup;
+}
+
+
+int CitySiteEvaluator::getResourceCapacityCopyValue(CvPlot const& kSite,
+	BonusTypes eBonus, int iCopy) const
+{
+	if (eBonus < 0 || eBonus >= GC.getNumBonusInfos() || iCopy <= 0 ||
+		iCopy > NUM_CITY_PLOTS)
+	{
+		return 0;
+	}
+	int const iPlotGroup = getResourceCapacityPlotGroup(kSite);
+	if (iPlotGroup < 0)
+		return 0;
+	for (size_t i = 0; i < m_aResourceCapacityGroupValues.size(); ++i)
+	{
+		ResourceCapacityGroupValue const& kGroup =
+				m_aResourceCapacityGroupValues[i];
+		if (kGroup.iPlotGroup == iPlotGroup)
+		{
+			int const iIndex = (int)eBonus * NUM_CITY_PLOTS + iCopy - 1;
+			return kGroup.aiMarginalValues[iIndex];
+		}
+	}
+	return 0;
+}
+
+
+void CitySiteEvaluator::cacheResourceCapacityGroupValues()
+{
+	CvDLLLogger::AIPerfScope kAIPerfScope(GC.getLogger(), m_kPlayer.getID(),
+			AI_PERF_RESOURCE_CAPACITY_CACHE);
+	int const iNumBonuses = GC.getNumBonusInfos();
+	FOR_EACH_CITYAI(pCity, m_kPlayer)
+	{
+		CvPlotGroup* pPlotGroup = pCity->plotGroup(m_kPlayer.getID());
+		if (pPlotGroup == NULL)
+			continue;
+		std::vector<int> aiValuePerAvailableCopy(iNumBonuses, 0);
+		std::vector<int> aiBestCapacityUnitValue(iNumBonuses, 0);
+		CvCivilization const& kCiv = m_kPlayer.getCivilization();
+		for (int iUnit = 0; iUnit < kCiv.getNumUnits(); ++iUnit)
+		{
+			UnitTypes const eUnit = kCiv.unitAt(iUnit);
+			CvUnitInfo const& kUnit = GC.getInfo(eUnit);
+			if (kUnit.getResourceCapacityCostCount() <= 0)
+				continue;
+			UnitAITypes const eDefaultAI = kUnit.getDefaultUnitAIType();
+			if (eDefaultAI == NO_UNITAI)
+				continue;
+
+			std::vector<int> aiRequiredSources(iNumBonuses, 0);
+			for (int iCost = 0;
+				iCost < kUnit.getResourceCapacityCostCount(); ++iCost)
+			{
+				BonusTypes const eBonus = (BonusTypes)
+						kUnit.getResourceCapacityResource(iCost);
+				int const iCapacityCost = kUnit.getResourceCapacityCost(iCost);
+				if (eBonus >= 0 && eBonus < iNumBonuses &&
+					iCapacityCost > 0)
+				{
+					aiRequiredSources[eBonus] += iCapacityCost;
+				}
+			}
+			for (int iBonus = 0; iBonus < iNumBonuses; ++iBonus)
+			{
+				if (aiRequiredSources[iBonus] <= 0)
+					continue;
+				BonusTypes const eBonus = (BonusTypes)iBonus;
+				if (!pCity->canTrain(eUnit, false, false, false, false, false,
+					eBonus, true) ||
+					pCity->getResourceCapacityDeficit(eUnit, eBonus,
+						aiRequiredSources[iBonus]) > 0)
+				{
+					continue;
+				}
+				int const iUnitValue = m_kPlayer.AI_unitValue(eUnit, eDefaultAI,
+					pCity->area());
+				aiBestCapacityUnitValue[iBonus] = std::max(
+					aiBestCapacityUnitValue[iBonus], iUnitValue);
+			}
+		}
+		FOR_EACH_ENUM(Building)
+		{
+			int const iBuildingCount = pCity->getNumActiveBuilding(eLoopBuilding);
+			if (iBuildingCount <= 0)
+				continue;
+			CvBuildingInfo const& kBuilding = GC.getInfo(eLoopBuilding);
+			for (int iOutput = 0;
+				iOutput < kBuilding.getResourceCapacityOutputCount(); ++iOutput)
+			{
+				if (kBuilding.getResourceCapacityOutputScope(iOutput) !=
+					RESOURCE_CAPACITY_OUTPUT_SCOPE_CITY)
+				{
+					continue;
+				}
+				BonusTypes const eBonus = (BonusTypes)
+						kBuilding.getResourceCapacityOutputResource(iOutput);
+				if (eBonus < 0 || eBonus >= iNumBonuses)
+					continue;
+				int iOutputValue = 0;
+				int const iAmount =
+						kBuilding.getResourceCapacityOutputAmount(iOutput);
+				int const iDomain =
+						kBuilding.getResourceCapacityOutputDomain(iOutput);
+				int const iIndex =
+						kBuilding.getResourceCapacityOutputIndex(iOutput);
+				if (iDomain == RESOURCE_CAPACITY_OUTPUT_DOMAIN_UNIT_EXPERIENCE)
+					iOutputValue = iAmount * 4;
+				else if (iDomain == RESOURCE_CAPACITY_OUTPUT_DOMAIN_HEALTH)
+					iOutputValue = iAmount * 4;
+				else if (iDomain == RESOURCE_CAPACITY_OUTPUT_DOMAIN_HAPPINESS)
+					iOutputValue = iAmount * 8;
+				else if (iDomain == RESOURCE_CAPACITY_OUTPUT_DOMAIN_YIELD &&
+					iIndex >= 0 && iIndex < NUM_YIELD_TYPES)
+				{
+					iOutputValue = iAmount * 4 *
+						pCity->AI_yieldMultiplier((YieldTypes)iIndex);
+					iOutputValue *= m_kPlayer.AI_yieldWeight(
+							(YieldTypes)iIndex, pCity);
+					iOutputValue /= 10000;
+				}
+				else if (iDomain == RESOURCE_CAPACITY_OUTPUT_DOMAIN_COMMERCE &&
+					iIndex >= 0 && iIndex < NUM_COMMERCE_TYPES)
+				{
+					iOutputValue = iAmount * 4 *
+						pCity->getTotalCommerceRateModifier(
+							(CommerceTypes)iIndex);
+					iOutputValue *= m_kPlayer.AI_commerceWeight(
+							(CommerceTypes)iIndex, pCity);
+					iOutputValue /= 10000;
+				}
+				aiValuePerAvailableCopy[eBonus] += iOutputValue * iBuildingCount;
+			}
+		}
+
+		ResourceCapacityGroupValue* pGroupValue = NULL;
+		for (size_t i = 0; i < m_aResourceCapacityGroupValues.size(); ++i)
+		{
+			if (m_aResourceCapacityGroupValues[i].iPlotGroup ==
+				pPlotGroup->getID())
+			{
+				pGroupValue = &m_aResourceCapacityGroupValues[i];
+				break;
+			}
+		}
+		if (pGroupValue == NULL)
+		{
+			m_aResourceCapacityGroupValues.push_back(
+				ResourceCapacityGroupValue(pPlotGroup->getID(), iNumBonuses));
+			pGroupValue = &m_aResourceCapacityGroupValues.back();
+		}
+		for (int iBonus = 0; iBonus < iNumBonuses; ++iBonus)
+		{
+			if (aiValuePerAvailableCopy[iBonus] == 0 &&
+				aiBestCapacityUnitValue[iBonus] <= 0)
+				continue;
+			BonusTypes const eBonus = (BonusTypes)iBonus;
+			int const iUnitSlotValue = std::min(80,
+				aiBestCapacityUnitValue[iBonus] / 4);
+			int iPreviousAvailable = 0;
+			for (int iCopy = 1; iCopy <= NUM_CITY_PLOTS; ++iCopy)
+			{
+				int const iAvailable =
+					pCity->getResourceCapacityAdditionalAvailableBonusCount(
+						eBonus, iCopy);
+				int const iNewlyAvailable = iAvailable - iPreviousAvailable;
+				int const iIndex = iBonus * NUM_CITY_PLOTS + iCopy - 1;
+				int const iDiminishingUnitValue =
+					iUnitSlotValue * 4 / (3 + iCopy);
+				pGroupValue->aiMarginalValues[iIndex] +=
+					iNewlyAvailable * (aiValuePerAvailableCopy[iBonus] +
+					iDiminishingUnitValue);
+				iPreviousAvailable = iAvailable;
+			}
+		}
+	}
 }
 
 
@@ -433,7 +642,9 @@ short AIFoundValue::evaluate()
 	std::vector<int> aiPlotValues(NUM_CITY_PLOTS, 0);
 
 	std::vector<int> aiBonusCount(GC.getNumBonusInfos(), 0);
+	std::vector<int> aiCapacityBonusCount(GC.getNumBonusInfos(), 0);
 	int iResourceValue = 0;
+	int iResourceCapacityValue = 0;
 	int aiSpecialYield[NUM_YIELD_TYPES] = {0, 0, 0}; // advc: Instead of individual variables
 	/*  advc (comment): So that we can tell whether the city
 		will be able to work its high-yield tiles */
@@ -650,6 +861,22 @@ short AIFoundValue::evaluate()
 				//iValue += (iBonusValue + 10);
 				iResourceValue += iBonusValue; // K-Mod
 			}
+			/* A new, currently improvable bonus copy can raise ResourceCapacity
+				outputs across the connected network the city will join. Existing
+				connected copies are already included in those cities' current output. */
+			if (bCanTradeBonus && bCanImproveBonus &&
+				p.getPlotGroup(ePlayer) == NULL)
+			{
+				int const iCopy = ++aiCapacityBonusCount[eBonus];
+				int const iCapacityValue = kSet.getResourceCapacityCopyValue(
+						kPlot, eBonus, iCopy);
+				if (iCapacityValue > 0)
+				{
+					iResourceCapacityValue += iCapacityValue;
+					IFLOG logBBAI("+%d ResourceCapacity value from connected %S copy %d",
+						iCapacityValue, GC.getInfo(eBonus).getDescription(), iCopy);
+				}
+			}
 			/*if (p.isWater())
 				iValue += (bCoastal ? 0 : -800);*/ // (was ? 100 : -800)
 			// <advc.031> Replacing the above
@@ -681,6 +908,7 @@ short AIFoundValue::evaluate()
 		iResourceValue += evaluateSpecialYields(aiSpecialYield, iSpecialYieldTiles,
 				iSpecialFoodPlus, iSpecialFoodMinus);
 	}
+	iResourceValue += iResourceCapacityValue;
 	if (!bVaultSite && isTooManyTakenTiles(iTakenTiles, iResourceValue, iValue < 780))
 	{
 		IFLOG logBBAI("Too many taken tiles (%d)", iTakenTiles);
@@ -765,7 +993,7 @@ short AIFoundValue::evaluate()
 	*/
 	if (bVaultSite)
 	{
-		int const iVaultSiteFloor = kPlayer.AI_getMinFoundValue() + 1;
+		int const iVaultSiteFloor = kPlayer.AI_getVaultFoundValue();
 		if (iValue < iVaultSiteFloor)
 			iValue = iVaultSiteFloor;
 	}
@@ -775,11 +1003,22 @@ short AIFoundValue::evaluate()
 	iValue = adjustToCitiesPerArea(iValue);
 
 	if (!kSet.isStartingLoc() /* advc.031e: */ && !kSet.isNormalizing())
-		iValue = adjustToBonusCount(iValue, aiBonusCount);
+	{
+		iValue = adjustToBonusCount(iValue, aiBonusCount,
+			iResourceCapacityValue);
+	}
 
-	iValue = adjustToBadTiles(iValue, iBadTiles /* advc.031: */ + (4 * iTakenTiles) / 10
-			-(bBarbarian ? 2 : (4 + iGreenTiles + iSpecialFoodPlus)) // advc.303
-			/ (kSet.isStartingLoc() && !kSet.isScenario() ? 2 : 1)); // advc.108, advc.031f
+	int const iBadTilePenalty = iBadTiles /* advc.031: */ +
+		(4 * iTakenTiles) / 10 - (bBarbarian ? 2 :
+		(4 + iGreenTiles + iSpecialFoodPlus)) // advc.303
+		/ (kSet.isStartingLoc() && !kSet.isScenario() ? 2 : 1); // advc.108, advc.031f
+	if (iResourceCapacityValue > 0)
+	{
+		int const iOtherValue = std::max(0, iValue - iResourceCapacityValue);
+		iValue = adjustToBadTiles(iOtherValue, iBadTilePenalty) +
+			(iValue - iOtherValue);
+	}
+	else iValue = adjustToBadTiles(iValue, iBadTilePenalty);
 	iValue = adjustToBadHealth(iValue, iHealth);
 	// <advc.031>
 	if (kSet.isNormalizing())
@@ -789,11 +1028,11 @@ short AIFoundValue::evaluate()
 		// The feature is the scarce legal founding resource.  Apply the floor
 		// after normal site-quality modifiers so even a barren Vault tile remains
 		// visible to the expansion planner without changing normal sites.
-		int const iVaultSiteFloor = kPlayer.AI_getMinFoundValue() + 1;
+		int const iVaultSiteFloor = kPlayer.AI_getVaultFoundValue();
 		if (iValue < iVaultSiteFloor)
 		{
 			iValue = iVaultSiteFloor;
-			IFLOG logBBAI("Vault founding site raised to AI minimum (%d)", iVaultSiteFloor);
+			IFLOG logBBAI("Vault founding site raised to Vault value floor (%d)", iVaultSiteFloor);
 		}
 	}
 
@@ -802,7 +1041,11 @@ short AIFoundValue::evaluate()
 
 	FAssert(iValue >= 0);
 	IFLOG logBBAI("Bottom line (found-city value): %d\n", iValue);
-	return std::max<short>(1, truncIntCast<short>(iValue));
+	/* The caller stores found-city scores as short. Resource-rich sites can
+		exceed that range, so saturate before the narrowing cast rather than
+		asserting in debug builds or wrapping in release builds. */
+	return std::max<short>(1, truncIntCast<short>(
+			std::min(iValue, (int)MAX_SHORT)));
 }
 
 
@@ -1114,9 +1357,15 @@ bool AIFoundValue::isTooManyBadTiles(int iBadTiles,
 		if (eBonus != NO_BONUS &&
 			!kTeam.isBonusObsolete(eBonus)) // K-Mod
 		{
-			if ((kPlayer.getNumTradeableBonuses(eBonus) == 0 ||
+			bool bGoodBonus = (kPlayer.getNumTradeableBonuses(eBonus) == 0 ||
 				kPlayer.AI_bonusVal(eBonus, 1, true) > 10 ||
-				GC.getInfo(eBonus).getYieldChange(YIELD_FOOD) > 0) &&
+				GC.getInfo(eBonus).getYieldChange(YIELD_FOOD) > 0);
+			if (!bGoodBonus &&
+				connectedResourceCapacityValue(p, eBonus, 1) > 0)
+			{
+				bGoodBonus = true;
+			}
+			if (bGoodBonus &&
 				// <advc.031> Moved from above
 				(p.isWater() || p.isArea(kArea) ||
 				p.getArea().getCitiesPerPlayer(ePlayer) > 0)) // </advc.031>
@@ -1871,6 +2120,28 @@ int AIFoundValue::evaluateFreshWater(CvPlot const& p, int const* aiYield, bool b
 	return iR;
 }
 
+int AIFoundValue::connectedResourceCapacityValue(CvPlot const& p,
+	BonusTypes eBonus, int iCopy) const
+{
+	if (eBonus == NO_BONUS || p.getPlotGroup(ePlayer) != NULL ||
+		kTeam.isBonusObsolete(eBonus))
+	{
+		return 0;
+	}
+	int const iValue = kSet.getResourceCapacityCopyValue(kPlot, eBonus, iCopy);
+	if (iValue <= 0)
+		return 0;
+	bool bCanTrade = false;
+	bool bCanTradeSoon = false;
+	bool bCanImprove = false;
+	bool bCanImproveSoon = false;
+	bool bRemoveFeature = false;
+	int aiYield[NUM_YIELD_TYPES] = {0, 0, 0};
+	getBonusImprovement(eBonus, p, bCanTrade, bCanTradeSoon, aiYield,
+		bCanImprove, bCanImproveSoon, bRemoveFeature);
+	return (bCanTrade && bCanImprove) ? iValue : 0;
+}
+
 /*	<advc.031> A plot next to a resource will usually have a higher found value
 	than the resource plot itself because of the improvement yields counted by
 	evaluateSpecialYields. But not always - it depends on what else is in the
@@ -1885,7 +2156,7 @@ int AIFoundValue::foundOnResourceValue(int const* aiBonusImprovementYield) const
 	{
 		int iImprovementYieldValue = evaluateYield(aiBonusImprovementYield);
 		if (iImprovementYieldValue > 0) // Make sure not to exponentiate a negative value
-			r -= (scaled(iImprovementYieldValue).pow(fixp(1.5)) / fixp(4.2)).round();
+			r -= (aiYieldPower15Capped(iImprovementYieldValue) / fixp(4.2)).round();
 	}
 	/*	In (historical) scenarios, resources are sometimes placed just so that the AI
 		doesn't settle in a particular tile. Try -a little bit- to respect that. */
@@ -1928,7 +2199,7 @@ int AIFoundValue::nonYieldBonusValue(CvPlot const& p, BonusTypes eBonus,
 	{
 		if ((*paiBonusCount)[eBonus] > 0)
 		{
-			r /= 1 + (*paiBonusCount)[eBonus];
+			r *= scaled(4, 4 + (*paiBonusCount)[eBonus]);
 			bSurplus = true;
 		} // </advc.031>
 		(*paiBonusCount)[eBonus]++;
@@ -2224,9 +2495,12 @@ int AIFoundValue::evaluateSpecialYields(int const* aiSpecialYield,
 	scaled const rDiv = iSpecialYieldTiles;
 	scaled rFromSpecial;
 	FOR_EACH_ENUM(Yield)
-		rFromSpecial += (aiSpecialYield[eLoopYield] / rDiv) * arWeight[eLoopYield];
-	if(rFromSpecial > 0)
-		rFromSpecial = rFromSpecial.pow(fixp(1.5)) * 75 * iSpecialYieldTiles;
+	{
+		int const iSafeYield = std::max(-static_cast<int>(MAX_AI_YIELD_POWER_INPUT),
+				std::min(aiSpecialYield[eLoopYield],
+				static_cast<int>(MAX_AI_YIELD_POWER_INPUT)));
+		rFromSpecial += (scaled(iSafeYield) / rDiv) * arWeight[eLoopYield];
+	}
 	// advc.031: Apply the BtS/K-Mod food modifier only to the special yield value
 	int iFoodSurplus = std::max(0, iSpecialFoodPlus - iSpecialFoodMinus);
 	int iFoodDeficit = std::max(0, iSpecialFoodMinus - iSpecialFoodPlus);
@@ -2251,6 +2525,19 @@ int AIFoundValue::evaluateSpecialYields(int const* aiSpecialYield,
 	/*	Starting sites are exempt from adjustToFood. Mostly don't want them
 		to be exempt from the special food adjustment. */
 	else rFoodModifier = (rFoodModifier + fixp(0.5)) / fixp(1.5);
+	if (rFromSpecial > 0)
+	{
+		/*	Bound the powered score before multiplying by tile count and then by
+			the food modifier. Both intermediate values must remain representable. */
+		scaled rYieldScoreMultiplier = scaled::max(1, rFoodModifier) *
+				(75 * iSpecialYieldTiles);
+		scaled rMaxPowerResult(800000);
+		rMaxPowerResult.decreaseTo(scaled(scaled::MAX - 1) /
+				rYieldScoreMultiplier);
+		rMaxPowerResult = scaled(rMaxPowerResult.floor());
+		rFromSpecial = aiYieldPower15Capped(rFromSpecial, rMaxPowerResult) *
+				75 * iSpecialYieldTiles;
+	}
 	int iResult = (rFromSpecial * rFoodModifier).round();
 	IFLOG logBBAI("+%d from special yields %dF%dP%dC (food surplus modifier: %d percent)", iResult,
 			aiSpecialYield[YIELD_FOOD], aiSpecialYield[YIELD_PRODUCTION], aiSpecialYield[YIELD_COMMERCE],
@@ -3022,7 +3309,8 @@ int AIFoundValue::adjustToCitiesPerArea(int iValue) const
 
 
 int AIFoundValue::adjustToBonusCount(int iValue,
-	std::vector<int> const& aiBonusCount) const
+	std::vector<int> const& aiBonusCount,
+	int iProtectedResourceValue) const
 {
 	if (iCities > 0)
 	{
@@ -3040,8 +3328,8 @@ int AIFoundValue::adjustToBonusCount(int iValue,
 			iUniqueBonusCount += (aiBonusCount[eLoopBonus] > 0 ? 1 : 0);
 		}
 		scaled rModifier = 1; // advc: No functional change except rounding
-		if (iBonusCount > 4) 
-			rModifier.mulDiv(5, 1 + iBonusCount);
+		if (iBonusCount > 4)
+			rModifier.mulDiv(10, 5 + iBonusCount);
 		/*else if (iUniqueBonusCount > 2) {
 			iValue *= 5;
 			iValue /= (3 + iUniqueBonusCount);
@@ -3051,10 +3339,13 @@ int AIFoundValue::adjustToBonusCount(int iValue,
 			but iBonus < 5 (unique or not) shouldn't be discouraged at all. */
 		if (iBonusCount + iUniqueBonusCount >= 10)
 		{
-			rModifier *= scaled::max(fixp(0.7),
-					(1 - fixp(0.08) * (iBonusCount + iUniqueBonusCount - 9)));
+			rModifier *= scaled::max(fixp(0.85),
+					(1 - fixp(0.03) * (iBonusCount + iUniqueBonusCount - 9)));
 		}
-		iValue = (iValue * rModifier).round();
+		int const iProtectedValue = std::min(std::max(0, iValue),
+				std::max(0, iProtectedResourceValue));
+		int const iOtherValue = iValue - iProtectedValue;
+		iValue = (iOtherValue * rModifier).round() + iProtectedValue;
 		IFLOG if(rModifier.getPercent()!=100) logBBAI("Times %d percent for high resource count (%d resources, %d unique)",
 				rModifier.getPercent(), iBonusCount, iUniqueBonusCount);
 	}

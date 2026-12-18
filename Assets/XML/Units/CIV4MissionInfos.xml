@@ -59,7 +59,7 @@
 			<!-- advc.004k: was 13 -->
 			<iOrderPriority>11</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/SkipUnit.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,5,4</Button>
+			<Button>Art\Interface\Buttons\Actions\skip.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_SLEEP</Type>
@@ -83,7 +83,7 @@
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<iOrderPriority>15</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/Sleep.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,4</Button>
+			<Button>Art\Interface\Buttons\Actions\sleep.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_FORTIFY</Type>
@@ -107,7 +107,7 @@
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<iOrderPriority>15</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/Fortify.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,8,1</Button>
+			<Button>Art\Interface\Buttons\Actions\fortify_mint_noframe_test_20261019.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_PLUNDER</Type>
@@ -130,7 +130,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,7,14</Button>
+			<Button>Art\Interface\Buttons\Actions\pillage.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_AIRPATROL</Type>
@@ -205,7 +205,7 @@
 			<!-- advc.004k: was 11 -->
 			<iOrderPriority>14</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/Heal.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,2</Button>
+			<Button>Art\Interface\Buttons\Actions\Heal.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_SENTRY</Type>
@@ -225,7 +225,7 @@
 			<!-- advc.004k: was 12 -->
 			<iOrderPriority>13</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/Sentry.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,4,4</Button>
+			<Button>Art\Interface\Buttons\Actions\sentry.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_AIRLIFT</Type>
@@ -362,7 +362,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/Pillage.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,8,2</Button>
+			<Button>Art\Interface\Buttons\Actions\pillage.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_SABOTAGE</Type>
@@ -880,7 +880,124 @@
 			<!-- (advc.004k: Same as HEAL) -->
 			<iOrderPriority>14</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/Heal.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,2</Button>
+			<Button>Art/Interface/Buttons/Actions/Heal.dds</Button>
+		</MissionInfo>
+		<MissionInfo>
+			<Type>MISSION_REMOVE_AUTHORITY</Type>
+			<Description>TXT_KEY_MISSION_REMOVE_AUTHORITY</Description>
+			<Help>TXT_KEY_MISSION_REMOVE_AUTHORITY_HELP</Help>
+			<Waypoint>NONE</Waypoint>
+			<EntityEventType>ENTITY_EVENT_GREAT_EVENT</EntityEventType>
+			<iTime>0</iTime>
+			<bTarget>0</bTarget>
+			<bBuild>0</bBuild>
+			<bSound>1</bSound>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<iOrderPriority>13</iOrderPriority>
+			<bVisible>1</bVisible>
+			<Button>,Art/Interface/Buttons/Unit_Resource_Atlas.dds,1,7</Button>
+		</MissionInfo>
+	
+		<MissionInfo>
+			<Type>MISSION_GANG_INFILTRATE</Type>
+			<Description>TXT_KEY_MISSION_GANG_INFILTRATE</Description>
+			<Help>TXT_KEY_MISSION_GANG_INFILTRATE_HELP</Help>
+			<Waypoint>NONE</Waypoint>
+			<EntityEventType>ENTITY_EVENT_GREAT_EVENT</EntityEventType>
+			<iTime>18</iTime>
+			<bTarget>0</bTarget>
+			<bBuild>0</bBuild>
+			<bSound>0</bSound>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,7,16</Button>
+		</MissionInfo>
+		<MissionInfo>
+			<Type>MISSION_PURGE_GANGSTER</Type>
+			<Description>TXT_KEY_MISSION_GANG_PURGE</Description>
+			<Help>TXT_KEY_MISSION_GANG_PURGE_HELP</Help>
+			<Waypoint>NONE</Waypoint>
+			<EntityEventType>ENTITY_EVENT_GREAT_EVENT</EntityEventType>
+			<iTime>18</iTime>
+			<bTarget>0</bTarget>
+			<bBuild>0</bBuild>
+			<bSound>0</bSound>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Buttons/Promotions/security.dds</Button>
+		</MissionInfo>
+		<MissionInfo>
+			<Type>MISSION_FORAGE</Type>
+			<Description>TXT_KEY_MISSION_FORAGE</Description>
+			<Help>TXT_KEY_MISSION_FORAGE_HELP</Help>
+			<Waypoint>NONE</Waypoint>
+			<EntityEventType>ENTITY_EVENT_GREAT_EVENT</EntityEventType>
+			<iTime>18</iTime>
+			<bTarget>0</bTarget>
+			<bBuild>0</bBuild>
+			<bSound>0</bSound>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Buttons/Builds/BuildCamp.dds</Button>
+		</MissionInfo>
+		<MissionInfo>
+			<Type>MISSION_SENTENCE_CHAIN_GANG</Type>
+			<Description>TXT_KEY_MISSION_SENTENCE_CHAIN_GANG</Description>
+			<Help>TXT_KEY_MISSION_SENTENCE_CHAIN_GANG_HELP</Help>
+			<Waypoint>NONE</Waypoint>
+			<EntityEventType>ENTITY_EVENT_GREAT_EVENT</EntityEventType>
+			<iTime>18</iTime>
+			<bTarget>0</bTarget>
+			<bBuild>0</bBuild>
+			<bSound>0</bSound>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Buttons/Actions/sell_slave.dds</Button>
 		</MissionInfo>
 	</MissionInfos>
 </Civ4MissionInfos>

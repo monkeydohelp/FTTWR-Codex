@@ -940,6 +940,16 @@ def mouseOverPlot (argsList):
 def handleInput (argsList):
 	' handle input is called when a screen is up '
 	inputClass = PyScreenInput.ScreenInput(argsList)
+	# Civic table clicks arrive as row-selection notifications, not with the
+	# WIDGET_PYTHON cell payload. Handle these before generic screen utilities
+	# can consume the table event.
+	try:
+		if (inputClass.getFunctionName() == "CivicsTable" and
+				inputClass.getNotifyCode() in (NotifyCode.NOTIFY_LISTBOX_ITEM_SELECTED, 11)):
+			if civicScreen.handleInput(inputClass):
+				return 1
+	except Exception:
+		pass
 	# ACBase Test: bounded DPF input probe (function/data-matched only)
 	try:
 		dpf_notify = inputClass.getNotifyCode()

@@ -108,9 +108,11 @@ protected:
 	void AI_paratrooperMove();
 	void AI_cityDefenseMove();
 	void AI_cityDefenseExtraMove();
+	bool AI_purgeGangsterMove(bool bMoveToTarget = false);
 	void AI_exploreMove();
 	void AI_missionaryMove();
 	void AI_generalMove();
+	bool AI_commandAuraMove();
 	void AI_greatPersonMove(); // K-Mod
 	void AI_spyMove();
 	void AI_ICBMMove();
@@ -134,6 +136,7 @@ protected:
 
 	void AI_networkAutomated();
 	void AI_cityAutomated();
+	bool AI_huntMove();
 
 	int AI_promotionValue(PromotionTypes ePromotion);
 
@@ -233,7 +236,7 @@ protected:
 			MovementFlags eFlags = NO_MOVEMENT_FLAGS, int iMinStack = 0,
 			bool bAllowCities = true, bool bFollow = false);
 	// BETTER_BTS_AI_MOD: END
-	bool AI_rangeAttack(int iRange);
+	bool AI_rangeAttack(int iRange, bool bHuntAnimalsOnly = false);
 	bool AI_leaveAttack(int iRange, int iThreshold, int iStrengthThreshold);
 	bool AI_defensiveCollateral(int iThreshold, int iSearchRange); // K-Mod
 	bool AI_evacuateCity(); // advc.139

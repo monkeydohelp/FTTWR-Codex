@@ -621,11 +621,11 @@
 <!-- advc.008c: These two BtS hints were too wordy -->
 <TEXT>
 	<Tag>TXT_KEY_HINT_55</Tag>
-	<English>During wartime, the [COLOR_HIGHLIGHT_TEXT]Blockade[COLOR_REVERT] mission lets your ships sever all naval trade of an enemy city. During peacetime, a blockading Privateer will plunder gold from the city owner's treasury.</English>
-	<French>En temps de guerre, vos navires peuvent couper toutes les routes commerciales maritimes rejoignant une ville ennemie, en ex&#233;cutant la mission Blocus pr&#232;s de la m&#233;tropole adverse. Utiliser des Corsaires pour bloquer une ville en tant de paix vous permet m&#234;me de piller l'or du tr&#233;sor ennemi !</French>
-	<German>Zu Kriegszeiten k&#246;nnen Sie mit der [COLOR_HIGHLIGHT_TEXT]Blockade[COLOR_REVERT]-Mission den Seehandel einer gegnerischen Stadt unterbinden. Wenn Sie eine Stadt zu Friedenszeiten mit einem Freibeuter blockieren, plündert er Gold aus der gegnerischen Schatzkammer.</German>
-	<Italian>In tempo di guerra, le tue navi possono bloccare tutte le rotte commerciali navali dirette verso una citt&#224; nemica compiendo la missione "Embargo" nel raggio della citt&#224;. Effettuando l'embargo con una nave corsara in tempo di pace potrai sottrarre oro al tesoro nemico!</Italian>
-	<Spanish>En tiempos de guerra, tus barcos pueden cortar todas las rutas comerciales que pasen por una ciudad enemiga si usan la misi&#243;n "Bloqueo" dentro del alcance de la metr&#243;polis contraria. Usar un corsario para bloquear una ciudad en tiempos de paz te permitir&#225; incluso saquear oro de la tesorer&#237;a de tu enemigo.</Spanish>
+	<English>During wartime, the [COLOR_HIGHLIGHT_TEXT]Blockade[COLOR_REVERT] mission lets your ships sever all naval trade of an enemy city.</English>
+	<French>En temps de guerre, vos navires peuvent couper toutes les routes commerciales maritimes rejoignant une ville ennemie, en ex&#233;cutant la mission Blocus pr&#232;s de la m&#233;tropole adverse.</French>
+	<German>Zu Kriegszeiten k&#246;nnen Sie mit der [COLOR_HIGHLIGHT_TEXT]Blockade[COLOR_REVERT]-Mission den Seehandel einer gegnerischen Stadt unterbinden.</German>
+	<Italian>In tempo di guerra, le tue navi possono bloccare tutte le rotte commerciali navali dirette verso una citt&#224; nemica compiendo la missione "Embargo" nel raggio della citt&#224;.</Italian>
+	<Spanish>En tiempos de guerra, tus barcos pueden cortar todas las rutas comerciales que pasen por una ciudad enemiga si usan la misi&#243;n "Bloqueo" dentro del alcance de la metr&#243;polis contraria.</Spanish>
 </TEXT>
 <TEXT>
 	<Tag>TXT_KEY_HINT_72</Tag>
@@ -815,7 +815,7 @@
 <!-- advc.098: Would prefer to change this obscure rule, but it doesn't look like I will for now. -->
 <TEXT>
 	<Tag>TXT_KEY_ADVC_HINT_34</Tag>
-	<English>The culture rate of a building doubles 1000 years after its construction. For medieval buildings, this doubling can still occur early enough to contribute to a culture victory.</English>
+	<English>The Security rate of a building doubles 1000 years after its construction. For medieval buildings, this doubling can still occur early enough to contribute to a Security Victory.</English>
 	<German>Die Kulturrate von Gebäuden verdoppelt sich 1000 Jahre nach ihrer Fertigstellung. Bei mittelalterlichen Gebäuden kann das noch rechtzeitig sein, um zu einem Kultursieg beizutragen.</German>
 </TEXT>
 

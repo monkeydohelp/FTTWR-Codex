@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<!-- FTTW-R era display names -->
+	<TEXT>
+		<Tag>TXT_KEY_FTTWR_ERA_EMERGENCE</Tag>
+		<English>Emergence</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FTTWR_ERA_FOUNDING</Tag>
+		<English>Founding</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FTTWR_ERA_RECLAMATION</Tag>
+		<English>Reclamation</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FTTWR_ERA_WASTELAND_POWERS</Tag>
+		<English>Wasteland Powers</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FTTWR_ERA_WAR_NEVER_CHANGES</Tag>
+		<English>War Never Changes</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FTTWR_ERA_WASTELAND_RENAISSANCE</Tag>
+		<English>Wasteland Renaissance</English>
+	</TEXT>
+</Civ4GameText>

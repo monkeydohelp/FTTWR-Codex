@@ -659,6 +659,9 @@ public:
 	void AI_doAdvancedStart(bool bNoExit = false);
 
 	int AI_getMinFoundValue() const;
+	/* Vault cities unlock extensive civilization-specific building chains;
+		value a legal Vault site more highly before those buildings are built. */
+	int AI_getVaultFoundValue() const;
 	void AI_recalculateFoundValues(int iX, int iY, int iInnerRadius, int iOuterRadius) const;
 	void AI_updateCitySites(int iMinFoundValueThreshold = -1, int iMaxSites = 4); // advc: default values
 	void AI_invalidateCitySites(int iMinFoundValueThreshold);
@@ -970,7 +973,7 @@ protected:
 	// <advc>
 	scaled AI_estimateYieldRate(YieldTypes eYield) const; // advc
 	int AI_baseBonusUnitVal(BonusTypes eBonus, UnitTypes eUnit, CvCity const* pCapital,
-			CvCity const* pCoastalCity, bool bTrade) const;
+			CvCity const* pCoastalCity, bool bTrade, int iRecruitBonusRank) const;
 	int AI_baseBonusBuildingVal(BonusTypes eBonus, BuildingTypes eBuilding, int iCities,
 			int iCoastalCities, bool bTrade) const;
 	int AI_baseBonusProjectVal(BonusTypes eBonus, ProjectTypes eProject, bool bTrade) const;

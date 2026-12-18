@@ -323,8 +323,10 @@ public:
 	void processBuilding(BuildingTypes eBuilding, int iChange, CvArea& kArea);
 
 	bool canBuild(CvPlot const& kPlot, BuildTypes eBuild, bool bTestEra = false,									// Exposed to Python
-			bool bTestVisible = false, /* advc.181: */ bool bIgnoreFoW = true) const;
-	int getBuildCost(CvPlot const& kPlot, BuildTypes eBuild) const;
+					bool bTestVisible = false, /* advc.181: */ bool bIgnoreFoW = true,
+					int iBuildGoldCostModifier = 0) const;
+	int getBuildCost(CvPlot const& kPlot, BuildTypes eBuild,
+			int iBuildGoldCostModifier = 0) const;
 	RouteTypes getBestRoute(CvPlot const* pPlot = NULL,																// Exposed to Python
 			BuildTypes* peBestBuild = NULL) const; // advc.121
 	int getImprovementUpgradeRate() const;																			// Exposed to Python
@@ -631,7 +633,7 @@ public:
 	void changeNumNukeUnits(int iChange);
 
 	int getNumOutsideUnits() const { return m_iNumOutsideUnits; }													// Exposed to Python
-	void changeNumOutsideUnits(int iChange);
+	void changeNumOutsideUnits(int iChange, char const* szContext = NULL);
 
 	int getBaseFreeUnits() const { return m_iBaseFreeUnits; }														// Exposed to Python
 	void changeBaseFreeUnits(int iChange);
@@ -973,7 +975,7 @@ public:
 	{
 		return m_aiCommerceRate.get(eCommerce); // advc.157: cached
 	}
-	void updateCommerceRates(); // advc.157
+	void updateCommerceRates(bool bAssertCacheConsistency = true); // advc.157
 	// advc.157: Renamed from "changeCommerceRate"
 	void changeCommerceRateTimes100(CommerceTypes eCommerce, int iChange);
 
@@ -1051,7 +1053,8 @@ public:
 	void changeBonusImport(BonusTypes eBonus, int iChange);
 
 	int getImprovementCount(ImprovementTypes eImprov) const { return m_aiImprovementCount.get(eImprov); }			// Exposed to Python
-	void changeImprovementCount(ImprovementTypes eImprov, int iChange);
+	void changeImprovementCount(ImprovementTypes eImprov, int iChange,
+		char const* szContext = NULL);
 
 	int getFreeBuildingCount(BuildingTypes eBuilding) const { return m_aiFreeBuildingCount.get(eBuilding); }
 	bool isBuildingFree(BuildingTypes eBuilding) const { return (getFreeBuildingCount(eBuilding) > 0); }			// Exposed to Python
@@ -1164,7 +1167,17 @@ public:
 	}
 	bool isSpecialistValid(SpecialistTypes eSpecialist) const														// Exposed to Python
 	{
-		return (getSpecialistValidCount(eSpecialist) > 0);
+		if (getSpecialistValidCount(eSpecialist) > 0)
+			return true;
+		FOR_EACH_ENUM(Trait)
+		{
+			if (hasTrait(eLoopTrait) &&
+				GC.getInfo(eLoopTrait).isSpecialistValid(eSpecialist))
+			{
+				return true;
+			}
+		}
+		return false;
 	}
 	void changeSpecialistValidCount(SpecialistTypes eSpecialist, int iChange);
 
@@ -1646,7 +1659,7 @@ protected:  // <advc.210>
 	CommercePercentMap m_aiCommercePercent;
 	EagerEnumMap<CommerceTypes,int> m_aiCommerceRateTimes100;
 	// advc.157: Cache actual rate (not times 100) separately
-	EagerEnumMap<CommerceTypes,int,short> m_aiCommerceRate;
+	EagerEnumMap<CommerceTypes,int> m_aiCommerceRate;
 	CommercePercentMap m_aiCommerceRateModifier;
 	CommercePercentMap m_aiCapitalCommerceRateModifier;
 	CommerceChangeMap m_aiStateReligionBuildingCommerce;

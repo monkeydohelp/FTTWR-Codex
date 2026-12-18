@@ -38,6 +38,7 @@ g_gpBarList = (
 	"UNIT_SCIENTIST",
 	"UNIT_ARTIST",
 	"UNIT_PROPHET",
+	"UNIT_GREAT_POLITICIAN",
 	"UNIT_GREAT_GENERAL",
 # MOD: specify the unit type (XML key) for each new great person (1)
 	#"UNIT_DOCTOR",
@@ -53,6 +54,7 @@ NUM_GP = len(g_gpBarList)
 	GP_SCIENTIST,
 	GP_ARTIST,
 	GP_PROPHET,
+	GP_GREAT_POLITICIAN,
 	GP_GENERAL,
 # MOD: define a constant for each new great person in same order as above (2)
 	#GP_DOCTOR,
@@ -68,7 +70,7 @@ g_unitIcons = None
 
 def init():
 	global g_gpIcon
-	g_gpIcon = FontUtil.getChar("greatpeople")
+	g_gpIcon = FontUtil.getChar(FontSymbols.GREAT_PEOPLE_CHAR)
 	
 	global g_gpUnitTypes
 	g_gpUnitTypes = [None] * NUM_GP
@@ -83,6 +85,7 @@ def init():
 	g_gpColors[GP_SCIENTIST] = gc.getInfoTypeForString("COLOR_RESEARCH_STORED")
 	g_gpColors[GP_ARTIST] = gc.getInfoTypeForString("COLOR_CULTURE_STORED")
 	g_gpColors[GP_PROPHET] = gc.getInfoTypeForString("COLOR_BLUE")
+	g_gpColors[GP_GREAT_POLITICIAN] = gc.getInfoTypeForString("COLOR_GREEN")
 	g_gpColors[GP_GENERAL] = gc.getInfoTypeForString("COLOR_RED")
 	# MOD: specify color for each new great person (3)
 	#g_gpColors[GP_DOCTOR] = gc.getInfoTypeForString("COLOR_WHITE")
@@ -94,8 +97,8 @@ def init():
 	g_unitIcons[g_gpUnitTypes[GP_MERCHANT]] = FontUtil.getChar(FontSymbols.COMMERCE_GOLD_CHAR)
 	g_unitIcons[g_gpUnitTypes[GP_SCIENTIST]] = FontUtil.getChar(FontSymbols.COMMERCE_RESEARCH_CHAR)
 	g_unitIcons[g_gpUnitTypes[GP_ARTIST]] = FontUtil.getChar(FontSymbols.COMMERCE_CULTURE_CHAR)
-	g_unitIcons[g_gpUnitTypes[GP_PROPHET]] = FontUtil.getChar(FontSymbols.RELIGION_CHAR)
-	g_unitIcons[g_gpUnitTypes[GP_GENERAL]] = FontUtil.getChar(FontSymbols.GREAT_GENERAL_CHAR)
+	g_unitIcons[g_gpUnitTypes[GP_PROPHET]] = FontUtil.getChar(FontSymbols.COMMERCE_RESEARCH_CHAR)
+	g_unitIcons[g_gpUnitTypes[GP_GREAT_POLITICIAN]] = FontUtil.getChar(FontSymbols.TRADE_CHAR)
 	# MOD: specify icon (font glyph) for each new great person (4)
 	#g_unitIcons[g_gpUnitTypes[GP_DOCTOR]] = FontUtil.getChar(FontSymbols.HEALTHY_CHAR)
 
@@ -107,6 +110,9 @@ def getColor(gpType):
 
 def getUnitIcon(iUnit):
 	try:
+		# The DLL assigns this atlas slot dynamically; don't use FontUtil's cached glyph.
+		if iUnit == g_gpUnitTypes[GP_GENERAL]:
+			return u"%c" % CyGame().getSymbolID(FontSymbols.GREAT_GENERAL_CHAR)
 		return g_unitIcons[iUnit]
 	except:
 		BugUtil.warn("no GP icon for unit %d", iUnit)

@@ -384,14 +384,18 @@ scaled MilitaryBranch::HomeGuard::unitPower(UnitTypes eUnit, bool bModify) const
 			rBasePow *= fixp(2/3.);
 		scaled rDefMod = 1 + per100(kUnit.getCityDefenseModifier());
 		// Prefer potential garrisons
-		FOR_EACH_ENUM(Promotion)
+		UnitCombatTypes eUnitCombat = kUnit.getUnitCombatType();
+		if (eUnitCombat != NO_UNITCOMBAT)
 		{
-			CvPromotionInfo const& kPromo = GC.getInfo(eLoopPromotion);
-			if (kPromo.getCityDefensePercent() >= 20 &&
-				kPromo.getUnitCombat(kUnit.getUnitCombatType()))
+			FOR_EACH_ENUM(Promotion)
 			{
-				rDefMod += fixp(0.1);
-				break;
+				CvPromotionInfo const& kPromo = GC.getInfo(eLoopPromotion);
+				if (kPromo.getCityDefensePercent() >= 20 &&
+					kPromo.getUnitCombat(eUnitCombat))
+				{
+					rDefMod += fixp(0.1);
+					break;
+				}
 			}
 		}
 		rBasePow *= rDefMod;
@@ -426,14 +430,18 @@ scaled MilitaryBranch::Army::unitPower(UnitTypes eUnit, bool bModify) const
 		if (kUnit.isMostlyDefensive()) // advc.315
 			return -1;
 		// Prefer potential city raiders
-		FOR_EACH_ENUM(Promotion)
+		UnitCombatTypes eUnitCombat = kUnit.getUnitCombatType();
+		if (eUnitCombat != NO_UNITCOMBAT)
 		{
-			CvPromotionInfo const& kPromo = GC.getInfo(eLoopPromotion);
-			if (kPromo.getCityAttackPercent() >= 20 &&
-				kPromo.getUnitCombat(kUnit.getUnitCombatType()))
+			FOR_EACH_ENUM(Promotion)
 			{
-				rBasePow *= fixp(1.1);
-				break;
+				CvPromotionInfo const& kPromo = GC.getInfo(eLoopPromotion);
+				if (kPromo.getCityAttackPercent() >= 20 &&
+					kPromo.getUnitCombat(eUnitCombat))
+				{
+					rBasePow *= fixp(1.1);
+					break;
+				}
 			}
 		}
 		/*	Military power is already biased toward aggression.

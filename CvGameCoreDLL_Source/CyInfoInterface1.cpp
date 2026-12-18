@@ -1,6 +1,26 @@
 #include "CvGameCoreDLL.h"
 #include "CvInfo_All.h"
 
+namespace
+{
+int getUnitCategoryTypeForPython(CvUnitInfo const& unitInfo)
+{
+	return (int)unitInfo.getUnitCategoryType();
+}
+
+int getCivicSpecialistHappinessChangeForPython(CvCivicInfo const& civicInfo,
+		int iSpecialist)
+{
+	return civicInfo.getSpecialistHappinessChange((SpecialistTypes)iSpecialist);
+}
+
+int getCivicSpecialistHealthChangeForPython(CvCivicInfo const& civicInfo,
+		int iSpecialist)
+{
+	return civicInfo.getSpecialistHealthChange((SpecialistTypes)iSpecialist);
+}
+}
+
 //
 // Python interface for info classes (formerly structs)
 // These are simple enough to be exposed directly - no wrappers
@@ -218,6 +238,7 @@ void CyInfoPythonInterface1()
 		.def("getAirRange", &CvUnitInfo::getAirRange, "int ()")
 		.def("getRangedCombatStrength", &CvUnitInfo::getRangedCombatStrength, "int () - optional generic ranged strength")
 		.def("getRangedCombatRange", &CvUnitInfo::getRangedCombatRange, "int () - optional generic tile range")
+		.def("getRangedCombatLimit", &CvUnitInfo::getRangedCombatLimit, "int () - optional ranged target damage cap")
 		.def("getRangedCombatCanCounterFire", &CvUnitInfo::getRangedCombatCanCounterFire, "bool () - optional counter-fire capability")
 		.def("hasRangedCombatCapability", &CvUnitInfo::hasRangedCombatCapability, "bool () - zero-safe capability query")
 		.def("getEnslaveCount", &CvUnitInfo::getEnslaveCount, "int () - base slave capture capacity")
@@ -283,6 +304,7 @@ void CyInfoPythonInterface1()
 		.def("getSpecialUnitType", &CvUnitInfo::getSpecialUnitType, "int ()")
 		.def("getUnitCaptureClassType", &CvUnitInfo::getUnitCaptureClassType, "int ()")
 		.def("getUnitCombatType", &CvUnitInfo::getUnitCombatType, "int ()")
+		.def("getUnitCategoryType", &getUnitCategoryTypeForPython, "int ()")
 		.def("getDomainType", &CvUnitInfo::getDomainType, "int ()")
 		.def("getDefaultUnitAIType", &CvUnitInfo::getDefaultUnitAIType, "int ()")
 		.def("getInvisibleType", &CvUnitInfo::getInvisibleType, "int ()")
@@ -478,6 +500,8 @@ void CyInfoPythonInterface1()
 		.def("getSpecialistYieldModifier", &CvCivicInfo::py_getSpecialistYieldModifier, "int (int i, int j)")
 		.def("getSpecialistCommerceChange", &CvCivicInfo::py_getSpecialistCommerceChange, "int (int i, int j)")
 		.def("getSpecialistCommerceModifier", &CvCivicInfo::py_getSpecialistCommerceModifier, "int (int i, int j)")
+		.def("getSpecialistHappinessChange", &getCivicSpecialistHappinessChangeForPython, "int (int i)")
+		.def("getSpecialistHealthChange", &getCivicSpecialistHealthChangeForPython, "int (int i)")
 		.def("getBuildingHappinessChanges", &CvCivicInfo::getBuildingHappinessChanges, "int (int i)")
 		.def("getBuildingHealthChanges", &CvCivicInfo::getBuildingHealthChanges, "int (int i)")
 		.def("getFeatureHappinessChanges", &CvCivicInfo::getFeatureHappinessChanges, "int (int i)")

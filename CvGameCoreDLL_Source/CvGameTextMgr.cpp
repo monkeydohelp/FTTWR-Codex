@@ -566,7 +566,8 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit,
 	if (pUnit->isCityTied())
 	{
 		szString.append(NEWLINE);
-		szString.append(gDLL->getText("TXT_KEY_UNIT_MOVEMENT_CITY_TIED"));
+		szString.append(gDLL->getText(
+				"TXT_KEY_UNIT_MOVEMENT_HOME_CITY_LIMIT"));
 	}
 	if (pUnit->isBorderTied())
 	{
@@ -701,6 +702,39 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit,
 	if (bOneLine)
 		return;
 
+	int iGarrisonHappiness = kInfo.getGarrisonHappiness();
+	FOR_EACH_ENUM(Promotion)
+	{
+		if (pUnit->isHasPromotion(eLoopPromotion))
+			iGarrisonHappiness += GC.getInfo(eLoopPromotion).
+				getGarrisonHappinessChange();
+	}
+	if (iGarrisonHappiness != 0)
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_UNIT_GARRISON_HAPPINESS",
+			iGarrisonHappiness));
+	}
+	int const iBuildGoldCostModifier = pUnit->getBuildGoldCostModifier();
+	if (iBuildGoldCostModifier != 0)
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText(
+			"TXT_KEY_UNIT_BUILD_GOLD_COST_MODIFIER",
+			iBuildGoldCostModifier));
+	}
+	BuildingTypes const eTrainingExperienceBuilding =
+		kInfo.getTrainingExperienceBuilding();
+	if (eTrainingExperienceBuilding != NO_BUILDING &&
+		kInfo.getTrainingExperience() > 0)
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText(
+			"TXT_KEY_UNIT_TRAINING_EXPERIENCE_BUILDING",
+			kInfo.getTrainingExperience(),
+			GC.getInfo(eTrainingExperienceBuilding).getDescription()));
+	}
+
 	// advc.007: Don't show rival spy test in Debug mode
 	if (pUnit->isActiveTeam())
 		setEspionageMissionHelp(szString, pUnit);
@@ -755,11 +789,11 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit,
 
 	// Archid slavery: expose the capacity ledger on unit hover so capture
 	// results remain visible and verifiable after combat/save-load.
-	if (pUnit->getMaxSlaves() > 0 || pUnit->getSlaveCount() > 0)
+	if (pUnit->getMaxSlaves() > 0 || pUnit->getSlaveCountTotal() > 0)
 	{
 		szString.append(NEWLINE);
 		szString.append(gDLL->getText("TXT_KEY_ACBASE_SLAVERY_UNIT_CAPACITY",
-				pUnit->getSlaveCount(), pUnit->getMaxSlaves()));
+				pUnit->getSlaveCountTotal(), pUnit->getMaxSlaves()));
 	}
 	if (pUnit->fortifyModifier() != 0)
 	{
@@ -3579,26 +3613,34 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot const& kPlot)
 		if (iSpawnUnit >= 0 && iSpawnUnit < GC.getNumUnitInfos())
 		{
 			UnitTypes const eSpawnUnit = (UnitTypes)iSpawnUnit;
-			szString.append(NEWLINE);
-			if (kSpawnImprovementInfo.isSpawnBarbarian())
+			bool const bSpawnOnBuild = kSpawnImprovementInfo.isSpawnOnBuild();
+			bool const bSpawnOverTime =
+				(kSpawnImprovementInfo.getSpawnRatePercentage() > 0);
+			if (bSpawnOnBuild)
 			{
-				if (kSpawnImprovementInfo.isSpawnOnBuild())
+				szString.append(NEWLINE);
+				if (kSpawnImprovementInfo.isSpawnBarbarian())
 					szString.append(gDLL->getText(
 						"TXT_KEY_IMPROVEMENT_SPAWN_BARBARIAN_ON_BUILD",
 						GC.getInfo(eSpawnUnit).getDescription()));
 				else
 					szString.append(gDLL->getText(
-						"TXT_KEY_IMPROVEMENT_SPAWN_BARBARIAN_OVER_TIME",
+						"TXT_KEY_IMPROVEMENT_SPAWN_UNIT_ON_BUILD",
 						GC.getInfo(eSpawnUnit).getDescription()));
 			}
-			else if (kSpawnImprovementInfo.isSpawnOnBuild())
-				szString.append(gDLL->getText(
-					"TXT_KEY_IMPROVEMENT_SPAWN_UNIT_ON_BUILD",
-					GC.getInfo(eSpawnUnit).getDescription()));
-			else
-				szString.append(gDLL->getText(
-					"TXT_KEY_IMPROVEMENT_SPAWN_UNIT_OVER_TIME",
-					GC.getInfo(eSpawnUnit).getDescription()));
+			if (bSpawnOverTime)
+			{
+				if (bSpawnOnBuild)
+					szString.append(NEWLINE);
+				if (kSpawnImprovementInfo.isSpawnBarbarian())
+					szString.append(gDLL->getText(
+						"TXT_KEY_IMPROVEMENT_SPAWN_BARBARIAN_OVER_TIME",
+						GC.getInfo(eSpawnUnit).getDescription()));
+				else
+					szString.append(gDLL->getText(
+						"TXT_KEY_IMPROVEMENT_SPAWN_UNIT_OVER_TIME",
+						GC.getInfo(eSpawnUnit).getDescription()));
+			}
 			if (!kSpawnImprovementInfo.isSpawnBarbarian())
 			{
 				FOR_EACH_ENUM(Civic)
@@ -6196,15 +6238,32 @@ void CvGameTextMgr::parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait
 		CvWString szSpecialist;
 		setSpecialistLink(szSpecialist, eLoopSpecialist, true);
 		if (iHappiness != 0)
-			szHelpString.append(gDLL->getText("TXT_KEY_FTTWR_SPECIALIST_HAPPINESS_OUTPUT",
-					iHappiness, gDLL->getSymbolID(iHappiness > 0 ? HAPPY_CHAR : UNHAPPY_CHAR),
-					szSpecialist.c_str()));
+			szHelpString.append(gDLL->getText(iHappiness > 0 ?
+					"TXT_KEY_FTTWR_SPECIALIST_HAPPINESS_POSITIVE" :
+					"TXT_KEY_FTTWR_SPECIALIST_HAPPINESS_NEGATIVE",
+					abs(iHappiness), szSpecialist.c_str()));
 		if (iHealth != 0)
-			szHelpString.append(gDLL->getText("TXT_KEY_FTTWR_SPECIALIST_HEALTH_OUTPUT",
-					iHealth, gDLL->getSymbolID(iHealth > 0 ? HEALTHY_CHAR : UNHEALTHY_CHAR),
-					szSpecialist.c_str()));
+			szHelpString.append(gDLL->getText(iHealth > 0 ?
+					"TXT_KEY_FTTWR_SPECIALIST_HEALTH_POSITIVE" :
+					"TXT_KEY_FTTWR_SPECIALIST_HEALTH_NEGATIVE",
+					abs(iHealth), szSpecialist.c_str()));
 	}
 
+	// Specialist permissions mirror the civic SpecialistValids mechanic.
+	{
+		bool bFirst = true;
+		CvWString szFirstBuffer;
+		FOR_EACH_ENUM(Specialist)
+		{
+			if (!kTrait.isSpecialistValid(eLoopSpecialist))
+				continue;
+			szFirstBuffer.Format(L"%s%s", NEWLINE,
+					gDLL->getText("TXT_KEY_CIVIC_UNLIMTED").c_str());
+			CvWString szSpecialist;
+			setSpecialistLink(szSpecialist, eLoopSpecialist, true);
+			setListHelp(szHelpString, szFirstBuffer, szSpecialist, L", ", bFirst);
+		}
+	}
 	if (kTrait.getMaxAnarchy() != -1)
 	{
 		if (kTrait.getMaxAnarchy() == 0)
@@ -7078,6 +7137,13 @@ void CvGameTextMgr::parsePromotionHelp(CvWStringBuffer &szBuffer,
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_WORK_RATE_MODIFY_TEXT",
 			kPromo.getWorkRateModify()));
 	}
+	if (kPromo.getBuildGoldCostModifierChange() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText(
+			"TXT_KEY_PROMOTION_BUILD_GOLD_COST_MODIFIER",
+			kPromo.getBuildGoldCostModifierChange()));
+	}
 	if (kPromo.isPillageOnMove())
 	{
 		szBuffer.append(pcNewline);
@@ -7631,7 +7697,10 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 	if (!bSkipName)
 		szHelpText.append(kCivic.getDescription());
 
-	if (!bCivilopediaText)
+	// Reject malformed or sentinel civic prerequisites before getInfo/isHasTech.
+	TechTypes const eTechPrereq = kCivic.getTechPrereq();
+	if (!bCivilopediaText && eTechPrereq >= 0 &&
+		eTechPrereq < GC.getNumTechInfos())
 	{
 		if (!bPlayerContext || !GET_PLAYER(eActivePlayer).canDoCivics(eCivic))
 		{	// <advc.912d>
@@ -7654,14 +7723,11 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 			} // </advc.912d>
 			if (!bPlayerContext ||
 				(bValid && // advc.912d: Don't show tech req if disabled by option
-				!GET_TEAM(getActiveTeam()).isHasTech(kCivic.getTechPrereq())))
+				!GET_TEAM(getActiveTeam()).isHasTech(eTechPrereq)))
 			{
-				if (kCivic.getTechPrereq() != NO_TECH)
-				{
-					szHelpText.append(NEWLINE);
-					szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_REQUIRES",
-							GC.getInfo(kCivic.getTechPrereq()).getTextKeyWide()));
-				}
+				szHelpText.append(NEWLINE);
+				szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_REQUIRES",
+						GC.getInfo(eTechPrereq).getTextKeyWide()));
 			}
 		}
 	}
@@ -7832,24 +7898,6 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		/*	note: TXT_KEY_CIVIC_EXTRA_HEALTH just says "[blah] in all cities",
 			so it's ok for happiness as well as for health. */
 	}
-	FOR_EACH_ENUM(Specialist)
-	{
-		int const iHappiness = kCivic.getSpecialistHappinessChange(eLoopSpecialist);
-		int const iHealth = kCivic.getSpecialistHealthChange(eLoopSpecialist);
-		if (iHappiness == 0 && iHealth == 0)
-			continue;
-		CvWString szSpecialist;
-		setSpecialistLink(szSpecialist, eLoopSpecialist, true);
-		if (iHappiness != 0)
-			szHelpText.append(gDLL->getText("TXT_KEY_FTTWR_SPECIALIST_HAPPINESS_OUTPUT",
-					iHappiness, gDLL->getSymbolID(iHappiness > 0 ? HAPPY_CHAR : UNHAPPY_CHAR),
-					szSpecialist.c_str()));
-		if (iHealth != 0)
-			szHelpText.append(gDLL->getText("TXT_KEY_FTTWR_SPECIALIST_HEALTH_OUTPUT",
-					iHealth, gDLL->getSymbolID(iHealth > 0 ? HEALTHY_CHAR : UNHEALTHY_CHAR),
-					szSpecialist.c_str()));
-	}
-
 	//	Free Experience
 	if (kCivic.getFreeExperience() != 0)
 	{
@@ -8249,10 +8297,101 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 	setCommerceChangeHelp(szHelpText, L"", L"",
 			gDLL->getText("TXT_KEY_CIVIC_IN_CAPITAL").GetCString(),
 			kCivic.getCapitalCommerceModifierArray(), true);
-	//	Specialist Commerce
+	// Keep all assigned-specialist effects together in the civic help.
+	bool bHasSpecialistEffects =
+			kCivic.getSpecialistHappinessChange().isAnyNonDefault() ||
+			kCivic.getSpecialistHealthChange().isAnyNonDefault() ||
+			kCivic.getSpecialistExperienceChange().isAnyNonDefault() ||
+			kCivic.getSpecialistYieldChange().isAnyNonDefault() ||
+			kCivic.getSpecialistYieldModifier().isAnyNonDefault() ||
+			kCivic.getSpecialistCommerceChange().isAnyNonDefault() ||
+			kCivic.getSpecialistCommerceModifier().isAnyNonDefault();
+	FOR_EACH_ENUM(Commerce)
+	{
+		if (kCivic.getSpecialistExtraCommerce(eLoopCommerce) != 0)
+			bHasSpecialistEffects = true;
+	}
+	if (bHasSpecialistEffects)
+	{
+		szHelpText.append(NEWLINE);
+		szHelpText.append(gDLL->getText("TXT_KEY_FTTWR_CIVIC_SPECIALIST_EFFECTS"));
+	}
 	setCommerceChangeHelp(szHelpText, L"", L"",
 			gDLL->getText("TXT_KEY_CIVIC_PER_SPECIALIST").GetCString(),
 			kCivic.getSpecialistExtraCommerceArray());
+	// Specialist-specific effects (the engine applies these per assigned specialist).
+	FOR_EACH_ENUM(Specialist)
+	{
+		int const iHappiness = kCivic.getSpecialistHappinessChange(eLoopSpecialist);
+		int const iHealth = kCivic.getSpecialistHealthChange(eLoopSpecialist);
+		int const iExperience =
+				kCivic.getSpecialistExperienceChange(eLoopSpecialist);
+		if (iHappiness == 0 && iHealth == 0 && iExperience == 0)
+			continue;
+		CvWString szSpecialist;
+		setSpecialistLink(szSpecialist, eLoopSpecialist, true);
+		if (iHappiness != 0)
+			szHelpText.append(gDLL->getText(iHappiness > 0 ?
+					"TXT_KEY_FTTWR_SPECIALIST_HAPPINESS_POSITIVE" :
+					"TXT_KEY_FTTWR_SPECIALIST_HAPPINESS_NEGATIVE",
+					abs(iHappiness), szSpecialist.c_str()));
+		if (iHealth != 0)
+			szHelpText.append(gDLL->getText(iHealth > 0 ?
+					"TXT_KEY_FTTWR_SPECIALIST_HEALTH_POSITIVE" :
+					"TXT_KEY_FTTWR_SPECIALIST_HEALTH_NEGATIVE",
+					abs(iHealth), szSpecialist.c_str()));
+		if (iExperience != 0)
+			szHelpText.append(gDLL->getText(iExperience > 0 ?
+					"TXT_KEY_FTTWR_SPECIALIST_EXPERIENCE_POSITIVE" :
+					"TXT_KEY_FTTWR_SPECIALIST_EXPERIENCE_NEGATIVE",
+					abs(iExperience), szSpecialist.c_str()));
+	}
+	FOR_EACH_NON_DEFAULT_PAIR(kCivic.getSpecialistYieldChange(), Specialist,
+			YieldChangeMap)
+	{
+		CvWString szSpecialist;
+		setSpecialistLink(szSpecialist, perSpecialistVal.first, true);
+		int aiYieldChanges[NUM_YIELD_TYPES];
+		FOR_EACH_ENUM(Yield)
+			aiYieldChanges[eLoopYield] = perSpecialistVal.second[eLoopYield];
+		setYieldChangeHelp(szHelpText, szSpecialist, L": ", L"",
+				aiYieldChanges);
+	}
+	FOR_EACH_NON_DEFAULT_PAIR(kCivic.getSpecialistYieldModifier(), Specialist,
+			YieldPercentMap)
+	{
+		CvWString szSpecialist;
+		setSpecialistLink(szSpecialist, perSpecialistVal.first, true);
+		int aiYieldModifiers[NUM_YIELD_TYPES];
+		FOR_EACH_ENUM(Yield)
+			aiYieldModifiers[eLoopYield] = perSpecialistVal.second[eLoopYield];
+		setYieldChangeHelp(szHelpText, szSpecialist, L": ", L"",
+				aiYieldModifiers, true);
+	}
+	FOR_EACH_NON_DEFAULT_PAIR(kCivic.getSpecialistCommerceChange(), Specialist,
+			CommerceChangeMap)
+	{
+		CvWString szSpecialist;
+		setSpecialistLink(szSpecialist, perSpecialistVal.first, true);
+		int aiCommerceChanges[NUM_COMMERCE_TYPES];
+		FOR_EACH_ENUM(Commerce)
+			aiCommerceChanges[eLoopCommerce] =
+					perSpecialistVal.second[eLoopCommerce];
+		setCommerceChangeHelp(szHelpText, szSpecialist, L": ", L"",
+				aiCommerceChanges);
+	}
+	FOR_EACH_NON_DEFAULT_PAIR(kCivic.getSpecialistCommerceModifier(), Specialist,
+			CommercePercentMap)
+	{
+		CvWString szSpecialist;
+		setSpecialistLink(szSpecialist, perSpecialistVal.first, true);
+		int aiCommerceModifiers[NUM_COMMERCE_TYPES];
+		FOR_EACH_ENUM(Commerce)
+			aiCommerceModifiers[eLoopCommerce] =
+					perSpecialistVal.second[eLoopCommerce];
+		setCommerceChangeHelp(szHelpText, szSpecialist, L": ", L"",
+				aiCommerceModifiers, true);
+	}
 
 	//	Largest City Happiness
 	if (kCivic.getLargestCityHappiness() != 0)
@@ -8456,6 +8595,15 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 			szHelpText.append(gDLL->getText("TXT_KEY_TRAIT_PILLAGING"));
 		}
 	}
+	int const iImprovementPillageGoldModifier =
+			kCivic.getImprovementPillageGoldModifier();
+	if (iImprovementPillageGoldModifier != 0)
+	{
+		szHelpText.append(NEWLINE);
+		szHelpText.append(gDLL->getText(
+				"TXT_KEY_CIVIC_IMPROVEMENT_PILLAGE_GOLD",
+				iImprovementPillageGoldModifier));
+	}
 	if (kCivic.isNoPillageReward())
 		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_NO_PILLAGE_REWARD"));
 	if (kCivic.isCapitalReceivesPillage())
@@ -8494,6 +8642,113 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 	}
 	if (!CvWString(kCivic.getHelp()).empty())
 		szHelpText.append(CvWString::format(L"%s%s", NEWLINE, kCivic.getHelp()).c_str());
+
+	// Show the units and buildings whose XML civic prerequisites include this
+	// civic. Keeping this list data-driven makes the civic preview track the
+	// same gates used by canTrain and canConstruct.
+	{
+		bool bFirstUnit = true;
+		CvWString szUnitLabel = gDLL->getText("TXT_KEY_CIVIC_GATED_UNITS");
+		CvWString szFirstBuffer;
+		std::vector<CvWString> aszUnits;
+		szFirstBuffer.Format(L"%s%c%s", NEWLINE, gDLL->getSymbolID(BULLET_CHAR),
+			szUnitLabel.GetCString());
+		FOR_EACH_ENUM(Unit)
+		{
+			CvUnitInfo const& kUnit = GC.getInfo(eLoopUnit);
+			bool bRequiresCivic = false;
+			for (int i = 0; i < kUnit.getNumPrereqAndCivics(); ++i)
+			{
+				if (kUnit.getPrereqAndCivic(i) == eCivic)
+					bRequiresCivic = true;
+			}
+			for (int i = 0; i < kUnit.getNumPrereqOrCivics(); ++i)
+			{
+				if (kUnit.getPrereqOrCivic(i) == eCivic)
+					bRequiresCivic = true;
+			}
+			if (!bRequiresCivic)
+				continue;
+			aszUnits.push_back(kUnit.getDescription());
+		}
+		std::sort(aszUnits.begin(), aszUnits.end());
+		for (size_t i = 0; i < aszUnits.size(); ++i)
+		{
+			CvWString szUnit;
+			szUnit.Format(L"<link=literal>%s</link>", aszUnits[i].GetCString());
+			setListHelp(szHelpText, szFirstBuffer.GetCString(),
+				szUnit.GetCString(), L", ", bFirstUnit);
+		}
+	}
+	{
+		bool bFirstBuilding = true;
+		CvWString szBuildingLabel = gDLL->getText("TXT_KEY_CIVIC_GATED_BUILDINGS");
+		CvWString szFirstBuffer;
+		std::vector<CvWString> aszBuildings;
+		szFirstBuffer.Format(L"%s%c%s", NEWLINE, gDLL->getSymbolID(BULLET_CHAR),
+			szBuildingLabel.GetCString());
+		FOR_EACH_ENUM(Building)
+		{
+			CvBuildingInfo const& kBuilding = GC.getInfo(eLoopBuilding);
+			bool bRequiresCivic = false;
+			for (int i = 0; i < kBuilding.getNumPrereqAndCivics(); ++i)
+			{
+				if (kBuilding.getPrereqAndCivic(i) == eCivic)
+					bRequiresCivic = true;
+			}
+			for (int i = 0; i < kBuilding.getNumPrereqOrCivics(); ++i)
+			{
+				if (kBuilding.getPrereqOrCivic(i) == eCivic)
+					bRequiresCivic = true;
+			}
+			if (!bRequiresCivic)
+				continue;
+			aszBuildings.push_back(kBuilding.getDescription());
+		}
+		std::sort(aszBuildings.begin(), aszBuildings.end());
+		for (size_t i = 0; i < aszBuildings.size(); ++i)
+		{
+			CvWString szBuilding;
+			szBuilding.Format(L"<link=literal>%s</link>",
+				aszBuildings[i].GetCString());
+			setListHelp(szHelpText, szFirstBuffer.GetCString(),
+				szBuilding.GetCString(), L", ", bFirstBuilding);
+		}
+	}
+	static CivicTypes const eGangCivic = (CivicTypes)
+			GC.getInfoTypeForString("CIVIC_GANG", true);
+	static CivicTypes const eBanditryCivic = (CivicTypes)
+			GC.getInfoTypeForString("CIVIC_BANDITRY", true);
+	static CivicTypes const eMilitiaCivic = (CivicTypes)
+			GC.getInfoTypeForString("CIVIC_MILITIA", true);
+	static CivicTypes const eProfessionalMilitaryCivic = (CivicTypes)
+			GC.getInfoTypeForString("CIVIC_PROFESSIONAL_MILITARY", true);
+	static CivicTypes const eRoboticArmiesCivic = (CivicTypes)
+			GC.getInfoTypeForString("CIVIC_ROBOTIC_ARMIES", true);
+	char const* szGatedContentDetailsKey = 0;
+	if (bCivilopediaText)
+	{
+		if (eCivic == eGangCivic)
+			szGatedContentDetailsKey = "TXT_KEY_CIVIC_GANG_GATED_CONTENT_DETAILS";
+		else if (eCivic == eBanditryCivic)
+			szGatedContentDetailsKey = "TXT_KEY_CIVIC_BANDITRY_GATED_CONTENT_DETAILS";
+		else if (eCivic == eMilitiaCivic)
+			szGatedContentDetailsKey = "TXT_KEY_CIVIC_MILITIA_GATED_CONTENT_DETAILS";
+		else if (eCivic == eProfessionalMilitaryCivic)
+			szGatedContentDetailsKey =
+					"TXT_KEY_CIVIC_PROFESSIONAL_MILITARY_GATED_CONTENT_DETAILS";
+		else if (eCivic == eRoboticArmiesCivic)
+			szGatedContentDetailsKey = "TXT_KEY_CIVIC_ROBOTIC_ARMIES_GATED_CONTENT_DETAILS";
+	}
+	if (szGatedContentDetailsKey != 0)
+	{
+		CvWString szGatedContentDetails = gDLL->getText(szGatedContentDetailsKey);
+		if (!szGatedContentDetails.empty())
+		{
+			szHelpText.append(NEWLINE);
+			szHelpText.append(szGatedContentDetails);
+		}
+	}
 }
 
 
@@ -8677,7 +8932,7 @@ void CvGameTextMgr::setTechTradeHelp(CvWStringBuffer &szBuffer, TechTypes eTech,
 	//	Improvement evolution technology gates are not worker-build prerequisites,
 	//	so list them separately in the technology help. This makes the tech that
 	//	 unlocks an upgrade visible even when the base improvement is already
-	//	buildable (for example, Engineering enables Spawn Relay -> Fort).
+	//	buildable (for example, a later technology enables the next improvement tier).
 	FOR_EACH_ENUM(Improvement)
 	{
 		CvImprovementInfo const& kImprovement = GC.getInfo(eLoopImprovement);
@@ -10186,6 +10441,14 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_EXTRA_COST", u.getExtraCost()));
 	}
+	if (u.getGangsterPurgeChance() >= 0 &&
+		u.getUnitCategoryType() == (UnitCategoryTypes)
+			GC.getInfoTypeForString("UNITCATEGORY_SECURITY", true))
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_GANGSTER_PURGE_ABILITY",
+			u.getGangsterPurgeChance()));
+	}
 	// (advc.004w: ProductionTraits moved into setProductionSpeedHelp)
 	if (!CvWString(u.getHelp()).empty())
 	{
@@ -10331,6 +10594,11 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	}
 
 	setBasicUnitHelp(szBuffer, eUnit, bCivilopediaText);
+	if (kUnitClass.isCityTied())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_MOVEMENT_HOME_CITY_LIMIT"));
+	}
 	// ResourceCapacity UI contract: show declared costs in the same unit help
 	// used by the city production widget and Civilopedia.  Availability is only
 	// shown for the active owned city so this read-only hint cannot leak a
@@ -10338,6 +10606,8 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	if (u.getResourceCapacityCostCount() > 0)
 	{
 		CvWString szCapacityHeader = gDLL->getText(
+			u.isResourceCapacityConsumedOnCompletion() ?
+			"TXT_KEY_RESOURCE_CAPACITY_CONSUMPTION_HEADER" :
 			"TXT_KEY_RESOURCE_CAPACITY_HEADER");
 		szBuffer.append(NEWLINE);
 		szBuffer.append(CvWString::format(SETCOLR L"%s" ENDCOLR,
@@ -10361,6 +10631,8 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 				szConditionColor = bCapacityMet ? "COLOR_POSITIVE_TEXT" :
 					"COLOR_NEGATIVE_TEXT";
 			CvWString szRequirement = gDLL->getText(
+				u.isResourceCapacityConsumedOnCompletion() ?
+				"TXT_KEY_RESOURCE_CAPACITY_CONSUMES_ON_COMPLETION" :
 				"TXT_KEY_RESOURCE_CAPACITY_REQUIRED",
 				u.getResourceCapacityCost(i), szBonusName.GetCString());
 			szRequirement += L" ";
@@ -10376,13 +10648,12 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	// RESOURCE-CAPACITY-UI-RECRUIT-001: exceptional Recruit units expose
 	// their named source ledger separately from ordinary resource capacity.
 	if (u.getResourceCapacityFamily() == FTTWR_PROJECT_FAMILY_EXCEPTIONAL &&
-		u.getResourceCapacityTier() >= FTTWR_RECRUIT_TIER_BASIC &&
-		u.getResourceCapacityTier() <= FTTWR_RECRUIT_TIER_VETERAN &&
+		FTTWRRecruitTierRank(u.getResourceCapacityTier()) > 0 &&
 		u.getResourceCapacityHumanCost() > 0)
 	{
 		int const iRecruitTier = u.getResourceCapacityTier();
 		char const* szRecruitBonus = "BONUS_RECRUITS";
-		if (iRecruitTier == FTTWR_RECRUIT_TIER_ADVANCED)
+		if (iRecruitTier == FTTWR_RECRUIT_TIER_ELITE)
 			szRecruitBonus = "BONUS_RECRUITS_ADVANCED";
 		else if (iRecruitTier == FTTWR_RECRUIT_TIER_VETERAN)
 			szRecruitBonus = "BONUS_RECRUITS_VETERAN";
@@ -10402,16 +10673,17 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 		if (pCity != NULL && pCity->isActiveOwned())
 		{
 			// A unit may use its declared tier or any higher Recruit tier.  Sum
-			// the same available ledgers that the queue admission code tests.
+			// ledgers in the logical Recruit/Veteran/Elite order; their saved slot
+			// identities intentionally remain Recruit/Elite/Veteran.
 			iRecruitAvailable = 0;
-			int const iRecruitTierIndex =
-				iRecruitTier - FTTWR_RECRUIT_TIER_BASIC;
-			for (int iAvailableTier = iRecruitTierIndex;
-				iAvailableTier <= FTTWR_RECRUIT_TIER_VETERAN -
-				FTTWR_RECRUIT_TIER_BASIC; ++iAvailableTier)
+			int const iRequiredRank = FTTWRRecruitTierRank(iRecruitTier);
+			for (int iRank = iRequiredRank;
+				iRank <= FTTWRP1_HUMAN_TIER_COUNT; ++iRank)
 			{
+				int const iTier = FTTWRRecruitTierAtRank(iRank);
+				int const iTierSlot = iTier - FTTWR_RECRUIT_TIER_BASIC;
 				iRecruitAvailable += pCity->getResurrectionManpowerAvailable(
-					iAvailableTier);
+					iTierSlot);
 			}
 		}
 		bool bRecruitCapacityMet = !bRecruitCapacityKnown ||
@@ -10763,12 +11035,54 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 }
 
 /*	BUG - Building Actual Effects - start
-	Appends the actual (i.e. absolute) effects of adding eBuilding to pCity */
+	Appends the net (i.e. absolute) effects of adding one eBuilding to pCity.
+	ResourceCapacity outputs are evaluated from the city's current resource
+	availability, without changing city state or its live caches. */
 void CvGameTextMgr::setBuildingNetEffectsHelp(CvWStringBuffer &szBuffer,
 	BuildingTypes eBuilding, CvCity const* pCity)
 {
 	if (pCity == NULL)
 		return; // advc
+
+	CvBuildingInfo const& kBuilding = GC.getInfo(eBuilding);
+	int aiResourceCapacityYields[NUM_YIELD_TYPES] = {0};
+	int aiResourceCapacityCommerces[NUM_COMMERCE_TYPES] = {0};
+	int iResourceCapacityHealth = 0;
+	int iResourceCapacityHappiness = 0;
+	int iResourceCapacityExperience = 0;
+	if (!GET_TEAM(pCity->getTeam()).isObsoleteBuilding(eBuilding))
+	{
+		for (int iOutput = 0;
+			iOutput < kBuilding.getResourceCapacityOutputCount(); ++iOutput)
+		{
+			int const iCopies = pCity->getResourceCapacityOutputCopies(
+					kBuilding, iOutput);
+			if (iCopies <= 0)
+				continue;
+			int const iOutputAmount = iCopies *
+					kBuilding.getResourceCapacityOutputAmount(iOutput);
+			int const iDomain =
+					kBuilding.getResourceCapacityOutputDomain(iOutput);
+			int const iIndex =
+					kBuilding.getResourceCapacityOutputIndex(iOutput);
+			if (iDomain == RESOURCE_CAPACITY_OUTPUT_DOMAIN_UNIT_EXPERIENCE)
+				iResourceCapacityExperience += iOutputAmount;
+			else if (iDomain == RESOURCE_CAPACITY_OUTPUT_DOMAIN_YIELD &&
+				iIndex >= 0 && iIndex < NUM_YIELD_TYPES)
+			{
+				aiResourceCapacityYields[iIndex] += iOutputAmount;
+			}
+			else if (iDomain == RESOURCE_CAPACITY_OUTPUT_DOMAIN_COMMERCE &&
+				iIndex >= 0 && iIndex < NUM_COMMERCE_TYPES)
+			{
+				aiResourceCapacityCommerces[iIndex] += iOutputAmount;
+			}
+			else if (iDomain == RESOURCE_CAPACITY_OUTPUT_DOMAIN_HEALTH)
+				iResourceCapacityHealth += iOutputAmount;
+			else if (iDomain == RESOURCE_CAPACITY_OUTPUT_DOMAIN_HAPPINESS)
+				iResourceCapacityHappiness += iOutputAmount;
+		}
+	}
 
 	bool bStarted = false;
 	CvWString szStart;
@@ -10784,6 +11098,10 @@ void CvGameTextMgr::setBuildingNetEffectsHelp(CvWStringBuffer &szBuffer,
 	int iGood = 0;
 	int iBad = 0;
 	pCity->getAdditionalHappinessByBuilding(eBuilding, iGood, iBad);
+	if (iResourceCapacityHappiness > 0)
+		iGood += iResourceCapacityHappiness;
+	else if (iResourceCapacityHappiness < 0)
+		iBad -= iResourceCapacityHappiness;
 	/*int iAngryPop = pCity->getAdditionalAngryPopuplation(iGood, iBad);
 	bStarted = setValueChangeHelp(szBuffer, szStart, L": ", L"", iAngryPop, gDLL->getSymbolID(ANGRY_POP_CHAR), false, bNewLine, bStarted);*/
 	bStarted = setGoodBadChangeHelp(szBuffer, szStart, L": ", L"",
@@ -10794,6 +11112,10 @@ void CvGameTextMgr::setBuildingNetEffectsHelp(CvWStringBuffer &szBuffer,
 	iGood = 0;
 	iBad = 0;
 	pCity->getAdditionalHealthByBuilding(eBuilding, iGood, iBad);
+	if (iResourceCapacityHealth > 0)
+		iGood += iResourceCapacityHealth;
+	else if (iResourceCapacityHealth < 0)
+		iBad -= iResourceCapacityHealth;
 	/*int iSpoiledFood = pCity->getAdditionalSpoiledFood(iGood, iBad);
 	int iStarvation = pCity->getAdditionalStarvation(iSpoiledFood);
 	/*bStarted = setValueChangeHelp(szBuffer, szStart, L": ", L"", iSpoiledFood, gDLL->getSymbolID(EATEN_FOOD_CHAR), false, false, bStarted);
@@ -10806,8 +11128,20 @@ void CvGameTextMgr::setBuildingNetEffectsHelp(CvWStringBuffer &szBuffer,
 	int aiYields[NUM_YIELD_TYPES];
 	FOR_EACH_ENUM(Yield)
 	{
-		aiYields[eLoopYield] = pCity->getAdditionalYieldByBuilding(
+		int const iBaseRate = pCity->getBaseYieldRate(eLoopYield);
+		int const iBaseModifier =
+				pCity->getBaseYieldRateModifier(eLoopYield);
+		int const iAdditionalBaseRate =
+				pCity->getAdditionalBaseYieldRateByBuilding(
+				eLoopYield, eBuilding) +
+				aiResourceCapacityYields[eLoopYield];
+		int const iAdditionalModifier =
+				pCity->getAdditionalYieldRateModifierByBuilding(
 				eLoopYield, eBuilding);
+		aiYields[eLoopYield] =
+			((iBaseRate + iAdditionalBaseRate) *
+			(iBaseModifier + iAdditionalModifier) / 100) -
+			(iBaseRate * iBaseModifier / 100);
 	}
 	bStarted = setYieldChangeHelp(szBuffer, szStart, L": ", L"",
 			aiYields, false, false, bStarted);
@@ -10816,8 +11150,21 @@ void CvGameTextMgr::setBuildingNetEffectsHelp(CvWStringBuffer &szBuffer,
 	int aiCommerces[NUM_COMMERCE_TYPES];
 	FOR_EACH_ENUM(Commerce)
 	{
-		aiCommerces[eLoopCommerce] = pCity->getAdditionalCommerceTimes100ByBuilding(
+		int const iBaseCommerceTimes100 =
+				pCity->getBaseCommerceRateTimes100(eLoopCommerce);
+		int const iBaseCommerceModifier =
+				pCity->getTotalCommerceRateModifier(eLoopCommerce);
+		int const iAdditionalCommerceRate =
+				pCity->getAdditionalBaseCommerceRateByBuilding(
+				eLoopCommerce, eBuilding) +
+				aiResourceCapacityCommerces[eLoopCommerce];
+		int const iAdditionalCommerceModifier =
+				pCity->getAdditionalCommerceRateModifierByBuilding(
 				eLoopCommerce, eBuilding);
+		aiCommerces[eLoopCommerce] =
+			((iBaseCommerceModifier + iAdditionalCommerceModifier) *
+			(100 * iAdditionalCommerceRate + iBaseCommerceTimes100) / 100) -
+			(iBaseCommerceModifier * iBaseCommerceTimes100 / 100);
 	}
 	// Maintenance - add to gold
 	aiCommerces[COMMERCE_GOLD] += pCity->getSavedMaintenanceTimes100ByBuilding(eBuilding);
@@ -10828,6 +11175,18 @@ void CvGameTextMgr::setBuildingNetEffectsHelp(CvWStringBuffer &szBuffer,
 	int iGreatPeopleRate = pCity->getAdditionalGreatPeopleRateByBuilding(eBuilding);
 	bStarted = setValueChangeHelp(szBuffer, szStart, L": ", L"",
 			iGreatPeopleRate, gDLL->getSymbolID(GREAT_PEOPLE_CHAR), false, false, bStarted);
+	if (iResourceCapacityExperience != 0)
+	{
+		if (!bStarted)
+		{
+			szBuffer.append(szStart);
+			szBuffer.append(L": ");
+		}
+		else szBuffer.append(L", ");
+		szBuffer.append(CvWString::format(L"%+d XP",
+				iResourceCapacityExperience));
+		bStarted = true;
+	}
 
 	if (bStarted)
 		szBuffer.append(L")" ENDCOLR);
@@ -11264,7 +11623,8 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer,
 		szBuffer.append(NEWLINE);
 		CvBonusInfo const& kFreeBonus = GC.getInfo(kBuilding.getFreeBonus());
 		// <advc.004y>
-		bool bRange = (ePlayer == NO_PLAYER);
+		bool bRange = (ePlayer == NO_PLAYER &&
+				kBuilding.getNumFreeBonuses() == -1);
 		if(bRange)
 		{
 			int iLow = GC.getInfo((WorldSizeTypes)
@@ -11293,6 +11653,41 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer,
 			szBuffer.append(szTempBuffer);
 		}
 
+		if (kFreeBonus.getHappiness() != 0)
+		{
+			szTempBuffer.Format(L", +%d%c", abs(kFreeBonus.getHappiness()),
+					(kFreeBonus.getHappiness() > 0 ? gDLL->getSymbolID(HAPPY_CHAR) :
+					gDLL->getSymbolID(UNHAPPY_CHAR)));
+			szBuffer.append(szTempBuffer);
+		}
+	}
+	for (int iGrant = 0; iGrant < kBuilding.getFreeBonusGrantCount(); ++iGrant)
+	{
+		BonusTypes const eBonus = kBuilding.getFreeBonusGrantResource(iGrant);
+		if (eBonus == NO_BONUS)
+			continue;
+		szBuffer.append(NEWLINE);
+		CvBonusInfo const& kFreeBonus = GC.getInfo(eBonus);
+		if (kBuilding.getFreeBonusGrantCivic() != NO_CIVIC)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_PROVIDES_WHILE_CIVIC",
+					kBuilding.getFreeBonusGrantAmount(iGrant),
+					kFreeBonus.getTextKeyWide(), kFreeBonus.getChar(),
+					GC.getInfo(kBuilding.getFreeBonusGrantCivic()).getTextKeyWide()));
+		}
+		else
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_PROVIDES",
+					kBuilding.getFreeBonusGrantAmount(iGrant),
+					kFreeBonus.getTextKeyWide(), kFreeBonus.getChar()));
+		}
+		if (kFreeBonus.getHealth() != 0)
+		{
+			szTempBuffer.Format(L", +%d%c", abs(kFreeBonus.getHealth()),
+					(kFreeBonus.getHealth() > 0 ? gDLL->getSymbolID(HEALTHY_CHAR) :
+					gDLL->getSymbolID(UNHEALTHY_CHAR)));
+			szBuffer.append(szTempBuffer);
+		}
 		if (kFreeBonus.getHappiness() != 0)
 		{
 			szTempBuffer.Format(L", +%d%c", abs(kFreeBonus.getHappiness()),
@@ -11883,6 +12278,60 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer,
 				perSpecialistVal.second);
 	}
 	FOR_EACH_NON_DEFAULT_PAIR(kBuilding.
+		getLocalSpecialistYieldChange(), Specialist, YieldChangeMap)
+	{
+		SpecialistTypes const eLoopSpecialist = perSpecialistVal.first;
+		CvWString szSpecialistLink;
+		setSpecialistLink(szSpecialistLink, eLoopSpecialist, true);
+		szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_LOCAL_SPECIALIST_PER",
+				szSpecialistLink.c_str());
+		setYieldChangeHelp(szBuffer, L"", L"", szFirstBuffer,
+				perSpecialistVal.second);
+	}
+	FOR_EACH_NON_DEFAULT_PAIR(kBuilding.
+		getLocalSpecialistCommerceChange(), Specialist, CommerceChangeMap)
+	{
+		SpecialistTypes const eLoopSpecialist = perSpecialistVal.first;
+		CvWString szSpecialistLink;
+		setSpecialistLink(szSpecialistLink, eLoopSpecialist, true);
+		szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_LOCAL_SPECIALIST_PER",
+				szSpecialistLink.c_str());
+		setCommerceChangeHelp(szBuffer, L"", L"", szFirstBuffer,
+				perSpecialistVal.second);
+	}
+	FOR_EACH_ENUM(Specialist)
+	{
+		int const iHealth = kBuilding.getLocalSpecialistHealthChange(
+				eLoopSpecialist);
+		int const iHappiness = kBuilding.getLocalSpecialistHappinessChange(
+				eLoopSpecialist);
+		if (iHealth == 0 && iHappiness == 0)
+			continue;
+		CvWString szSpecialistLink;
+		setSpecialistLink(szSpecialistLink, eLoopSpecialist, true);
+		CvWString szContext = gDLL->getText(
+				"TXT_KEY_BUILDING_LOCAL_SPECIALIST_CONTEXT",
+				szSpecialistLink.c_str());
+		CvWString szLocalChange;
+		if (iHealth != 0)
+		{
+			szLocalChange.Format(L"\n%c%s %s%d%c",
+					gDLL->getSymbolID(BULLET_CHAR), szContext.GetCString(),
+					iHealth > 0 ? L"+" : L"", iHealth,
+					iHealth > 0 ? gDLL->getSymbolID(HEALTHY_CHAR) :
+					gDLL->getSymbolID(UNHEALTHY_CHAR));
+			szBuffer.append(szLocalChange);
+		}
+		if (iHappiness != 0)
+		{
+			szLocalChange.Format(L"\n%c%s %s%d%c",
+					gDLL->getSymbolID(BULLET_CHAR), szContext.GetCString(),
+					iHappiness > 0 ? L"+" : L"", iHappiness,
+					iHappiness > 0 ? gDLL->getSymbolID(HAPPY_CHAR) :
+					gDLL->getSymbolID(UNHAPPY_CHAR));
+			szBuffer.append(szLocalChange);
+		}
+	}	FOR_EACH_NON_DEFAULT_PAIR(kBuilding.
 		getBonusYieldModifier(), Bonus, YieldPercentMap)
 	{
 		BonusTypes const eLoopBonus = perBonusVal.first;
@@ -12332,6 +12781,17 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer,
 				eBuilding, kBuilding.getSpecialBuildingType(),
 				pCity, true);
 	} // </advc.004w>
+	// BUG - Building Actual Effects - start
+	// Keep this outside the unbuilt-only section so city building-list hovers
+	// can report the selected city's current net effect as well.
+	if (bActual && !bCivilopediaText && pCity != NULL &&
+		(GC.altKey() || BUGOption::isEnabled(
+		"MiscHover__BuildingActualEffects", true)) &&
+		(pCity->isActiveOwned() || GC.getGame().isDebugMode()))
+	{
+		setBuildingNetEffectsHelp(szBuffer, eBuilding, pCity);
+	} // BUG - Building Actual Effects - end
+
 	/*if ((pCity == NULL) || pCity->getNumRealBuilding(eBuilding) < GC.getCITY_MAX_NUM_BUILDINGS()){
 		if (!bCivilopediaText) { */
 	/*  advc.004w: Replacing the above. inBuildingList is based on getNumBuilding,
@@ -12350,14 +12810,6 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer,
 		}
 		else
 		{
-			// BUG - Building Actual Effects (edited and moved by K-Mod) - start
-			if (bActual && (GC.altKey() || BUGOption::isEnabled("MiscHover__BuildingActualEffects", false)) &&
-				(pCity->isActiveOwned() || //gDLL->getChtLvl() > 0))
-				GC.getGame().isDebugMode())) // advc.135c
-			{
-				setBuildingNetEffectsHelp(szBuffer, eBuilding, pCity);
-			} // BUG - Building Actual Effects - end
-
 			szBuffer.append(NEWLINE);
 			int iTurns = pCity->getProductionTurnsLeft(eBuilding,
 					(GC.ctrlKey() || !GC.shiftKey()) ? 0 : pCity->getOrderQueueLength());
@@ -17647,26 +18099,33 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 	if (iSpawnUnit >= 0 && iSpawnUnit < GC.getNumUnitInfos())
 	{
 		UnitTypes const eSpawnUnit = (UnitTypes)iSpawnUnit;
-		szBuffer.append(NEWLINE);
-		if (kImprov.isSpawnBarbarian())
+		bool const bSpawnOnBuild = kImprov.isSpawnOnBuild();
+		bool const bSpawnOverTime = (kImprov.getSpawnRatePercentage() > 0);
+		if (bSpawnOnBuild)
 		{
-			if (kImprov.isSpawnOnBuild())
+			szBuffer.append(NEWLINE);
+			if (kImprov.isSpawnBarbarian())
 				szBuffer.append(gDLL->getText(
 					"TXT_KEY_IMPROVEMENT_SPAWN_BARBARIAN_ON_BUILD",
 					GC.getInfo(eSpawnUnit).getDescription()));
 			else
 				szBuffer.append(gDLL->getText(
-					"TXT_KEY_IMPROVEMENT_SPAWN_BARBARIAN_OVER_TIME",
+					"TXT_KEY_IMPROVEMENT_SPAWN_UNIT_ON_BUILD",
 					GC.getInfo(eSpawnUnit).getDescription()));
 		}
-		else if (kImprov.isSpawnOnBuild())
-			szBuffer.append(gDLL->getText(
-				"TXT_KEY_IMPROVEMENT_SPAWN_UNIT_ON_BUILD",
-				GC.getInfo(eSpawnUnit).getDescription()));
-		else
-			szBuffer.append(gDLL->getText(
-				"TXT_KEY_IMPROVEMENT_SPAWN_UNIT_OVER_TIME",
-				GC.getInfo(eSpawnUnit).getDescription()));
+		if (bSpawnOverTime)
+		{
+			if (bSpawnOnBuild)
+				szBuffer.append(NEWLINE);
+			if (kImprov.isSpawnBarbarian())
+				szBuffer.append(gDLL->getText(
+					"TXT_KEY_IMPROVEMENT_SPAWN_BARBARIAN_OVER_TIME",
+					GC.getInfo(eSpawnUnit).getDescription()));
+			else
+				szBuffer.append(gDLL->getText(
+					"TXT_KEY_IMPROVEMENT_SPAWN_UNIT_OVER_TIME",
+					GC.getInfo(eSpawnUnit).getDescription()));
+		}
 
 		// Required civics are an AND-gate in CvPlot::doSpawn and CvUnit::build.
 		// Barbarian spawns intentionally bypass this owner-civic requirement.
@@ -23026,7 +23485,7 @@ void CvGameTextMgr::getFontSymbols(std::vector< std::vector<wchar> >& aacSymbols
 	}
 
 	aacSymbols.push_back(acEmpty);
-	aiMaxNumRows.push_back(2);
+	aiMaxNumRows.push_back(23); // Fallout's expanded religion/corporation icon bank
 	FOR_EACH_ENUM(Religion)
 	{
 		aacSymbols.back().push_back(GC.getInfo(eLoopReligion).getChar());
@@ -23038,18 +23497,24 @@ void CvGameTextMgr::getFontSymbols(std::vector< std::vector<wchar> >& aacSymbols
 		aacSymbols.back().push_back(GC.getInfo(eLoopCorporation).getHeadquarterChar());
 	}
 
+	// Three reserved Fallout rows for property icons.
 	aacSymbols.push_back(acEmpty);
 	aiMaxNumRows.push_back(3);
-	FOR_EACH_ENUM(Bonus)
-	{
-		aacSymbols.back().push_back(GC.getInfo(eLoopBonus).getChar());
-	}
 
+	// Fallout keeps the generic UI-symbol bank before the bonus-resource bank.
 	aacSymbols.push_back(acEmpty);
-	aiMaxNumRows.push_back(3);
+	aiMaxNumRows.push_back(2);
 	for (int i = 0; i < MAX_NUM_SYMBOLS; i++)
 	{
 		aacSymbols.back().push_back((wchar)gDLL->getSymbolID(i));
+	}
+
+	// Fallout supports ten rows of bonus-resource icons.
+	aacSymbols.push_back(acEmpty);
+	aiMaxNumRows.push_back(10);
+	FOR_EACH_ENUM(Bonus)
+	{
+		aacSymbols.back().push_back(GC.getInfo(eLoopBonus).getChar());
 	}
 }
 
@@ -23108,29 +23573,40 @@ void CvGameTextMgr::assignFontIds(int iFirstSymbolCode, int iRowLen)
 	fillRow(iSymbol, iRowLen);
 	if (2 * (GC.getNumReligionInfos() + GC.getNumCorporationInfos()) < iRowLen)
 		fillRow(iSymbol, iRowLen);
-	// Three rows for bonus resource icons
-	int iBonusBase = iSymbol;
-	/*  UNOFFICIAL_PATCH, Bugfix (GameFontFix), 06/02/10, LunarMongoose
-		this erroneous extra increment command was breaking GameFont.tga files
-		when using exactly 49 or 74 resource types in a mod */
-	//iSymbol++;
+	/* Fallout reserves 125 glyph positions after religion/corporation icons.
+	   The generic symbols occupy the end of that window; bonus resources start
+	   after the full reserve so future icon additions don't shift them. */
+	int iSavePosition = iSymbol;
+	int iBonusBase = iSavePosition + 125;
 	FOR_EACH_ENUM(Bonus)
 	{
 		int iBonus = iBonusBase + GC.getInfo(eLoopBonus).getArtInfo()->getFontButtonIndex();
 		GC.getInfo(eLoopBonus).setChar(safeIntCast<wchar>(iBonus));
-		iSymbol++;
 	}
-	fillRow(iSymbol, iRowLen);
-	if (GC.getNumBonusInfos() < iRowLen)
-		fillRow(iSymbol, iRowLen);
-	if (GC.getNumBonusInfos() < 2 * iRowLen)
-		fillRow(iSymbol, iRowLen);
-	// The remaining row(s) for misc. icons
+
+	// Place generic UI symbols at the end of the reserved 125-position window.
+	int iOtherSymbol = iSavePosition + 125 - MAX_NUM_SYMBOLS;
+	do
+	{
+		--iOtherSymbol;
+	} while (iOtherSymbol % iRowLen != 0);
 	for (int i = 0; i < MAX_NUM_SYMBOLS; i++)
 	{
-		gDLL->setSymbolID(i, iSymbol);
-		iSymbol++;
+		gDLL->setSymbolID(i, iOtherSymbol);
+		iOtherSymbol++;
 	}
+	// Confirmed GameFont atlas positions for the symbols used by the UI.
+	gDLL->setSymbolID(HAPPY_CHAR, 975);
+	gDLL->setSymbolID(UNHAPPY_CHAR, 976);
+	gDLL->setSymbolID(HEALTHY_CHAR, 977);
+	gDLL->setSymbolID(UNHEALTHY_CHAR, 978);
+	gDLL->setSymbolID(BULLET_CHAR, 979);
+	gDLL->setSymbolID(STRENGTH_CHAR, 980);
+	gDLL->setSymbolID(MOVES_CHAR, 981);
+	gDLL->setSymbolID(GREAT_PEOPLE_CHAR, 987);
+	gDLL->setSymbolID(BAD_FOOD_CHAR, 990); // hunger/starvation
+	gDLL->setSymbolID(CITIZEN_CHAR, 998);
+	gDLL->setSymbolID(GREAT_GENERAL_CHAR, 999);
 }
 
 void CvGameTextMgr::getCityDataForAS(std::vector<CvWBData>& mapCityList,

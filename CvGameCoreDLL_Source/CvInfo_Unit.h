@@ -194,6 +194,14 @@ public: /*  All const functions are exposed to Python except some related to art
 	int getExtraCost() const { return m_iExtraCost; }
 	int getAssetValue() const { return m_iAssetValue; }
 	int getPowerValue() const { return m_iPowerValue; }
+	int getGangsterPurgeChance() const { return m_iGangsterPurgeChance; }
+	int getGarrisonHappiness() const { return m_iGarrisonHappiness; }
+	int getBuildGoldCostModifier() const { return m_iBuildGoldCostModifier; }
+	BuildingTypes getTrainingExperienceBuilding() const
+	{
+		return m_eTrainingExperienceBuilding;
+	}
+	int getTrainingExperience() const { return m_iTrainingExperience; }
 
 	// ResourceCapacity mechanic: XML-driven, resource-agnostic metadata.
 	int getFTTWRProjectFamily() const { return m_iFTTWRProjectFamily; }
@@ -220,6 +228,19 @@ public: /*  All const functions are exposed to Python except some related to art
 	int getResourceCapacityHumanCost() const { return getFTTWRHumanCapacityCost(); }
 	int getResourceCapacityRobotCost() const { return getFTTWRRobotCapacityCost(); }
 	int getResourceCapacityPopulationCost() const { return m_iFTTWRPopulationCapacityCost; }
+	bool isResourceCapacityConsumedOnCompletion() const
+	{
+		return m_bResourceCapacityConsumesOnCompletion;
+	}
+	int getJoinCityPopulationChange() const { return m_iJoinCityPopulationChange; }
+	int getJoinCityPopulationLimit() const { return m_iJoinCityPopulationLimit; }
+	int getHealingAuraRadius() const { return m_iHealingAuraRadius; }
+	int getCommandAuraRadius() const { return m_iCommandAuraRadius; }
+	int getCommandAuraCombatPercent() const { return m_iCommandAuraCombatPercent; }
+	int getCommandAuraExperiencePercent() const { return m_iCommandAuraExperiencePercent; }
+	int getCommandControlPoints() const { return m_iCommandControlPoints; }
+	CivicTypes getCommandAuraCivicPrereq() const { return m_eCommandAuraCivicPrereq; }
+	SpecialistTypes getJoinCityPopulationSpecialist() const { return m_eJoinCityPopulationSpecialist; }
 	int getResourceCapacityCostCount() const { return getFTTWRCapacityCostCount(); }
 	int getResourceCapacityResource(int iIndex) const { return getFTTWRCapacityResource(iIndex); }
 	int getResourceCapacityCost(int iIndex) const { return getFTTWRCapacityCost(iIndex); }
@@ -298,6 +319,20 @@ public: /*  All const functions are exposed to Python except some related to art
 	{
 		return (m_pbPrereqOrBuildingClass != NULL && i >= 0 &&
 			i < GC.getNumBuildingClassInfos() && m_pbPrereqOrBuildingClass[i]);
+	}
+	int getNumPrereqOrBuildingClassGroups() const
+		{ return (int)m_aaePrereqOrBuildingClassGroups.size(); }
+	int getNumPrereqOrBuildingClasses(int iGroup) const
+	{
+		return (iGroup >= 0 && iGroup < getNumPrereqOrBuildingClassGroups() ?
+			(int)m_aaePrereqOrBuildingClassGroups[iGroup].size() : 0);
+	}
+	BuildingClassTypes getPrereqOrBuildingClass(int iGroup, int iIndex) const
+	{
+		if (iGroup < 0 || iGroup >= getNumPrereqOrBuildingClassGroups() ||
+			iIndex < 0 || iIndex >= getNumPrereqOrBuildingClasses(iGroup))
+			return NO_BUILDINGCLASS;
+		return m_aaePrereqOrBuildingClassGroups[iGroup][iIndex];
 	}
 	bool isPrereqNotBuildingClass(int i) const
 	{
@@ -555,6 +590,11 @@ protected:
 	int m_iExtraCost;
 	int m_iAssetValue;
 	int m_iPowerValue;
+	int m_iGangsterPurgeChance;
+	int m_iGarrisonHappiness;
+	int m_iBuildGoldCostModifier;
+	BuildingTypes m_eTrainingExperienceBuilding;
+	int m_iTrainingExperience;
 	int m_iEnslaveCount;
 	SpecialistTypes m_eSlaveSpecialistType;
 	int m_iFTTWRProjectFamily;
@@ -562,6 +602,16 @@ protected:
 	int m_iFTTWRHumanCapacityCost;
 	int m_iFTTWRRobotCapacityCost;
 	int m_iFTTWRPopulationCapacityCost;
+	bool m_bResourceCapacityConsumesOnCompletion;
+	int m_iJoinCityPopulationChange;
+	int m_iJoinCityPopulationLimit;
+	int m_iHealingAuraRadius;
+	int m_iCommandAuraRadius;
+	int m_iCommandAuraCombatPercent;
+	int m_iCommandAuraExperiencePercent;
+	int m_iCommandControlPoints;
+	CivicTypes m_eCommandAuraCivicPrereq;
+	SpecialistTypes m_eJoinCityPopulationSpecialist;
 	int m_iFTTWRCapacityCostCount;
 	int m_aiFTTWRCapacityResource[FTTWRP1_MAX_CAPACITY_COSTS];
 	int m_aiFTTWRCapacityCost[FTTWRP1_MAX_CAPACITY_COSTS];
@@ -648,6 +698,7 @@ protected:
 	std::vector<BonusTypes> m_aePrereqOrBonuses; // advc.003t: was int*
 	std::vector<CivicTypes> m_aePrereqAndCivics; // generic civic activation prerequisites
 	std::vector<CivicTypes> m_aePrereqOrCivics; // generic civic activation prerequisites
+	std::vector<std::vector<BuildingClassTypes> > m_aaePrereqOrBuildingClassGroups;
 	int* m_piPrereqOrVicinityBonuses;
 	bool* m_pbPrereqVicinityImprovement;
 	bool* m_pbPrereqVicinityFeature;
@@ -800,6 +851,11 @@ public: // All the const functions are exposed to Python
 	int getFriendlyHealChange() const;
 	int getSameTileHealChange() const;
 	int getAdjacentTileHealChange() const;
+	int getHealingAuraRadiusChange() const { return m_iHealingAuraRadiusChange; }
+	int getCommandAuraRadiusChange() const { return m_iCommandAuraRadiusChange; }
+	int getCommandAuraCombatPercentChange() const { return m_iCommandAuraCombatPercentChange; }
+	int getCommandAuraExperiencePercentChange() const { return m_iCommandAuraExperiencePercentChange; }
+	int getCommandControlPointsChange() const { return m_iCommandControlPointsChange; }
 	int getCombatPercent() const;
 	int getCityAttackPercent() const;
 	int getCityDefensePercent() const;
@@ -811,6 +867,18 @@ public: // All the const functions are exposed to Python
 	int getRevoltProtection() const;
 	int getCollateralDamageProtection() const;
 	int getPillageChange() const;
+	int getGangsterPurgeChanceChange() const
+	{
+		return m_iGangsterPurgeChanceChange;
+	}
+	int getGarrisonHappinessChange() const
+	{
+		return m_iGarrisonHappinessChange;
+	}
+	int getBuildGoldCostModifierChange() const
+	{
+		return m_iBuildGoldCostModifierChange;
+	}
 	int getUpgradeDiscount() const;
 	int getExperiencePercent() const;
 	int getKamikazePercent() const;
@@ -831,6 +899,8 @@ public: // All the const functions are exposed to Python
 	bool isPillageOnMove() const { return m_bPillageOnMove; }
 	bool isPillageOnVictory() const { return m_bPillageOnVictory; }
 	bool isPillageResearch() const { return m_bPillageResearch; }
+	bool isPillageEffectsOnImprovement() const { return m_bPillageEffectsOnImprovement; }
+	bool isPillageEffectsOnCombatVictory() const { return m_bPillageEffectsOnCombatVictory; }
 
 	const TCHAR* getSound() const;
 
@@ -896,6 +966,11 @@ protected:
 	int m_iFriendlyHealChange;
 	int m_iSameTileHealChange;
 	int m_iAdjacentTileHealChange;
+	int m_iHealingAuraRadiusChange;
+	int m_iCommandAuraRadiusChange;
+	int m_iCommandAuraCombatPercentChange;
+	int m_iCommandAuraExperiencePercentChange;
+	int m_iCommandControlPointsChange;
 	int m_iCombatPercent;
 	int m_iCityAttackPercent;
 	int m_iCityDefensePercent;
@@ -905,6 +980,9 @@ protected:
 	int m_iRevoltProtection;
 	int m_iCollateralDamageProtection;
 	int m_iPillageChange;
+	int m_iGangsterPurgeChanceChange;
+	int m_iGarrisonHappinessChange;
+	int m_iBuildGoldCostModifierChange;
 	int m_iUpgradeDiscount;
 	int m_iExperiencePercent;
 	int m_iKamikazePercent;
@@ -925,6 +1003,8 @@ protected:
 	bool m_bPillageOnMove;
 	bool m_bPillageOnVictory;
 	bool m_bPillageResearch;
+	bool m_bPillageEffectsOnImprovement;
+	bool m_bPillageEffectsOnCombatVictory;
 
 	CvString m_szSound;
 

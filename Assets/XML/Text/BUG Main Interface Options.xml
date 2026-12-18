@@ -306,12 +306,12 @@
 	<!-- advc.004p: -->
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__TOTALCULTURERATE_TEXT</Tag>
-		<English>Total Culture Rate</English>
+		<English>Total Security Rate</English>
 		<German>Gesamt-Kulturrate</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__TOTALCULTURERATE_HOVER</Tag>
-		<English>If checked, the total [ICON_CULTURE] output (sum over all cities) is displayed next to the Culture slider.</English>
+		<English>If checked, the total [ICON_CULTURE] output (sum over all cities) is displayed next to the Security slider.</English>
 		<German>Zeigt die Gesamt-[ICON_CULTURE]-Rate (Summe aller Städte) neben dem Kulturregler an.</German>
 	</TEXT>
 	

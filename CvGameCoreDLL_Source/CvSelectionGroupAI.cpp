@@ -1,5 +1,6 @@
 #include "CvGameCoreDLL.h"
 #include "CvSelectionGroupAI.h"
+#include "CvDLLLogger.h"
 #include "CvUnitAI.h"
 // <advc.004c> for AI_bestUnitForMission
 #include "CvUnit.h"
@@ -113,6 +114,8 @@ bool CvSelectionGroupAI::AI_separateEmptyTransports()
 // Returns true if the group has become busy
 bool CvSelectionGroupAI::AI_update()
 {
+	CvDLLLogger::AIPerfScope kAIPerfScope(GC.getLogger(), getOwner(),
+			AI_PERF_SELECTION_GROUP_UPDATE);
 	PROFILE_FUNC();
 
 	FAssert(getOwner() != NO_PLAYER);
@@ -133,13 +136,23 @@ bool CvSelectionGroupAI::AI_update()
 	//FAssert(!(GET_PLAYER(getOwner()).isAutoMoves())); // (no longer true in K-Mod)
 
 	//int iTempHack = 0; // XXX
-	// <advc.001y> Will keep this permanently as a fallback
+	// <advc.001y> Bound both repeated no-progress updates and total per-turn work.
 	int iAttempts = 0;
-	int iMaxAttempts = 6 * (GET_PLAYER(getOwner()).getCurrentEra() + 1) +
+	int iNoProgressAttempts = 0;
+	int iMaxNoProgressAttempts =
+			6 * (GET_PLAYER(getOwner()).getCurrentEra() + 1) +
 			std::max(getNumUnits(), 4);
+	int iMaxAttempts = iMaxNoProgressAttempts + std::max(movesLeft(), 0);
 #ifdef _DEBUG
-	iMaxAttempts += 4; // Extra iterations for debugging
+	int iDebugExtraAttempts = 4; // Extra iterations for debugging
+	iMaxAttempts += iDebugExtraAttempts;
+#else
+	int iDebugExtraAttempts = 0;
 #endif
+	int iNoProgressAssertAttempts = iMaxNoProgressAttempts;
+	int iTotalAssertAttempts = iMaxAttempts - iDebugExtraAttempts;
+	bool bNoProgressAsserted = false;
+	bool bTotalLimitAsserted = false;
 	// </advc.001y>
 	bool bDead = false;
 	bool bFailedAlreadyFighting = false;
@@ -149,27 +162,50 @@ bool CvSelectionGroupAI::AI_update()
 		// K-Mod. Force update just means we should get into this loop at least once.
 		setForceUpdate(false);
 		iAttempts++;
+		CvPlot* pPlotBefore = plot();
+		int iUnitCountBefore = getNumUnits();
+		int iMovesBefore = movesLeft();
+		CvUnit const* pHeadUnitBefore = getHeadUnit();
+		int iHeadUnitIDBefore = (pHeadUnitBefore == NULL ? -1 :
+				pHeadUnitBefore->getID());
 		/*  <advc.001y> Moved out of the block below so I can see what the loop does
 			before it terminates. Debugger stops in CvSelectionGroup::pushMission,
 			startMission and in CvUnitAI::AI_update have been helpful to me. */
-	#ifdef _DEBUG
-		iMaxAttempts -= 4; // Trigger assert early
-	#endif
-		int const iTraceMaxAttempts = iMaxAttempts;
 		bool const bTraceUnitStep =
-				iAttempts >= iTraceMaxAttempts - 3;
+				iNoProgressAttempts >= iMaxNoProgressAttempts - 4 ||
+				iAttempts >= iTotalAssertAttempts - 4;
 		// Capture bounded unit snapshots only when the loop watchdog is near.
 		if (bTraceUnitStep)
 			GC.getLogger().logUnitStuckStep(*this, iAttempts,
-					iTraceMaxAttempts, false, false);
-		if (iAttempts == iMaxAttempts)
-			GC.getLogger().logUnitStuck(*this, iAttempts, iMaxAttempts);
-		FAssertMsg(iAttempts != iMaxAttempts,
-				"Unit stuck in a loop; group details written to UnitStuck.log");
-	#ifdef _DEBUG
-		iMaxAttempts += 4; // Restore extra iterations
-	#endif
-		if (iAttempts >= iMaxAttempts) // was > 100 </advc.001y>
+					iMaxAttempts, false, false);
+		bool const bNoProgressLimitReached =
+				!bNoProgressAsserted &&
+				iNoProgressAttempts == iNoProgressAssertAttempts;
+		bool const bTotalLimitReached =
+				!bTotalLimitAsserted && iAttempts == iTotalAssertAttempts;
+		if (bNoProgressLimitReached || bTotalLimitReached)
+		{
+			if (bNoProgressLimitReached)
+				GC.getLogger().logUnitStuck(*this, iNoProgressAttempts,
+						iNoProgressAssertAttempts);
+			else GC.getLogger().logUnitStuck(*this, iAttempts,
+					iTotalAssertAttempts);
+			if (bNoProgressLimitReached)
+			{
+				FAssertMsg(false,
+						"Unit AI repeated updates without movement; group details written to UnitStuck.log");
+			}
+			else
+			{
+				FAssertMsg(false,
+						"Unit AI exceeded its per-turn movement budget; group details written to UnitStuck.log");
+			}
+			bNoProgressAsserted = (bNoProgressAsserted ||
+					bNoProgressLimitReached);
+			bTotalLimitAsserted = (bTotalLimitAsserted || bTotalLimitReached);
+		}
+		if (iNoProgressAttempts >= iNoProgressAssertAttempts +
+				iDebugExtraAttempts || iAttempts >= iMaxAttempts) // was > 100 </advc.001y>
 		{
 			CvUnit* pHeadUnit = getHeadUnit();
 			if (pHeadUnit != NULL)
@@ -199,17 +235,35 @@ bool CvSelectionGroupAI::AI_update()
 			if (bTraceUnitStep)
 				bUnitOrderTrace = GC.getLogger().beginUnitOrderTrace(
 						*this, iAttempts);
-			bool const bShouldAbort = pHeadUnit->AI_update();
+			bool bShouldAbort = false;
+			{
+				CvDLLLogger::AIPerfScope kUnitAIPerfScope(GC.getLogger(),
+						getOwner(), AI_PERF_UNIT_AI_UPDATE);
+				bShouldAbort = pHeadUnit->AI_update();
+			}
 			GC.getLogger().endUnitOrderTrace(bUnitOrderTrace);
 			if (bTraceUnitStep)
 				GC.getLogger().logUnitStuckStep(*this, iAttempts,
-						iTraceMaxAttempts, true, bShouldAbort);
+						iMaxAttempts, true, bShouldAbort);
 			if (bShouldAbort)
 			{	// AI_update returns true when we should abort the loop and wait until next slice
 				FAssert(!pHeadUnit->isDelayedDeath());
 				break;
 			}
 		}
+
+		CvUnit const* pHeadUnitAfter = getHeadUnit();
+		int iHeadUnitIDAfter = (pHeadUnitAfter == NULL ? -1 :
+				pHeadUnitAfter->getID());
+		bool const bMadeProgress = plot() != pPlotBefore ||
+				getNumUnits() != iUnitCountBefore || movesLeft() != iMovesBefore ||
+				iHeadUnitIDAfter != iHeadUnitIDBefore;
+		if (bMadeProgress)
+		{
+			iNoProgressAttempts = 0;
+			bNoProgressAsserted = false;
+		}
+		else iNoProgressAttempts++;
 
 		if (doDelayedDeath())
 		{
@@ -846,7 +900,9 @@ void CvSelectionGroupAI::AI_queueGroupAttack(int iX, int iY)
 bool CvSelectionGroupAI::AI_isDeclareWar(
 	CvPlot const& kPlot) const // advc: param no longer optional
 {
-	FAssert(getHeadUnit() != NULL);
+	CvUnit const* pHeadUnit = getHeadUnit();
+	if (pHeadUnit == NULL)
+		return false;
 
 	if (isHuman())
 		return false;
@@ -864,10 +920,6 @@ bool CvSelectionGroupAI::AI_isDeclareWar(
 		if (eWarplan == WARPLAN_LIMITED)
 			bLimitedWar = true;
 	}
-
-	CvUnit const* pHeadUnit = getHeadUnit();
-	if (pHeadUnit == NULL)
-		return false;
 
 	switch (pHeadUnit->AI_getUnitAIType())
 	{

@@ -6,8 +6,8 @@
 		<English>Recruits</English>
 	</TEXT>
 	<TEXT><Tag>TXT_KEY_BONUS_RECRUITS_PEDIA</Tag><English>Connected Recruit source copies.</English></TEXT>
-	<TEXT><Tag>TXT_KEY_BONUS_RECRUITS_ADVANCED</Tag><English>Advanced Recruit source</English></TEXT>
-	<TEXT><Tag>TXT_KEY_BONUS_RECRUITS_ADVANCED_PEDIA</Tag><English>Connected Advanced Recruit source copies.</English></TEXT>
+	<TEXT><Tag>TXT_KEY_BONUS_RECRUITS_ADVANCED</Tag><English>Elite Recruit source</English></TEXT>
+	<TEXT><Tag>TXT_KEY_BONUS_RECRUITS_ADVANCED_PEDIA</Tag><English>Connected Elite Recruit source copies.</English></TEXT>
 	<TEXT><Tag>TXT_KEY_BONUS_RECRUITS_VETERAN</Tag><English>Veteran Recruit source</English></TEXT>
 	<TEXT><Tag>TXT_KEY_BONUS_RECRUITS_VETERAN_PEDIA</Tag><English>Connected Veteran Recruit source copies.</English></TEXT>
 	<TEXT><Tag>TXT_KEY_RECRUIT_CAPACITY_HEADER</Tag><English>Recruit Capacity:</English></TEXT>

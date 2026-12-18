@@ -6728,6 +6728,10 @@ void CvGame::doHolyCity()
 				(iLoop + iRandOffset) % GC.getNumReligionInfos());
 		if (isReligionSlotTaken(eReligion))
 			continue;
+		// FTTWR faction Authorities have no tech prerequisite and are founded
+		// only when their civilization completes its authority building.
+		if (GC.getInfo(eReligion).getTechPrereq() == NO_TECH)
+			continue;
 		TeamTypes eBestTeam = NO_TEAM;
 		{
 			int iBestValue = MAX_INT;
@@ -7739,23 +7743,30 @@ UnitTypes CvGame::randomBarbarianUnit(UnitAITypes eUnitAI, CvPlot const& kPlot)
 		std::vector<TechTypes> aeOrBonusTechsFound;
 		// </advc.301>
 		bool bRequires = false;
+		bool bFoundOrBonus = false;
 		for (int j = 0; j < kUnit.getNumPrereqOrBonuses(); j++)
 		{
 			bRequires = true;
 			BonusTypes const eOrBonus = kUnit.getPrereqOrBonuses(j);
 			CvBonusInfo const& kOrBonus = GC.getInfo(eOrBonus);
-			if (GET_TEAM(BARBARIAN_TEAM).isHasTech(kOrBonus.getTechCityTrade()) &&
+			TechTypes const eTradeTech = kOrBonus.getTechCityTrade();
+			TechTypes const eRevealTech = kOrBonus.getTechReveal();
+			if (GET_TEAM(BARBARIAN_TEAM).isHasTech(eTradeTech) &&
 				// <advc.301>
-				GET_TEAM(BARBARIAN_TEAM).isHasTech(kOrBonus.getTechReveal()) &&
+				GET_TEAM(BARBARIAN_TEAM).isHasTech(eRevealTech) &&
 				kPlot.getArea().hasAnyAreaPlayerBonus(eOrBonus))
 			{
-				//bFound = true;
-				aeOrBonusTechsFound.push_back(kOrBonus.getTechCityTrade());
-				aeOrBonusTechsFound.push_back(kOrBonus.getTechReveal());
+				bFoundOrBonus = true;
+				// The no-tech sentinel satisfies isHasTech, but is not a TechInfo
+				// index and must not be used for era scoring below.
+				if (eTradeTech != NO_TECH)
+					aeOrBonusTechsFound.push_back(eTradeTech);
+				if (eRevealTech != NO_TECH)
+					aeOrBonusTechsFound.push_back(eRevealTech);
 				// </advc.301>
 			}
 		}
-		if (bRequires && aeOrBonusTechsFound.empty())
+		if (bRequires && !bFoundOrBonus)
 			continue;
 		int iDieSides = 1000;
 		// <advc.301>
@@ -7904,7 +7915,6 @@ void CvGame::updateMoves()
 		}
 	} // <advc.001y>
 	int iMaxUnitUpdateAttempts = 18;
-	FAssertMsg(m_iUnitUpdateAttempts != iMaxUnitUpdateAttempts, "Unit stuck in a loop");
 #ifdef _DEBUG
 	iMaxUnitUpdateAttempts += 4; // Extra iterations for debugging
 #endif
@@ -7920,13 +7930,65 @@ void CvGame::updateMoves()
 			kPlayer.AI_unitUpdate();
 			if (!kPlayer.isHuman() && !kPlayer.hasBusyUnit())
 			{
+				bool const bHasReadyUnit = kPlayer.hasReadyUnit(true);
 				/*	advc.001y: Safety measure against infinite loop
 					(Complementing Vanilla Civ 4 code in CvSelectionGroupAI::AI_update.
 					The attempt counter there won't work when CvUnitAI::AI_update
 					joins a different selection group.) */
-				if (m_iUnitUpdateAttempts > iMaxUnitUpdateAttempts ||
-					!kPlayer.hasReadyUnit(true))
+				if (m_iUnitUpdateAttempts >= iMaxUnitUpdateAttempts ||
+					!bHasReadyUnit)
 				{
+					/*	The assert at the threshold used to stop the game before
+						the existing auto-moves fallback could break a no-progress
+						cycle. Keep the cap, but log the recovery context instead. */
+					if (m_iUnitUpdateAttempts >= iMaxUnitUpdateAttempts)
+					{
+						static int iLastWatchdogTurn = -1;
+						static int iLastWatchdogSlice = -1;
+						static int iLastWatchdogPlayer = -1;
+						int const iGameTurn = getGameTurn();
+						int const iTurnSlice = getTurnSlice();
+						if (iLastWatchdogTurn != iGameTurn ||
+							iLastWatchdogSlice != iTurnSlice ||
+							iLastWatchdogPlayer != (int)kPlayer.getID())
+						{
+							int iReadyGroup = -1;
+							int iReadyGroupUnits = 0;
+							FOR_EACH_GROUP_VAR(pGroup, kPlayer)
+							{
+								if (pGroup->readyToMove(true))
+								{
+									iReadyGroup = pGroup->getID();
+									iReadyGroupUnits = pGroup->getNumUnits();
+									break;
+								}
+							}
+							char szOut[256];
+							std::sprintf(szOut,
+									"Unit-update watchdog recovery: turn=%d slice=%d owner=%d attempts=%d limit=%d units=%d hasReady=%d readyGroup=%d readyGroupUnits=%d\n",
+									iGameTurn, iTurnSlice, (int)kPlayer.getID(),
+									m_iUnitUpdateAttempts, iMaxUnitUpdateAttempts,
+									kPlayer.getNumUnits(), bHasReadyUnit,
+									iReadyGroup, iReadyGroupUnits);
+							gDLL->logMsg("UnitStuck.log", szOut, false, false);
+							if (iReadyGroup >= 0)
+							{
+								FOR_EACH_GROUP_VAR(pGroup, kPlayer)
+								{
+									if (pGroup->getID() == iReadyGroup)
+									{
+										GC.getLogger().logUnitStuck(*pGroup,
+												m_iUnitUpdateAttempts,
+												iMaxUnitUpdateAttempts);
+										break;
+									}
+								}
+							}
+							iLastWatchdogTurn = iGameTurn;
+							iLastWatchdogSlice = iTurnSlice;
+							iLastWatchdogPlayer = (int)kPlayer.getID();
+						}
+					}
 					kPlayer.setAutoMoves(true);
 				}
 				else m_iUnitUpdateAttempts++; // advc.001y
@@ -9231,7 +9293,7 @@ void CvGame::write(FDataStreamBase* pStream)
 	//uiFlag = 25; // advc.130n (bugfix)
 	//uiFlag = 26; // advc.130w: Cache for expansionist hate
 	//uiFlag = 27; // advc.130w: RivalVassalAttitude tweak
-	uiFlag = 28; // ACBase lair-improvement seeding state
+	uiFlag = 29; // 28: ACBase lair-improvement seeding state; 29: rebuild commerce-rate cache
 	pStream->Write(uiFlag);
 	REPRO_TEST_BEGIN_WRITE("Game pt1");
 	pStream->Write(m_iElapsedGameTurns);
@@ -9508,6 +9570,12 @@ void CvGame::onAllGameDataRead()
 		if (itActive->isTurnActive())
 			itActive->validateDiplomacy();
 	} // </advc.134a>
+	// <advc.157> Rebuild the old short-valued cache after every city is loaded.
+	if (m_uiSaveFlag < 29)
+	{
+		for (PlayerIter<ALIVE> itPlayer; itPlayer.hasNext(); ++itPlayer)
+			itPlayer->updateCommerceRates(false);
+	} // </advc.157>
 }
 
 
