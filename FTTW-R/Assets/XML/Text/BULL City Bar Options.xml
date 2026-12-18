@@ -279,14 +279,14 @@
 	<!-- advc.186: Don't need options for this -->
 	<!--TEXT>
 		<Tag>TXT_KEY_BUG_OPT_CITYBAR__CULTURETURNS_TEXT</Tag>
-		<English>Culture Turns</English>
+		<English>Security Turns</English>
 		<German>Kultur</German>
 		<Italian>Turni culturali</Italian>
 		<Spanish>Turnos de Cultura</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_CITYBAR__CULTURETURNS_HOVER</Tag>
-		<English>When checked, shows the number of turns until the city's borders expand due to culture ([ICON_CULTURE]).</English>
+		<English>When checked, shows the number of turns until the city's borders expand due to Security ([ICON_CULTURE]).</English>
 		<German>Zeigt die Anzahl der Runden an, bis sich die Kulturgrenzen ([ICON_CULTURE]) einer Stadt erweitern</German>
 		<Italian>Quando è selezionato, mostra il numero di turni mancanti per la successiva espansione culturale ([ICON_CULTURE]).</Italian>
 		<Spanish>Si se activa, muestra el número de turnos restantes para que los bordes de la ciudad se expandan debido a su cultura ([ICON_CULTURE]).</Spanish>

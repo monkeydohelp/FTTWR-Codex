@@ -3,18 +3,25 @@
   "lane": "FTTW-R",
   "folder": "FTTW-R",
   "status": "STABLE_SNAPSHOT",
-  "version": "2026-10-24",
+  "version": "2026-12-18",
   "source": {
     "lane": "FTTW-R Test",
     "repository": "monkeydohelp/FTTWR-Codex",
     "branch": "main",
     "base_commit": "86c28c02ac30a4d1ffc28d5ce43731fd50ef9c01",
-    "worktree_snapshot_includes_uncommitted_test_changes": true
+    "source_commit": "3f44a294c620453209a5d6fca1dcc41cfebae8a5",
+    "candidate_snapshot_commit": "115d44d9e47e7a10b08389f9733ca636505008f3",
+    "worktree_snapshot_includes_uncommitted_test_changes": false
   },
   "dll": {
     "path": "Assets/CvGameCoreDLL.dll",
-    "sha256": "2DE865BDEE7B007E45C696A63625B4A7D609FB4334A7D36DFD7220A70A980C04",
-    "size_bytes": 8916992
+    "sha256": "22BEA634304B5A6A6F3CC53E81475149F59BBEABF03F2BC2B224631C3E9C71A2",
+    "size_bytes": 9039872
+  },
+  "map_script": {
+    "path": "PrivateMaps/FTTWR_USA.py",
+    "sha256": "0BF0D9B142B8831ED2CC6611B6C042A8226FB62B62B34D7457B0BAC5474385CE",
+    "runtime_verification": "Spacing correction is static-reviewed; a fresh generated map and pairwise spacing check are pending."
   },
   "contents": [
     "Art",
@@ -34,14 +41,28 @@
     "CvGameCoreDLL_Source",
     "DevKit",
     ".git",
+    "Assets/**/Sources",
     "CvGameCoreDLL.pdb",
-    "AtlasBackups and other backup files"
+    "build intermediates",
+    "temporary audit files",
+    "backups"
   ],
+  "package": {
+    "file_count": 2517,
+    "runtime_payload_bytes": 412757098.0,
+    "source_art_files_excluded": 194
+  },
   "validation": {
-    "test_lane_ui": "Human-confirmed in FTTW-R Test; stable copy still requires launch confirmation.",
-    "xml": "All 258 runtime XML files parse; one legacy Windows-1252 text file was converted to declared UTF-8 in this release copy only.",
-    "civic_xml_sha256": "07C21D04848869C895F2FB6AD4131960AA3C52EAB2AF65CD622EC187FFDF73D0",
-    "civic_revamp": "CIV4CivicInfos.xml includes the Democratic Politician specialist effect and was XDR-validated in the Test lane.",
-    "dll": "Copied from FTTW-R Test and SHA-256 recorded above."
+    "dll_build": "VC7.1 Assert build completed 2026-12-16, compiling 170 translation units and linking 1,277 named exports; the packaged DLL hash matches FTTW-R Test.",
+    "xml": "All 229 packaged Assets/XML files parse; Test-lane receiving-schema checks passed for changed data XML before stable identity conversion.",
+    "identity": "INI, theme resource path, Python modName/displayName, and player-facing lair descriptions were converted to stable identity and statically checked.",
+    "vault_spacing": "The four-plot Chebyshev minimum and final Vault-feature audit are statically reviewed; no fresh post-correction map has been generated.",
+    "stable_runtime": "The installed Stable copy has not been launched after this promotion."
+  },
+  "promotion": {
+    "date": "2026-12-18",
+    "source_lane": "FTTW-R Test",
+    "prepromotion_backup_created": true,
+    "backup_retained_until_verification": true
   }
 }

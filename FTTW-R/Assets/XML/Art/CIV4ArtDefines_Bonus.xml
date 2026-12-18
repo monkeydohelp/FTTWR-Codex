@@ -620,5 +620,14 @@
 			<Button>,Art/Interface/Buttons/WorldBuilder/Movies.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,5,15</Button>
 			<FontButtonIndex>34</FontButtonIndex>
 		</BonusArtInfo>
+		<BonusArtInfo>
+			<Type>ART_DEF_BONUS_LIBERTY_PRIME_CORE</Type>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Wheat/Wheat.nif</NIF>
+			<KFM/>
+			<Button>Art/Units/robots/libertyprime/libertyprime_button.dds</Button>
+			<FontButtonIndex>43</FontButtonIndex>
+		</BonusArtInfo>
 		</BonusArtInfos>
 </Civ4ArtDefines>

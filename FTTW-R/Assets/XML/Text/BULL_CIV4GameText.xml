@@ -434,7 +434,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_HELP_CULTURE_DEFENSE</Tag>
-		<English>[ICON_BULLET]%D1%%[ICON_DEFENSE] from Culture</English>
+		<English>[ICON_BULLET]%D1%%[ICON_DEFENSE] from Security</English>
 		<French>[ICON_BULLET]%D1%%[ICON_DEFENSE] en raison des Culture</French>
 		<German>[ICON_BULLET]%D1%%[ICON_DEFENSE] durch Kultur</German>
 		<Italian>[ICON_BULLET]%D1%%[ICON_DEFENSE] dagli Cultura</Italian>
@@ -442,7 +442,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_HELP_CULTURE_DEFENSE_PARTIAL</Tag>
-		<English>[ICON_BULLET]%D1%%[ICON_DEFENSE] from Culture (%d2%%)</English>
+		<English>[ICON_BULLET]%D1%%[ICON_DEFENSE] from Security (%d2%%)</English>
 		<French>[ICON_BULLET]%D1%%[ICON_DEFENSE] en raison des Culture (%d2%%)</French>
 		<German>[ICON_BULLET]%D1%%[ICON_DEFENSE] durch Kultur (%d2%%)</German>
 		<Italian>[ICON_BULLET]%D1%%[ICON_DEFENSE] dagli Cultura (%d2%%)</Italian>

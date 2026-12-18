@@ -138,15 +138,6 @@
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_WORKBOAT</DefaultUnit>
 		</UnitClassInfo>
-		<UnitClassInfo>
-			<Type>UNITCLASS_PRIVATEER</Type>
-			<Description>TXT_KEY_UNIT_PRIVATEER</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
-			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
-			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<DefaultUnit>UNIT_PRIVATEER</DefaultUnit>
-		</UnitClassInfo>
 		<!-- advc.906: Position switched with ATTACK_SUBMARINE -->
 		<UnitClassInfo>
 			<Type>UNITCLASS_PROPHET</Type>
@@ -230,6 +221,15 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_GREAT_GENERAL</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo xmlns="x-schema:CIV4UnitSchema.xml">
+			<Type>UNITCLASS_FIELD_COMMANDER</Type>
+			<Description>TXT_KEY_UNIT_FIELD_COMMANDER</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_FIELD_COMMANDER</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_TOWN_MILITIA</Type>
@@ -498,6 +498,15 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_IMMIGRANT</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_AID_WORKER</Type>
+			<Description>TXT_KEY_UNIT_AID_WORKER</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_AID_WORKER</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_SLAVE</Type>
@@ -1436,20 +1445,221 @@
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_THIEF</DefaultUnit>
 		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_COMBAT_MEDIC_TRUCK</Type>
+			<Description>TXT_KEY_UNIT_COMBAT_MEDIC_TRUCK</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_COMBAT_MEDIC_TRUCK</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_VERTIBIRD_MEDEVAC</Type>
+			<Description>TXT_KEY_UNIT_VERTIBIRD_MEDEVAC</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_VERTIBIRD_MEDEVAC</DefaultUnit>
+		</UnitClassInfo>
 
+		<UnitClassInfo>
+			<Type>UNITCLASS_TRADE_CARAVAN</Type>
+			<Description>TXT_KEY_UNIT_TRADE_CARAVAN</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>5</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_TRADE_CARAVAN</DefaultUnit>
+		</UnitClassInfo>
+<UnitClassInfo>
+			<Type>UNITCLASS_CIVIL_ENGINEER</Type>
+			<Description>TXT_KEY_UNIT_CIVIL_ENGINEER</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_CIVIL_ENGINEER</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_CARAVAN_GUARD_COMPANY</Type>
+			<Description>TXT_KEY_UNIT_CARAVAN_GUARD_COMPANY</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_CARAVAN_GUARD_COMPANY</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_CHOSEN_FANATIC</Type>
+			<Description>TXT_KEY_UNIT_CHOSEN_FANATIC</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bBorderTied>0</bBorderTied>
+			<DefaultUnit>UNIT_CHOSEN_FANATIC</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_ROYAL_GUARD</Type>
+			<Description>TXT_KEY_UNIT_ROYAL_GUARD</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bCityTied>1</bCityTied>
+			<bBorderTied>0</bBorderTied>
+			<DefaultUnit>UNIT_ROYAL_GUARD</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_GREAT_POLITICIAN</Type>
+			<Description>TXT_KEY_UNIT_GREAT_POLITICIAN</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_GREAT_POLITICIAN</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_SECRET_SERVICE</Type>
+			<Description>TXT_KEY_UNIT_SECRET_SERVICE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>5</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_SECRET_SERVICE</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_PRIZE_FIGHTER</Type>
+			<Description>TXT_KEY_UNIT_PRIZE_FIGHTER</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bBorderTied>0</bBorderTied>
+			<DefaultUnit>UNIT_PRIZE_FIGHTER</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_PIT_CHAMPION</Type>
+			<Description>TXT_KEY_UNIT_PIT_CHAMPION</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bBorderTied>0</bBorderTied>
+			<DefaultUnit>UNIT_PIT_CHAMPION</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_NOMAD_BANDIT</Type>
+			<Description>TXT_KEY_UNIT_NOMAD_BANDIT</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_NOMAD_BANDIT</DefaultUnit>
+		</UnitClassInfo>
 
+		<UnitClassInfo>
+			<Type>UNITCLASS_RAIDER_LORD</Type>
+			<Description>TXT_KEY_UNIT_RAIDER_LORD</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_RAIDER_LORD</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_MASH</Type>
+			<Description>TXT_KEY_UNIT_MASH</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_MASH</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo xmlns="x-schema:CIV4UnitSchema.xml">
+			<Type>UNITCLASS_MILITIA_COMMANDER</Type>
+			<Description>TXT_KEY_UNIT_MILITIA_COMMANDER</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_MILITIA_COMMANDER</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo xmlns="x-schema:CIV4UnitSchema.xml">
+			<Type>UNITCLASS_DRILL_SERGEANT</Type>
+			<Description>TXT_KEY_UNIT_DRILL_SERGEANT</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_DRILL_SERGEANT</DefaultUnit>
+		</UnitClassInfo>
 
-
-
-
-
-
-
-
-
-
-
-
-
+		<UnitClassInfo>
+			<Type>UNITCLASS_GANG_ENFORCER</Type>
+			<Description>TXT_KEY_UNIT_GANG_ENFORCER</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_GANG_ENFORCER</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_GANG_INFILTRATOR</Type>
+			<Description>TXT_KEY_UNIT_GANG_INFILTRATOR</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_GANG_INFILTRATOR</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_SURVIVALISM_HUNTER</Type>
+			<Description>TXT_KEY_UNIT_SURVIVALISM_HUNTER</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_SURVIVALISM_HUNTER</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_SURVIVALISM_FORAGER</Type>
+			<Description>TXT_KEY_UNIT_SURVIVALISM_FORAGER</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bBorderTied>1</bBorderTied>
+			<DefaultUnit>UNIT_SURVIVALISM_FORAGER</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_CITIZEN_POLICE_OFFICER</Type>
+			<Description>TXT_KEY_UNIT_CITIZEN_POLICE_OFFICER</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_CITIZEN_POLICE_OFFICER</DefaultUnit>
+		</UnitClassInfo>
+			<UnitClassInfo>
+			<Type>UNITCLASS_CHAIN_GANG</Type>
+			<Description>TXT_KEY_UNIT_CHAIN_GANG</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_CHAIN_GANG</DefaultUnit>
+		</UnitClassInfo>	<UnitClassInfo>
+			<Type>UNITCLASS_BOUNTY_HUNTER</Type>
+			<Description>TXT_KEY_UNIT_BOUNTY_HUNTER</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_SLAVER</DefaultUnit>
+		</UnitClassInfo>
 	</UnitClassInfos>
+
 </Civ4UnitClassInfos>

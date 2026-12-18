@@ -73,7 +73,19 @@
 		<Spanish>[COLOR_WARNING_TEXT]Destruido sobre la terminación de obras[COLOR_REVERT]</Spanish>
 	</TEXT>
 <TEXT> <!-- Slavery -->
+		<Tag>TXT_KEY_CIVIC_SLAVERY</Tag>
+		<English>Slavery</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SLAVERY_PEDIA</Tag>
+		<English>Slavery organizes the direct capture and exploitation of people. Slavers carry captives to a Slave Market, where each captive is processed into a Slave and earns Gold. Slaves can join a city as Enslaved Worker specialists or work quickly in the field before dying on completion.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SLAVERY_STRATEGY</Tag>
+		<English>Use Slavers and their upgrades to capture people, then process captives at an active Slave Market. Slavery increases population unhealthiness and unhappiness, but enables disposable Slave Workers and improves their specialist output.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CIVIC_SLAVERY_HELP</Tag>
-		<English>[ICON_BULLET]Enables the Slavery civic. Slavers may capture enemy units while this civic is active. Captured Slaves work at high speed but are destroyed when they complete one improvement. This civic also increases population-related unhealthiness by 20%.</English>
+		<English>[ICON_BULLET]Slavers may capture enemy units while Slavery is active. Captured people can be sold for Gold or joined as Enslaved Worker specialists. Slave Workers are destroyed after completing one improvement.[NEWLINE][ICON_BULLET]The civic increases population-related unhealthiness by 20% and unhappiness by 12. Enslaved Worker and Merchant specialists each produce +1 Production.[NEWLINE][ICON_BULLET]Improvement upgrade rate increases by 50%.</English>
 	</TEXT>
 </Civ4GameText>

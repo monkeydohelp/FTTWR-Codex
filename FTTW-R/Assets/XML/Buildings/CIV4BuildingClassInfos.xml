@@ -259,6 +259,30 @@
 			<VictoryThresholds />
 		</BuildingClassInfo>
 		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_WAR_COUNCIL</Type>
+			<Description>TXT_KEY_BUILDING_WAR_COUNCIL</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_WAR_COUNCIL</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_QUARTERMASTER_DEPOT</Type>
+			<Description>TXT_KEY_BUILDING_QUARTERMASTER_DEPOT</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_QUARTERMASTER_DEPOT</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_WALLS</Type>
 			<Description>TXT_KEY_BUILDING_BARRICADE</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
@@ -693,9 +717,9 @@
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_NATIONAL_SLAVE_AUCTION</Type>
 			<Description>TXT_KEY_BUILDING_SLAVER_S_GUILD_HQ</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxGlobalInstances>1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iExtraPlayerInstances>0</iExtraPlayerInstances>
 			<bNoLimit>0</bNoLimit>
 			<bMonument>0</bMonument>
@@ -1475,7 +1499,7 @@
 			<Description>TXT_KEY_BUILDING_PRIME_ROBOT_FACILITY</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
 			<iExtraPlayerInstances>0</iExtraPlayerInstances>
 			<bNoLimit>0</bNoLimit>
 			<bMonument>0</bMonument>
@@ -2575,18 +2599,6 @@
 			<VictoryThresholds />
 		</BuildingClassInfo>
 		<BuildingClassInfo>
-			<Type>BUILDINGCLASS_PRIME_ROBOT_FACILITYV</Type>
-			<Description>TXT_KEY_BUILDING_V_PRIME_ROBOT_FACILITY</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
-			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
-			<iExtraPlayerInstances>0</iExtraPlayerInstances>
-			<bNoLimit>0</bNoLimit>
-			<bMonument>0</bMonument>
-			<DefaultBuilding>BUILDING_V_PRIME_ROBOT_FACILITY</DefaultBuilding>
-			<VictoryThresholds />
-		</BuildingClassInfo>
-		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_ACADEMYV</Type>
 			<Description>TXT_KEY_BUILDING_V_ACADEMY</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
@@ -2834,6 +2846,394 @@
 			<bNoLimit>0</bNoLimit>
 			<bMonument>0</bMonument>
 			<DefaultBuilding>BUILDING_UNIFIED_DEFENSE_COMMAND</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_TRADE_HUB</Type>
+			<Description>TXT_KEY_BUILDING_TRADE_HUB</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_TRADE_HUB</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_CARAVAN_COMPANY_OFFICE</Type>
+			<Description>TXT_KEY_BUILDING_CARAVAN_COMPANY_OFFICE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_CARAVAN_COMPANY_OFFICE</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_SEAT_OF_THE_CHOSEN_ONE</Type>
+			<Description>TXT_KEY_BUILDING_SEAT_OF_THE_CHOSEN_ONE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_SEAT_OF_THE_CHOSEN_ONE</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_MONUMENT_OF_THE_CHOSEN_ONE</Type>
+			<Description>TXT_KEY_BUILDING_MONUMENT_OF_THE_CHOSEN_ONE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_MONUMENT_OF_THE_CHOSEN_ONE</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_CATHEDRAL_OF_THE_CHOSEN_ONE</Type>
+			<Description>TXT_KEY_BUILDING_CATHEDRAL_OF_THE_CHOSEN_ONE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_CATHEDRAL_OF_THE_CHOSEN_ONE</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_TEMPLE_OF_THE_CHOSEN_ONE</Type>
+			<Description>TXT_KEY_BUILDING_TEMPLE_OF_THE_CHOSEN_ONE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_TEMPLE_OF_THE_CHOSEN_ONE</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_SENATE</Type>
+			<Description>TXT_KEY_BUILDING_SENATE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_SENATE</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_TOWN_HALL</Type>
+			<Description>TXT_KEY_BUILDING_TOWN_HALL</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_TOWN_HALL</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_CHAMBER_OF_COMMERCE</Type>
+			<Description>TXT_KEY_BUILDING_CHAMBER_OF_COMMERCE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_CHAMBER_OF_COMMERCE</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_TRADE_BUREAU</Type>
+			<Description>TXT_KEY_BUILDING_TRADE_BUREAU</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_TRADE_BUREAU</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_MINISTRY_OF_EDUCATION</Type>
+			<Description>TXT_KEY_BUILDING_MINISTRY_OF_EDUCATION</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_MINISTRY_OF_EDUCATION</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_PUBLIC_SCHOOL</Type>
+			<Description>TXT_KEY_BUILDING_PUBLIC_SCHOOL</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_PUBLIC_SCHOOL</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_DEPARTMENT_OF_WORKER_SAFETY</Type>
+			<Description>TXT_KEY_BUILDING_DEPARTMENT_OF_WORKER_SAFETY</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_DEPARTMENT_OF_WORKER_SAFETY</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_EMPLOYMENT_OFFICE</Type>
+			<Description>TXT_KEY_BUILDING_EMPLOYMENT_OFFICE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_EMPLOYMENT_OFFICE</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_IRON_HOUSE</Type>
+			<Description>TXT_KEY_BUILDING_IRON_HOUSE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_IRON_HOUSE</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_PROVING_PIT</Type>
+			<Description>TXT_KEY_BUILDING_PROVING_PIT</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_PROVING_PIT</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_AUTOMATED_SCAVENGER_FACILITY</Type>
+			<Description>TXT_KEY_BUILDING_AUTOMATED_SCAVENGER_FACILITY</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_AUTOMATED_SCAVENGER_FACILITY</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_BANDIT_CAMP</Type>
+			<Description>TXT_KEY_BUILDING_BANDIT_CAMP</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_BANDIT_CAMP</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_DEATH_PIT</Type>
+			<Description>TXT_KEY_BUILDING_DEATH_PIT</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_DEATH_PIT</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_STASH_HOUSE</Type>
+			<Description>TXT_KEY_BUILDING_STASH_HOUSE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_STASH_HOUSE</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_SPEAKEASY</Type>
+			<Description>TXT_KEY_BUILDING_SPEAKEASY</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_SPEAKEASY</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+	<BuildingClassInfo>
+			<Type>BUILDINGCLASS_MILITIA_COMMAND_CENTER</Type>
+			<Description>TXT_KEY_BUILDING_MILITIA_COMMAND_CENTER</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_MILITIA_COMMAND_CENTER</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+	<BuildingClassInfo>
+			<Type>BUILDINGCLASS_MILITIA_TRAINING_CENTRE</Type>
+			<Description>TXT_KEY_BUILDING_MILITIA_TRAINING_CENTRE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_MILITIA_TRAINING_CENTRE</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_REFUGEE_WORK_CENTER</Type>
+			<Description>TXT_KEY_BUILDING_REFUGEE_WORK_CENTER</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_REFUGEE_WORK_CENTER</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_CITIZEN_HEALTH_CLINIC</Type>
+			<Description>TXT_KEY_BUILDING_CITIZEN_HEALTH_CLINIC</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_CITIZEN_HEALTH_CLINIC</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_CITIZEN_BROADCASTING_COMPANY</Type>
+			<Description>TXT_KEY_BUILDING_CITIZEN_BROADCASTING_COMPANY</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_CITIZEN_BROADCASTING_COMPANY</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_SURVIVALISM_SMOKEHOUSE</Type>
+			<Description>TXT_KEY_BUILDING_SURVIVALISM_SMOKEHOUSE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_SURVIVALISM_SMOKEHOUSE</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_SURVIVAL_CAMP</Type>
+			<Description>TXT_KEY_BUILDING_SURVIVAL_CAMP</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_SURVIVAL_CAMP</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_CITIZEN_ADMINISTRATIVE_OFFICE</Type>
+			<Description>TXT_KEY_BUILDING_CITIZEN_ADMINISTRATIVE_OFFICE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_CITIZEN_ADMINISTRATIVE_OFFICE</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_PRISON_WORK_CAMP</Type>
+			<Description>TXT_KEY_BUILDING_PRISON_WORK_CAMP</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_PRISON_WORK_CAMP</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+	<BuildingClassInfo>
+			<Type>BUILDINGCLASS_BOUNTY_OFFICE</Type>
+			<Description>TXT_KEY_BUILDING_BOUNTY_OFFICE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_BOUNTY_OFFICE</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+	<BuildingClassInfo>
+			<Type>BUILDINGCLASS_SLAVE_DISTRICT</Type>
+			<Description>TXT_KEY_BUILDING_SLAVE_DISTRICT</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_SLAVE_DISTRICT</DefaultBuilding>
 			<VictoryThresholds />
 		</BuildingClassInfo>
 	</BuildingClassInfos>

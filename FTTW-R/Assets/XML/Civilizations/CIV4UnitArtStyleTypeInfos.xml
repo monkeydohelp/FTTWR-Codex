@@ -122,7 +122,7 @@
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>
-			<Type>UNIT_ARTSTYLE_MIDDLE_EAST</Type>
+			<Type>UNIT_ARTSTYLE_GHOUL</Type>
 			<StyleUnits>
 				<!--<StyleUnit>
 					<UnitType>UNIT_SPEARMAN</UnitType>
@@ -496,6 +496,30 @@
 						<MiddleArtDefineTag>ART_DEF_UNIT_GHOULS_CEO_7</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>					
+				<StyleUnit>
+					<UnitType>UNIT_SCOUT</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_GHOUL_SCOUT</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_GHOUL_SCOUT</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_GHOUL_SCOUT</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_IMMIGRANT</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_GHOUL_SETTLER_LEAD</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_GHOUL_SETTLER_LEAD</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_GHOUL_SETTLER_LEAD</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_TRIBAL_SETTLER</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_GHOUL_SETTLER_LEAD</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_GHOUL_SETTLER_LEAD</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_GHOUL_SETTLER_LEAD</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>

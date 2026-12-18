@@ -194,7 +194,7 @@
 				<iYieldProduced>0</iYieldProduced>
 				<iYieldProduced>200</iYieldProduced>
 			</YieldsProduced>
-			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,5,6</Button>
+			<Button>Art/Interface/Buttons/Corporations/WannamingoMiningConsortium.dds</Button>
 			<MovieFile></MovieFile>
 			<MovieSound></MovieSound>
 			<Sound>AS2D_BUILD_BANK</Sound>
@@ -242,7 +242,6 @@
 			<iSpreadCost>50</iSpreadCost>
 			<iMaintenance>100</iMaintenance>
 			<PrereqBonuses>
-				<BonusType>BONUS_NUKA_COLA</BonusType>
 				<BonusType>BONUS_PRE_WAR_BOOZE</BonusType>
 				<BonusType>BONUS_MOONSHINE</BonusType>
 			</PrereqBonuses>

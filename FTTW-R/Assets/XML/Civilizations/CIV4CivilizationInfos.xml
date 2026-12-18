@@ -10,7 +10,7 @@
 	 Supermarket.
 	 advc.305: Removed (now allowed) Workboat.
 	 advc.307: Allowed Musketman
-	 Disallowed Frigate, Privateer, Paratrooper, Rifleman, Grenadier,
+	 Disallowed Frigate, Paratrooper, Rifleman, Grenadier,
 	 Spy (kekm.6). -->
 <Civ4CivilizationInfos xmlns="x-schema:CIV4CivilizationsSchema.xml">
 	<CivilizationInfos>
@@ -146,72 +146,71 @@
 			<bAIPlayable>0</bAIPlayable>
 			<RaceType>RACE_HUMAN</RaceType>
 			<Cities>
-				<City>TXT_KEY_CITY_NAME_CHEROKEE</City>
-				<City>TXT_KEY_CITY_NAME_ANASAZI</City>
-				<City>TXT_KEY_CITY_NAME_TEOIHUACAN</City>
-				<City>TXT_KEY_CITY_NAME_OLMEC</City>
-				<City>TXT_KEY_CITY_NAME_ZAPOTEC</City>
-				<City>TXT_KEY_CITY_NAME_CHINOOK</City>
-				<City>TXT_KEY_CITY_NAME_APACHE</City>
-				<City>TXT_KEY_CITY_NAME_CHEHALIS</City>
-				<City>TXT_KEY_CITY_NAME_ILLINOIS</City>
-				<City>TXT_KEY_CITY_NAME_NAVAJO</City>
-				<City>TXT_KEY_CITY_NAME_CARIB</City>
-				<City>TXT_KEY_CITY_NAME_SAXON</City>
-				<City>TXT_KEY_CITY_NAME_VANDAL</City>
-				<City>TXT_KEY_CITY_NAME_GOTH</City>
-				<City>TXT_KEY_CITY_NAME_ANGLE</City>
-				<City>TXT_KEY_CITY_NAME_MAGYAR</City>
-				<City>TXT_KEY_CITY_NAME_KHAZAK</City>
-				<City>TXT_KEY_CITY_NAME_BULGAR</City>
-				<City>TXT_KEY_CITY_NAME_ALEMANNI</City>
-				<City>TXT_KEY_CITY_NAME_BURGUNDIAN</City>
-				<City>TXT_KEY_CITY_NAME_GEPID</City>
-				<City>TXT_KEY_CITY_NAME_HUN</City>
-				<City>TXT_KEY_CITY_NAME_JUTE</City>
-				<City>TXT_KEY_CITY_NAME_PHEONICIAN</City>
-				<City>TXT_KEY_CITY_NAME_ESTRUSCAN</City>
-				<City>TXT_KEY_CITY_NAME_THRACIAN</City>
-				<City>TXT_KEY_CITY_NAME_PHRYGIAN</City>
-				<City>TXT_KEY_CITY_NAME_GAUL</City>
-				<City>TXT_KEY_CITY_NAME_MINOAN</City>
-				<City>TXT_KEY_CITY_NAME_MYCENIAN</City>
-				<City>TXT_KEY_CITY_NAME_CIMMERIAN</City>
-				<City>TXT_KEY_CITY_NAME_LIGURIAN</City>
-				<City>TXT_KEY_CITY_NAME_NUMIDIAN</City>
-				<City>TXT_KEY_CITY_NAME_SARMATIAN</City>
-				<City>TXT_KEY_CITY_NAME_SCYTHIAN</City>
-				<City>TXT_KEY_CITY_NAME_VISIGOTH</City>
-				<City>TXT_KEY_CITY_NAME_ASSYRIAN</City>
-				<City>TXT_KEY_CITY_NAME_HITTITE</City>
-				<City>TXT_KEY_CITY_NAME_HARAPPAN</City>
-				<City>TXT_KEY_CITY_NAME_MAURYAN</City>
-				<City>TXT_KEY_CITY_NAME_PARTHIAN</City>
-				<!-- advc: Duplicate removed -->
-				<!--City>TXT_KEY_CITY_NAME_HARAPPAN</City-->
-				<City>TXT_KEY_CITY_NAME_NUBIAN</City>
-				<City>TXT_KEY_CITY_NAME_BACTRIAN</City>
-				<City>TXT_KEY_CITY_NAME_CIRCASSIAN</City>
-				<City>TXT_KEY_CITY_NAME_CUMAN</City>
-				<City>TXT_KEY_CITY_NAME_HURRIAN</City>
-				<City>TXT_KEY_CITY_NAME_KASSITE</City>
-				<City>TXT_KEY_CITY_NAME_BANTU</City>
-				<City>TXT_KEY_CITY_NAME_KHOISAN</City>
-				<City>TXT_KEY_CITY_NAME_LIBYAN</City>
-				<City>TXT_KEY_CITY_NAME_SHANGIAN</City>
-				<City>TXT_KEY_CITY_NAME_YAYOI</City>
-				<City>TXT_KEY_CITY_NAME_ZHOU</City>
-				<City>TXT_KEY_CITY_NAME_AINU</City>
-				<City>TXT_KEY_CITY_NAME_POLYNESIAN</City>
-				<City>TXT_KEY_CITY_NAME_ARYAN</City>
-				<City>TXT_KEY_CITY_NAME_AVAR</City>
-				<City>TXT_KEY_CITY_NAME_GHUZZ</City>
-				<City>TXT_KEY_CITY_NAME_HSUNGNU</City>
-				<City>TXT_KEY_CITY_NAME_KUSHANS</City>
-				<City>TXT_KEY_CITY_NAME_YUECHI</City>
-				<City>TXT_KEY_CITY_NAME_SAKAE</City>
-				<City>TXT_KEY_CITY_NAME_UZBEK</City>
-				<City>TXT_KEY_CITY_NAME_TARTAR</City>
+				<!-- FTTWR: Dangerous and unaligned Fallout locations; no numbered Vault names. -->
+				<City>Rock Creek Caverns</City>
+				<City>The Glow</City>
+				<City>The Pitt</City>
+				<City>The Cathedral</City>
+				<City>The Boneyard</City>
+				<City>The Den</City>
+				<City>Golgotha</City>
+				<City>Toxic Caves</City>
+				<City>Sierra Army Depot</City>
+				<City>Ghost Farm</City>
+				<City>Raider Cave</City>
+				<City>Wanamingo Mine</City>
+				<City>Charnel House</City>
+				<City>Cave of the Abaddon</City>
+				<City>Bloodborne Cave</City>
+				<City>Boneyard Library</City>
+				<City>Point Lookout</City>
+				<City>Deathclaw's Lair</City>
+				<City>Quarry Junction</City>
+				<City>Black Mountain</City>
+				<City>REPCONN Test Site</City>
+				<City>REPCONN Headquarters</City>
+				<City>Cazador Nest</City>
+				<City>Dead Wind Cavern</City>
+				<City>Deathclaw Promontory</City>
+				<City>The Divide</City>
+				<City>Ashton</City>
+				<City>Hopeville</City>
+				<City>The Courier's Mile</City>
+				<City>Sierra Madre</City>
+				<City>The Combat Zone</City>
+				<City>Beantown Brewery</City>
+				<City>Old Olney</City>
+				<City>Deathclaw Sanctuary</City>
+				<City>Dunwich Building</City>
+				<City>Evergreen Mills</City>
+				<City>Fort Constantine</City>
+				<City>Greener Pastures Disposal Site</City>
+				<City>Federal Ration Stockpile</City>
+				<City>Grayditch</City>
+				<City>Glowing Sea</City>
+				<City>Dunwich Borers</City>
+				<City>Museum of Witchcraft</City>
+				<City>National Guard Training Yard</City>
+				<City>Quincy Ruins</City>
+				<City>Mass Pike Tunnel</City>
+				<City>USAF Satellite Station Olivia</City>
+				<City>Saugus Ironworks</City>
+				<City>Poseidon Energy</City>
+				<City>The Rusty Pick</City>
+				<City>Gleaming Depths</City>
+				<City>HalluciGen, Inc.</City>
+				<City>Parsons State Insane Asylum</City>
+				<City>Suffolk County Charter School</City>
+				<City>Medford Memorial Hospital</City>
+				<City>University Point</City>
+				<City>Watoga</City>
+				<City>Huntersville</City>
+				<City>West Tek Research Center</City>
+				<City>Wendigo Cave</City>
+				<City>The Burrows</City>
+				<City>Abandoned Waste Dump</City>
+				<City>Tanagra Town</City>
+				<City>Dagger's Den</City>
 			</Cities>
 			<Buildings>
 				<Building>
@@ -301,10 +300,6 @@
 					<UnitType>UNIT_SPY</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_PRIVATEER</UnitClassType>
-					<UnitType>UNIT_PRIVATEER</UnitType>
-				</Unit>
-				<Unit>
 					<UnitClassType>UNITCLASS_PROPHET</UnitClassType>
 					<UnitType>UNIT_PROPHET</UnitType>
 				</Unit>
@@ -363,6 +358,7 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bVaultDweller>1</bVaultDweller>
+			<FoundingReligion>RELIGION_ENCLAVE</FoundingReligion>
 			<RaceType>RACE_HUMAN</RaceType>
 			<Cities>
 				<City>Navarro</City>
@@ -531,9 +527,10 @@
 			<DefaultPlayerColor>PLAYERCOLOR_YELLOW</DefaultPlayerColor>
 			<ArtDefineTag>ART_DEF_CIVILIZATION_THE_CIVILISED_GHOULS</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_MIDDLE_EAST</ArtStyleType>
-			<UnitArtStyleType>UNIT_ARTSTYLE_MIDDLE_EAST</UnitArtStyleType>
+			<UnitArtStyleType>UNIT_ARTSTYLE_GHOUL</UnitArtStyleType>
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
+			<FoundingReligion>RELIGION_GHOULS</FoundingReligion>
 			<RaceType>RACE_GHOUL</RaceType>
 			<Cities>
 				<City>Necropolis</City>
@@ -674,6 +671,7 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bVaultDweller>1</bVaultDweller>
+			<FoundingReligion>RELIGION_BROTHERHOOD_OF_STEEL</FoundingReligion>
 			<RaceType>RACE_HUMAN</RaceType>
 			<Cities>
 				<City>Lost Hills</City>
@@ -805,6 +803,7 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bVaultDweller>1</bVaultDweller>
+			<FoundingReligion>RELIGION_SUPER_MUTANTS</FoundingReligion>
 			<RaceType>RACE_MUTANT</RaceType>
 			<DefaultRecruitRaceType>RACE_HUMAN</DefaultRecruitRaceType>
 			<Cities>
@@ -892,6 +891,7 @@
 			<UnitArtStyleType>UNIT_ARTSTYLE_GRECO_ROMAN</UnitArtStyleType>
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
+			<FoundingReligion>RELIGION_RAIDERS</FoundingReligion>
 			<RaceType>RACE_HUMAN</RaceType>
 			<Cities>
 				<City>Dry County</City>
@@ -1022,6 +1022,7 @@
 			<UnitArtStyleType>UNIT_ARTSTYLE_SOUTH_AMERICA</UnitArtStyleType>
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
+			<FoundingReligion>RELIGION_WASTELAND_TRIBES</FoundingReligion>
 			<RaceType>RACE_HUMAN</RaceType>
 			<Cities>
 				<City>Arroyo</City>
@@ -1210,6 +1211,7 @@
 			<UnitArtStyleType>UNIT_ARTSTYLE_EUROPEAN</UnitArtStyleType>
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
+			<FoundingReligion>RELIGION_NEW_CALIFORNIA_REPUBLIC</FoundingReligion>
 			<RaceType>RACE_HUMAN</RaceType>
 			<Cities>
 				<City>Shady Sands</City>
@@ -1344,6 +1346,7 @@
 			<UnitArtStyleType>UNIT_ARTSTYLE_EUROPEAN</UnitArtStyleType>
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
+			<FoundingReligion>RELIGION_NEW_RENO</FoundingReligion>
 			<RaceType>RACE_HUMAN</RaceType>
 			<Cities>
 				<City>New Reno</City>
@@ -1476,6 +1479,7 @@
 			<UnitArtStyleType>UNIT_ARTSTYLE_LEGION</UnitArtStyleType>
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
+			<FoundingReligion>RELIGION_LEGION</FoundingReligion>
 			<RaceType>RACE_HUMAN</RaceType>
 			<Cities>
 				<City>Flagstaff</City>
@@ -1658,6 +1662,7 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bVaultDweller>1</bVaultDweller>
+			<FoundingReligion>RELIGION_NEW_VEGAS</FoundingReligion>
 			<RaceType>RACE_HUMAN</RaceType>
 			<Cities>
 				<City>New Vegas</City>

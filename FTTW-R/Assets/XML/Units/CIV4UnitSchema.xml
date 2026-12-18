@@ -38,6 +38,12 @@
 	<ElementType name="PrereqOrBuildingClasses" content="eltOnly">
 		<element type="PrereqOrBuildingClass" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="PrereqOrBuildingClassGroup" content="eltOnly">
+		<element type="PrereqOrBuildingClass" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="PrereqOrBuildingClassGroups" content="eltOnly">
+		<element type="PrereqOrBuildingClassGroup" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="bPrereqNot" content="textOnly" dt:type="boolean"/>
 	<ElementType name="BuildingClassMustNotHave" content="textOnly"/>
 	<ElementType name="PrereqNotBuildingClass" content="eltOnly">
@@ -446,6 +452,9 @@
 	<ElementType name="iRevoltProtection" content="textOnly" dt:type="int"/>
 	<ElementType name="iCollateralDamageProtection" content="textOnly" dt:type="int"/>
 	<ElementType name="iPillageChange" content="textOnly" dt:type="int"/>
+	<ElementType name="iGangsterPurgeChanceChange" content="textOnly" dt:type="int"/>
+	<ElementType name="iGarrisonHappinessChange" content="textOnly" dt:type="int"/>
+	<ElementType name="iBuildGoldCostModifierChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iUpgradeDiscount" content="textOnly" dt:type="int"/>
 	<ElementType name="iExperiencePercent" content="textOnly" dt:type="int"/>
 	<ElementType name="bTerrainNative" content="textOnly" dt:type="boolean"/>
@@ -588,6 +597,17 @@
 	<ElementType name="iExtraCost" content="textOnly" dt:type="int"/>
 	<ElementType name="iAsset" content="textOnly" dt:type="int"/>
 	<ElementType name="iPower" content="textOnly" dt:type="int"/>
+	<ElementType name="GangsterPurgeChance" content="textOnly" dt:type="int"/>
+	<ElementType name="GarrisonHappiness" content="textOnly" dt:type="int"/>
+	<ElementType name="BuildGoldCostModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="TrainingExperienceBuilding" content="textOnly"/>
+	<ElementType name="TrainingExperience" content="textOnly" dt:type="int"/>
+	<ElementType name="HealingAuraRadius" content="textOnly" dt:type="int"/>
+	<ElementType name="CommandAuraRadius" content="textOnly" dt:type="int"/>
+	<ElementType name="CommandAuraCombatPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="CommandAuraExperiencePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="CommandControlPoints" content="textOnly" dt:type="int"/>
+	<ElementType name="CommandAuraCivicPrereq" content="textOnly"/>
 	<ElementType name="SlaveSpecialistType" content="textOnly"/>
 	<ElementType name="iEnslaveCount" content="textOnly" dt:type="int"/>
 	<!-- RESOURCE-CAPACITY-XML-UNIT-01: optional, ordered capacity metadata.  Keep
@@ -598,6 +618,7 @@
 	<ElementType name="ResourceCapacityHumanCost" content="textOnly" dt:type="int"/>
 	<ElementType name="ResourceCapacityRobotCost" content="textOnly" dt:type="int"/>
 	<ElementType name="ResourceCapacityCosts" content="textOnly"/>
+	<ElementType name="ResourceCapacityConsumesOnCompletion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="PopulationCapacityCost" content="textOnly" dt:type="int"/>
 	<ElementType name="JoinCityPopulationChange" content="textOnly" dt:type="int"/>
 	<ElementType name="JoinCityPopulationLimit" content="textOnly" dt:type="int"/>
@@ -732,6 +753,7 @@
 		<element type="PrereqVicinityBonus" minOccurs="0"/>
 		<element type="PrereqVicinityBonuses" minOccurs="0"/>
 		<element type="PrereqOrBuildingClasses" minOccurs="0"/>
+		<element type="PrereqOrBuildingClassGroups" minOccurs="0"/>
 		<element type="PrereqNotBuildingClasses" minOccurs="0"/>
 		<element type="iPrereqPopulation" minOccurs="0"/>
 		<element type="PrereqCultureLevel" minOccurs="0"/>
@@ -816,6 +838,17 @@
 		<element type="iExtraCost"/>
 		<element type="iAsset"/>
 		<element type="iPower"/>
+		<element type="GangsterPurgeChance" minOccurs="0"/>
+		<element type="GarrisonHappiness" minOccurs="0"/>
+		<element type="BuildGoldCostModifier" minOccurs="0"/>
+		<element type="TrainingExperienceBuilding" minOccurs="0"/>
+		<element type="TrainingExperience" minOccurs="0"/>
+		<element type="HealingAuraRadius" minOccurs="0"/>
+		<element type="CommandAuraRadius" minOccurs="0"/>
+		<element type="CommandAuraCombatPercent" minOccurs="0"/>
+		<element type="CommandAuraExperiencePercent" minOccurs="0"/>
+		<element type="CommandControlPoints" minOccurs="0"/>
+		<element type="CommandAuraCivicPrereq" minOccurs="0"/>
 		<element type="SlaveSpecialistType" minOccurs="0"/>
 		<element type="iEnslaveCount" minOccurs="0"/>
 		<!-- RESOURCE-CAPACITY-XML-UNIT-01: do not move these fields without updating
@@ -825,6 +858,7 @@
 		<element type="ResourceCapacityHumanCost" minOccurs="0"/>
 		<element type="ResourceCapacityRobotCost" minOccurs="0"/>
 		<element type="ResourceCapacityCosts" minOccurs="0"/>
+		<element type="ResourceCapacityConsumesOnCompletion" minOccurs="0"/>
 		<element type="PopulationCapacityCost" minOccurs="0"/>
 		<element type="JoinCityPopulationChange" minOccurs="0"/>
 		<element type="JoinCityPopulationLimit" minOccurs="0"/>
@@ -972,6 +1006,8 @@
 <ElementType name="bPillageOnMove" content="textOnly" dt:type="boolean"/>
 <ElementType name="bPillageOnVictory" content="textOnly" dt:type="boolean"/>
 <ElementType name="bPillageResearch" content="textOnly" dt:type="boolean"/>
+<ElementType name="bPillageEffectsOnImprovement" content="textOnly" dt:type="boolean"/>
+<ElementType name="bPillageEffectsOnCombatVictory" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iVisibilityChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iEnslaveCountChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iMovesChange" content="textOnly" dt:type="int"/>
@@ -1005,6 +1041,11 @@
 	<ElementType name="iFriendlyHealChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iSameTileHealChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iAdjacentTileHealChange" content="textOnly" dt:type="int"/>
+	<ElementType name="iHealingAuraRadiusChange" content="textOnly" dt:type="int"/>
+	<ElementType name="iCommandAuraRadiusChange" content="textOnly" dt:type="int"/>
+	<ElementType name="iCommandAuraCombatPercentChange" content="textOnly" dt:type="int"/>
+	<ElementType name="iCommandAuraExperiencePercentChange" content="textOnly" dt:type="int"/>
+	<ElementType name="iCommandControlPointsChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iCombatPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="bUnitCombat" content="textOnly" dt:type="boolean"/>
 	<ElementType name="UnitCombat" content="eltOnly">
@@ -1061,6 +1102,8 @@
 <element type="bPillageOnMove" minOccurs="0"/>
 <element type="bPillageOnVictory" minOccurs="0"/>
 <element type="bPillageResearch" minOccurs="0"/>
+<element type="bPillageEffectsOnImprovement" minOccurs="0"/>
+<element type="bPillageEffectsOnCombatVictory" minOccurs="0"/>
 		<element type="iVisibilityChange"/>
 		<element type="iEnslaveCountChange" minOccurs="0"/>
 		<element type="iMovesChange"/>
@@ -1089,6 +1132,11 @@
 		<element type="iFriendlyHealChange"/>
 		<element type="iSameTileHealChange"/>
 		<element type="iAdjacentTileHealChange"/>
+		<element type="iHealingAuraRadiusChange" minOccurs="0"/>
+		<element type="iCommandAuraRadiusChange" minOccurs="0"/>
+		<element type="iCommandAuraCombatPercentChange" minOccurs="0"/>
+		<element type="iCommandAuraExperiencePercentChange" minOccurs="0"/>
+		<element type="iCommandControlPointsChange" minOccurs="0"/>
 		<element type="iCombatPercent"/>
 		<element type="iCityAttack"/>
 		<element type="iCityDefense"/>
@@ -1098,6 +1146,9 @@
 		<element type="iRevoltProtection"/>
 		<element type="iCollateralDamageProtection"/>
 		<element type="iPillageChange"/>
+		<element type="iGangsterPurgeChanceChange" minOccurs="0"/>
+		<element type="iGarrisonHappinessChange" minOccurs="0"/>
+		<element type="iBuildGoldCostModifierChange" minOccurs="0"/>
 		<element type="iUpgradeDiscount"/>
 		<element type="iExperiencePercent"/>
 		<element type="TerrainAttacks"/>

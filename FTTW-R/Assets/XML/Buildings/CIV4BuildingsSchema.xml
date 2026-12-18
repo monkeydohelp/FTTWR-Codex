@@ -96,6 +96,12 @@
 	<ElementType name="PowerBonus" content="textOnly"/>
 	<ElementType name="FreeBonus" content="textOnly"/>
 	<ElementType name="iNumFreeBonuses" content="textOnly" dt:type="int"/>
+	<ElementType name="FreeBonusGrants" content="textOnly"/>
+	<ElementType name="FreeBonusGrantCivic" content="textOnly"/>
+	<ElementType name="PowerUpUnitCombatList" content="textOnly"/>
+	<ElementType name="PowerUpThresholdSchedule" content="textOnly"/>
+	<ElementType name="PowerUpGoldMultiplier" content="textOnly" dt:type="int"/>
+	<ElementType name="PowerUpPromotionPriorityList" content="textOnly"/>
 	<ElementType name="FreeBuilding" content="textOnly"/>
 	<ElementType name="bTeamShare" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bWater" content="textOnly" dt:type="boolean"/>
@@ -107,6 +113,7 @@
 	<ElementType name="bForceTeamVoteEligible" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bCapital" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNonCapital" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bCapitalOnly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bGovernmentCenter" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bSlaveMarket" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bPrereqVault" content="textOnly" dt:type="boolean"/>
@@ -406,6 +413,36 @@
 	<ElementType name="SpecialistCommerceChanges" content="eltOnly">
 		<element type="SpecialistCommerceChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="LocalSpecialistYieldChange" content="eltOnly">
+		<element type="SpecialistType"/>
+		<element type="YieldChanges"/>
+	</ElementType>
+	<ElementType name="LocalSpecialistYieldChanges" content="eltOnly">
+		<element type="LocalSpecialistYieldChange" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="LocalSpecialistCommerceChange" content="eltOnly">
+		<element type="SpecialistType"/>
+		<element type="CommerceChanges"/>
+	</ElementType>
+	<ElementType name="LocalSpecialistCommerceChanges" content="eltOnly">
+		<element type="LocalSpecialistCommerceChange" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="iLocalSpecialistHealthChange" content="textOnly" dt:type="int"/>
+	<ElementType name="LocalSpecialistHealthChange" content="eltOnly">
+		<element type="SpecialistType"/>
+		<element type="iLocalSpecialistHealthChange"/>
+	</ElementType>
+	<ElementType name="LocalSpecialistHealthChanges" content="eltOnly">
+		<element type="LocalSpecialistHealthChange" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="iLocalSpecialistHappinessChange" content="textOnly" dt:type="int"/>
+	<ElementType name="LocalSpecialistHappinessChange" content="eltOnly">
+		<element type="SpecialistType"/>
+		<element type="iLocalSpecialistHappinessChange"/>
+	</ElementType>
+	<ElementType name="LocalSpecialistHappinessChanges" content="eltOnly">
+		<element type="LocalSpecialistHappinessChange" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="SpecialistCommerceModifier" content="eltOnly">
 		<element type="SpecialistType"/>
 		<element type="CommerceModifiers"/>
@@ -496,6 +533,12 @@
 		<element type="PowerBonus"/>
 		<element type="FreeBonus"/>
 		<element type="iNumFreeBonuses"/>
+		<element type="FreeBonusGrants" minOccurs="0"/>
+		<element type="FreeBonusGrantCivic" minOccurs="0"/>
+		<element type="PowerUpUnitCombatList" minOccurs="0"/>
+		<element type="PowerUpThresholdSchedule" minOccurs="0"/>
+		<element type="PowerUpGoldMultiplier" minOccurs="0"/>
+		<element type="PowerUpPromotionPriorityList" minOccurs="0"/>
 		<element type="FreeBuilding"/>
 		<element type="FreePromotion"/>
 		<element type="CivicOption"/>
@@ -519,6 +562,7 @@
 		<element type="bForceTeamVoteEligible"/>
 		<element type="bCapital"/>
 		<element type="bNonCapital" minOccurs="0"/>
+		<element type="bCapitalOnly" minOccurs="0"/>
 		<element type="bGovernmentCenter"/>
 		<element type="bSlaveMarket" minOccurs="0"/>
 		<element type="bPrereqVault" minOccurs="0"/>
@@ -642,6 +686,10 @@
 		<element type="SpecialistYieldModifiers" minOccurs="0"/>
 		<element type="SpecialistCommerceChanges" minOccurs="0"/>
 		<element type="SpecialistCommerceModifiers" minOccurs="0"/>
+		<element type="LocalSpecialistYieldChanges" minOccurs="0"/>
+		<element type="LocalSpecialistCommerceChanges" minOccurs="0"/>
+		<element type="LocalSpecialistHealthChanges" minOccurs="0"/>
+		<element type="LocalSpecialistHappinessChanges" minOccurs="0"/>
 		<element type="BonusYieldModifiers"/>
 		<element type="ImprovementFreeSpecialists"/>
 		<element type="Flavors"/>

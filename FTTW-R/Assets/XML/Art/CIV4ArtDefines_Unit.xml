@@ -2056,46 +2056,6 @@
 			<ActionSound>AS3D_UN_OCEAN_END1</ActionSound>
 		</UnitArtInfo>
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_PRIVATEER</Type>
-			<Button>,Art/Interface/Buttons/Units/ICBM.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,11</Button>
-			<!-- advc.002j: was 0.2 -->
-			<fScale>0.24</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Privateer/Privateer.nif</NIF>
-			<KFM>Art/Units/Privateer/Privateer.kfm</KFM>
-			<SHADERNIF>Art/Units/Privateer/Privateer_FX.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/FrigateShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<iDamageStates>4</iDamageStates>
-			<TrailDefinition>
-				<Texture>Art/Shared/water_ship_wake.dds</Texture>
-				<fWidth>1</fWidth>
-				<fLength>180.0</fLength>
-				<fTaper>1</fTaper>
-				<fFadeStartTime>.2</fFadeStartTime>
-				<fFadeFalloff>0.35</fFadeFalloff>
-			</TrailDefinition>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bSmoothMove>1</bSmoothMove>
-			<fAngleInterpRate>720.0</fAngleInterpRate>
-			<fBankRate>.3</fBankRate>
-			<fExchangeAngle>25.0</fExchangeAngle>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop>LOOPSTEP_OCEAN1</AudioRunTypeLoop>
-				<AudioRunTypeEnd>ENDSTEP_OCEAN1</AudioRunTypeEnd>
-			</AudioRunSounds>
-			<SelectionSound>AS3D_UN_OCEAN_END1</SelectionSound>
-			<ActionSound>AS3D_UN_OCEAN_END1</ActionSound>
-		</UnitArtInfo>
-		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_FRIGATE</Type>
 			<Button>,Art/Interface/Buttons/Units/Frigate.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,2,9</Button>
 			<!-- advc.002j: was 0.24 -->
@@ -2754,6 +2714,7 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARTIST_MODERN</Type>
 			<Button>,Art/Interface/Buttons/Units/GreatArtist.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,2,4</Button>
@@ -3092,7 +3053,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_TALON_COMPANY_CEO_6</Type>
-			<Button>,Art/Interface/Buttons/Units/TalonCompanyMercenariesExecutive.dds</Button>
+			<Button>Art/Interface/Buttons/Units/TalonCompanyMercenariesExecutive.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -3140,7 +3101,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_NUKA_COLA_CEO_7</Type>
-			<Button>,Art/Interface/Buttons/Units/NewClassicNukaColaExecutive.dds</Button>
+			<Button>Art/Interface/Buttons/Units/TalonCompanyMercenariesExecutive.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -6749,7 +6710,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ENVOY_GHOUL</Type>
-			<Button>,Art/Interface/Buttons/Units/Missionary_Christian.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,2,3</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Envoy.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -8616,7 +8577,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WORKER_GHOUL</Type>
-			<Button>,Art/Interface/Buttons/Units/Worker.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,3,5</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Worker.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -8808,7 +8769,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SUPER_MUTANTS_CEO_6</Type>
-			<Button>,Art/Interface/Buttons/Units/TalonCompanyMercenariesExecutive.dds</Button>
+			<Button>Art/Interface/Buttons/Units/TalonCompanyMercenariesExecutive.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -8832,7 +8793,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SUPER_MUTANTS_CEO_7</Type>
-			<Button>,Art/Interface/Buttons/Units/NewClassicNukaColaExecutive.dds</Button>
+			<Button>Art/Interface/Buttons/Units/TalonCompanyMercenariesExecutive.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9059,7 +9020,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_SETTLER_LEAD</Type>
-			<Button>Art/Interface/Buttons/Units/Settler.dds</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Settler.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9084,7 +9045,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_FERAL</Type>
-			<Button>,Art/Interface/Buttons/Units/Warrior.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,2,1</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Feral.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9109,7 +9070,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_UNARMED</Type>
-			<Button>,Art/Interface/Buttons/Units/Warrior.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,2,1</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Settler.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9134,7 +9095,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_SCOUT</Type>
-			<Button>,Art/Interface/Buttons/Units/Scout.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,1,1</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Scout.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9159,7 +9120,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_EXPLORER</Type>
-			<Button>,Art/Interface/Buttons/Units/Explorer.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,3,8</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Explorer.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9184,7 +9145,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_SURVIVOR</Type>
-			<Button>,Art/Interface/Buttons/Units/Warrior.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,2,1</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Survivor.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9209,7 +9170,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_TOWN_WATCH</Type>
-			<Button>,Art/Interface/Buttons/Units/Warrior.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,2,1</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Militia.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9234,7 +9195,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_ARCHER</Type>
-			<Button>Art/Interface/Buttons/Units/crossbowman.dds</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Bowman.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9258,7 +9219,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_LEATHER_RIFLE</Type>
-			<Button>,Art/Interface/Buttons/Units/Longbowman.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,8,7</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Longbowman.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9283,7 +9244,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_COMBAT_RIFLE</Type>
-			<Button>,Art/Interface/Buttons/Units/Longbowman.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,8,7</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Longbowman.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9308,7 +9269,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_METAL_RIFLE</Type>
-			<Button>,Art/Interface/Buttons/Units/Longbowman.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,8,7</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Longbowman.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9333,7 +9294,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_MILITIA</Type>
-			<Button>,Art/Interface/Buttons/Units/Crossbowman.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,4,8</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Militia.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.1</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9358,7 +9319,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_LEATHER_SOLDIER</Type>
-			<Button>,Art/Interface/Buttons/Units/Musketman.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,6,1</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Longbowman.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9383,7 +9344,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_METAL_SOLDIER</Type>
-			<Button>,Art/Interface/Buttons/Units/Musketman.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,6,1</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Longbowman.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9408,7 +9369,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_SOLDIER</Type>
-			<Button>,Art/Interface/Buttons/Units/Musketman.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,6,1</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Longbowman.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9433,7 +9394,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_METAL_SOLDIER_P</Type>
-			<Button>,Art/Interface/Buttons/Units/Rifleman.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,4,2</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Longbowman.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9457,7 +9418,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_SOLDIER_P</Type>
-			<Button>,Art/Interface/Buttons/Units/Rifleman.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,4,2</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Longbowman.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9482,7 +9443,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_LEATHER_SLEDGEHAMMER</Type>
-			<Button>,Art/Interface/Buttons/Units/Axeman.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,3,1</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Axeman.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9507,7 +9468,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_METAL_SLEDGEHAMMER</Type>
-			<Button>,Art/Interface/Buttons/Units/Axeman.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,3,1</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Axeman.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9532,7 +9493,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_COMBAT_SLEDGEHAMMER</Type>
-			<Button>,Art/Interface/Buttons/Units/Axeman.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,3,1</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Axeman.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9557,7 +9518,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_LEATHER_SUPERSLEDGE</Type>
-			<Button>,Art/Interface/Buttons/Units/Maceman.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,1,2</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Axeman.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9582,7 +9543,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_METAL_SUPERSLEDGE</Type>
-			<Button>,Art/Interface/Buttons/Units/Maceman.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,1,2</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Axeman.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9607,7 +9568,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_PISTOL</Type>
-			<Button>,Art/Interface/Buttons/Units/Archer.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,4,1</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_Pistol.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9632,7 +9593,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOUL_SAM_INFANTRY</Type>
-			<Button>,Art/Interface/Buttons/Units/SAM_Infantry.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,1,8</Button>
+			<Button>Art/Interface/Buttons/Units/Ghoul_SAM.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9781,7 +9742,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOULS_CEO_3</Type>
-			<Button>,Art/Interface/Buttons/Units/ICBM.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,3,13</Button>
+			<Button>Art/Interface/Buttons/Units/IguanaBobsBitesExecutive.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9855,7 +9816,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOULS_CEO_5</Type>
-			<Button>,Art/Interface/Buttons/Units/ICBM.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,5,13</Button>
+			<Button>Art/Interface/Buttons/Corporations/WannamingoMiningConsortium.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9879,7 +9840,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOULS_CEO_6</Type>
-			<Button>,Art/Interface/Buttons/Units/TalonCompanyMercenariesExecutive.dds</Button>
+			<Button>Art/Interface/Buttons/Units/TalonCompanyMercenariesExecutive.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9904,7 +9865,7 @@
 
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GHOULS_CEO_7</Type>
-			<Button>,Art/Interface/Buttons/Units/NewClassicNukaColaExecutive.dds</Button>
+			<Button>Art/Interface/Buttons/Corporations/NewClassicNukaCola.dds</Button>
 			<fScale>0.46</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -9916,6 +9877,30 @@
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
 				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_GREAT_POLITICIAN</Type>
+			<Button>Art/Interface/MainScreen/CityScreen/Great_Politician_Specialist.dds</Button>
+			<fScale>0.46</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/GreatPeople/Artist/GreatArtist.nif</NIF>
+			<KFM>Art/Units/GreatPeople/Artist/GreatArtist.kfm</KFM>
+			<SHADERNIF>Art/Units/GreatPeople/Artist/GreatArtist_FX.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.9</fShadowScale>
 			</ShadowDef>
 			<fBattleDistance>0.35</fBattleDistance>
 			<fRangedDeathTime>0.31</fRangedDeathTime>

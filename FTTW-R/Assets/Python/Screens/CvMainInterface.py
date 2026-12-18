@@ -125,6 +125,10 @@ BUILD_POPUP_BUILDING_OUTPUT_FILTER_HAPPINESS = (
 BUILD_POPUP_BUILDING_OUTPUT_FILTER_COUNT = (
 		BUILD_POPUP_BUILDING_OUTPUT_FILTER_BASE_COUNT + 2)
 BUILD_POPUP_MAX_COLUMNS = 6
+POWERUP_READY_DATA1 = 9496
+POWERUP_PROMOTION_DATA1 = 9497
+POWERUP_COMBAT_DATA1 = 9498
+POWERUP_MAX_COMBATS = 8
 #SELECTION_BUTTON_COLUMNS = 8
 #SELECTION_BUTTON_ROWS = 2
 #NUM_SELECTION_BUTTONS = SELECTION_BUTTON_ROWS * SELECTION_BUTTON_COLUMNS
@@ -613,6 +617,15 @@ class CvMainInterface:
 			self, "buildPopupVisibleEntries", [])
 		self.buildPopupSlotEntries = getattr(
 			self, "buildPopupSlotEntries", [])
+		self.bPowerUpPickerOpen = getattr(self, "bPowerUpPickerOpen", False)
+		self.iPowerUpPickerBuilding = getattr(
+			self, "iPowerUpPickerBuilding", -1)
+		self.iPowerUpPickerCombat = getattr(
+			self, "iPowerUpPickerCombat", -1)
+		self.kPowerUpPickerCandidateKey = getattr(
+			self, "kPowerUpPickerCandidateKey", None)
+		self.aPowerUpPickerCandidates = getattr(
+			self, "aPowerUpPickerCandidates", [])
 		# <advc.092>
 		gSetRectangle("Top", RectLayout(None, 0, 0, self.xResolution, self.yResolution))
 		self.bScaleHUD = MainOpt.isEnlargeHUD()
@@ -1976,6 +1989,24 @@ class CvMainInterface:
 			gSetRect("BuildPopupTab" + str(iTab) + "Border", "Top", iTabX,
 					iTabY, iTabButtonWidth, iTabButtonHeight)
 			iTabX += iTabButtonWidth + iTabGap
+		iPowerUpGap = HSPACE(3)
+		iPowerUpAvailable = max(1, gRect("BuildPopupPanel").width() -
+				2 * HSPACE(12))
+		iPowerUpButtonWidth = max(1, (iPowerUpAvailable -
+			(POWERUP_MAX_COMBATS - 1) * iPowerUpGap) / POWERUP_MAX_COMBATS)
+		if (iPowerUpButtonWidth * POWERUP_MAX_COMBATS +
+			iPowerUpGap * (POWERUP_MAX_COMBATS - 1) > iPowerUpAvailable):
+			iPowerUpGap = 0
+			iPowerUpButtonWidth = max(1, iPowerUpAvailable / POWERUP_MAX_COMBATS)
+		iPowerUpX = gRect("BuildPopupPanel").x() + HSPACE(12)
+		iPowerUpY = iTabY
+		for iCombat in range(POWERUP_MAX_COMBATS):
+			szCombat = "PowerUpCombat" + str(iCombat)
+			gSetRect(szCombat, "Top", iPowerUpX, iPowerUpY,
+					iPowerUpButtonWidth, VSPACE(28))
+			gSetRect(szCombat + "Border", "Top", iPowerUpX, iPowerUpY,
+					iPowerUpButtonWidth, VSPACE(28))
+			iPowerUpX += iPowerUpButtonWidth + iPowerUpGap
 
 		iGridMargin = HSPACE(12)
 		iCellGap = HSPACE(8)
@@ -2691,6 +2722,15 @@ class CvMainInterface:
 				WidgetTypes.WIDGET_PYTHON, BUILD_POPUP_TAB_DATA1, iTab,
 				None, u"<font=2>%s</font>" % aBuildPopupTabLabels[iTab])
 			screen.hide(szTab)
+		for iCombat in range(POWERUP_MAX_COMBATS):
+			szCombat = "PowerUpCombat" + str(iCombat)
+			self.addDDS(szCombat + "Border",
+				"ACBASE_SPECIALIST_FILTER_BORDER")
+			screen.hide(szCombat + "Border")
+			self.setStyledButton(szCombat, ButtonStyles.BUTTON_STYLE_LABEL,
+				WidgetTypes.WIDGET_PYTHON, POWERUP_COMBAT_DATA1, -1, None,
+				u"<font=1></font>")
+			screen.hide(szCombat)
 		# Pre-create one card for each possible unit/building class.  The update
 		# pass packs only currently valid entries into the first slots and hides
 		# the unused cards, which gives the scroll panel a stable widget set.
@@ -5179,6 +5219,10 @@ class CvMainInterface:
 			szTab = "BuildPopupTab" + str(iTab)
 			screen.hide(szTab + "Border")
 			screen.hide(szTab)
+		for iCombat in range(POWERUP_MAX_COMBATS):
+			szCombat = "PowerUpCombat" + str(iCombat)
+			screen.hide(szCombat + "Border")
+			screen.hide(szCombat)
 		for iSlot in range(getattr(self, "buildPopupMaxSlots", 0)):
 			szSlot = str(iSlot)
 			screen.hide("BuildPopupCell" + szSlot)
@@ -5186,6 +5230,200 @@ class CvMainInterface:
 			screen.hide("BuildPopupName" + szSlot)
 		if bReset:
 			self.bBuildPopupOpen = False
+			self.bPowerUpPickerOpen = False
+			self.iPowerUpPickerBuilding = -1
+			self.iPowerUpPickerCombat = -1
+
+	def getFTTWRPowerUpReadyCombat(self, pCity, iBuilding):
+		if not pCity or iBuilding < 0 or iBuilding >= gc.getNumBuildingInfos():
+			return -1
+		if pCity.getNumBuilding(iBuilding) <= 0:
+			return -1
+		iProfessionalMilitary = gc.getInfoTypeForString(
+			"CIVIC_PROFESSIONAL_MILITARY")
+		if iProfessionalMilitary < 0:
+			return -1
+		if not gc.getPlayer(pCity.getOwner()).isCivic(iProfessionalMilitary):
+			return -1
+		pBuildingInfo = gc.getBuildingInfo(iBuilding)
+		iObsoleteTech = pBuildingInfo.getObsoleteTech()
+		if (iObsoleteTech >= 0 and
+				gc.getTeam(pCity.getTeam()).isHasTech(iObsoleteTech)):
+			return -1
+		for iIndex in range(pCity.getFTTWRPowerUpUnitCombatCount(iBuilding)):
+			iCombat = pCity.getFTTWRPowerUpUnitCombat(iBuilding, iIndex)
+			iThreshold = pCity.getFTTWRPowerUpNextThreshold(
+				iBuilding, iCombat)
+			if (iThreshold > 0 and pCity.getFTTWRPowerUpProgress(
+					iBuilding, iCombat) >= iThreshold):
+				return iCombat
+		return -1
+
+	def openFTTWRPowerUpPicker(self, pCity, iBuilding, iCombat = -1):
+		if not pCity:
+			return
+		iCombatCount = pCity.getFTTWRPowerUpUnitCombatCount(iBuilding)
+		if iCombatCount <= 0:
+			return
+		if iCombat < 0:
+			iCombat = self.getFTTWRPowerUpReadyCombat(pCity, iBuilding)
+			if iCombat < 0:
+				iCombat = pCity.getFTTWRPowerUpUnitCombat(iBuilding, 0)
+		if self.bSpecialistPopupOpen:
+			self.bSpecialistPopupOpen = False
+			self.hideSpecialistPopup()
+		self.bBuildPopupOpen = True
+		self.bPowerUpPickerOpen = True
+		self.iPowerUpPickerBuilding = iBuilding
+		self.iPowerUpPickerCombat = iCombat
+		self.kPowerUpPickerCandidateKey = None
+		self.updateBuildPopup(pCity)
+
+	def updatePowerUpPicker(self, pCity):
+		screen = self.screen
+		if (not self.bBuildPopupOpen or not self.bPowerUpPickerOpen or
+				not pCity or not CyInterface().isCityScreenUp() or
+				CyInterface().getShowInterface() !=
+					InterfaceVisibility.INTERFACE_SHOW):
+			self.hideBuildPopup(not CyInterface().isCityScreenUp())
+			return
+		iBuilding = self.iPowerUpPickerBuilding
+		if (iBuilding < 0 or iBuilding >= gc.getNumBuildingInfos() or
+				pCity.getNumBuilding(iBuilding) <= 0):
+			self.hideBuildPopup(True)
+			return
+		iProfessionalMilitary = gc.getInfoTypeForString(
+			"CIVIC_PROFESSIONAL_MILITARY")
+		pOwner = gc.getPlayer(pCity.getOwner())
+		if (iProfessionalMilitary < 0 or
+				not pOwner.isCivic(iProfessionalMilitary)):
+			self.hideBuildPopup(True)
+			return
+		iCombatCount = min(POWERUP_MAX_COMBATS,
+			pCity.getFTTWRPowerUpUnitCombatCount(iBuilding))
+		if iCombatCount <= 0:
+			self.hideBuildPopup(True)
+			return
+		aCombats = [pCity.getFTTWRPowerUpUnitCombat(iBuilding, iIndex)
+			for iIndex in range(iCombatCount)]
+		if self.iPowerUpPickerCombat not in aCombats:
+			self.iPowerUpPickerCombat = aCombats[0]
+		iCombat = self.iPowerUpPickerCombat
+		iProgress = pCity.getFTTWRPowerUpProgress(iBuilding, iCombat)
+		iThreshold = pCity.getFTTWRPowerUpNextThreshold(iBuilding, iCombat)
+		iCost = pCity.getFTTWRPowerUpPromotionCost(iBuilding, iCombat)
+		pBuildingInfo = gc.getBuildingInfo(iBuilding)
+		pCombatInfo = gc.getUnitCombatInfo(iCombat)
+		szTitle = u"%s - %s  %d / %d" % (
+			pBuildingInfo.getDescription(), pCombatInfo.getDescription(),
+			iProgress, iThreshold)
+		screen.show("BuildPopupPanel")
+		screen.show("BuildPopupScroll")
+		screen.setLabel("BuildPopupTitle", "Background", szTitle,
+			CvUtil.FONT_CENTER_JUSTIFY, gRect("BuildPopupPanel").xCenter(),
+			gRect("BuildPopupPanel").y() + VSPACE(10), -0.2,
+			FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.show("BuildPopupTitle")
+		screen.show("BuildPopupCloseBorder")
+		screen.show("BuildPopupClose")
+		screen.hide("BuildPopupFilterPanel")
+		screen.hide("BuildPopupFilterLabel")
+		screen.hide("BuildPopupPrereqFilterBorder")
+		screen.hide("BuildPopupPrereqFilterOff")
+		screen.hide("BuildPopupPrereqFilterOn")
+		self._hideBuildPopupCategoryFilters()
+		for iTab in range(BUILD_POPUP_TAB_COUNT):
+			szTab = "BuildPopupTab" + str(iTab)
+			screen.hide(szTab + "Border")
+			screen.hide(szTab)
+		for iSection in range(3):
+			screen.hide("BuildPopupSectionHeader" + str(iSection))
+		for iSlot in range(getattr(self, "buildPopupMaxSlots", 0)):
+			szSlot = str(iSlot)
+			screen.hide("BuildPopupCell" + szSlot)
+			screen.hide("BuildPopupIcon" + szSlot)
+			screen.hide("BuildPopupName" + szSlot)
+		for iCombatIndex in range(POWERUP_MAX_COMBATS):
+			szCombat = "PowerUpCombat" + str(iCombatIndex)
+			if iCombatIndex < len(aCombats):
+				iCategoryCombat = aCombats[iCombatIndex]
+				pCategoryInfo = gc.getUnitCombatInfo(iCategoryCombat)
+				szCategory = pCategoryInfo.getDescription()
+				if len(szCategory) > 10:
+					szCategory = szCategory[:10]
+				screen.setLabel(szCombat, "Background",
+					u"<font=1>%s</font>" % szCategory,
+					CvUtil.FONT_CENTER_JUSTIFY,
+					gRect(szCombat).xCenter(),
+					gRect(szCombat).yCenter(), -0.2,
+					FontTypes.SMALL_FONT, WidgetTypes.WIDGET_PYTHON,
+					POWERUP_COMBAT_DATA1, iCategoryCombat)
+				screen.show(szCombat + "Border")
+				screen.show(szCombat)
+				if iCategoryCombat == iCombat:
+					screen.moveToFront(szCombat + "Border")
+					screen.moveToFront(szCombat)
+			else:
+				screen.hide(szCombat + "Border")
+				screen.hide(szCombat)
+		iPromotionCount = pCity.getFTTWRPowerUpPromotionCount(
+			iBuilding, iCombat)
+		kCandidateKey = (pCity.getOwner(), pCity.getID(), iBuilding, iCombat,
+			iPromotionCount, pOwner.getStateReligion(), gc.getGame().getGameTurn())
+		if self.kPowerUpPickerCandidateKey != kCandidateKey:
+			aCandidates = []
+			for iPromotion in range(gc.getNumPromotionInfos()):
+				if not pCity.isFTTWRPowerUpPromotionValid(
+						iBuilding, iCombat, iPromotion):
+					continue
+				pPromotionInfo = gc.getPromotionInfo(iPromotion)
+				aCandidates.append((iPromotion, pPromotionInfo.getButton(),
+					pPromotionInfo.getDescription()))
+			self.kPowerUpPickerCandidateKey = kCandidateKey
+			self.aPowerUpPickerCandidates = aCandidates
+		aPromotionEntries = []
+		bCanPurchase = (iThreshold > 0 and iProgress >= iThreshold and
+			pOwner.getGold() >= iCost)
+		for kCandidate in self.aPowerUpPickerCandidates:
+			aPromotionEntries.append((kCandidate[0], kCandidate[1],
+				kCandidate[2], bCanPurchase))
+		self.buildPopupVisibleEntries = aPromotionEntries
+		self.buildPopupSlotEntries = aPromotionEntries
+		iGoldChar = gc.getCommerceInfo(CommerceTypes.COMMERCE_GOLD).getChar()
+		screen.setLabelAt("BuildPopupSectionHeader0", "BuildPopupScroll",
+			u"<font=2>%s: %d%c</font>" % (
+				localText.getText("TXT_KEY_FTTWR_POWERUP_COST", ()),
+				iCost, iGoldChar), CvUtil.FONT_LEFT_JUSTIFY, HSPACE(12),
+			VSPACE(6), -0.2, FontTypes.SMALL_FONT,
+			WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.show("BuildPopupSectionHeader0")
+		if not aPromotionEntries:
+			screen.setLabelAt("BuildPopupSectionHeader1", "BuildPopupScroll",
+				u"<font=2>%s</font>" % localText.getText(
+					"TXT_KEY_FTTWR_POWERUP_NO_PROMOTIONS", ()),
+				CvUtil.FONT_LEFT_JUSTIFY, HSPACE(12), VSPACE(34), -0.2,
+				FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.show("BuildPopupSectionHeader1")
+		for iSlot, kEntry in enumerate(aPromotionEntries):
+			if iSlot >= getattr(self, "buildPopupMaxSlots", 0):
+				break
+			iPromotion, szButton, szDescription, bEnabled = kEntry
+			(iCellX, iCellY, iCellW, iCellH,
+				iIconX, iIconY, iIconW, iIconH,
+				iNameX, iNameY) = self._buildPopupSlotGeometry(iSlot, VSPACE(34))
+			szSlot = str(iSlot)
+			screen.setImageButtonAt("BuildPopupIcon" + szSlot,
+				"BuildPopupScroll", szButton, iIconX, iIconY,
+				iIconW, iIconH, WidgetTypes.WIDGET_PYTHON,
+				POWERUP_PROMOTION_DATA1, iPromotion)
+			screen.show("BuildPopupIcon" + szSlot)
+			screen.setLabelAt("BuildPopupName" + szSlot,
+				"BuildPopupScroll", u"<font=1>%s</font>" % szDescription,
+				CvUtil.FONT_CENTER_JUSTIFY, iNameX, iNameY, -0.2,
+				FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.show("BuildPopupName" + szSlot)
+			screen.enable("BuildPopupIcon" + szSlot, bEnabled)
+		self._raiseBuildPopupWidgets()
 
 	def updateBuildPopup(self, pHeadSelectedCity):
 		"""Refresh the production popup while retaining native build actions."""
@@ -5194,12 +5432,19 @@ class CvMainInterface:
 				CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_SHOW):
 			self.hideBuildPopup(not CyInterface().isCityScreenUp())
 			return
+		if self.bPowerUpPickerOpen:
+			self.updatePowerUpPicker(pHeadSelectedCity)
+			return
 		screen = self.screen
 		screen.show("BuildPopupPanel")
 		screen.show("BuildPopupScroll")
 		screen.show("BuildPopupTitle")
 		screen.show("BuildPopupCloseBorder")
 		screen.show("BuildPopupClose")
+		for iCombat in range(POWERUP_MAX_COMBATS):
+			szCombat = "PowerUpCombat" + str(iCombat)
+			screen.hide(szCombat + "Border")
+			screen.hide(szCombat)
 		for iTab in range(BUILD_POPUP_TAB_COUNT):
 			szTab = "BuildPopupTab" + str(iTab)
 			screen.show(szTab + "Border")
@@ -5283,6 +5528,10 @@ class CvMainInterface:
 			szTab = "BuildPopupTab" + str(iTab)
 			aNames.append(szTab + "Border")
 			aNames.append(szTab)
+		if self.bPowerUpPickerOpen:
+			for iCombat in range(POWERUP_MAX_COMBATS):
+				szCombat = "PowerUpCombat" + str(iCombat)
+				aNames.extend((szCombat + "Border", szCombat))
 		for iSlot in range(len(getattr(self, "buildPopupVisibleEntries", []))):
 			szSlot = str(iSlot)
 			aNames.append("BuildPopupIcon" + szSlot)
@@ -5425,11 +5674,17 @@ class CvMainInterface:
 			return
 		self.bBuildPopupOpen = not self.bBuildPopupOpen
 		if self.bBuildPopupOpen:
+			self.bPowerUpPickerOpen = False
+			self.iPowerUpPickerBuilding = -1
+			self.iPowerUpPickerCombat = -1
 			if self.bSpecialistPopupOpen:
 				self.bSpecialistPopupOpen = False
 				self.hideSpecialistPopup()
 			self.updateBuildPopup(CyInterface().getHeadSelectedCity())
 		else:
+			self.bPowerUpPickerOpen = False
+			self.iPowerUpPickerBuilding = -1
+			self.iPowerUpPickerCombat = -1
 			self.hideBuildPopup()
 
 	def handleBuildPopupToggleInput(self, inputClass):
@@ -5443,6 +5698,9 @@ class CvMainInterface:
 		if (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED or
 				inputClass.getNotifyCode() == 11):
 			self.bBuildPopupOpen = False
+			self.bPowerUpPickerOpen = False
+			self.iPowerUpPickerBuilding = -1
+			self.iPowerUpPickerCombat = -1
 			self.hideBuildPopup()
 			return 1
 		return 0
@@ -5507,6 +5765,9 @@ class CvMainInterface:
 		if self.bSpecialistPopupOpen:
 			if self.bBuildPopupOpen:
 				self.bBuildPopupOpen = False
+				self.bPowerUpPickerOpen = False
+				self.iPowerUpPickerBuilding = -1
+				self.iPowerUpPickerCombat = -1
 				self.hideBuildPopup()
 			self.updateSpecialistPopup(CyInterface().getHeadSelectedCity())
 		else:
@@ -7381,12 +7642,23 @@ class CvMainInterface:
 					szIcon = gc.getBuildingInfo(iBuilding).getButton() # from BAT mod
 				# </advc.097>
 				# Fallout's city screen uses mint green consistently for building names.
+				iPowerUpReadyCombat = self.getFTTWRPowerUpReadyCombat(
+						pHeadSelectedCity, iBuilding)
+				eBuildingWidget = WidgetTypes.WIDGET_HELP_BUILDING
+				iBuildingData1 = iBuilding
+				iBuildingData2 = -1
+				if iPowerUpReadyCombat >= 0:
+					szLeftBuffer += u"  %s" % localText.getText(
+						"TXT_KEY_FTTWR_POWERUP_READY", ())
+					eBuildingWidget = WidgetTypes.WIDGET_PYTHON
+					iBuildingData1 = POWERUP_READY_DATA1
+					iBuildingData2 = iBuilding
 				szLeftBuffer = BugUtil.colorText(
 						szLeftBuffer, "COLOR_FTTWR_UI_TEXT")
 				szFontStart = "<font="+ str(self.iBldgFontSize) + ">" # advc.092
 				screen.setTableText("BuildingListTable", 0, iNumBuildings,
 						szFontStart + szLeftBuffer + "</font>", szIcon,
-						WidgetTypes.WIDGET_HELP_BUILDING, iBuilding, -1,
+						eBuildingWidget, iBuildingData1, iBuildingData2,
 						CvUtil.FONT_LEFT_JUSTIFY)
 				screen.setTableText("BuildingListTable", 1, iNumBuildings,
 						szFontStart + szRightBuffer + "</font>", "",
@@ -9536,6 +9808,25 @@ class CvMainInterface:
 					szFunctionName.startswith("SpecialistPopupFilter")):
 				self.setSpecialistPopupFilter(iData2)
 				return 1
+			if iData1 == POWERUP_READY_DATA1 and iData2 >= 0:
+				self.openFTTWRPowerUpPicker(
+					CyInterface().getHeadSelectedCity(), iData2)
+				return 1
+			if (iData1 == POWERUP_COMBAT_DATA1 and
+					self.bPowerUpPickerOpen and iData2 >= 0):
+				self.iPowerUpPickerCombat = iData2
+				self.updateBuildPopup(CyInterface().getHeadSelectedCity())
+				return 1
+			if (iData1 == POWERUP_PROMOTION_DATA1 and
+					self.bPowerUpPickerOpen and iData2 >= 0):
+				pCity = CyInterface().getHeadSelectedCity()
+				if pCity and pCity.purchaseFTTWRPowerUpPromotion(
+						self.iPowerUpPickerBuilding,
+						self.iPowerUpPickerCombat, iData2):
+					CyInterface().setDirty(
+						InterfaceDirtyBits.CityScreen_DIRTY_BIT, True)
+					self.updateBuildPopup(pCity)
+				return 1
 			if ((iData1 == BUILD_POPUP_TOGGLE_DATA1 and
 					iData2 == BUILD_POPUP_DATA2) or
 					szFunctionName.startswith("BuildPopupToggle")):
@@ -9545,6 +9836,9 @@ class CvMainInterface:
 					iData2 == BUILD_POPUP_DATA2) or
 					szFunctionName.startswith("BuildPopupClose")):
 				self.bBuildPopupOpen = False
+				self.bPowerUpPickerOpen = False
+				self.iPowerUpPickerBuilding = -1
+				self.iPowerUpPickerCombat = -1
 				self.hideBuildPopup()
 				return 1
 			if ((iData1 == BUILD_POPUP_TAB_DATA1 and

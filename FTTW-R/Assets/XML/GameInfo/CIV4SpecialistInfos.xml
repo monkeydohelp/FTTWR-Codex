@@ -213,7 +213,7 @@
             <iGreatPeopleRateChange>0</iGreatPeopleRateChange>
             <Yields>
                 <iYield>1</iYield>
-                <iYield>1</iYield>
+                <iYield>5</iYield>
                 <iYield>0</iYield>
             </Yields>
             <Commerces>
@@ -224,7 +224,7 @@
             </Commerces>
             <iExperience>0</iExperience>
             <iHealth>0</iHealth>
-            <iHappiness>0</iHappiness>
+            <iHappiness>-2</iHappiness>
             <Flavors />
             <HotKey></HotKey>
             <bAltDown>0</bAltDown>
@@ -634,8 +634,8 @@
             <Help></Help>
             <Texture>Art/Interface/MainScreen/CityScreen/Shaman_Specialist.dds</Texture>
             <bVisible>1</bVisible>
-            <GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
-            <iGreatPeopleRateChange>0</iGreatPeopleRateChange>
+            <GreatPeopleUnitClass>UNITCLASS_PROPHET</GreatPeopleUnitClass>
+            <iGreatPeopleRateChange>3</iGreatPeopleRateChange>
             <Yields>
                 <iYield>0</iYield>
                 <iYield>0</iYield>
@@ -832,7 +832,7 @@
             <Help></Help>
             <Texture>Art/Interface/MainScreen/CityScreen/politician.dds</Texture>
             <bVisible>1</bVisible>
-            <GreatPeopleUnitClass>UNITCLASS_PROPHET</GreatPeopleUnitClass>
+            <GreatPeopleUnitClass>UNITCLASS_GREAT_POLITICIAN</GreatPeopleUnitClass>
             <iGreatPeopleRateChange>3</iGreatPeopleRateChange>
             <Yields>
                 <iYield>0</iYield>
@@ -869,12 +869,12 @@
             <iGreatPeopleRateChange>3</iGreatPeopleRateChange>
             <Yields>
                 <iYield>0</iYield>
-                <iYield>0</iYield>
+                <iYield>1</iYield>
                 <iYield>0</iYield>
             </Yields>
             <Commerces>
                 <iCommerce>0</iCommerce>
-                <iCommerce>1</iCommerce>
+                <iCommerce>0</iCommerce>
                 <iCommerce>4</iCommerce>
                 <iCommerce>0</iCommerce>
             </Commerces>
