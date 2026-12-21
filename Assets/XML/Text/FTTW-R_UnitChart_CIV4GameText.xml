@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CATEGORY_UCHART</Tag>
+		<English>Unit Chart</English>
+		<French>Unit Chart</French>
+		<German>Unit Chart</German>
+		<Italian>Unit Chart</Italian>
+		<Spanish>Unit Chart</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_UNIT_CHART_CLASS</Tag>
+		<English>Class</English>
+		<French>Class</French>
+		<German>Class</German>
+		<Italian>Class</Italian>
+		<Spanish>Class</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_UNIT_CHART_RANGED</Tag>
+		<English>Ranged</English>
+		<French>Ranged</French>
+		<German>Ranged</German>
+		<Italian>Ranged</Italian>
+		<Spanish>Ranged</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_UNIT_CHART_WITHDRAW_EVADE</Tag>
+		<English>Withdrawal/Evasion (%)</English>
+		<French>Withdrawal/Evasion (%)</French>
+		<German>Withdrawal/Evasion (%)</German>
+		<Italian>Withdrawal/Evasion (%)</Italian>
+		<Spanish>Withdrawal/Evasion (%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_SCROLL_COLUMNS</Tag>
+		<English>Scroll columns</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_COLLATERAL</Tag>
+		<English>Collateral %</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_COLLATERAL_LIMIT</Tag>
+		<English>Collateral Limit %</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_COLLATERAL_TARGETS</Tag>
+		<English>Max Collateral Targets</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_RANGED_LIMIT</Tag>
+		<English>Max Ranged Damage %</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_COUNTER_FIRE</Tag>
+		<English>Counter-fire</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_FIRST_STRIKES</Tag>
+		<English>First Strikes</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_CHANCE_FIRST_STRIKES</Tag>
+		<English>Chance First Strikes %</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_COMBAT_LIMIT</Tag>
+		<English>Combat Limit %</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_INTERCEPTION</Tag>
+		<English>Interception %</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_CITY_ATTACK</Tag>
+		<English>City Attack %</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_CITY_DEFENSE</Tag>
+		<English>City Defense %</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_YIELD_MODIFIER</Tag>
+		<English>%s1 Yield Modifier %%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_COMMERCE_MODIFIER</Tag>
+		<English>%s1 Modifier %%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_BUILDING_CITY_DEFENSE</Tag>
+		<English>City Defense %</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_BUILDING_BOMBARD_DEFENSE</Tag>
+		<English>Bombard Defense %</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_BUILDING_MAINTENANCE</Tag>
+		<English>Maintenance %</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_BUILDING_TRADE_ROUTES</Tag>
+		<English>Trade Routes</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_BUILDING_FREE_XP</Tag>
+		<English>Free XP</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_BUILDING_MILITARY_PRODUCTION</Tag>
+		<English>Military Production %</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_BUILDING_FREE_SPECIALISTS</Tag>
+		<English>Free Specialists</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CHART_BUILDING_GP_RATE</Tag>
+		<English>GP Rate %</English>
+	</TEXT>
+</Civ4GameText>

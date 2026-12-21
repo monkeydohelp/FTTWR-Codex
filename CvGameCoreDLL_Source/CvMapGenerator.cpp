@@ -648,12 +648,10 @@ void CvMapGenerator::addUniqueBonusType(BonusTypes eBonus)
 				if (areas_tried.count(kLoopArea.getID()) > 0)
 					continue;
 				int iNumTiles = kLoopArea.getNumTiles();
-				// <advc> Who knows what a map script might do ...
+				// <advc> Map scripts can retype plots after area calculation, leaving
+				// empty CvArea records. They cannot host bonuses, so skip them.
 				if (iNumTiles <= 0)
-				{
-					FAssert(iNumTiles > 0);
-					continue;
-				} // </advc>
+					continue; // </advc>
 				int iAddedTotal = kMap.getNumBonuses(eBonus);
 				if (iAddedTotal * 3 < 2 * iTarget &&
 					iNumTiles < 4 * NUM_CITY_PLOTS) // K-Mod

@@ -446,7 +446,7 @@ void CvEventReporter::preSave()
 	bool bAutoSave = m_bPreAutoSave;
 	bool bQuickSave = m_bPreQuickSave;
 	m_bPreAutoSave = m_bPreQuickSave = false;
-	FAssertMsg(bAutoSave || !GC.getGame().isInBetweenTurns() ||
+	FAssertMsg(bAutoSave || !bQuickSave || !GC.getGame().isInBetweenTurns() ||
 			GC.getInitCore().getPbem() || GC.getGame().isNetworkMultiPlayer(),
 			"Quicksave in between turns?");
 	char const* szDefineName = "";

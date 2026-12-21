@@ -102,16 +102,55 @@ class CvPediaSpecialist:
 				screen.setLabelAt(self.top.getNextWidgetName(), panelName, u"<font=5>" + Info.getDescription() + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, self.iSize + 4, iY1, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				screen.setLabelAt(self.top.getNextWidgetName(), panelName, u"<font=5>" + sText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, self.iSize + 4, iY1 + self.iSize/2, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				iY1 += (self.iSize + 4)
-			sText = ""
+			aEffects = []
+			for j in xrange(YieldTypes.NUM_YIELD_TYPES):
+				iYieldChange = Info.getSpecialistYieldChange(self.iSpecialist, j)
+				if iYieldChange != 0:
+					aEffects.append(u"%+d%c" % (iYieldChange, gc.getYieldInfo(j).getChar()))
+				iYieldModifier = Info.getSpecialistYieldModifier(self.iSpecialist, j)
+				if iYieldModifier != 0:
+					aEffects.append(u"%+d%%%c" % (iYieldModifier, gc.getYieldInfo(j).getChar()))
 			for j in xrange(CommerceTypes.NUM_COMMERCE_TYPES):
 				iCommerceChange = Info.getSpecialistExtraCommerce(j)
 				if iCommerceChange != 0:
-					sText += u"%+d%c" % (iCommerceChange, gc.getCommerceInfo(j).getChar())
+					aEffects.append(u"%+d%c" % (iCommerceChange, gc.getCommerceInfo(j).getChar()))
+				iSpecialistCommerceChange = Info.getSpecialistCommerceChange(self.iSpecialist, j)
+				if iSpecialistCommerceChange != 0:
+					aEffects.append(u"%+d%c" % (iSpecialistCommerceChange, gc.getCommerceInfo(j).getChar()))
+				iCommerceModifier = Info.getSpecialistCommerceModifier(self.iSpecialist, j)
+				if iCommerceModifier != 0:
+					aEffects.append(u"%+d%%%c" % (iCommerceModifier, gc.getCommerceInfo(j).getChar()))
+			# Keep the screen compatible with an older DLL while these optional
+			# civic-info accessors are being built and deployed.
+			if hasattr(Info, "getSpecialistHappinessChange"):
+				iHappinessChange = Info.getSpecialistHappinessChange(self.iSpecialist)
+				if iHappinessChange != 0:
+					eHappinessSymbol = FontSymbols.UNHAPPY_CHAR
+					if iHappinessChange > 0:
+						eHappinessSymbol = FontSymbols.HAPPY_CHAR
+					aEffects.append(u"%+d%c" % (iHappinessChange, CyGame().getSymbolID(eHappinessSymbol)))
+			if hasattr(Info, "getSpecialistHealthChange"):
+				iHealthChange = Info.getSpecialistHealthChange(self.iSpecialist)
+				if iHealthChange != 0:
+					eHealthSymbol = FontSymbols.UNHEALTHY_CHAR
+					if iHealthChange > 0:
+						eHealthSymbol = FontSymbols.HEALTHY_CHAR
+					aEffects.append(u"%+d%c" % (iHealthChange, CyGame().getSymbolID(eHealthSymbol)))
+			sText = u" ".join(aEffects)
 			if len(sText):
 				screen.setImageButtonAt(self.top.getNextWidgetName(), panelName2, Info.getButton(), 0, iY2, self.iSize, self.iSize, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, item, 1)
 				screen.setLabelAt(self.top.getNextWidgetName(), panelName2, u"<font=5>" + Info.getDescription() + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, self.iSize + 4, iY2, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				screen.setLabelAt(self.top.getNextWidgetName(), panelName2, u"<font=5>" + sText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, self.iSize + 4, iY2 + self.iSize/2, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				iY2 += (self.iSize + 4)
+
+		# Traits can grant the same population-limited, unbounded specialist access as civics.
+		for item in xrange(gc.getNumTraitInfos()):
+			Info = gc.getTraitInfo(item)
+			if Info.isSpecialistValid(self.iSpecialist):
+				sText = CyTranslator().getText("TXT_KEY_PEDIA_UNLIMITED", ())
+				screen.setLabelAt(self.top.getNextWidgetName(), panelName, u"<font=5>" + Info.getDescription() + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, 0, iY1, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.setLabelAt(self.top.getNextWidgetName(), panelName, u"<font=5>" + sText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, 0, iY1 + self.iSize/2, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				iY1 += (self.iSize + 4)
 
 		for item in xrange(gc.getNumSpecialistInfos()):
 			Info = gc.getSpecialistInfo(item)

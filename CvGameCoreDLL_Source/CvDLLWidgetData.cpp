@@ -2288,13 +2288,13 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct,
 				int iCurrentExpenses = ((iOtherExpenses + iCurrentUnitExpenses) *
 						(iInflationPercent + 100)) / 100;
 				FAssert(iCurrentExpenses == kActivePlayer.calculateInflatedCosts());
-				int iExtraCost = 0;
+				int iSelectedExtraCost = 0;
 				int iUnits = 0;
 				for (CLLNode<IDInfo> const* pNode = kUI.headSelectionListNode();
 					pNode != NULL; pNode = kUI.nextSelectionListNode(pNode))
 				{
 					CvUnit const& kUnit = *::getUnit(pNode->m_data);
-					iExtraCost += kUnit.getUnitInfo().getExtraCost();
+					iSelectedExtraCost += kUnit.getUnitInfo().getExtraCost();
 					iUnits--;
 					/*  No danger of double counting b/c it's not possible to select
 						a transport and its cargo at the same time */
@@ -2302,10 +2302,19 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct,
 					kUnit.getCargoUnits(apCargo);
 					for (size_t i = 0; i < apCargo.size(); i++)
 					{
-						iExtraCost += apCargo[i]->getUnitInfo().getExtraCost();
+						iSelectedExtraCost += apCargo[i]->getUnitInfo().getExtraCost();
 						iUnits--;
 					}
 				}
+				/* Extra unit costs are accumulated in hundredths of a gold
+					piece, whereas the expense projection below uses whole gold.
+					Subtract only the actual whole-gold difference after deleting
+					the selected units (including any hundredths rounding). */
+				int const iCurrentExtraCost = kActivePlayer.getExtraUnitCost();
+				int const iProjectedExtraCost = std::max(0,
+						iCurrentExtraCost - iSelectedExtraCost);
+				int const iExtraCost = iCurrentExtraCost / 100 -
+						iProjectedExtraCost / 100;
 				int iProjectedSupply = 0;
 				bool bSupply = (!pHeadSelectedUnit->getPlot().isActiveTeam());
 				iProjectedSupply = kActivePlayer.calculateUnitSupply(bSupply ? iUnits : 0);
@@ -2696,8 +2705,17 @@ void CvDLLWidgetData::parseActionHelp_Mission(CvActionInfo const& kAction,
 	}
 	case MISSION_JOIN:
 	{
-		GAMETEXT.parseSpecialistHelp(szBuffer, (SpecialistTypes)
-				kAction.getMissionData(), pMissionCity, true);
+		SpecialistTypes const eSpecialist = (SpecialistTypes)
+				kAction.getMissionData();
+		if (kUnit.getUnitInfo().getJoinCityPopulationChange() > 0 &&
+			kUnit.getUnitInfo().getJoinCityPopulationSpecialist() ==
+			eSpecialist)
+		{
+
+		}
+		else
+			GAMETEXT.parseSpecialistHelp(szBuffer, eSpecialist,
+					pMissionCity, true);
 		break;
 	}
 	case MISSION_CONSTRUCT:
@@ -2842,6 +2860,47 @@ void CvDLLWidgetData::parseActionHelp_Mission(CvActionInfo const& kAction,
 		}
 		break;
 	}
+	case MISSION_SENTENCE_CHAIN_GANG:
+	{
+		for (CLLNode<IDInfo> const* pNode = gDLL->UI().headSelectionListNode();
+			pNode != NULL; pNode = gDLL->UI().nextSelectionListNode(pNode))
+		{
+			CvUnit const& kSelectedUnit = *::getUnit(pNode->m_data);
+			if (!kSelectedUnit.canSentenceChainGang(kSelectedUnit.plot()))
+				continue;
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText(
+				"TXT_KEY_MISSION_SENTENCE_CHAIN_GANG_HELP"));
+			break;
+		}
+		break;
+	}
+	case MISSION_REMOVE_AUTHORITY:
+	{
+		for (CLLNode<IDInfo> const* pNode = gDLL->UI().headSelectionListNode();
+			pNode != NULL; pNode = gDLL->UI().nextSelectionListNode(pNode))
+		{
+			CvUnit const& kSelectedUnit = *::getUnit(pNode->m_data);
+			CvPlot const* pUnitPlot = kSelectedUnit.plot();
+			if (!kSelectedUnit.canRemoveAuthority(pUnitPlot))
+				continue;
+			ReligionTypes const eAuthority =
+					kSelectedUnit.getAuthorityTargetReligion(pUnitPlot);
+			if (eAuthority == NO_RELIGION)
+				continue;
+			CvWString szAuthority = gDLL->getText(
+					GC.getInfo(eAuthority).getTextKeyWide());
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText(
+					"TXT_KEY_MISSION_REMOVE_AUTHORITY_HELP"));
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText(
+					"TXT_KEY_MISSION_REMOVE_AUTHORITY_TARGET",
+					szAuthority.GetCString()));
+			break;
+		}
+		break;
+	}
 	case MISSION_GREAT_WORK:
 	{
 		for (CLLNode<IDInfo> const* pNode = gDLL->UI().headSelectionListNode();
@@ -2883,6 +2942,41 @@ void CvDLLWidgetData::parseActionHelp_Mission(CvActionInfo const& kAction,
 					kSelectedUnit.getEspionagePoints(&kMissionPlot),
 					GC.getInfo(COMMERCE_ESPIONAGE).getChar());
 			szBuffer.append(szTempBuffer);
+			break;
+		}
+		break;
+	}
+	case MISSION_GANG_INFILTRATE:
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText(
+				"TXT_KEY_MISSION_GANG_INFILTRATE_HELP"));
+		break;
+	case MISSION_PURGE_GANGSTER:
+	{
+		for (CLLNode<IDInfo> const* pNode = gDLL->UI().headSelectionListNode();
+			pNode != NULL; pNode = gDLL->UI().nextSelectionListNode(pNode))
+		{
+			CvUnit const& kSelectedUnit = *::getUnit(pNode->m_data);
+			if (!kSelectedUnit.canPurgeGangster(kSelectedUnit.plot(), true))
+				continue;
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText(
+					"TXT_KEY_MISSION_GANG_PURGE_HELP",
+					kSelectedUnit.getGangsterPurgeChance()));
+			break;
+		}
+		break;
+	}
+	case MISSION_FORAGE:
+	{
+		for (CLLNode<IDInfo> const* pNode = gDLL->UI().headSelectionListNode();
+			pNode != NULL; pNode = gDLL->UI().nextSelectionListNode(pNode))
+		{
+			CvUnit const& kSelectedUnit = *::getUnit(pNode->m_data);
+			if (!kSelectedUnit.canForage(kSelectedUnit.plot()))
+				continue;
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_MISSION_FORAGE_HELP"));
 			break;
 		}
 		break;
@@ -3349,7 +3443,8 @@ void CvDLLWidgetData::parseActionHelp_Mission(CvActionInfo const& kAction,
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_ACTION_CONNECTS_RESOURCES"));
 		}
-		int iBuildCost = kUnitOwner.getBuildCost(kMissionPlot, eBuild);
+		int iBuildCost = kUnitOwner.getBuildCost(kMissionPlot, eBuild,
+			kUnit.getBuildGoldCostModifier());
 		if (iBuildCost > 0)
 		{
 			szBuffer.append(NEWLINE);
@@ -5440,8 +5535,10 @@ void CvDLLWidgetData::parseBuildingHelp(CvWidgetDataStruct &widgetDataStruct, Cv
 {
 	if (widgetDataStruct.m_iData2 != 0)
 	{
-		GAMETEXT.setBuildingHelp(szBuffer, (BuildingTypes)widgetDataStruct.m_iData1,
-				false, false, widgetDataStruct.m_bOption, gDLL->UI().getHeadSelectedCity());
+		GAMETEXT.setBuildingHelpActual(szBuffer,
+				(BuildingTypes)widgetDataStruct.m_iData1, false, false,
+				widgetDataStruct.m_bOption,
+				gDLL->UI().getHeadSelectedCity(), true);
 	}
 }
 

@@ -38,6 +38,12 @@ CvUnit::CvUnit() // advc.003u: Body cut from the deleted reset function
 	m_iReconX = INVALID_PLOT_COORD;
 	m_iReconY = INVALID_PLOT_COORD;
 	m_iGameTurnCreated = 0;
+	m_iCommandAuraControlPointsRemaining = 0;
+	m_iCommandAuraControlPointsTurn = -1;
+	m_iCommandAuraSupportTurn = -1;
+	m_iCommandAuraSupportOwner = NO_PLAYER;
+	m_iCommandAuraSupportUnit = FFreeList::INVALID_INDEX;
+	m_iCommandAuraSupportCombatPercent = 0;
 	m_iDamage = 0;
 	m_iMoves = 0;
 	m_iExperience = 0;
@@ -119,6 +125,9 @@ CvUnit::CvUnit() // advc.003u: Body cut from the deleted reset function
 	m_iSlaveCount = 0;
 	m_iEnslaveCountExtra = 0;
 	m_iSlaveSpecialistType = NO_SPECIALIST;
+	m_aiSlaveCount.reset();
+	m_aiCarriedSlaveUnits.reset();
+	m_aiCarriedChainGangs.reset();
 	m_iLastReconTurn = -1; // advc.029
 	m_bResourceCapacityLease = false;
 	m_eResourceCapacityLeaseOwner = NO_PLAYER;
@@ -754,6 +763,7 @@ void CvUnit::doTurn()
 	FAssertMsg(getGroup() != NULL, "getGroup() is not expected to be equal with NULL");
 
 	testPromotionReady();
+	refreshCommandAuraControlPoints();
 
 	if (isBlockading())
 	{
@@ -818,6 +828,17 @@ void CvUnit::doTurn()
 	}
 
 	changeImmobileTimer(-1);
+
+	// The Forager's sentry activity is a repeatable order. It pays out after
+	// the city's current turn processing, so the food and production are
+	// available for the next city turn.
+	if (isForager() && getGroup()->getActivityType() == ACTIVITY_SENTRY &&
+		isCivicPrereqMet())
+	{
+		if (canForage(plot()))
+			doForage();
+		else getGroup()->setActivityType(ACTIVITY_AWAKE);
+	}
 
 	setMadeAttack(false);
 	setMadeInterception(false);
@@ -1422,6 +1443,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 				pDefender->changeExperience(iExperience, maxXPValue(), true,
 						pPlot->getOwner() == pDefender->getOwner(), //!isBarbarian()
 						getGlobalXPPercent()); // advc.312
+				pDefender->awardCommandAuraVictoryExperience();
 			}
 			else
 			{
@@ -1438,6 +1460,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 				changeExperience(iExperience, pDefender->maxXPValue(), true,
 						pPlot->getOwner() == getOwner(), //!pDefender->isBarbarian()
 						pDefender->getGlobalXPPercent());
+				awardCommandAuraVictoryExperience();
 			}
 			GET_PLAYER(getOwner()).AI_attackMadeAgainst(*pDefender); // advc.139
 			break;
@@ -1738,6 +1761,33 @@ void CvUnit::updateCombat(bool bQuick, /* <advc.004c> */ bool* pbIntercepted,
 	}
 	else if (pDefender->isDead())
 	{
+		static UnitTypes const eSurvivalismHunter = (UnitTypes)
+				GC.getInfoTypeForString("UNIT_SURVIVALISM_HUNTER", true);
+		static CivicTypes const eSurvivalism = (CivicTypes)
+				GC.getInfoTypeForString("CIVIC_SURVIVALISM", true);
+		static RaceTypes const eHuman = (RaceTypes)
+				GC.getInfoTypeForString("RACE_HUMAN", true);
+		RaceTypes const eVictimRace = pDefender->getRaceType();
+		bool const bNonHumanCreature = pDefender->isAnimal() ||
+			(eVictimRace != NO_RACE && eVictimRace != eHuman);
+		if (eSurvivalismHunter != NO_UNIT && getUnitType() == eSurvivalismHunter &&
+			eSurvivalism != NO_CIVIC && GET_PLAYER(getOwner()).isCivic(eSurvivalism) &&
+			!pDefender->isMechUnit() && bNonHumanCreature)
+		{
+			CvCity* pNearestCity = GC.getMap().findCity(pPlot->getX(), pPlot->getY(),
+					getOwner(), NO_TEAM, true, false);
+			if (pNearestCity != NULL)
+			{
+				int const iFoodReward = getSurvivalismHunterFoodReward(5);
+				pNearestCity->changeFood(iFoodReward);
+				CvWString szMessage = gDLL->getText(
+						"TXT_KEY_SURVIVALISM_HUNTER_KILL_REWARD",
+						iFoodReward, pNearestCity->getNameKey());
+				gDLL->UI().addMessage(getOwner(), true, -1, szMessage, "AS2D_PILLAGE",
+						MESSAGE_TYPE_INFO, getButton(), GC.getColorType("GREEN"),
+						pPlot->getX(), pPlot->getY());
+			}
+		}
 		if (pDefender->isBarbarian())
 		{
 			GET_PLAYER(getOwner()).changeWinsVsBarbs(1);
@@ -3428,6 +3478,13 @@ bool CvUnit::canAutomate(AutomateTypes eAutomate) const
 		if (AI_getUnitAIType() != UNITAI_MISSIONARY)
 			return false;
 		break;
+	case AUTOMATE_HUNT:
+		if (getUnitType() != (UnitTypes)GC.getInfoTypeForString(
+				"UNIT_SURVIVALISM_HUNTER", true) || !isCivicPrereqMet())
+		{
+			return false;
+		}
+		break;
 	default:
 		FAssert(false);
 	}
@@ -4019,28 +4076,40 @@ int CvUnit::healRate(bool bLocation, bool bUnits, CvPlot const* pAt) const
 		int iBestHeal = 0;
 		FOR_EACH_UNIT_IN(pUnit, kPlot)
 		{
-			if (pUnit->getTeam() == getTeam()) // XXX what about alliances?
+			if (pUnit->getTeam() == getTeam() && // XXX what about alliances?
+				pUnit->isCivicPrereqMet())
 			{
 				int iHeal = pUnit->getSameTileHeal();
 				if (iHeal > iBestHeal)
 					iBestHeal = iHeal;
 			}
 		}
-		FOR_EACH_ADJ_PLOT(kPlot)
+		// Default healing remains one tile. Medical units may extend their aura
+		// through unit metadata and sequential promotions, up to radius three.
+		for (int iDX = -3; iDX <= 3; ++iDX)
 		{
-			// advc.030: Instead check domain type below
-			//if (pLoopPlot->sameArea(*pPlot)) {
-			FOR_EACH_UNIT_IN(pUnit, *pAdj)
+			for (int iDY = -3; iDY <= 3; ++iDY)
 			{
-				if ( // <advc.030>
-					pUnit->getDomainType() == getDomainType() &&
-					!pUnit->isCargo() && // </advc.030>
-					pUnit->getTeam() == getTeam()) // XXX what about alliances?
+				int const iDistance = plotDistance(0, 0, iDX, iDY);
+				if (iDistance <= 0 || iDistance > 3)
+					continue;
+				CvPlot* pHealPlot = plotXY(kPlot.getX(), kPlot.getY(), iDX, iDY);
+				if (pHealPlot == NULL)
+					continue;
+				FOR_EACH_UNIT_IN(pUnit, *pHealPlot)
+				{
+					if (pUnit->getTeam() == getTeam() &&
+						pUnit->isCivicPrereqMet() &&
+						pUnit->getDomainType() == getDomainType() &&
+						!pUnit->isCargo() &&
+						iDistance <= std::max(1,
+							pUnit->getHealingAuraRadius()))
 					{
 						int iHeal = pUnit->getAdjacentTileHeal();
 						if (iHeal > iBestHeal)
 							iBestHeal = iHeal;
 					}
+				}
 			}
 		}
 
@@ -5271,9 +5340,28 @@ bool CvUnit::isCivicPrereqMet() const
 	if (m_pUnitInfo == NULL)
 		return false;
 	if (getOwner() == NO_PLAYER)
-		return (m_pUnitInfo->getNumPrereqAndCivics() == 0 &&
-			m_pUnitInfo->getNumPrereqOrCivics() == 0);
-	return GET_PLAYER(getOwner()).isUnitCivicPrereqMet((UnitTypes)m_eUnitType);
+	{
+		if (m_pUnitInfo->getNumPrereqAndCivics() > 0 ||
+			m_pUnitInfo->getNumPrereqOrCivics() > 0)
+			return false;
+	}
+	else if (!GET_PLAYER(getOwner()).isUnitCivicPrereqMet((UnitTypes)m_eUnitType))
+		return false;
+
+	// Field Commander attachment marks its host permanently; enforce the civic
+	// dependency on the host after the expendable Field Commander is consumed.
+	static int const iFieldCommanderMarker =
+			GC.getInfoTypeForString("PROMOTION_FIELD_COMMANDER");
+	if (iFieldCommanderMarker >= 0 &&
+		isHasPromotion((PromotionTypes)iFieldCommanderMarker))
+	{
+		static int const iMilitaryCivic =
+				GC.getInfoTypeForString("CIVIC_MILITARY");
+		if (getOwner() == NO_PLAYER || iMilitaryCivic < 0 ||
+			!GET_PLAYER(getOwner()).isCivic((CivicTypes)iMilitaryCivic))
+			return false;
+	}
+	return true;
 }
 
 CvWString CvUnit::getCivicPrereqHelp() const
@@ -5387,7 +5475,7 @@ int CvUnit::getSlaveCount(SpecialistTypes eSpecialist) const
 
 int CvUnit::getSlaveCountTotal() const
 {
-	int iTotal = 0;
+	int iTotal = getCarriedSlaveUnitCount() + getCarriedChainGangCount();
 	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
 		iTotal += getSlaveCount((SpecialistTypes)i);
 	return iTotal;
@@ -5420,6 +5508,28 @@ void CvUnit::changeSlaveCount(int iChange)
 			}
 		}
 	}
+	for (int i = 0; i < GC.getNumSpecialistInfos() && iRemaining > 0; ++i)
+	{
+		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
+		int const iTake = std::min(iRemaining,
+			getCarriedSlaveUnitCount(eSpecialist));
+		if (iTake > 0)
+		{
+			changeCarriedSlaveUnitCount(eSpecialist, -iTake);
+			iRemaining -= iTake;
+		}
+	}
+	for (int i = 0; i < GC.getNumSpecialistInfos() && iRemaining > 0; ++i)
+	{
+		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
+		int const iTake = std::min(iRemaining,
+			getCarriedChainGangCount(eSpecialist));
+		if (iTake > 0)
+		{
+			changeCarriedChainGangCount(eSpecialist, -iTake);
+			iRemaining -= iTake;
+		}
+	}
 }
 
 void CvUnit::changeSlaveCount(SpecialistTypes eSpecialist, int iChange)
@@ -5448,6 +5558,80 @@ void CvUnit::changeSlaveCount(SpecialistTypes eSpecialist, int iChange)
 		gDLL->UI().setDirty(InfoPane_DIRTY_BIT, true);
 	}
 }
+
+int CvUnit::getCarriedSlaveUnitCount(SpecialistTypes eSpecialist) const
+{
+	if (eSpecialist < 0 || eSpecialist >= GC.getNumSpecialistInfos())
+		return 0;
+	return std::max(0, m_aiCarriedSlaveUnits.get(eSpecialist));
+}
+
+int CvUnit::getCarriedSlaveUnitCount() const
+{
+	int iTotal = 0;
+	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
+		iTotal += getCarriedSlaveUnitCount((SpecialistTypes)i);
+	return iTotal;
+}
+
+int CvUnit::getCarriedChainGangCount(SpecialistTypes eSpecialist) const
+{
+	if (eSpecialist < 0 || eSpecialist >= GC.getNumSpecialistInfos())
+		return 0;
+	return std::max(0, m_aiCarriedChainGangs.get(eSpecialist));
+}
+
+int CvUnit::getCarriedChainGangCount() const
+{
+	int iTotal = 0;
+	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
+		iTotal += getCarriedChainGangCount((SpecialistTypes)i);
+	return iTotal;
+}
+
+void CvUnit::changeCarriedSlaveUnitCount(SpecialistTypes eSpecialist,
+	int iChange)
+{
+	if (eSpecialist < 0 || eSpecialist >= GC.getNumSpecialistInfos() ||
+		iChange == 0)
+		return;
+	int const iOldValue = getCarriedSlaveUnitCount(eSpecialist);
+	int const iApplied = (iChange > 0 ? std::min(iChange,
+		std::max(0, getMaxSlaves() - getSlaveCountTotal())) :
+		std::max(iChange, -iOldValue));
+	if (iApplied == 0)
+		return;
+	m_aiCarriedSlaveUnits.set(eSpecialist, iOldValue + iApplied);
+	m_iSlaveCount = getSlaveCountTotal();
+	setInfoBarDirty(true);
+	if (getGroup() != NULL && getGroup()->IsSelected())
+	{
+		gDLL->UI().setDirty(SelectionButtons_DIRTY_BIT, true);
+		gDLL->UI().setDirty(InfoPane_DIRTY_BIT, true);
+	}
+}
+
+void CvUnit::changeCarriedChainGangCount(SpecialistTypes eSpecialist,
+	int iChange)
+{
+	if (eSpecialist < 0 || eSpecialist >= GC.getNumSpecialistInfos() ||
+		iChange == 0)
+		return;
+	int const iOldValue = getCarriedChainGangCount(eSpecialist);
+	int const iApplied = (iChange > 0 ? std::min(iChange,
+		std::max(0, getMaxSlaves() - getSlaveCountTotal())) :
+		std::max(iChange, -iOldValue));
+	if (iApplied == 0)
+		return;
+	m_aiCarriedChainGangs.set(eSpecialist, iOldValue + iApplied);
+	m_iSlaveCount = getSlaveCountTotal();
+	setInfoBarDirty(true);
+	if (getGroup() != NULL && getGroup()->IsSelected())
+	{
+		gDLL->UI().setDirty(SelectionButtons_DIRTY_BIT, true);
+		gDLL->UI().setDirty(InfoPane_DIRTY_BIT, true);
+	}
+}
 void CvUnit::changeEnslaveCountExtra(int iChange)
 {
 	m_iEnslaveCountExtra = std::max(0, m_iEnslaveCountExtra + iChange);
@@ -5466,11 +5650,11 @@ bool CvUnit::canEnslave() const
 		getMaxSlaves() > getSlaveCountTotal();
 }
 
-bool CvUnit::captureUnitAsSlave(CvUnit const* pLoser, CvPlot const* pPlot)
+bool CvUnit::captureUnitAsSlave(CvUnit* pLoser, CvPlot const* pPlot)
 {
 	if (pLoser == NULL || pLoser == this || getOwner() == NO_PLAYER ||
 		pLoser->getOwner() == NO_PLAYER || pLoser->getOwner() == getOwner() ||
-		pLoser->isAnimal() || pLoser->isMechUnit() || pLoser->getUnitInfo().isSlave())
+		pLoser->isAnimal() || pLoser->isMechUnit())
 		return false;
 
 	CvUnit* pSlaver = (canEnslave() ? this : NULL);
@@ -5505,13 +5689,70 @@ bool CvUnit::captureUnitAsSlave(CvUnit const* pLoser, CvPlot const* pPlot)
 			iTransferred += iTake;
 		}
 	}
+	for (int i = 0; i < GC.getNumSpecialistInfos() && iSlots > 0; ++i)
+	{
+		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
+		int const iTake = std::min(iSlots,
+			pLoser->getCarriedSlaveUnitCount(eSpecialist));
+		if (iTake > 0)
+		{
+			pSlaver->changeCarriedSlaveUnitCount(eSpecialist, iTake);
+			pLoser->changeCarriedSlaveUnitCount(eSpecialist, -iTake);
+			iSlots -= iTake;
+			iTransferred += iTake;
+		}
+	}
+	for (int i = 0; i < GC.getNumSpecialistInfos() && iSlots > 0; ++i)
+	{
+		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
+		int const iTake = std::min(iSlots,
+			pLoser->getCarriedChainGangCount(eSpecialist));
+		if (iTake > 0)
+		{
+			pSlaver->changeCarriedChainGangCount(eSpecialist, iTake);
+			pLoser->changeCarriedChainGangCount(eSpecialist, -iTake);
+			iSlots -= iTake;
+			iTransferred += iTake;
+		}
+	}
 	if (iSlots <= 0)
 		return (iTransferred > 0);
 
 	SpecialistTypes eCapturedSpecialist = NO_SPECIALIST;
+	bool bCapturedSlaveUnit = false;
+	bool bCapturedChainGangUnit = false;
 	if (pLoser->isSlave())
-		eCapturedSpecialist = pLoser->getSlaveSpecialistType();
-	if (eCapturedSpecialist == NO_SPECIALIST)
+	{
+		// Keep already-created labor units distinct while they are carried as
+		// captives. They must not change type when a different labor civic
+		// processes them.
+		static UnitTypes const eSlaveUnit = (UnitTypes)
+			GC.getInfoTypeForString("UNIT_SLAVE", true);
+		static UnitTypes const eChainGangUnit = (UnitTypes)
+			GC.getInfoTypeForString("UNIT_CHAIN_GANG", true);
+		if (pLoser->getUnitType() == eSlaveUnit)
+		{
+			bCapturedSlaveUnit = true;
+			eCapturedSpecialist = pLoser->getSlaveSpecialistType();
+		}
+		else if (pLoser->getUnitType() == eChainGangUnit)
+		{
+			bCapturedChainGangUnit = true;
+			eCapturedSpecialist = pLoser->getSlaveSpecialistType();
+		}
+		else
+			eCapturedSpecialist = pLoser->getSlaveSpecialistType();
+	}
+	if (bCapturedSlaveUnit || bCapturedChainGangUnit)
+	{
+		if (eCapturedSpecialist == NO_SPECIALIST)
+			eCapturedSpecialist = getArchidDefaultSlaveSpecialist();
+		if (bCapturedSlaveUnit)
+			pSlaver->changeCarriedSlaveUnitCount(eCapturedSpecialist, 1);
+		else
+			pSlaver->changeCarriedChainGangCount(eCapturedSpecialist, 1);
+	}
+	else if (eCapturedSpecialist == NO_SPECIALIST)
 	{
 		for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
 		{
@@ -5525,14 +5766,17 @@ bool CvUnit::captureUnitAsSlave(CvUnit const* pLoser, CvPlot const* pPlot)
 	}
 	if (eCapturedSpecialist == NO_SPECIALIST)
 		eCapturedSpecialist = getArchidDefaultSlaveSpecialist();
-	if (eCapturedSpecialist == NO_SPECIALIST)
-		return (iTransferred > 0);
-	pSlaver->changeSlaveCount(eCapturedSpecialist, 1);
+	if (!bCapturedSlaveUnit && !bCapturedChainGangUnit)
+	{
+		if (eCapturedSpecialist == NO_SPECIALIST)
+			return (iTransferred > 0);
+		pSlaver->changeSlaveCount(eCapturedSpecialist, 1);
+	}
 	CvPlot const* pMessagePlot = (pCapturePlot != NULL ? pCapturePlot : pSlaver->plot());
 	if (pMessagePlot != NULL)
 	{
 		CvWString szBuffer = gDLL->getText("TXT_KEY_ACBASE_SLAVERY_CAPTURED",
-			pLoser->getNameKey(), pSlaver->getSlaveCount(), pSlaver->getMaxSlaves());
+			pLoser->getNameKey(), pSlaver->getSlaveCountTotal(), pSlaver->getMaxSlaves());
 		gDLL->UI().addMessage(pSlaver->getOwner(), true, -1, szBuffer, "AS2D_PILLAGE",
 			MESSAGE_TYPE_INFO, pSlaver->getButton(), GC.getColorType("GREEN"),
 			pMessagePlot->getX(), pMessagePlot->getY());
@@ -5546,7 +5790,9 @@ int CvUnit::getSlaveSaleValue() const
 	int iValue = GC.getDefineINT("SLAVERY_SLAVE_SALE_VALUE");
 	if (iValue <= 0)
 		iValue = 100;
-	return std::max(0, getSlaveCount()) * iValue;
+	int const iSaleableCaptives = getSlaveCountTotal() -
+		getCarriedChainGangCount();
+	return std::max(0, iSaleableCaptives) * iValue;
 }
 
 bool CvUnit::canSellSlave(CvPlot const* pPlot) const
@@ -5555,13 +5801,13 @@ bool CvUnit::canSellSlave(CvPlot const* pPlot) const
 	// mission/hover plot while rebuilding the action list; using that plot here
 	// hides the mission even when the unit is standing in a friendly market.
 	CvPlot const* pActualPlot = plot();
-	if (pActualPlot == NULL || !isCivicPrereqMet() || isDead() || isDelayedDeath() || getOwner() == NO_PLAYER ||
-		getSlaveCount() <= 0 || !GET_PLAYER(getOwner()).isAllowsSlavery())
+	if (pActualPlot == NULL || isDead() || isDelayedDeath() || getOwner() == NO_PLAYER ||
+		getSlaveCountTotal() <= 0 || !GET_PLAYER(getOwner()).isAllowsSlavery())
 		return false;
 	CvCity* pCity = pActualPlot->getPlotCity();
 	if (pCity == NULL || pCity->getTeam() != getTeam() || !pCity->isSlaveMarket())
 		return false;
-	return getSlaveSaleValue() > 0;
+	return getSlaveCountTotal() > 0;
 }
 
 bool CvUnit::sellSlaves()
@@ -5572,43 +5818,578 @@ bool CvUnit::sellSlaves()
 	CvCity* pCity = pPlot->getPlotCity();
 	if (pCity == NULL)
 		return false;
-	int iSlaves = getSlaveCountTotal();
-	int iGold = getSlaveSaleValue();
-	if (iSlaves <= 0 || iGold <= 0)
+	int iCaptives = getSlaveCountTotal();
+	if (iCaptives <= 0)
 		return false;
-	GET_PLAYER(getOwner()).changeGold(iGold);
-	// A sale transfers each carried captive to the friendly market as a
-	// settlable Slave unit.  Keep the established ACBase sale payout intact;
-	// the spawned units are the city-side Archid labor mechanic.
 	UnitTypes const eSlave = (UnitTypes)GC.getInfoTypeForString("UNIT_SLAVE", true);
-	if (eSlave != NO_UNIT)
+	UnitTypes const eChainGang = (UnitTypes)
+		GC.getInfoTypeForString("UNIT_CHAIN_GANG", true);
+	if (eSlave == NO_UNIT || eChainGang == NO_UNIT)
+		return false;
+	int iProcessed = 0;
+	int iPaidCaptives = 0;
+	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
 	{
-		for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
+		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
+		int const iNumCaptives = getSlaveCount(eSpecialist);
+		for (int j = 0; j < iNumCaptives; ++j)
 		{
-			SpecialistTypes const eSpecialist = (SpecialistTypes)i;
-			int const iNumSlaves = getSlaveCount(eSpecialist);
-			for (int j = 0; j < iNumSlaves; ++j)
-			{
-				CvUnit* pSlave = GET_PLAYER(pCity->getOwner()).initUnit(
-					eSlave, pCity->getX(), pCity->getY(), UNITAI_WORKER);
-				if (pSlave != NULL)
-				{
-					pSlave->setSlaveSpecialistType(eSpecialist);
-					pSlave->finishMoves();
-				}
-			}
+			CvUnit* pLaborer = GET_PLAYER(pCity->getOwner()).initUnit(
+				eSlave, pCity->getX(), pCity->getY(), UNITAI_WORKER);
+			if (pLaborer == NULL)
+				break;
+			pLaborer->setSlaveSpecialistType(eSpecialist);
+			pLaborer->finishMoves();
+			changeSlaveCount(eSpecialist, -1);
+			++iProcessed;
+			++iPaidCaptives;
 		}
 	}
-	changeSlaveCount(-iSlaves);
+	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
+	{
+		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
+		int const iCount = getCarriedSlaveUnitCount(eSpecialist);
+		for (int j = 0; j < iCount; ++j)
+		{
+			CvUnit* pSlave = GET_PLAYER(pCity->getOwner()).initUnit(
+				eSlave, pCity->getX(), pCity->getY(), UNITAI_WORKER);
+			if (pSlave == NULL)
+				break;
+			pSlave->setSlaveSpecialistType(eSpecialist);
+			pSlave->finishMoves();
+			changeCarriedSlaveUnitCount(eSpecialist, -1);
+			++iProcessed;
+			++iPaidCaptives;
+		}
+	}
+	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
+	{
+		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
+		int const iCount = getCarriedChainGangCount(eSpecialist);
+		for (int j = 0; j < iCount; ++j)
+		{
+			CvUnit* pChainGang = GET_PLAYER(pCity->getOwner()).initUnit(
+				eChainGang, pCity->getX(), pCity->getY(), UNITAI_WORKER);
+			if (pChainGang == NULL)
+				break;
+			pChainGang->setSlaveSpecialistType(eSpecialist);
+			pChainGang->finishMoves();
+			changeCarriedChainGangCount(eSpecialist, -1);
+			++iProcessed;
+		}
+	}
+	if (iProcessed <= 0)
+		return false;
+	int iGoldPerCaptive = GC.getDefineINT("SLAVERY_SLAVE_SALE_VALUE");
+	if (iGoldPerCaptive <= 0)
+		iGoldPerCaptive = 100;
+	int const iGold = iPaidCaptives * iGoldPerCaptive;
+	GET_PLAYER(getOwner()).changeGold(iGold);
 	if (pPlot->isActiveVisible(false))
 		NotifyEntity(MISSION_SELL_SLAVE);
 	finishMoves();
-	CvWString szBuffer = gDLL->getText("TXT_KEY_ACBASE_SLAVERY_SOLD", iSlaves, iGold);
+	CvWString szBuffer = gDLL->getText("TXT_KEY_ACBASE_SLAVERY_SOLD",
+		iProcessed, iGold);
 	gDLL->UI().addMessage(getOwner(), true, -1, szBuffer, "AS2D_PILLAGE",
 		MESSAGE_TYPE_INFO, getButton(), GC.getColorType("GREEN"),
 		pPlot->getX(), pPlot->getY());
 	return true;
 }
+
+bool CvUnit::canSentenceChainGang(CvPlot const* pPlot) const
+{
+	static CivicTypes const ePenalSystem = (CivicTypes)
+		GC.getInfoTypeForString("CIVIC_PENAL_SYSTEM", true);
+	CvPlot const* pActualPlot = plot();
+	if (pActualPlot == NULL || isDead() || isDelayedDeath() ||
+		getOwner() == NO_PLAYER || getSlaveCountTotal() <= 0 ||
+		ePenalSystem == NO_CIVIC || !GET_PLAYER(getOwner()).isCivic(ePenalSystem))
+		return false;
+	CvCity* pCity = pActualPlot->getPlotCity();
+	return pCity != NULL && pCity->getTeam() == getTeam() &&
+		pCity->isPrisonWorkCamp();
+}
+
+bool CvUnit::sentenceChainGangs()
+{
+	if (!canSentenceChainGang(plot()))
+		return false;
+	CvCity* pCity = plot()->getPlotCity();
+	UnitTypes const eChainGang = (UnitTypes)
+		GC.getInfoTypeForString("UNIT_CHAIN_GANG", true);
+	UnitTypes const eSlave = (UnitTypes)
+		GC.getInfoTypeForString("UNIT_SLAVE", true);
+	if (pCity == NULL || eChainGang == NO_UNIT || eSlave == NO_UNIT)
+		return false;
+	int iProcessed = 0;
+	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
+	{
+		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
+		int const iCaptives = getSlaveCount(eSpecialist);
+		for (int j = 0; j < iCaptives; ++j)
+		{
+			CvUnit* pChainGang = GET_PLAYER(pCity->getOwner()).initUnit(
+				eChainGang, pCity->getX(), pCity->getY(), UNITAI_WORKER);
+			if (pChainGang == NULL)
+				break;
+			pChainGang->setSlaveSpecialistType(eSpecialist);
+			pChainGang->finishMoves();
+			changeSlaveCount(eSpecialist, -1);
+			++iProcessed;
+		}
+	}
+	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
+	{
+		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
+		int const iCount = getCarriedSlaveUnitCount(eSpecialist);
+		for (int j = 0; j < iCount; ++j)
+		{
+			CvUnit* pSlave = GET_PLAYER(pCity->getOwner()).initUnit(
+				eSlave, pCity->getX(), pCity->getY(), UNITAI_WORKER);
+			if (pSlave == NULL)
+				break;
+			pSlave->setSlaveSpecialistType(eSpecialist);
+			pSlave->finishMoves();
+			changeCarriedSlaveUnitCount(eSpecialist, -1);
+			++iProcessed;
+		}
+	}
+	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
+	{
+		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
+		int const iCount = getCarriedChainGangCount(eSpecialist);
+		for (int j = 0; j < iCount; ++j)
+		{
+			CvUnit* pChainGang = GET_PLAYER(pCity->getOwner()).initUnit(
+				eChainGang, pCity->getX(), pCity->getY(), UNITAI_WORKER);
+			if (pChainGang == NULL)
+				break;
+			pChainGang->setSlaveSpecialistType(eSpecialist);
+			pChainGang->finishMoves();
+			changeCarriedChainGangCount(eSpecialist, -1);
+			++iProcessed;
+		}
+	}
+	if (iProcessed <= 0)
+		return false;
+	if (plot()->isActiveVisible(false))
+		NotifyEntity(MISSION_SENTENCE_CHAIN_GANG);
+	finishMoves();
+	CvWString szBuffer = gDLL->getText(
+		"TXT_KEY_ACBASE_SLAVERY_SENTENCED", iProcessed);
+	gDLL->UI().addMessage(getOwner(), true, -1, szBuffer, "AS2D_PILLAGE",
+		MESSAGE_TYPE_INFO, getButton(), GC.getColorType("GREEN"),
+		plot()->getX(), plot()->getY());
+	return true;
+}
+ReligionTypes CvUnit::getAuthorityTargetReligion(CvPlot const* pPlot) const
+{
+	if (pPlot == NULL || getOwner() == NO_PLAYER)
+		return NO_RELIGION;
+	CvCity const* pCity = pPlot->getPlotCity();
+	if (pCity == NULL)
+		return NO_RELIGION;
+	ReligionTypes const eOwnAuthority = GET_PLAYER(getOwner()).getStateReligion();
+	ReligionTypes eBestAuthority = NO_RELIGION;
+	int iBestPriority = -1;
+	for (int iReligion = 0; iReligion < GC.getNumReligionInfos(); iReligion++)
+	{
+		ReligionTypes const eAuthority = (ReligionTypes)iReligion;
+		if (eAuthority == eOwnAuthority || !pCity->isHasReligion(eAuthority))
+			continue;
+		int const iPriority = getAuthorityRemovalPriority(eAuthority);
+		if (iPriority > iBestPriority)
+		{
+			iBestPriority = iPriority;
+			eBestAuthority = eAuthority;
+		}
+	}
+	return eBestAuthority;
+}
+
+int CvUnit::getAuthorityRemovalPriority(ReligionTypes eAuthority) const
+{
+	if (getOwner() == NO_PLAYER || eAuthority == NO_RELIGION)
+		return -1;
+	CvPlayerAI const& kOwner = GET_PLAYER(getOwner());
+	int iBestPriority = 0;
+	for (PlayerAIIter<MAJOR_CIV> itFaction; itFaction.hasNext(); ++itFaction)
+	{
+		if (itFaction->getID() == getOwner() || !itFaction->isAlive() ||
+			itFaction->getStateReligion() != eAuthority)
+		{
+			continue;
+		}
+		int iPriority = 0;
+		if (GET_TEAM(getTeam()).isAtWar(itFaction->getTeam()))
+			iPriority = 1000;
+		else
+		{
+			switch (kOwner.AI_getAttitude(itFaction->getID()))
+			{
+			case ATTITUDE_FURIOUS:
+				iPriority = 500;
+				break;
+			case ATTITUDE_ANNOYED:
+				iPriority = 400;
+				break;
+			case ATTITUDE_CAUTIOUS:
+				iPriority = 300;
+				break;
+			case ATTITUDE_PLEASED:
+				iPriority = 200;
+				break;
+			case ATTITUDE_FRIENDLY:
+				iPriority = 100;
+				break;
+			default:
+				iPriority = 0;
+				break;
+			}
+		}
+		iBestPriority = std::max(iBestPriority, iPriority);
+	}
+	return iBestPriority;
+}
+
+bool CvUnit::canRemoveAuthority(CvPlot const* pPlot) const
+{
+	UnitTypes const eSecretService = (UnitTypes)GC.getInfoTypeForString(
+			"UNIT_SECRET_SERVICE", true);
+	if (getUnitType() != eSecretService || pPlot == NULL ||
+		getOwner() == NO_PLAYER || isDead() || isDelayedDeath() ||
+		!canMove() || !isCivicPrereqMet() ||
+		!canEnterTerritory(pPlot->getTeam(), false, pPlot->area()))
+	{
+		return false;
+	}
+	return pPlot->getPlotCity() != NULL &&
+			getAuthorityTargetReligion(pPlot) != NO_RELIGION;
+}
+
+bool CvUnit::removeForeignAuthority()
+{
+	CvPlot const* pPlot = plot();
+	if (!canRemoveAuthority(pPlot))
+		return false;
+	CvCity* pCity = pPlot->getPlotCity();
+	if (pCity == NULL)
+		return false;
+	ReligionTypes const eAuthority = getAuthorityTargetReligion(pPlot);
+	if (eAuthority == NO_RELIGION)
+		return false;
+	CvWString szAuthority = gDLL->getText(
+			GC.getInfo(eAuthority).getTextKeyWide());
+	CvWString szMessage = gDLL->getText(
+			"TXT_KEY_MISSION_REMOVE_AUTHORITY_SUCCESS",
+			szAuthority.GetCString(), pCity->getName().GetCString());
+	pCity->setHasReligion(eAuthority, false, false, true);
+	if (pPlot->isActiveVisible(false))
+		NotifyEntity(MISSION_REMOVE_AUTHORITY);
+	finishMoves();
+	gDLL->UI().addMessage(getOwner(), true, -1, szMessage, "",
+			MESSAGE_TYPE_INFO, getButton(), GC.getColorType("GREEN"),
+			pPlot->getX(), pPlot->getY());
+	return true;
+}
+
+int CvUnit::getGangsterPurgeChance() const
+{
+	int const iBaseChance = m_pUnitInfo->getGangsterPurgeChance();
+	if (iBaseChance < 0)
+		return -1;
+	int iChance = iBaseChance;
+	for (int i = 0; i < GC.getNumPromotionInfos(); ++i)
+	{
+		PromotionTypes const ePromotion = (PromotionTypes)i;
+		if (isHasPromotion(ePromotion))
+			iChance += GC.getInfo(ePromotion).getGangsterPurgeChanceChange();
+	}
+	return std::min(100, iChance);
+}
+
+bool CvUnit::canPurgeGangster(CvPlot const* pPlot, bool bTestVisible) const
+{
+	if (getGangsterPurgeChance() < 0 ||
+		getUnitCategoryType() != (UnitCategoryTypes)
+			GC.getInfoTypeForString("UNITCATEGORY_SECURITY", true) ||
+		getOwner() == NO_PLAYER || isDead() || isDelayedDeath() ||
+		!isCivicPrereqMet() || pPlot == NULL || pPlot != plot())
+	{
+		return false;
+	}
+	CvCity const* pCity = pPlot->getPlotCity();
+	if (pCity == NULL || pCity->getGangsterCount() <= 0)
+		return false;
+	return bTestVisible || canMove();
+}
+
+bool CvUnit::purgeGangster()
+{
+	CvPlot const* pPlot = plot();
+	if (!canPurgeGangster(pPlot, false))
+		return false;
+	CvCity* pCity = pPlot->getPlotCity();
+	if (pCity == NULL)
+		return false;
+
+	bool const bSuccess = SyncRandSuccess100(getGangsterPurgeChance());
+	if (bSuccess)
+	{
+		int const iGangsterCount = pCity->getGangsterCount();
+		int iTarget = GC.getGame().getSorenRandNum(iGangsterCount,
+				"Gangster Purge Target");
+		PlayerTypes eOriginalOwner = NO_PLAYER;
+		FOR_EACH_ENUM(CivPlayer)
+		{
+			PlayerTypes const eLoopOwner =
+					static_cast<PlayerTypes>(eLoopCivPlayer);
+			int const iCount = pCity->getGangsterCount(eLoopOwner);
+			if (iTarget < iCount)
+			{
+				eOriginalOwner = eLoopOwner;
+				break;
+			}
+			iTarget -= iCount;
+		}
+		if (eOriginalOwner == NO_PLAYER)
+		{
+			FAssertMsg(false, "Gangster purge target selection failed");
+			finishMoves();
+			return false;
+		}
+		pCity->changeGangsterCount(eOriginalOwner, -1);
+		changeExperience(1);
+	}
+	if (pPlot->isActiveVisible(false))
+		NotifyEntity(MISSION_PURGE_GANGSTER);
+	finishMoves();
+	CvWString szMessage = gDLL->getText(bSuccess ?
+			"TXT_KEY_MISSION_GANG_PURGE_SUCCESS" :
+			"TXT_KEY_MISSION_GANG_PURGE_FAILURE",
+			pCity->getName().GetCString());
+	gDLL->UI().addMessage(getOwner(), true, -1, szMessage, "",
+			MESSAGE_TYPE_INFO, getButton(),
+			GC.getColorType(bSuccess ? "GREEN" : "RED"),
+			pPlot->getX(), pPlot->getY());
+	return true;
+}
+
+bool CvUnit::isForager() const
+{
+	static UnitTypes const eForager = (UnitTypes)GC.getInfoTypeForString(
+			"UNIT_SURVIVALISM_FORAGER", true);
+	return eForager != NO_UNIT && getUnitType() == eForager;
+}
+
+static bool isForageFoodBonus(BonusTypes eBonus)
+{
+	static BonusTypes const aeFoodBonuses[] = {
+		(BonusTypes)GC.getInfoTypeForString("BONUS_CORN", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_CABBAGE", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_WILD_HERBS", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_BRAHMIN", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_BIG_HORNER", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_GECKO", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_IGUANA", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_GOLDEN_GECKO", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_FIRE_GECKO", true)
+	};
+	for (size_t i = 0; i < ARRAYSIZE(aeFoodBonuses); ++i)
+	{
+		if (aeFoodBonuses[i] != NO_BONUS && eBonus == aeFoodBonuses[i])
+			return true;
+	}
+	return false;
+}
+
+static bool isForageProductionBonus(BonusTypes eBonus)
+{
+	static BonusTypes const aeProductionBonuses[] = {
+		(BonusTypes)GC.getInfoTypeForString("BONUS_SCRAP_METAL", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_JUNK", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_BUILDING_MATERIALS", true)
+	};
+	for (size_t i = 0; i < ARRAYSIZE(aeProductionBonuses); ++i)
+	{
+		if (aeProductionBonuses[i] != NO_BONUS && eBonus == aeProductionBonuses[i])
+			return true;
+	}
+	return false;
+}
+
+// Land Foragers work land resources underfoot, but can gather Crab from an
+// unimproved, owned sea tile on an adjacent shoreline plot.
+static CvPlot* getForageSourcePlot(CvUnit const& kForager,
+	CvPlot const* pUnitPlot)
+{
+	if (pUnitPlot == NULL || pUnitPlot->isWater() ||
+		pUnitPlot->getOwner() != kForager.getOwner())
+	{
+		return NULL;
+	}
+	if (pUnitPlot->getImprovementType() == NO_IMPROVEMENT)
+	{
+		BonusTypes const eBonus = pUnitPlot->getBonusType(kForager.getTeam());
+		if (isForageFoodBonus(eBonus) || isForageProductionBonus(eBonus))
+			return const_cast<CvPlot*>(pUnitPlot);
+	}
+	static BonusTypes const eCrab = (BonusTypes)
+			GC.getInfoTypeForString("BONUS_CRAB", true);
+	if (eCrab == NO_BONUS)
+		return NULL;
+	for (int iDirection = 0; iDirection < NUM_DIRECTION_TYPES; iDirection++)
+	{
+		CvPlot* pAdjacent = plotDirection(pUnitPlot->getX(), pUnitPlot->getY(),
+				(DirectionTypes)iDirection);
+		if (pAdjacent != NULL && pAdjacent->isWater() &&
+			pAdjacent->getOwner() == kForager.getOwner() &&
+			pAdjacent->getImprovementType() == NO_IMPROVEMENT &&
+			pAdjacent->getBonusType(kForager.getTeam()) == eCrab)
+		{
+			return pAdjacent;
+		}
+	}
+	return NULL;
+}
+
+int CvUnit::getForageFood() const
+{
+	CvPlot* pSourcePlot = getForageSourcePlot(*this, plot());
+	if (pSourcePlot == NULL)
+		return 0;
+	BonusTypes const eBonus = pSourcePlot->getBonusType(getTeam());
+	static BonusTypes const eCrab = (BonusTypes)
+			GC.getInfoTypeForString("BONUS_CRAB", true);
+	if (eCrab != NO_BONUS && eBonus == eCrab)
+		return 5;
+	return (isForageFoodBonus(eBonus) ? 8 : 0);
+}
+
+int CvUnit::getForageProduction() const
+{
+	CvPlot* pSourcePlot = getForageSourcePlot(*this, plot());
+	if (pSourcePlot == NULL)
+		return 0;
+	return (isForageProductionBonus(
+		pSourcePlot->getBonusType(getTeam())) ? 5 : 0);
+}
+
+int CvUnit::getSurvivalismHunterFoodReward(int iBaseReward) const
+{
+	static UnitTypes const eHunter = (UnitTypes)GC.getInfoTypeForString(
+			"UNIT_SURVIVALISM_HUNTER", true);
+	static CivicTypes const eSurvivalism = (CivicTypes)
+			GC.getInfoTypeForString("CIVIC_SURVIVALISM", true);
+	static PromotionTypes const aeFoodPromotions[] = {
+		(PromotionTypes)GC.getInfoTypeForString(
+				"PROMOTION_HUNTERS_HARVEST_I", true),
+		(PromotionTypes)GC.getInfoTypeForString(
+				"PROMOTION_HUNTERS_HARVEST_II", true),
+		(PromotionTypes)GC.getInfoTypeForString(
+				"PROMOTION_HUNTERS_HARVEST_III", true)
+	};
+	if (iBaseReward <= 0 || eHunter == NO_UNIT || getUnitType() != eHunter ||
+		eSurvivalism == NO_CIVIC || !GET_PLAYER(getOwner()).isCivic(eSurvivalism))
+	{
+		return iBaseReward;
+	}
+	int iRanks = 0;
+	for (size_t i = 0; i < ARRAYSIZE(aeFoodPromotions); ++i)
+	{
+		if (aeFoodPromotions[i] != NO_PROMOTION &&
+			isHasPromotion(aeFoodPromotions[i]))
+		{
+			iRanks++;
+		}
+	}
+	// Promotion rewards follow the normal integer truncation used by pillage modifiers.
+	return iBaseReward * (100 + 25 * iRanks) / 100;
+}
+
+bool CvUnit::canForage(CvPlot const* pPlot) const
+{
+	if (!isForager() || getOwner() == NO_PLAYER || isDead() || isDelayedDeath() ||
+		!isCivicPrereqMet() || pPlot == NULL || pPlot->getOwner() != getOwner() ||
+		pPlot->isWater())
+	{
+		return false;
+	}
+	CvPlot* pSourcePlot = getForageSourcePlot(*this, pPlot);
+	if (pSourcePlot == NULL || pSourcePlot->getOwner() != getOwner() ||
+		pSourcePlot->getImprovementType() != NO_IMPROVEMENT)
+	{
+		return false;
+	}
+	if (!pSourcePlot->isWater())
+	{
+		FOR_EACH_UNIT_IN(pOther, *pSourcePlot)
+		{
+			if (pOther != this && pOther->isForager())
+				return false;
+		}
+	}
+	else
+	{
+		for (int iDirection = 0; iDirection < NUM_DIRECTION_TYPES; iDirection++)
+		{
+			CvPlot* pStandPlot = plotDirection(pSourcePlot->getX(),
+					pSourcePlot->getY(), (DirectionTypes)iDirection);
+			if (pStandPlot == NULL || pStandPlot->isWater())
+				continue;
+			FOR_EACH_UNIT_IN(pOther, *pStandPlot)
+			{
+				if (pOther != this && pOther->isForager() &&
+					pOther->getGroup()->getActivityType() == ACTIVITY_SENTRY &&
+					getForageSourcePlot(*pOther, pOther->plot()) == pSourcePlot)
+				{
+					return false;
+				}
+			}
+		}
+	}
+	return true;
+}
+
+bool CvUnit::forage()
+{
+	if (!canForage(plot()) || !canMove())
+		return false;
+	if (plot()->isActiveVisible(false))
+		NotifyEntity(MISSION_FORAGE);
+	finishMoves();
+	getGroup()->setActivityType(ACTIVITY_SENTRY);
+	return true;
+}
+
+void CvUnit::doForage()
+{
+	if (!canForage(plot()))
+		return;
+	CvCity* pCity = GC.getMap().findCity(getX(), getY(), getOwner(), NO_TEAM,
+			true, false);
+	if (pCity == NULL)
+		return;
+	int const iFood = getForageFood();
+	int const iProduction = getForageProduction();
+	if (iFood > 0)
+		pCity->changeFood(iFood);
+	if (iProduction > 0)
+		pCity->changeProduction(iProduction);
+}
+
+static bool isDeniableBanditRaider(CvUnit const& kUnit)
+{
+	static UnitTypes const eNomadBandit = (UnitTypes)GC.getInfoTypeForString(
+			"UNIT_NOMAD_BANDIT", true);
+	static PromotionTypes const eRaidersInstinct = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_RAIDERS_INSTINCT", true);
+	return eNomadBandit != NO_UNIT && kUnit.getUnitType() == eNomadBandit &&
+		kUnit.getUnitInfo().isHiddenNationality() &&
+		eRaidersInstinct != NO_PROMOTION &&
+		kUnit.isHasPromotion(eRaidersInstinct);
+}
+
 bool CvUnit::canPillage(CvPlot const& kPlot) const
 {
 	if (!m_pUnitInfo->isPillage())
@@ -5645,11 +6426,14 @@ bool CvUnit::canPillage(CvPlot const& kPlot) const
 	{
 		/*	advc: There should be no AI code here, but that's not my doing. I've only
 			moved (and renamed) CvUnit::potentialWarAction. See also canAirBombAt. */
+		bool const bDeniableBanditRaid = isDeniableBanditRaider(*this) &&
+			kPlot.isImproved() && kPlot.getTeam() != getTeam() &&
+			!atWar(getTeam(), kPlot.getTeam());
 		if (!AI().AI_mayAttack(kPlot))
 		{	//if ((pPlot->getImprovementType() == NO_IMPROVEMENT) || (pPlot->getOwner() != getOwner())) // BtS
 			/*  K-Mod, 16/dec/10, karadoc
 				enabled the pillaging of own roads */
-			if (kPlot.getOwner() != getOwner() ||
+			if ((kPlot.getOwner() != getOwner() && !bDeniableBanditRaid) ||
 				(!kPlot.isImproved() && !kPlot.isRoute()))
 			{
 				return false;
@@ -5678,10 +6462,14 @@ bool CvUnit::pillage(/* advc.111: */ bool bForceImprovement)
 	if (kPlot.isOwned())
 	{
 		// we should not be calling this without declaring war first, so do not declare war here
-		if (!isEnemy(kPlot))
+		bool const bDeniableBanditRaid = isDeniableBanditRaider(*this) &&
+			kPlot.isImproved() && kPlot.getTeam() != getTeam() &&
+			!atWar(getTeam(), kPlot.getTeam());
+		if (!isEnemy(kPlot) && !bDeniableBanditRaid)
 		{	//if ((kPlot.getImprovementType() == NO_IMPROVEMENT) || (kPlot.getOwner() != getOwner())) // BtS
 			// K-Mod, 16/dec/10: enabled the pillaging of own roads
-			if (kPlot.getOwner() != getOwner() || (!kPlot.isImproved() && !kPlot.isRoute()))
+			if ((kPlot.getOwner() != getOwner() && !bDeniableBanditRaid) ||
+				(!kPlot.isImproved() && !kPlot.isRoute()))
 				return false;
 		}
 	}
@@ -5721,12 +6509,92 @@ bool CvUnit::pillage(/* advc.111: */ bool bForceImprovement)
 		improvements that replace themselves upon being pillaged.) */
 	if (bPillaged)
 		CvEventReporter::getInstance().unitPillage(this, eOldImprovement, eOldRoute, getOwner());
+	static UnitTypes const eSurvivalismHunter = (UnitTypes)
+			GC.getInfoTypeForString("UNIT_SURVIVALISM_HUNTER", true);
+	static CivicTypes const eSurvivalism = (CivicTypes)
+			GC.getInfoTypeForString("CIVIC_SURVIVALISM", true);
+	static ImprovementTypes const aeCreatureDens[] = {
+		(ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_RAD_BEAR_DEN", true),
+		(ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_DEATHCLAW_DEN", true),
+		(ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_RAD_SCORPION_DEN", true),
+		(ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_RAD_SPIDER_DEN", true)
+	};
+	bool bCreatureDen = false;
+	for (size_t i = 0; i < ARRAYSIZE(aeCreatureDens); ++i)
+	{
+		if (aeCreatureDens[i] != NO_IMPROVEMENT && eOldImprovement == aeCreatureDens[i])
+			bCreatureDen = true;
+	}
+	if (bPillaged && bCreatureDen && eSurvivalismHunter != NO_UNIT &&
+		getUnitType() == eSurvivalismHunter && eSurvivalism != NO_CIVIC &&
+		GET_PLAYER(getOwner()).isCivic(eSurvivalism))
+	{
+		CvCity* pNearestCity = GC.getMap().findCity(kPlot.getX(), kPlot.getY(),
+				getOwner(), NO_TEAM, true, false);
+		if (pNearestCity != NULL)
+		{
+			int const iFoodReward = getSurvivalismHunterFoodReward(20);
+			pNearestCity->changeFood(iFoodReward);
+			CvWString szMessage = gDLL->getText(
+					"TXT_KEY_SURVIVALISM_HUNTER_DEN_REWARD",
+				iFoodReward, pNearestCity->getNameKey());
+			gDLL->UI().addMessage(getOwner(), true, -1, szMessage, "AS2D_PILLAGE",
+					MESSAGE_TYPE_INFO, getButton(), GC.getColorType("GREEN"),
+					kPlot.getX(), kPlot.getY());
+		}
+	}
 	return true;
 }
 
 // Pillage rewards are data-driven by the improvement's PillageYields and
 // PillageCommerces arrays. One positive entry from each category is selected
 // per pillage, matching the Fallout-TTW - R behavior.
+static bool isGangEnforcerPillagePromotion(PromotionTypes ePromotion)
+{
+	static PromotionTypes const eBloodMoney = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_BLOOD_MONEY", true);
+	static PromotionTypes const eHardBargain = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_HARD_BARGAIN", true);
+	static PromotionTypes const eProtectionRacket = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_PROTECTION_RACKET", true);
+	static PromotionTypes const eClaimTheBlock = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_CLAIM_THE_BLOCK", true);
+	static PromotionTypes const ePersuasion = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_PERSUASION", true);
+	return ePromotion == eBloodMoney || ePromotion == eHardBargain ||
+		ePromotion == eProtectionRacket || ePromotion == eClaimTheBlock ||
+		ePromotion == ePersuasion;
+}
+
+static bool isGangEnforcerPillageActive(CvUnit const& kUnit)
+{
+	static UnitTypes const eGangEnforcer = (UnitTypes)
+			GC.getInfoTypeForString("UNIT_GANG_ENFORCER", true);
+	return eGangEnforcer == NO_UNIT || kUnit.getUnitType() != eGangEnforcer ||
+		kUnit.isCivicPrereqMet();
+}
+
+int CvUnit::getPillageChangeForContext(bool bCombatVictory) const
+{
+	int iPillageChange = 0;
+	for (int iPromotion = 0; iPromotion < GC.getNumPromotionInfos(); ++iPromotion)
+	{
+		PromotionTypes const ePromotion = (PromotionTypes)iPromotion;
+		if (!isHasPromotion(ePromotion))
+			continue;
+		if (!isGangEnforcerPillageActive(*this) &&
+			isGangEnforcerPillagePromotion(ePromotion))
+			continue;
+		CvPromotionInfo const& kPromotion = GC.getInfo(ePromotion);
+		if (bCombatVictory ? kPromotion.isPillageEffectsOnCombatVictory() :
+				kPromotion.isPillageEffectsOnImprovement())
+		{
+			iPillageChange += kPromotion.getPillageChange();
+		}
+	}
+	return iPillageChange;
+}
+
 void CvUnit::grantPillageRewards(CvPlot const& kPlot, ImprovementTypes eImprovement)
 {
 	if (eImprovement == NO_IMPROVEMENT)
@@ -5760,7 +6628,11 @@ void CvUnit::grantPillageRewards(CvPlot const& kPlot, ImprovementTypes eImprovem
 	{
 		YieldTypes const eYield = aeValidYields[SyncRandNum((int)aeValidYields.size())];
 		int iReward = kImprovement.getPillageYield((int)eYield);
-		iReward += (getPillageChange() * iReward) / 100;
+		iReward += (getPillageChangeForContext(false) * iReward) / 100;
+		static ImprovementTypes const eDeathclawDen = (ImprovementTypes)
+				GC.getInfoTypeForString("IMPROVEMENT_DEATHCLAW_DEN", true);
+		if (eYield == YIELD_FOOD && eImprovement == eDeathclawDen)
+			iReward = getSurvivalismHunterFoodReward(iReward);
 		iReward = std::max(0, iReward);
 		if (iReward > 0)
 		{
@@ -5799,7 +6671,7 @@ void CvUnit::grantPillageRewards(CvPlot const& kPlot, ImprovementTypes eImprovem
 	CommerceTypes const eCommerce = aeValidCommerces[
 		SyncRandNum((int)aeValidCommerces.size())];
 	int iReward = kImprovement.getPillageCommerce((int)eCommerce);
-	iReward += (getPillageChange() * iReward) / 100;
+	iReward += (getPillageChangeForContext(false) * iReward) / 100;
 	iReward = (iReward * std::max(0,
 			100 + kPlayer.getPillageCommerceModifier(eCommerce))) / 100;
 	iReward = std::max(0, iReward);
@@ -5870,14 +6742,37 @@ void CvUnit::grantPillageRewards(CvPlot const& kPlot, ImprovementTypes eImprovem
 // improvement's configured PillageYields/PillageCommerces.  This keeps the
 // base reward contract intact while allowing a promotion to opt into extra
 // research, culture, espionage, or marauder income.
-void CvUnit::grantPillagePromotionRewards(CvPlot const& kPlot, int iPillageGold)
+void CvUnit::grantPillagePromotionRewards(CvPlot const& kPlot, int iPillageGold,
+	TeamTypes eEspionageTargetTeam, bool bCombatVictory)
 {
 	if (iPillageGold <= 0)
 		return;
 
 	CvPlayer& kPlayer = GET_PLAYER(getOwner());
 	CvWString szBuffer;
-	if (isPillageMarauder())
+	bool bPillageMarauder = false;
+	bool bPillageResearch = false;
+	bool bPillageCulture = false;
+	bool bPillageEspionage = false;
+	for (int iPromotion = 0; iPromotion < GC.getNumPromotionInfos(); ++iPromotion)
+	{
+		PromotionTypes const ePromotion = (PromotionTypes)iPromotion;
+		if (!isHasPromotion(ePromotion))
+			continue;
+		if (!isGangEnforcerPillageActive(*this) &&
+			isGangEnforcerPillagePromotion(ePromotion))
+			continue;
+		CvPromotionInfo const& kPromotion = GC.getInfo(ePromotion);
+		if (bCombatVictory ? kPromotion.isPillageEffectsOnCombatVictory() :
+				kPromotion.isPillageEffectsOnImprovement())
+		{
+			bPillageMarauder |= kPromotion.isPillageMarauder();
+			bPillageResearch |= kPromotion.isPillageResearch();
+			bPillageCulture |= kPromotion.isPillageCulture();
+			bPillageEspionage |= kPromotion.isPillageEspionage();
+		}
+	}
+	if (bPillageMarauder)
 	{
 		kPlayer.changeGold(iPillageGold);
 		szBuffer = gDLL->getText("TXT_KEY_ACBASE_PILLAGE_MARAUDER_REWARD",
@@ -5887,7 +6782,7 @@ void CvUnit::grantPillagePromotionRewards(CvPlot const& kPlot, int iPillageGold)
 				kPlot.getX(), kPlot.getY());
 	}
 
-	if (isPillageResearch())
+	if (bPillageResearch)
 	{
 		TechTypes eTech = kPlayer.getCurrentResearch();
 		if (eTech != NO_TECH && kPlayer.canResearch(eTech, true))
@@ -5902,7 +6797,7 @@ void CvUnit::grantPillagePromotionRewards(CvPlot const& kPlot, int iPillageGold)
 		}
 	}
 
-	if (isPillageCulture())
+	if (bPillageCulture)
 	{
 		CvCity* pCity = GC.getMap().findCity(getX(), getY(), getOwner(),
 				NO_TEAM, true, false);
@@ -5917,10 +6812,11 @@ void CvUnit::grantPillagePromotionRewards(CvPlot const& kPlot, int iPillageGold)
 		}
 	}
 
-	if (isPillageEspionage() && kPlot.getTeam() != NO_TEAM)
+	if (bPillageEspionage && eEspionageTargetTeam != NO_TEAM &&
+		eEspionageTargetTeam != kPlayer.getTeam())
 	{
 		GET_TEAM(kPlayer.getTeam()).changeEspionagePointsAgainstTeam(
-				kPlot.getTeam(), iPillageGold);
+				eEspionageTargetTeam, iPillageGold);
 		szBuffer = gDLL->getText("TXT_KEY_ACBASE_PILLAGE_PROMOTION_ESPIONAGE",
 				iPillageGold);
 		gDLL->UI().addMessage(getOwner(), true, -1, szBuffer, "AS2D_PILLAGE",
@@ -5934,8 +6830,10 @@ void CvUnit::doPillageOnMove(CvPlot* pPlot)
 	if (!isPillageOnMove() || pPlot == NULL || !pPlot->isOwned() ||
 		pPlot->getImprovementType() == NO_IMPROVEMENT || isCargo())
 		return;
+	bool const bDeniableBanditRaid = isDeniableBanditRaider(*this) &&
+		pPlot->getTeam() != getTeam();
 	if (GC.getInfo(pPlot->getImprovementType()).isPermanent() ||
-		!atWar(getTeam(), pPlot->getTeam()))
+		(!atWar(getTeam(), pPlot->getTeam()) && !bDeniableBanditRaid))
 		return;
 
 	// The automatic raid is free: preserve movement and made-attack state
@@ -5952,13 +6850,14 @@ void CvUnit::doPillageOnMove(CvPlot* pPlot)
 
 void CvUnit::doPillageOnVictory(CvUnit* pDefeated, bool bAttacking)
 {
-	if (!isPillageOnVictory() || pDefeated == NULL || pDefeated->plot() == NULL)
+	if (!isGangEnforcerPillageActive(*this) || !isPillageOnVictory() ||
+		pDefeated == NULL || pDefeated->plot() == NULL)
 		return;
 
 	int iPillageGold = pDefeated->getLevel() * pDefeated->getExperience();
 	if (pDefeated->getLeaderUnitType() != NO_UNIT)
 		iPillageGold *= pDefeated->getLevel();
-	iPillageGold += (getPillageChange() * iPillageGold) / 100;
+	iPillageGold += (getPillageChangeForContext(true) * iPillageGold) / 100;
 	if (iPillageGold <= 0)
 		return;
 
@@ -5969,7 +6868,7 @@ void CvUnit::doPillageOnVictory(CvUnit* pDefeated, bool bAttacking)
 	gDLL->UI().addMessage(getOwner(), true, -1, szBuffer, "AS2D_PILLAGED",
 			MESSAGE_TYPE_INFO, getButton(), GC.getColorType("GREEN"),
 			kPlot.getX(), kPlot.getY());
-	grantPillagePromotionRewards(kPlot, iPillageGold);
+	grantPillagePromotionRewards(kPlot, iPillageGold, pDefeated->getTeam(), true);
 }
 
 // adv.111: Cut from pillage()
@@ -5998,7 +6897,22 @@ bool CvUnit::pillageImprovement()
 					so that a message gets shown. */
 				iPillageGold++;
 				iPillageGold += SyncRandNum(iPillageBase - 1); // </advc.004>
-				iPillageGold += (getPillageChange() * iPillageGold) / 100;
+				iPillageGold += (getPillageChangeForContext(false) * iPillageGold) / 100;
+				// Civic bonuses modify standard improvement PillageGold after unit
+				// promotion effects; bonus-resource pillage commerce and combat loot
+				// are handled by separate paths.
+				for (CivicOptionTypes eCivicOption = (CivicOptionTypes)0;
+					eCivicOption < GC.getNumCivicOptionInfos();
+					eCivicOption = (CivicOptionTypes)(eCivicOption + 1))
+				{
+					CivicTypes const eActiveCivic = kPlayer.getCivics(eCivicOption);
+					if (eActiveCivic != NO_CIVIC)
+					{
+						int const iCivicModifier = GC.getInfo(eActiveCivic).
+							getImprovementPillageGoldModifier();
+						iPillageGold += (iCivicModifier * iPillageGold) / 100;
+					}
+				}
 				// K-Mod end
 			}
 		}
@@ -6053,7 +6967,7 @@ bool CvUnit::pillageImprovement()
 					GC.getColorType("GREEN"), kPlot.getX(), kPlot.getY());
 		}
 		grantPillageRewards(kPlot, eOldImprovement);
-		grantPillagePromotionRewards(kPlot, iPillageGold);
+		grantPillagePromotionRewards(kPlot, iPillageGold, kPlot.getTeam(), false);
 		}
 	}
 	kPlot.setImprovementType(GC.getInfo(kPlot.getImprovementType()).
@@ -6876,7 +7790,11 @@ bool CvUnit::canJoin(const CvPlot* pPlot, SpecialistTypes eSpecialist) const
 	if (eSpecialist == NO_SPECIALIST || pPlot == NULL)
 		return false;
 	bool const bSlaveJoin = isSlave() && getSlaveSpecialistType() == eSpecialist;
-	if (!bSlaveJoin && !m_pUnitInfo->getGreatPeoples(eSpecialist))
+	bool const bPopulationJoin =
+		m_pUnitInfo->getJoinCityPopulationChange() > 0 &&
+		m_pUnitInfo->getJoinCityPopulationSpecialist() == eSpecialist;
+	if (!bPopulationJoin && !bSlaveJoin &&
+		!m_pUnitInfo->getGreatPeoples(eSpecialist))
 		return false;
 	CvCity* pCity = pPlot->getPlotCity();
 	if (pCity == NULL)
@@ -6884,6 +7802,12 @@ bool CvUnit::canJoin(const CvPlot* pPlot, SpecialistTypes eSpecialist) const
 	if (!pCity->canJoin())
 		return false;
 	if (pCity->getTeam() != getTeam())
+		return false;
+	// The configured limit is exclusive. Recheck it here, including when the
+	// queued MISSION_JOIN executes, so stacks cannot push a city past the cap.
+	if (bPopulationJoin && m_pUnitInfo->getJoinCityPopulationLimit() > 0 &&
+		pCity->getPopulation() >=
+		m_pUnitInfo->getJoinCityPopulationLimit())
 		return false;
 	if (isSlave() && !canWorkCity(pPlot))
 		return false;
@@ -6900,9 +7824,18 @@ bool CvUnit::join(SpecialistTypes eSpecialist)
 	CvCity* pCity = getPlot().getPlotCity();
 	if (pCity != NULL)
 	{
-		pCity->changeFreeSpecialistCount(eSpecialist, 1);
-		if (isSlave())
-			pCity->changeSettledSlaveCount(eSpecialist, 1);
+		bool const bPopulationJoin =
+			m_pUnitInfo->getJoinCityPopulationChange() > 0 &&
+			m_pUnitInfo->getJoinCityPopulationSpecialist() == eSpecialist;
+		if (bPopulationJoin)
+			pCity->changePopulation(
+				m_pUnitInfo->getJoinCityPopulationChange());
+		else
+		{
+			pCity->changeFreeSpecialistCount(eSpecialist, 1);
+			if (isSlave())
+				pCity->changeSettledSlaveCount(eSpecialist, 1);
+		}
 	}
 	if (getPlot().isActiveVisible(false))
 		NotifyEntity(MISSION_JOIN);
@@ -7032,7 +7965,10 @@ int CvUnit::getHurryProduction(const CvPlot* pPlot) const
 		return 0;
 
 	int iProduction = getMaxHurryProduction(pCity);
-	iProduction = std::min(pCity->productionLeft(), iProduction);
+	UnitTypes const eCivilEngineer = (UnitTypes)GC.getInfoTypeForString(
+			"UNIT_CIVIL_ENGINEER", true);
+	if (getUnitType() != eCivilEngineer)
+		iProduction = std::min(pCity->productionLeft(), iProduction);
 
 	return std::max(0, iProduction);
 }
@@ -7042,18 +7978,27 @@ bool CvUnit::canHurry(const CvPlot* pPlot, bool bTestVisible) const
 {
 	if (isDelayedDeath())
 		return false;
-	if (getHurryProduction(pPlot) == 0)
-		return false;
 	CvCity* pCity = pPlot->getPlotCity();
 	if (pCity == NULL)
 		return false;
+	UnitTypes const eCivilEngineer = (UnitTypes)GC.getInfoTypeForString(
+			"UNIT_CIVIL_ENGINEER", true);
+	if (getUnitType() == eCivilEngineer)
+	{
+		if (!isCivicPrereqMet() || pCity->getOwner() != getOwner() ||
+			!(pCity->isProductionUnit() || pCity->isProductionBuilding() ||
+			pCity->isProductionProject()) || getHurryProduction(pPlot) == 0)
+		{
+			return false;
+		}
+		return true;
+	}
+	if (getHurryProduction(pPlot) == 0)
+		return false;
 	if (pCity->getProductionTurnsLeft() == 1)
 		return false;
-	if (!bTestVisible)
-	{
-		if (!pCity->isProductionBuilding())
-			return false;
-	}
+	if (!bTestVisible && !pCity->isProductionBuilding())
+		return false;
 	return true;
 }
 
@@ -7088,7 +8033,7 @@ int CvUnit::getTradeGold(const CvPlot* pPlot) const
 
 bool CvUnit::canTrade(const CvPlot* pPlot, bool bTestVisible) const
 {
-	if (isDelayedDeath())
+	if (isDelayedDeath() || !isCivicPrereqMet())
 		return false;
 	CvCity const* pCity = pPlot->getPlotCity();
 	if (pCity == NULL)
@@ -7195,6 +8140,25 @@ bool CvUnit::canInfiltrate(const CvPlot* pPlot, bool bTestVisible) const
 		return false;
 	if (GC.getGame().isOption(GAMEOPTION_NO_ESPIONAGE))
 		return false;
+	static UnitTypes const eGangInfiltrator = (UnitTypes)
+			GC.getInfoTypeForString("UNIT_GANG_INFILTRATOR", true);
+	if (eGangInfiltrator != NO_UNIT && getUnitType() == eGangInfiltrator)
+	{
+		static CivicTypes const eGang = (CivicTypes)
+				GC.getInfoTypeForString("CIVIC_GANG", true);
+		if (eGang == NO_CIVIC || !GET_PLAYER(getOwner()).isCivic(eGang))
+			return false;
+		CvCity const* pCity = (pPlot == NULL ? NULL : pPlot->getPlotCity());
+		if (pCity == NULL || pCity->isBarbarian() ||
+			pCity->getTeam() == getTeam())
+			return false;
+		if (!bTestVisible && !canMove())
+			return false;
+		if (pCity->getGangsterCount() >= 5 &&
+			pCity->getGangsterCount(getOwner()) >= 5)
+			return false;
+		return true;
+	}
 	if (getEspionagePoints(NULL) == 0)
 		return false;
 	CvCity const* pCity = pPlot->getPlotCity();
@@ -7213,6 +8177,101 @@ bool CvUnit::infiltrate()
 {
 	if (!canInfiltrate(plot()))
 		return false;
+	static UnitTypes const eGangInfiltrator = (UnitTypes)
+			GC.getInfoTypeForString("UNIT_GANG_INFILTRATOR", true);
+	if (eGangInfiltrator != NO_UNIT && getUnitType() == eGangInfiltrator)
+	{
+		CvCity* pCity = getPlot().getPlotCity();
+		FAssert(pCity != NULL);
+		PlayerTypes const eTargetOwner = pCity->getOwner();
+		bool const bIntercepted = SyncRandSuccess10000(
+				100 * getSpyInterceptPercent(TEAMID(eTargetOwner), true));
+		if (bIntercepted)
+		{
+			CvWString szTargetMessage = gDLL->getText(
+					"TXT_KEY_GANG_INFILTRATOR_INTERCEPTED_TARGET",
+					pCity->getNameKey());
+			gDLL->UI().addMessage(eTargetOwner, true, -1, szTargetMessage,
+					pCity->getPlot(), "AS2D_EXPOSE", MESSAGE_TYPE_INFO,
+					getButton(), GC.getColorType("GREEN"));
+			CvWString szFailure = gDLL->getText(
+					"TXT_KEY_GANG_INFILTRATOR_RESULT_FAILURE",
+					pCity->getNameKey());
+			gDLL->UI().addMessage(getOwner(), true, -1, szFailure, pCity->getPlot(),
+					"AS2D_EXPOSED", MESSAGE_TYPE_INFO, getButton(),
+					GC.getColorType("RED"));
+		}
+		else
+		{
+			bool bPlaced = false;
+			if (pCity->getGangsterCount() < 5)
+			{
+				pCity->changeGangsterCount(getOwner(), 1);
+				bPlaced = true;
+			}
+			else
+			{
+				int iEligibleGangsters = 0;
+				FOR_EACH_ENUM(CivPlayer)
+				{
+					PlayerTypes const eGangsterOwner =
+							static_cast<PlayerTypes>(eLoopCivPlayer);
+					if (eGangsterOwner != getOwner())
+						iEligibleGangsters +=
+								pCity->getGangsterCount(eGangsterOwner);
+				}
+				if (iEligibleGangsters > 0 && SyncRandSuccess100(50))
+				{
+					int iGangsterChoice = SyncRandNum(iEligibleGangsters);
+					PlayerTypes eGangsterOwnerToReplace = NO_PLAYER;
+					FOR_EACH_ENUM(CivPlayer)
+					{
+						PlayerTypes const eGangsterOwner =
+								static_cast<PlayerTypes>(eLoopCivPlayer);
+						if (eGangsterOwner == getOwner())
+							continue;
+						int const iOwnerCount =
+								pCity->getGangsterCount(eGangsterOwner);
+						if (iGangsterChoice < iOwnerCount)
+						{
+							eGangsterOwnerToReplace = eGangsterOwner;
+							break;
+						}
+						iGangsterChoice -= iOwnerCount;
+					}
+					if (eGangsterOwnerToReplace != NO_PLAYER)
+					{
+						pCity->changeGangsterCount(
+								eGangsterOwnerToReplace, -1);
+						pCity->changeGangsterCount(getOwner(), 1);
+						bPlaced = true;
+					}
+				}
+			}
+			if (bPlaced)
+			{
+				CvWString szSuccess = gDLL->getText(
+						"TXT_KEY_GANG_INFILTRATOR_RESULT_SUCCESS",
+						pCity->getNameKey());
+				gDLL->UI().addMessage(getOwner(), true, -1, szSuccess,
+						pCity->getPlot(), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO,
+						getButton(), GC.getColorType("GREEN"));
+			}
+			else
+			{
+				CvWString szFailure = gDLL->getText(
+						"TXT_KEY_GANG_INFILTRATOR_RESULT_FAILURE",
+						pCity->getNameKey());
+				gDLL->UI().addMessage(getOwner(), true, -1, szFailure,
+						pCity->getPlot(), "AS2D_NEGATIVE_DINK", MESSAGE_TYPE_INFO,
+						getButton(), GC.getColorType("RED"));
+			}
+		}
+		if (getPlot().isActiveVisible(false))
+			NotifyEntity(MISSION_INFILTRATE);
+		kill(true);
+		return true;
+	}
 	int iPoints = getEspionagePoints(NULL);
 	GET_TEAM(getTeam()).changeEspionagePointsAgainstTeam(TEAMID(getPlot().getOwner()), iPoints);
 	GET_TEAM(getTeam()).changeEspionagePointsEver(iPoints);
@@ -7495,7 +8554,7 @@ bool CvUnit::canBuild(CvPlot const& kPlot, BuildTypes eBuild, bool bTestVisible,
 	if (!m_pUnitInfo->getBuilds(eBuild))
 		return false;
 	if (!GET_PLAYER(getOwner()).canBuild(kPlot, eBuild, false, bTestVisible,
-		bIgnoreFoW)) // advc.181
+		bIgnoreFoW, getBuildGoldCostModifier())) // advc.181
 	{
 		return false;
 	}
@@ -7512,7 +8571,8 @@ bool CvUnit::build(BuildTypes eBuild)
 	// Note: notify entity must come before changeBuildProgress - because once the unit is done building,
 	// that function will notify the entity to stop building.
 	NotifyEntity((MissionTypes)GC.getInfo(eBuild).getMissionType());
-	GET_PLAYER(getOwner()).changeGold(-(GET_PLAYER(getOwner()).getBuildCost(getPlot(), eBuild)));
+	GET_PLAYER(getOwner()).changeGold(-GET_PLAYER(getOwner()).getBuildCost(
+		getPlot(), eBuild, getBuildGoldCostModifier()));
 	ImprovementTypes eOldImprovement = getPlot().getImprovementType();
 	bool bLeaveFeature = isBuildLeaveFeature(getPlot().getFeatureType(), eBuild);
 	bool bFinished = getPlot().changeBuildProgress(eBuild, workRate(false),
@@ -7532,44 +8592,11 @@ bool CvUnit::build(BuildTypes eBuild)
 				getPlot().getX(), getPlot().getY(), eNewImprovement, 1);
 		}
 
-		// A completed improvement may create one unit immediately.  Requirements
-		// are checked against the builder's civics; rate modifiers apply only to
-		// per-turn spawns, matching the Fallout component's on-build behavior.
-		if (eNewImprovement != NO_IMPROVEMENT)
-		{
-			CvImprovementInfo const& kImprovement = GC.getInfo(eNewImprovement);
-			if (eNewImprovement != eOldImprovement &&
-				kImprovement.isSpawnOnBuild() &&
-				kImprovement.getSpawnUnitType() != NO_UNIT)
-			{
-				bool bValid = true;
-				for (CivicTypes eCivic = (CivicTypes)0;
-					eCivic < GC.getNumCivicInfos();
-					eCivic = (CivicTypes)(eCivic + 1))
-				{
-					if (!kImprovement.getSpawnRequiresCivic(eCivic))
-						continue;
-					CivicOptionTypes const eOption = (CivicOptionTypes)
-						GC.getCivicInfo(eCivic).getCivicOptionType();
-					if (GET_PLAYER(getOwner()).getCivics(eOption) != eCivic)
-					{
-						bValid = false;
-						break;
-					}
-				}
-				if (bValid)
-				{
-					UnitTypes const eSpawnUnit = (UnitTypes)
-						kImprovement.getSpawnUnitType();
-					if (kImprovement.isSpawnBarbarian())
-						GET_PLAYER(BARBARIAN_PLAYER).initUnit(eSpawnUnit,
-							getX(), getY(), NO_UNITAI);
-					else
-						GET_PLAYER(getOwner()).initUnit(eSpawnUnit,
-							getX(), getY(), NO_UNITAI);
-				}
-			}
-		}
+		// New builds and improvement upgrades share the same one-shot spawn
+		// path. Civic requirements use the builder's current civics.
+		if (eNewImprovement != NO_IMPROVEMENT && eNewImprovement != eOldImprovement)
+			getPlot().spawnUnitOnImprovementBuild(eNewImprovement, getOwner(),
+				eOldImprovement);
 
 		if (GC.getInfo(eBuild).isKill() || getUnitInfo().isSingleBuild())
 			kill(true);
@@ -7713,6 +8740,13 @@ bool CvUnit::lead(int iUnitId)
 
 		pUnit->joinGroup(NULL, true, true);
 		pUnit->promote(eLeaderPromotion, getID());
+		static int const iFieldCommanderMarker =
+				GC.getInfoTypeForString("PROMOTION_FIELD_COMMANDER");
+		if (iFieldCommanderMarker >= 0 &&
+			isHasPromotion((PromotionTypes)iFieldCommanderMarker))
+		{
+			pUnit->setHasPromotion((PromotionTypes)iFieldCommanderMarker, true);
+		}
 
 		if (getPlot().isActiveVisible(false))
 			NotifyEntity(MISSION_LEAD);
@@ -8205,7 +9239,10 @@ CvCity* CvUnit::getUpgradeCity(UnitTypes eUnit, bool bSearch, int* iSearchValue)
 						iValue *= 16;
 					}
 					// if we cannot path there, not as good.
-					if (!generatePath(pCity->getPlot(), NO_MOVEMENT_FLAGS, true))
+					/*	This is a strategic availability estimate; current moves left
+						shouldn't make an upgrade city appear unreachable. It can also
+						be queried for a human-owned unit. */
+					if (!generatePath(pCity->getPlot(), MOVE_MAX_MOVES, true))
 						iValue *= 16;
 					/*	<advc.139> This should really be checked in a CvUnitAI function.
 						That said, the whole search part of this function is really
@@ -8488,8 +9525,12 @@ BuildTypes CvUnit::getBuildType() const
 		case MISSION_HURRY:
 		case MISSION_TRADE:
 		case MISSION_SELL_SLAVE:
+		case MISSION_REMOVE_AUTHORITY:
 		case MISSION_GREAT_WORK:
 		case MISSION_INFILTRATE:
+		case MISSION_GANG_INFILTRATE:
+		case MISSION_PURGE_GANGSTER:
+		case MISSION_FORAGE:
 		case MISSION_GOLDEN_AGE:
 		case MISSION_LEAD:
 		case MISSION_ESPIONAGE:
@@ -8529,6 +9570,19 @@ int CvUnit::workRate(bool bMax) const
 	return iRate;
 }
 
+int CvUnit::getBuildGoldCostModifier() const
+{
+	int iModifier = getUnitInfo().getBuildGoldCostModifier();
+	for (int i = 0; i < GC.getNumPromotionInfos(); ++i)
+	{
+		PromotionTypes const ePromotion = (PromotionTypes)i;
+		if (isHasPromotion(ePromotion))
+			iModifier += GC.getInfo(ePromotion).
+				getBuildGoldCostModifierChange();
+	}
+	return std::max(0, std::min(100, iModifier));
+}
+
 // advc.315b: Renamed from "isNoCityCapture" b/c no-unit-capture is no longer implied
 bool CvUnit::isNoCityCapture() const
 {
@@ -8542,6 +9596,25 @@ bool CvUnit::isNoUnitCapture() const
 	return (isNoCityCapture() && !m_pUnitInfo->isOnlyAttackBarbarians());
 }
 
+
+int CvUnit::getGarrisonHappiness() const
+{
+	CvPlot const* pPlot = plot();
+	if (getOwner() == NO_PLAYER || !isCivicPrereqMet() || pPlot == NULL ||
+		!pPlot->isCity() || pPlot->getPlotCity()->getOwner() != getOwner())
+	{
+		return 0;
+	}
+
+	int iHappiness = getUnitInfo().getGarrisonHappiness();
+	for (int i = 0; i < GC.getNumPromotionInfos(); ++i)
+	{
+		PromotionTypes const ePromotion = (PromotionTypes)i;
+		if (isHasPromotion(ePromotion))
+			iHappiness += GC.getInfo(ePromotion).getGarrisonHappinessChange();
+	}
+	return iHappiness;
+}
 
 bool CvUnit::isMilitaryHappiness() const
 {
@@ -8623,6 +9696,25 @@ void CvUnit::setBaseCombatStr(int iCombat)
 	m_iBaseCombat = iCombat;
 }
 
+
+static int getCivicUnitCombatStrengthModifier(CvUnit const& kUnit)
+{
+	if (kUnit.getDomainType() != DOMAIN_LAND ||
+		kUnit.getUnitCombatType() == NO_UNITCOMBAT)
+		return 0;
+
+	int iModifier = 0;
+	CvPlayer const& kOwner = GET_PLAYER(kUnit.getOwner());
+	FOR_EACH_ENUM(CivicOption)
+	{
+		CivicTypes const eCivic = kOwner.getCivics(eLoopCivicOption);
+		if (eCivic != NO_CIVIC)
+			iModifier += GC.getInfo(eCivic).
+				getUnitCombatStrengthModifier(kUnit.getUnitCombatType());
+	}
+	return iModifier;
+}
+
 /*	maxCombatStr can be called in four different configurations
 	+	pPlot == NULL, pAttacker == NULL for combat when this is the attacker;
 	+	pPlot valid, pAttacker valid for combat when this is the defender;
@@ -8669,6 +9761,22 @@ int CvUnit::maxCombatStr(CvPlot const* pPlot, CvUnit const* pAttacker,
 	iModifier += iExtraModifier;
 	if (pCombatDetails != NULL)
 		pCombatDetails->iExtraCombatPercent = iExtraModifier;
+	// A Commander support assignment lasts for the whole turn. During odds
+	// previews, show the nearest available Commander's prospective bonus.
+	iExtraModifier = getCommandAuraSupportCombatPercent();
+	if (iExtraModifier == 0)
+	{
+		CvUnit const* pCommandAura = getBestCommandAuraSource(true);
+		if (pCommandAura != NULL)
+			iExtraModifier = pCommandAura->getCommandAuraCombatPercent();
+	}
+	iModifier += iExtraModifier;
+	if (pCombatDetails != NULL)
+		pCombatDetails->iExtraCombatPercent += iExtraModifier;
+	iExtraModifier = getCivicUnitCombatStrengthModifier(*this);
+	iModifier += iExtraModifier;
+	if (pCombatDetails != NULL)
+		pCombatDetails->iExtraCombatPercent += iExtraModifier;
 
 	/*	do modifiers for animals and barbarians
 		(leaving these out for bAttackingUnknownDefender case) */
@@ -10274,7 +11382,10 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 		if (pOldPlot->getTeam() != getTeam() && (pOldPlot->getTeam() == NO_TEAM ||
 			!GET_TEAM(pOldPlot->getTeam()).isVassal(getTeam())))
 		{
-			GET_PLAYER(getOwner()).changeNumOutsideUnits(-1);
+			GET_PLAYER(getOwner()).changeNumOutsideUnits(-1,
+					CvString::format("CvUnit::setXY leaving unit=%d owner=%d team=%d plot=(%d,%d) plotTeam=%d",
+					getID(), (int)getOwner(), (int)getTeam(), pOldPlot->getX(),
+					pOldPlot->getY(), (int)pOldPlot->getTeam()).c_str());
 		}
 
 		setLastMoveTurn(GC.getGame().getTurnSlice());
@@ -10284,6 +11395,8 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 		{
 			if (isMilitaryHappiness())
 				pOldCity->changeMilitaryHappinessUnits(-1);
+			if (getGarrisonHappiness() != 0)
+				pOldCity->updateGarrisonHappiness();
 		}
 		{
 			CvCity* pWorkingCity = pOldPlot->getWorkingCity();
@@ -10401,7 +11514,10 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 		if (pNewPlot->getTeam() != getTeam() && (pNewPlot->getTeam() == NO_TEAM ||
 			!GET_TEAM(pNewPlot->getTeam()).isVassal(getTeam())))
 		{
-			GET_PLAYER(getOwner()).changeNumOutsideUnits(1);
+			GET_PLAYER(getOwner()).changeNumOutsideUnits(1,
+					CvString::format("CvUnit::setXY entering unit=%d owner=%d team=%d plot=(%d,%d) plotTeam=%d",
+					getID(), (int)getOwner(), (int)getTeam(), pNewPlot->getX(),
+					pNewPlot->getY(), (int)pNewPlot->getTeam()).c_str());
 		}
 		if (shouldLoadOnMove(pNewPlot))
 			load();
@@ -10423,6 +11539,8 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 		{
 			if (isMilitaryHappiness())
 				pNewCity->changeMilitaryHappinessUnits(1);
+				if (getGarrisonHappiness() != 0)
+					pNewCity->updateGarrisonHappiness();
 			  // <advc.001b>
 			if (GC.getDefineBOOL(CvGlobals::CAN_TRAIN_CHECKS_AIR_UNIT_CAP) &&
 				m_pUnitInfo->getAirUnitCap() > 0 && pNewCity->getOwner() == getOwner())
@@ -10745,9 +11863,13 @@ void CvUnit::changeExperience(int iChange, int iMax, bool bFromCombat, bool bInB
 				* iGlobalPercent) / SQR( // advc.312
 				100));
 
-		if (getExperiencePercent() != 0)
+		int const iAuraExperiencePercent =
+				getNearbyCommandAuraExperiencePercent();
+		int const iTotalExperiencePercent = getExperiencePercent() +
+				iAuraExperiencePercent;
+		if (iTotalExperiencePercent != 0)
 		{
-			iUnitExperience *= std::max(0, 100 + getExperiencePercent());
+			iUnitExperience *= std::max(0, 100 + iTotalExperiencePercent);
 			iUnitExperience /= 100;
 		}
 	}
@@ -11062,6 +12184,268 @@ void CvUnit::changeSameTileHeal(int iChange)
 int CvUnit::getAdjacentTileHeal() const
 {
 	return m_iAdjacentTileHeal;
+}
+
+int CvUnit::getHealingAuraRadius() const
+{
+	if (m_pUnitInfo == NULL)
+		return 0;
+	int iRadius = m_pUnitInfo->getHealingAuraRadius();
+	for (int i = 0; i < GC.getNumPromotionInfos(); ++i)
+	{
+		PromotionTypes const ePromotion = (PromotionTypes)i;
+		if (isHasPromotion(ePromotion))
+			iRadius += GC.getInfo(ePromotion).getHealingAuraRadiusChange();
+	}
+	return std::max(0, std::min(3, iRadius));
+}
+
+int CvUnit::getCommandAuraRadius() const
+{
+	if (m_pUnitInfo == NULL || getOwner() == NO_PLAYER)
+		return 0;
+	CivicTypes const eCivic = m_pUnitInfo->getCommandAuraCivicPrereq();
+	if (eCivic != NO_CIVIC && !GET_PLAYER(getOwner()).isCivic(eCivic))
+		return 0;
+	int iRadius = m_pUnitInfo->getCommandAuraRadius();
+	for (int i = 0; i < GC.getNumPromotionInfos(); ++i)
+	{
+		PromotionTypes const ePromotion = (PromotionTypes)i;
+		if (isHasPromotion(ePromotion))
+			iRadius += GC.getInfo(ePromotion).getCommandAuraRadiusChange();
+	}
+	return std::max(0, std::min(3, iRadius));
+}
+
+int CvUnit::getCommandAuraCombatPercent() const
+{
+	if (m_pUnitInfo == NULL || getOwner() == NO_PLAYER)
+		return 0;
+	CivicTypes const eCivic = m_pUnitInfo->getCommandAuraCivicPrereq();
+	if (eCivic != NO_CIVIC && !GET_PLAYER(getOwner()).isCivic(eCivic))
+		return 0;
+	int iPercent = m_pUnitInfo->getCommandAuraCombatPercent();
+	for (int i = 0; i < GC.getNumPromotionInfos(); ++i)
+	{
+		PromotionTypes const ePromotion = (PromotionTypes)i;
+		if (isHasPromotion(ePromotion))
+			iPercent += GC.getInfo(ePromotion).
+				getCommandAuraCombatPercentChange();
+	}
+	return std::max(0, iPercent);
+}
+
+int CvUnit::getCommandAuraExperiencePercent() const
+{
+	if (m_pUnitInfo == NULL || getOwner() == NO_PLAYER)
+		return 0;
+	CivicTypes const eCivic = m_pUnitInfo->getCommandAuraCivicPrereq();
+	if (eCivic != NO_CIVIC && !GET_PLAYER(getOwner()).isCivic(eCivic))
+		return 0;
+	int iPercent = m_pUnitInfo->getCommandAuraExperiencePercent();
+	for (int i = 0; i < GC.getNumPromotionInfos(); ++i)
+	{
+		PromotionTypes const ePromotion = (PromotionTypes)i;
+		if (isHasPromotion(ePromotion))
+			iPercent += GC.getInfo(ePromotion).
+				getCommandAuraExperiencePercentChange();
+	}
+	return std::max(0, iPercent);
+}
+
+int CvUnit::getCommandControlPointsCapacity() const
+{
+	if (m_pUnitInfo == NULL)
+		return 0;
+	int iPoints = m_pUnitInfo->getCommandControlPoints();
+	for (int i = 0; i < GC.getNumPromotionInfos(); ++i)
+	{
+		PromotionTypes const ePromotion = (PromotionTypes)i;
+		if (isHasPromotion(ePromotion))
+			iPoints += GC.getInfo(ePromotion).
+				getCommandControlPointsChange();
+	}
+	return std::max(0, iPoints);
+}
+
+void CvUnit::refreshCommandAuraControlPoints()
+{
+	int const iTurn = GC.getGame().getGameTurn();
+	if (m_iCommandAuraControlPointsTurn == iTurn)
+		return;
+	m_iCommandAuraControlPointsTurn = iTurn;
+	m_iCommandAuraControlPointsRemaining = getCommandControlPointsCapacity();
+}
+
+CvUnit const* CvUnit::getBestCommandAuraSource(bool bRequireControlPoints) const
+{
+	if (m_pUnitInfo == NULL || m_pPlot == NULL || getOwner() == NO_PLAYER ||
+		getDomainType() != DOMAIN_LAND || baseCombatStr() <= 0 || isCargo() ||
+		!isCivicPrereqMet())
+		return NULL;
+
+	CvUnit const* pBest = NULL;
+	int iBestDistance = MAX_INT;
+	int const iTurn = GC.getGame().getGameTurn();
+	for (int iDX = -3; iDX <= 3; ++iDX)
+	{
+		for (int iDY = -3; iDY <= 3; ++iDY)
+		{
+			CvPlot* pAuraPlot = plotXY(getX(), getY(), iDX, iDY);
+			if (pAuraPlot == NULL || plotDistance(plot(), pAuraPlot) > 3)
+				continue;
+			for (CLLNode<IDInfo> const* pUnitNode = pAuraPlot->headUnitNode();
+				pUnitNode != NULL; pUnitNode = pAuraPlot->nextUnitNode(pUnitNode))
+			{
+				CvUnit const* pSource = ::getUnit(pUnitNode->m_data);
+				if (pSource == NULL || pSource == this || pSource->isDead() ||
+					pSource->isDelayedDeath() || pSource->getTeam() != getTeam() ||
+					pSource->isCargo() ||
+					pSource->getCommandAuraCombatPercent() <= 0)
+					continue;
+				int const iDistance = plotDistance(plot(), pSource->plot());
+				if (iDistance > pSource->getCommandAuraRadius() ||
+					iDistance > iBestDistance)
+					continue;
+				if (bRequireControlPoints)
+				{
+					int const iAvailable =
+						(pSource->m_iCommandAuraControlPointsTurn == iTurn ?
+						pSource->m_iCommandAuraControlPointsRemaining :
+						pSource->getCommandControlPointsCapacity());
+					if (iAvailable <= 0)
+						continue;
+				}
+				if (iDistance < iBestDistance || pBest == NULL)
+				{
+					pBest = pSource;
+					iBestDistance = iDistance;
+				}
+			}
+		}
+	}
+	return pBest;
+}
+
+int CvUnit::getCommandAuraSupportCombatPercent() const
+{
+	if (m_iCommandAuraSupportTurn != GC.getGame().getGameTurn() ||
+		m_iCommandAuraSupportCombatPercent <= 0)
+		return 0;
+	if (m_iCommandAuraSupportOwner >= 0 &&
+		m_iCommandAuraSupportOwner < MAX_PLAYERS)
+	{
+		CvUnit* pSource = GET_PLAYER(
+			(PlayerTypes)m_iCommandAuraSupportOwner).getUnit(
+			m_iCommandAuraSupportUnit);
+		// Keep support after its source is defeated, but respect the civic gate
+		// while the Commander is still alive.
+		if (pSource != NULL && !pSource->isDead() &&
+			pSource->getCommandAuraCombatPercent() <= 0)
+			return 0;
+	}
+	return m_iCommandAuraSupportCombatPercent;
+}
+
+void CvUnit::assignCommandAuraSupportForCombat()
+{
+	int const iTurn = GC.getGame().getGameTurn();
+	if (m_iCommandAuraSupportTurn == iTurn)
+		return;
+	CvUnit const* pSourceConst = getBestCommandAuraSource(true);
+	if (pSourceConst == NULL)
+		return;
+	CvUnit* pSource = const_cast<CvUnit*>(pSourceConst);
+	pSource->refreshCommandAuraControlPoints();
+	if (pSource->m_iCommandAuraControlPointsRemaining <= 0)
+		return;
+	--pSource->m_iCommandAuraControlPointsRemaining;
+	m_iCommandAuraSupportTurn = iTurn;
+	m_iCommandAuraSupportOwner = pSource->getOwner();
+	m_iCommandAuraSupportUnit = pSource->getID();
+	m_iCommandAuraSupportCombatPercent =
+		pSource->getCommandAuraCombatPercent();
+}
+
+CvUnit const* CvUnit::getBestCommandAuraExperienceSource() const
+{
+	if (m_pUnitInfo == NULL || m_pPlot == NULL || getOwner() == NO_PLAYER ||
+		getDomainType() != DOMAIN_LAND || baseCombatStr() <= 0 || isCargo() ||
+		!isCivicPrereqMet())
+		return NULL;
+	CvUnit const* pBest = NULL;
+	int iBestPercent = 0;
+	int iBestDistance = MAX_INT;
+	for (int iDX = -3; iDX <= 3; ++iDX)
+	{
+		for (int iDY = -3; iDY <= 3; ++iDY)
+		{
+			CvPlot* pAuraPlot = plotXY(getX(), getY(), iDX, iDY);
+			if (pAuraPlot == NULL || plotDistance(plot(), pAuraPlot) > 3)
+				continue;
+			for (CLLNode<IDInfo> const* pUnitNode = pAuraPlot->headUnitNode();
+				pUnitNode != NULL; pUnitNode = pAuraPlot->nextUnitNode(pUnitNode))
+			{
+				CvUnit const* pSource = ::getUnit(pUnitNode->m_data);
+				if (pSource == NULL || pSource->isDead() ||
+					pSource->isDelayedDeath() || pSource->isCargo() ||
+					pSource->getTeam() != getTeam())
+					continue;
+				int const iPercent = pSource->getCommandAuraExperiencePercent();
+				int const iDistance = plotDistance(plot(), pSource->plot());
+				if (iPercent <= 0 || iDistance > pSource->getCommandAuraRadius())
+					continue;
+				if (iPercent > iBestPercent ||
+					(iPercent == iBestPercent && iDistance < iBestDistance))
+				{
+					pBest = pSource;
+					iBestPercent = iPercent;
+					iBestDistance = iDistance;
+				}
+			}
+		}
+	}
+	return pBest;
+}
+
+int CvUnit::getNearbyCommandAuraExperiencePercent() const
+{
+	CvUnit const* pSource = getBestCommandAuraExperienceSource();
+	return (pSource == NULL ? 0 : pSource->getCommandAuraExperiencePercent());
+}
+
+void CvUnit::awardCommandAuraVictoryExperience()
+{
+	CvUnit* pCommandSource = NULL;
+	if (m_iCommandAuraSupportTurn == GC.getGame().getGameTurn() &&
+		m_iCommandAuraSupportOwner >= 0 &&
+		m_iCommandAuraSupportOwner < MAX_PLAYERS)
+	{
+		pCommandSource = GET_PLAYER(
+			(PlayerTypes)m_iCommandAuraSupportOwner).getUnit(
+			m_iCommandAuraSupportUnit);
+		if (pCommandSource != NULL && !pCommandSource->isDead() &&
+			!pCommandSource->isDelayedDeath() &&
+			pCommandSource->getCommandAuraCombatPercent() > 0)
+		{
+			pCommandSource->changeExperience(1, pCommandSource->maxXPValue());
+		}
+	}
+
+	CvUnit const* pExperienceSourceConst =
+		getBestCommandAuraExperienceSource();
+	if (pExperienceSourceConst != NULL &&
+		pExperienceSourceConst != pCommandSource)
+	{
+		CvUnit* pExperienceSource =
+			const_cast<CvUnit*>(pExperienceSourceConst);
+		if (!pExperienceSource->isDead() &&
+			!pExperienceSource->isDelayedDeath())
+		{
+			pExperienceSource->changeExperience(1,
+				pExperienceSource->maxXPValue());
+		}
+	}
 }
 
 void CvUnit::changeAdjacentTileHeal(int iChange)
@@ -11556,6 +12940,7 @@ void CvUnit::setCombatUnit(CvUnit* pCombatUnit, bool bAttacking)
 				(pCombatUnit->isActiveOwned() &&
 				!GC.getGame().isMPOption(MPOPTION_SIMULTANEOUS_TURNS))));
 		m_combatUnit = pCombatUnit->getIDInfo();
+		assignCommandAuraSupportForCombat();
 		setCombatFirstStrikes(pCombatUnit->immuneToFirstStrikes() ? 0 :
 				(firstStrikes() + SyncRandNum(chanceFirstStrikes() + 1)));
 	}
@@ -11860,6 +13245,91 @@ bool CvUnit::canAcquirePromotion(PromotionTypes ePromotion) const
 {
 	FAssertEnumBounds(ePromotion);
 
+	static CivicTypes const eBanditryCivic = (CivicTypes)
+			GC.getInfoTypeForString("CIVIC_BANDITRY", true);
+	static PromotionTypes const eRaidersInstinct = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_RAIDERS_INSTINCT", true);
+	static PromotionTypes const eRoamingBandit = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_ROAMING_BANDIT", true);
+	static PromotionTypes const eMarauder = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_MARAUDER", true);
+	static PromotionTypes const eDemoralizer = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_DEMORALIZER", true);
+	static PromotionTypes const eIndustrialEspionage = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_INDUSTRIAL_ESPIONAGE", true);
+	static PromotionTypes const eSneak = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_SNEAK", true);
+	static PromotionTypes const eMurderousBandit = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_MURDEROUS_BANDIT", true);
+	static PromotionTypes const eRaidersCut = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_RAIDERS_CUT", true);
+	static UnitTypes const eNomadBandit = (UnitTypes)
+			GC.getInfoTypeForString("UNIT_NOMAD_BANDIT", true);
+	static UnitTypes const eRaiderLord = (UnitTypes)
+			GC.getInfoTypeForString("UNIT_RAIDER_LORD", true);
+	static UnitTypes const eGangEnforcer = (UnitTypes)
+			GC.getInfoTypeForString("UNIT_GANG_ENFORCER", true);
+	static PromotionTypes const eBloodMoney = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_BLOOD_MONEY", true);
+	static PromotionTypes const eHardBargain = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_HARD_BARGAIN", true);
+	static PromotionTypes const eProtectionRacket = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_PROTECTION_RACKET", true);
+	static PromotionTypes const eClaimTheBlock = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_CLAIM_THE_BLOCK", true);
+	static PromotionTypes const ePersuasion = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_PERSUASION", true);
+	static UnitTypes const eSurvivalismHunter = (UnitTypes)
+			GC.getInfoTypeForString("UNIT_SURVIVALISM_HUNTER", true);
+	static PromotionTypes const eSurvivalismHunterGate = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_SURVIVALISM_HUNTER_GATE", true);
+	static PromotionTypes const eHuntersHarvest1 = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_HUNTERS_HARVEST_I", true);
+	static PromotionTypes const eHuntersHarvest2 = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_HUNTERS_HARVEST_II", true);
+	static PromotionTypes const eHuntersHarvest3 = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_HUNTERS_HARVEST_III", true);
+	bool const bBanditryPillagePromotion = ePromotion == eRoamingBandit ||
+		ePromotion == eMarauder || ePromotion == eDemoralizer ||
+		ePromotion == eIndustrialEspionage || ePromotion == eSneak ||
+		ePromotion == eMurderousBandit || ePromotion == eRaidersCut;
+	if (ePromotion == eRaidersInstinct)
+		return false;
+	if (ePromotion == eBloodMoney)
+		return false;
+	if (ePromotion == eSurvivalismHunterGate)
+		return false;
+	bool const bSurvivalismHunterFoodPromotion = ePromotion == eHuntersHarvest1 ||
+		ePromotion == eHuntersHarvest2 || ePromotion == eHuntersHarvest3;
+	if (bSurvivalismHunterFoodPromotion &&
+		(getUnitType() != eSurvivalismHunter ||
+		!isHasPromotion(eSurvivalismHunterGate) || !isCivicPrereqMet()))
+	{
+		return false;
+	}
+	if (GC.getInfo(ePromotion).getGangsterPurgeChanceChange() > 0 &&
+		getGangsterPurgeChance() < 0)
+	{
+		return false;
+	}
+	bool const bGangEnforcerXpPromotion = ePromotion == eHardBargain ||
+		ePromotion == eProtectionRacket || ePromotion == eClaimTheBlock ||
+		ePromotion == ePersuasion;
+	if (bGangEnforcerXpPromotion &&
+		(getUnitType() != eGangEnforcer || !isCivicPrereqMet() ||
+		!isHasPromotion(eBloodMoney)))
+		return false;
+	if (bBanditryPillagePromotion)
+	{
+		if (ePromotion == eRoamingBandit || ePromotion == eRaidersCut ||
+			eBanditryCivic == NO_CIVIC || eRaidersInstinct == NO_PROMOTION ||
+			!isHasPromotion(eRaidersInstinct) ||
+			!GET_PLAYER(getOwner()).isCivic(eBanditryCivic))
+			return false;
+		if (ePromotion == eMurderousBandit && getUnitType() != eNomadBandit)
+			return false;
+	}
+
 	if (isHasPromotion(ePromotion))
 		return false;
 
@@ -12021,7 +13491,7 @@ int CvUnit::rangedCombatRange() const
 int CvUnit::rangedCombatStrength() const
 {
 	int iStrength = m_pUnitInfo->getRangedCombatStrength();
-	int iPercent = 0;
+	int iPercent = getCivicUnitCombatStrengthModifier(*this);
 	FOR_EACH_ENUM(Promotion)
 	{
 		if (isHasPromotion(eLoopPromotion))
@@ -12060,12 +13530,71 @@ int CvUnit::collateralDamageMaxUnits() const
 }
 
 
+void CvUnit::addFTTWRPowerUpPromotion(PromotionTypes ePromotion,
+	CivicTypes eCivicGate)
+{
+	if (ePromotion < 0 || ePromotion >= GC.getNumPromotionInfos())
+		return;
+	for (size_t i = 0; i < m_aiFTTWRPowerUpPromotions.size(); ++i)
+	{
+		if (m_aiFTTWRPowerUpPromotions[i] == (int)ePromotion &&
+			m_aiFTTWRPowerUpPromotionCivics[i] == (int)eCivicGate)
+			return;
+	}
+	if (isHasPromotion(ePromotion) &&
+		std::find(m_aiFTTWRPowerUpPromotions.begin(),
+			m_aiFTTWRPowerUpPromotions.end(), (int)ePromotion) ==
+			m_aiFTTWRPowerUpPromotions.end())
+		return;
+	m_aiFTTWRPowerUpPromotions.push_back((int)ePromotion);
+	m_aiFTTWRPowerUpPromotionCivics.push_back((int)eCivicGate);
+	updateFTTWRPowerUpPromotionsActive();
+}
+
+void CvUnit::updateFTTWRPowerUpPromotionsActive()
+{
+	for (size_t i = 0; i < m_aiFTTWRPowerUpPromotions.size(); ++i)
+	{
+		int const iPromotion = m_aiFTTWRPowerUpPromotions[i];
+		if (iPromotion < 0 || iPromotion >= GC.getNumPromotionInfos())
+			continue;
+		PromotionTypes const ePromotion = (PromotionTypes)iPromotion;
+		bool bApply = false;
+		for (size_t j = 0; j < m_aiFTTWRPowerUpPromotions.size(); ++j)
+		{
+			if (m_aiFTTWRPowerUpPromotions[j] != iPromotion)
+				continue;
+			int const iCivic = m_aiFTTWRPowerUpPromotionCivics[j];
+			if (iCivic == NO_CIVIC ||
+				(iCivic >= 0 && iCivic < GC.getNumCivicInfos() &&
+				GET_PLAYER(getOwner()).isCivic((CivicTypes)iCivic)))
+			{
+				bApply = true;
+				break;
+			}
+		}
+		if (bApply && !m_abHasPromotion.get(ePromotion))
+			setHasPromotion(ePromotion, true);
+		else if (!bApply && m_abHasPromotion.get(ePromotion))
+			setHasPromotion(ePromotion, false);
+	}
+}
+
 void CvUnit::setHasPromotion(PromotionTypes ePromotion, bool bNewValue)
 {
 	if (isHasPromotion(ePromotion) == bNewValue)
 		return;
 
 	m_abHasPromotion.set(ePromotion, bNewValue);
+	CvPlot const* pPromotionPlot = plot();
+	if (GC.getInfo(ePromotion).getGarrisonHappinessChange() != 0 &&
+		getOwner() != NO_PLAYER && pPromotionPlot != NULL &&
+		pPromotionPlot->isCity() &&
+		pPromotionPlot->getPlotCity()->getOwner() == getOwner() &&
+		isCivicPrereqMet())
+	{
+		pPromotionPlot->getPlotCity()->updateGarrisonHappiness();
+	}
 
 	int iChange = (isHasPromotion(ePromotion) ? 1 : -1);
 
@@ -12216,6 +13745,12 @@ void CvUnit::read(FDataStreamBase* pStream)
 	m_iPillageOnVictoryCount = 0;
 	m_iPillageResearchCount = 0;
 	m_homeCity.reset();
+	m_iCommandAuraControlPointsRemaining = 0;
+	m_iCommandAuraControlPointsTurn = -1;
+	m_iCommandAuraSupportTurn = -1;
+	m_iCommandAuraSupportOwner = NO_PLAYER;
+	m_iCommandAuraSupportUnit = FFreeList::INVALID_INDEX;
+	m_iCommandAuraSupportCombatPercent = 0;
 
 	pStream->Read(&m_iID);
 	pStream->Read(&m_iGroupID);
@@ -12244,6 +13779,8 @@ void CvUnit::read(FDataStreamBase* pStream)
 	m_iEnslaveCountExtra = 0;
 	m_iSlaveSpecialistType = NO_SPECIALIST;
 	m_aiSlaveCount.reset();
+	m_aiCarriedSlaveUnits.reset();
+	m_aiCarriedChainGangs.reset();
 	bool bHasSlaveCounts = false;
 	if ((uiFlag & ARCHID_SLAVERY_UNIT_SAVE_FLAG) != 0)
 	{
@@ -12255,6 +13792,11 @@ void CvUnit::read(FDataStreamBase* pStream)
 		{
 			m_aiSlaveCount.read(pStream);
 			bHasSlaveCounts = true;
+		}
+		if ((uiFlag & ARCHID_SLAVERY_UNIT_LABOR_COUNTS_SAVE_FLAG) != 0)
+		{
+			m_aiCarriedSlaveUnits.read(pStream);
+			m_aiCarriedChainGangs.read(pStream);
 		}
 	}
 	pStream->Read(&m_iAttackPlotX);
@@ -12361,6 +13903,24 @@ void CvUnit::read(FDataStreamBase* pStream)
 	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
 	{
 		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
+		int iValue = std::max(0, m_aiCarriedSlaveUnits.get(eSpecialist));
+		if (iValue > iSlots)
+			iValue = std::max(0, iSlots);
+		m_aiCarriedSlaveUnits.set(eSpecialist, iValue);
+		iSlots -= iValue;
+	}
+	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
+	{
+		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
+		int iValue = std::max(0, m_aiCarriedChainGangs.get(eSpecialist));
+		if (iValue > iSlots)
+			iValue = std::max(0, iSlots);
+		m_aiCarriedChainGangs.set(eSpecialist, iValue);
+		iSlots -= iValue;
+	}
+	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
+	{
+		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
 		int iValue = std::max(0, m_aiSlaveCount.get(eSpecialist));
 		if (iValue > iSlots)
 			iValue = std::max(0, iSlots);
@@ -12454,11 +14014,64 @@ void CvUnit::read(FDataStreamBase* pStream)
 		m_aiExtraFeatureDefensePercent.readArray<int>(pStream);
 		m_aiExtraUnitCombatModifier.readArray<int>(pStream);
 	}
+	if ((uiFlag & COMMAND_AURA_UNIT_SAVE_FLAG) != 0)
+	{
+		pStream->Read(&m_iCommandAuraControlPointsRemaining);
+		pStream->Read(&m_iCommandAuraControlPointsTurn);
+		pStream->Read(&m_iCommandAuraSupportTurn);
+		pStream->Read(&m_iCommandAuraSupportOwner);
+		pStream->Read(&m_iCommandAuraSupportUnit);
+		pStream->Read(&m_iCommandAuraSupportCombatPercent);
+		m_iCommandAuraControlPointsRemaining = std::max(0,
+			m_iCommandAuraControlPointsRemaining);
+		m_iCommandAuraSupportCombatPercent = std::max(0,
+			m_iCommandAuraSupportCombatPercent);
+	}
+	m_aiFTTWRPowerUpPromotions.clear();
+	m_aiFTTWRPowerUpPromotionCivics.clear();
+	if ((uiFlag & FTTWR_POWERUP_UNIT_SAVE_FLAG) != 0)
+	{
+		int iPowerUpPromotionCount = 0;
+		pStream->Read(&iPowerUpPromotionCount);
+		for (int i = 0; i < iPowerUpPromotionCount; ++i)
+		{
+			int iPromotion = NO_PROMOTION;
+			pStream->Read(&iPromotion);
+			if (iPromotion >= 0 && iPromotion < GC.getNumPromotionInfos())
+			{
+				m_aiFTTWRPowerUpPromotions.push_back(iPromotion);
+				m_aiFTTWRPowerUpPromotionCivics.push_back((int)
+					GC.getInfoTypeForString("CIVIC_PROFESSIONAL_MILITARY", true));
+			}
+		}
+	}
+	if ((uiFlag & FTTWR_POWERUP_CIVIC_SAVE_FLAG) != 0)
+	{
+		m_aiFTTWRPowerUpPromotions.clear();
+		m_aiFTTWRPowerUpPromotionCivics.clear();
+		int iPowerUpPromotionCount = 0;
+		pStream->Read(&iPowerUpPromotionCount);
+		iPowerUpPromotionCount = std::max(0, std::min(iPowerUpPromotionCount,
+			GC.getNumPromotionInfos() * 2));
+		for (int i = 0; i < iPowerUpPromotionCount; ++i)
+		{
+			int iPromotion = NO_PROMOTION;
+			int iCivic = NO_CIVIC;
+			pStream->Read(&iPromotion);
+			pStream->Read(&iCivic);
+			if (iPromotion >= 0 && iPromotion < GC.getNumPromotionInfos())
+			{
+				m_aiFTTWRPowerUpPromotions.push_back(iPromotion);
+				m_aiFTTWRPowerUpPromotionCivics.push_back(iCivic);
+			}
+		}
+	}
 	// Promotion arrays are not serialized separately; rebuild them from the
 	// authoritative promotion set after loading.
 	rebuildRaceCategoryModifiers();
 	rebuildWorkerPromotionEffects();
 	rebuildPillagePromotionEffects();
+	updateFTTWRPowerUpPromotionsActive();
 }
 
 
@@ -12475,7 +14088,10 @@ void CvUnit::write(FDataStreamBase* pStream)
 	//uiFlag = 7; // advc.enum: new enum map save behavior
 	uiFlag = 9 | RESOURCE_CAPACITY_UNIT_SAVE_FLAG | ARCHID_SLAVERY_UNIT_SAVE_FLAG |
 		ARCHID_SLAVERY_UNIT_SPECIALIST_SAVE_FLAG | ARCHID_SLAVERY_UNIT_COUNTS_SAVE_FLAG |
-		static_cast<uint>(BORDER_CITY_TIED_UNIT_SAVE_FLAG);
+		ARCHID_SLAVERY_UNIT_LABOR_COUNTS_SAVE_FLAG |
+		static_cast<uint>(BORDER_CITY_TIED_UNIT_SAVE_FLAG) |
+		static_cast<uint>(COMMAND_AURA_UNIT_SAVE_FLAG) |
+		static_cast<uint>(FTTWR_POWERUP_CIVIC_SAVE_FLAG);
 	// advc.313 plus optional ResourceCapacity and Archid slavery blocks.
 	pStream->Write(uiFlag);
 	REPRO_TEST_BEGIN_WRITE(CvString::format("Unit(%d,%d,%d)", getID(), getX(), getY()));
@@ -12500,6 +14116,8 @@ void CvUnit::write(FDataStreamBase* pStream)
 	pStream->Write(m_iEnslaveCountExtra);
 	pStream->Write(m_iSlaveSpecialistType);
 	m_aiSlaveCount.write(pStream);
+	m_aiCarriedSlaveUnits.write(pStream);
+	m_aiCarriedChainGangs.write(pStream);
 	pStream->Write(m_iAttackPlotX);
 	pStream->Write(m_iAttackPlotY);
 	pStream->Write(m_iCombatTimer);
@@ -12590,6 +14208,19 @@ void CvUnit::write(FDataStreamBase* pStream)
 	m_aiExtraFeatureAttackPercent.write(pStream);
 	m_aiExtraFeatureDefensePercent.write(pStream);
 	m_aiExtraUnitCombatModifier.write(pStream);
+	pStream->Write(m_iCommandAuraControlPointsRemaining);
+	pStream->Write(m_iCommandAuraControlPointsTurn);
+	pStream->Write(m_iCommandAuraSupportTurn);
+	pStream->Write(m_iCommandAuraSupportOwner);
+	pStream->Write(m_iCommandAuraSupportUnit);
+	pStream->Write(m_iCommandAuraSupportCombatPercent);
+	pStream->Write((int)m_aiFTTWRPowerUpPromotions.size());
+	for (size_t iPowerUp = 0; iPowerUp < m_aiFTTWRPowerUpPromotions.size();
+		++iPowerUp)
+	{
+		pStream->Write(m_aiFTTWRPowerUpPromotions[iPowerUp]);
+		pStream->Write(m_aiFTTWRPowerUpPromotionCivics[iPowerUp]);
+	}
 	REPRO_TEST_END_WRITE();
 }
 

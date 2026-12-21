@@ -460,6 +460,12 @@
 				<iCommerce>0</iCommerce>
 			</CommerceChanges>
 			<CommerceModifiers />
+			<SpecialistValids>
+				<SpecialistValid>
+					<SpecialistType>SPECIALIST_GHOUL</SpecialistType>
+					<bValid>1</bValid>
+				</SpecialistValid>
+			</SpecialistValids>
 			<FreePromotions>
 				<FreePromotion>
 					<PromotionType>PROMOTION_SURVIVALIST</PromotionType>

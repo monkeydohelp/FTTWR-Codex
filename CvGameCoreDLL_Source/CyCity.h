@@ -411,6 +411,25 @@ public:
 	int getFTTWRCapacitySourceCount(int iBonus);
 	int getFTTWRAvailableBonusCount(int /*BonusTypes*/ iBonus);
 	int getFTTWRBonusOutput(int iOutputType);
+	bool isFTTWRPowerUpActive(int /*BuildingTypes*/ eBuilding);
+	int getFTTWRPowerUpUnitCombatCount(int /*BuildingTypes*/ eBuilding);
+	int getFTTWRPowerUpUnitCombat(int /*BuildingTypes*/ eBuilding, int iIndex);
+	int getFTTWRPowerUpProgress(int /*BuildingTypes*/ eBuilding,
+		int /*UnitCombatTypes*/ eUnitCombat);
+	int getFTTWRPowerUpNextThreshold(int /*BuildingTypes*/ eBuilding,
+		int /*UnitCombatTypes*/ eUnitCombat);
+	int getFTTWRPowerUpPromotionCount(int /*BuildingTypes*/ eBuilding,
+		int /*UnitCombatTypes*/ eUnitCombat);
+	int getFTTWRPowerUpPromotion(int /*BuildingTypes*/ eBuilding,
+		int /*UnitCombatTypes*/ eUnitCombat, int iIndex);
+	int getFTTWRPowerUpPromotionCost(int /*BuildingTypes*/ eBuilding,
+		int /*UnitCombatTypes*/ eUnitCombat);
+	bool isFTTWRPowerUpPromotionValid(int /*BuildingTypes*/ eBuilding,
+		int /*UnitCombatTypes*/ eUnitCombat, int /*PromotionTypes*/ ePromotion);
+	bool canPurchaseFTTWRPowerUpPromotion(int /*BuildingTypes*/ eBuilding,
+		int /*UnitCombatTypes*/ eUnitCombat, int /*PromotionTypes*/ ePromotion);
+	bool purchaseFTTWRPowerUpPromotion(int /*BuildingTypes*/ eBuilding,
+		int /*UnitCombatTypes*/ eUnitCombat, int /*PromotionTypes*/ ePromotion);
 	int getResourceCapacitySourceCount(int iBonus);
 	int getResourceCapacityAvailableBonusCount(int /*BonusTypes*/ iBonus);
 	int getPopulationCapacityFloor();

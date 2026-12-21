@@ -738,6 +738,7 @@
 	<ElementType name="iWorkerSpeedModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iImprovementUpgradeRateModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iMilitaryProductionModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iImprovementPillageGoldModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iBaseFreeUnits" content="textOnly" dt:type="int"/>
 	<ElementType name="iBaseFreeMilitaryUnits" content="textOnly" dt:type="int"/>
 	<ElementType name="iFreeUnitsPopulationPercent" content="textOnly" dt:type="int"/>
@@ -802,6 +803,15 @@
 	<ElementType name="UnitRaceProductionModifiers" content="eltOnly">
 		<element type="UnitRaceProductionModifier" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="UnitCombatType" content="textOnly"/>
+	<ElementType name="iStrengthPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="UnitCombatStrengthModifier" content="eltOnly">
+		<element type="UnitCombatType"/>
+		<element type="iStrengthPercent"/>
+	</ElementType>
+	<ElementType name="UnitCombatStrengthModifiers" content="eltOnly">
+		<element type="UnitCombatStrengthModifier" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="bNoPillageReward" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bCapitalReceivesPillage" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iHealth" content="textOnly" dt:type="int"/>
@@ -838,6 +848,14 @@
 	</ElementType>
 	<ElementType name="SpecialistHealthChanges" content="eltOnly">
 		<element type="SpecialistHealthChange" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="iSpecialistExperienceChange" content="textOnly" dt:type="int"/>
+	<ElementType name="SpecialistExperienceChange" content="eltOnly">
+		<element type="SpecialistType"/>
+		<element type="iSpecialistExperienceChange"/>
+	</ElementType>
+	<ElementType name="SpecialistExperienceChanges" content="eltOnly">
+		<element type="SpecialistExperienceChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="SpecialistYieldModifier" content="eltOnly">
 		<element type="SpecialistType"/>
@@ -960,6 +978,7 @@
 		<element type="iWorkerSpeedModifier"/>
 		<element type="iImprovementUpgradeRateModifier"/>
 		<element type="iMilitaryProductionModifier"/>
+		<element type="iImprovementPillageGoldModifier" minOccurs="0"/>
 		<element type="iBaseFreeUnits"/>
 		<element type="iBaseFreeMilitaryUnits"/>
 		<element type="iFreeUnitsPopulationPercent"/>
@@ -1001,10 +1020,12 @@
 		<element type="PillageCommerceModifiers" minOccurs="0"/>
 		<element type="UnitCategoryProductionModifiers" minOccurs="0"/>
 		<element type="UnitRaceProductionModifiers" minOccurs="0"/>
+		<element type="UnitCombatStrengthModifiers" minOccurs="0"/>
 		<element type="SpecialistExtraCommerces"/>
 		<element type="SpecialistYieldChanges" minOccurs="0"/>
 		<element type="SpecialistHappinessChanges" minOccurs="0"/>
 		<element type="SpecialistHealthChanges" minOccurs="0"/>
+		<element type="SpecialistExperienceChanges" minOccurs="0"/>
 		<element type="SpecialistYieldModifiers" minOccurs="0"/>
 		<element type="SpecialistCommerceChanges" minOccurs="0"/>
 		<element type="SpecialistCommerceModifiers" minOccurs="0"/>

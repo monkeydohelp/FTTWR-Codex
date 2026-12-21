@@ -1,30 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Civ4GameText xmlns="http://www.firaxis.com">
     <TEXT>
-        <Tag>TXT_KEY_IMPROVEMENT_ACBASE_SPAWN_TEST</Tag>
-        <English>Spawn Relay</English>
-        <French>Relais de production</French>
-        <German>Spawn-Relais</German>
-        <Italian>Relay di produzione</Italian>
-        <Spanish>Rele de produccion</Spanish>
-    </TEXT>
-    <TEXT>
-        <Tag>TXT_KEY_IMPROVEMENT_ACBASE_SPAWN_TEST_PEDIA</Tag>
-        <English>ACBase Test fixture: requires Construction to build, then evolves into a Fort after Engineering is known. It also verifies improvement-owned unit spawning and civic requirements.</English>
-        <French>Amelioration generique de test ACBase pour verifier la creation d'unites et les conditions civiques.</French>
-        <German>Generische ACBase-Testverbesserung zur Prufung von Einheitenerzeugung und Burgeranforderungen.</German>
-        <Italian>Miglioramento generico ACBase per verificare la generazione di unita e i requisiti civici.</Italian>
-        <Spanish>Mejora generica de prueba ACBase para verificar la generacion de unidades y los requisitos civicos.</Spanish>
-    </TEXT>
-    <TEXT>
-        <Tag>TXT_KEY_BUILD_ACBASE_SPAWN_TEST</Tag>
-        <English>Build Spawn Relay</English>
-        <French>Construire le relais de production</French>
-        <German>Spawn-Relais bauen</German>
-        <Italian>Costruisci relay di produzione</Italian>
-        <Spanish>Construir rele de produccion</Spanish>
-    </TEXT>
-    <TEXT>
         <Tag>TXT_KEY_CIVIC_SPAWN_UNIT_ON_BUILD</Tag>
         <English>[ICON_BULLET]Allows %s1 to create %s2 when built.</English>
     </TEXT>
@@ -90,7 +66,7 @@
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_ACBASE_SLAVERY_CAPTURED</Tag>
-        <English>Captured %s1 as a slave (%d2/%d3 capacity).</English>
+        <English>Captured %s1; carried captives: %d2/%d3.</English>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_ACBASE_SLAVERY_UNIT_CAPACITY</Tag>
@@ -102,15 +78,27 @@
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_MISSION_SELL_SLAVE_HELP</Tag>
-        <English>Sell all carried slaves at a friendly city with a Slave Market.</English>
+        <English>Process carried captives at a friendly Slave Market. Ordinary captives become Slaves and pay the normal sale value. Captured Slaves remain Slaves. Captured Chain Gangs remain Chain Gangs and pay no Gold.</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_MISSION_SENTENCE_CHAIN_GANG</Tag>
+        <English>Sentence Captives to Chain Gangs</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_MISSION_SENTENCE_CHAIN_GANG_HELP</Tag>
+        <English>Process carried captives at a friendly Prison Work Camp. Ordinary captives become Chain Gangs, with no Gold payout. Captured Slaves remain Slaves, and captured Chain Gangs remain Chain Gangs.</English>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_ACBASE_SLAVERY_SOLD</Tag>
-        <English>Sold %d1 slave(s) for +%d2[ICON_GOLD].</English>
+        <English>Processed %d1 captive(s) at a Slave Market for +%d2[ICON_GOLD].</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_ACBASE_SLAVERY_SENTENCED</Tag>
+        <English>Sentenced %d1 captive(s) to Chain Gangs.</English>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_BUILDING_SLAVE_MARKET_EFFECT</Tag>
-        <English>[ICON_BULLET]Allows a friendly unit carrying slaves to sell them here while the Slavery civic is active.</English>
+        <English>[ICON_BULLET]Allows a friendly unit carrying captives to process them here while Slavery is active. Captured Chain Gangs retain their type and do not pay Gold.</English>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_SPECIALIST_ENSLAVED_WORKER</Tag>
@@ -118,7 +106,7 @@
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_SPECIALIST_ENSLAVED_WORKER_STRATEGY</Tag>
-        <English>When assigned to a city, an Enslaved Worker produces +1 Food and +1 Production and has no direct Health or Happiness effect. A friendly Slave Market can convert a captured Slave into this specialist.</English>
+        <English>When assigned to a city, an Enslaved Worker produces +1 Food and +1 Production and has no direct Health or Happiness effect. A Slave can join a city with an active Slave Market; a Chain Gang joins only with an active Prison Work Camp.</English>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_UNIT_SLAVE</Tag>
@@ -135,5 +123,45 @@
     <TEXT>
         <Tag>TXT_KEY_CITY_SLAVE_DIED</Tag>
         <English>%s1: %d2 settled slave(s) died.</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_UNIT_BUILD_GOLD_COST_MODIFIER</Tag>
+        <English>[ICON_BULLET]Reduces Gold cost of permitted builds by %d1%.</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_PROMOTION_BUILD_GOLD_COST_MODIFIER</Tag>
+        <English>[ICON_BULLET]Reduces Gold cost of builds by %d1%.</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_UNIT_TRAINING_EXPERIENCE_BUILDING</Tag>
+        <English>[ICON_BULLET]Receives +%d1 XP when trained in a city with %s2.</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_UNIT_CHAIN_GANG</Tag>
+        <English>Chain Gang</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_UNIT_CHAIN_GANG_PEDIA</Tag>
+        <English>Chain Gangs are penal workers created by sentencing carried captives at an active Prison Work Camp. They can join a city as Enslaved Workers and perform a limited set of field builds. Unlike Slave Workers, Chain Gangs survive completed tasks and build more slowly.</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_UNIT_CHAIN_GANG_STRATEGY</Tag>
+        <English>Use Chain Gangs for permitted farms, mines, camps, quarries, pastures, logging camps, and routes. Their build work costs less Gold, but they work more slowly than Slave Workers and cannot perform other improvements.</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_UNIT_CHAIN_GANG_HELP</Tag>
+        <English>Can perform a limited set of improvements and routes. Survives completed builds and reduces their Gold cost.</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_PROMOTION_EFFICIENT_LABOUR_I</Tag>
+        <English>Efficient Labour I</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_PROMOTION_EFFICIENT_LABOUR_II</Tag>
+        <English>Efficient Labour II</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_PROMOTION_EFFICIENT_LABOUR_III</Tag>
+        <English>Efficient Labour III</English>
     </TEXT>
 </Civ4GameText>

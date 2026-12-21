@@ -10,6 +10,7 @@
 #include "CvUnitAI.h"
 #include "CvTeamAI.h"
 #include "CvInfo_Build.h"
+#include "CvPlotGroup.h"
 #include "LinkedListTraversal.h"
 // <advc.mapstat>
 #include "CvMap.h"
@@ -17,9 +18,323 @@
 #include "CvInfo_Terrain.h"
 // </advc.mapstat>
 #include "AgentIterator.h" // advc.tsl
+#include <algorithm>
+#include <cstring>
+#include <vector>
+
+struct AIUnitMixEntry
+{
+	int m_iUnitType;
+	int m_iCategory;
+	int m_iUnitAI;
+};
+
+static bool AIUnitMixEntryLess(AIUnitMixEntry const& kLeft,
+	AIUnitMixEntry const& kRight)
+{
+	if (kLeft.m_iUnitType != kRight.m_iUnitType)
+		return kLeft.m_iUnitType < kRight.m_iUnitType;
+	return kLeft.m_iUnitAI < kRight.m_iUnitAI;
+}
+
+static bool AIUnitMixEntrySame(AIUnitMixEntry const& kLeft,
+	AIUnitMixEntry const& kRight)
+{
+	return (kLeft.m_iUnitType == kRight.m_iUnitType &&
+		kLeft.m_iUnitAI == kRight.m_iUnitAI);
+}
+
+static double AIPerfWallMilliseconds(unsigned __int64 uiTicks,
+	unsigned __int64 uiFrequency)
+{
+	if (uiFrequency == 0)
+		return 0.0;
+	return 1000.0 * static_cast<double>(uiTicks) /
+			static_cast<double>(uiFrequency);
+}
+
+static double AIPerfCpuMilliseconds(unsigned __int64 uiTicks)
+{
+	return static_cast<double>(uiTicks) / 10000.0;
+}
 
 CvDLLLogger::CvDLLLogger(bool bEnabled, bool bRandEnabled)
-:	m_iUnitOrderTraceDepth(0), m_bEnabled(bEnabled), m_bRandEnabled(bRandEnabled) {}
+	: m_uiAIPerfFrequency(0), m_bAIPerfLogInitialized(false),
+	m_bAIUnitMixLogInitialized(false),
+	m_iUnitOrderTraceDepth(0), m_bEnabled(bEnabled), m_bRandEnabled(bRandEnabled)
+{
+	LARGE_INTEGER liFrequency;
+	if (QueryPerformanceFrequency(&liFrequency))
+		m_uiAIPerfFrequency = liFrequency.QuadPart;
+	m_szAIPerfLogFile[0] = '\0';
+	m_szAIUnitMixLogFile[0] = '\0';
+	std::memset(m_aAIPerfTurn, 0, sizeof(m_aAIPerfTurn));
+}
+
+void CvDLLLogger::initAIPerfLog()
+{
+	if (m_bAIPerfLogInitialized)
+		return;
+	SYSTEMTIME kTime;
+	GetLocalTime(&kTime);
+	std::sprintf(m_szAIPerfLogFile,
+			"AIPerf_%04d%02d%02d_%02d%02d%02d_%03d.csv",
+			kTime.wYear, kTime.wMonth, kTime.wDay, kTime.wHour,
+			kTime.wMinute, kTime.wSecond, kTime.wMilliseconds);
+	gDLL->logMsg(m_szAIPerfLogFile,
+			"game_turn,elapsed_turns,player_id,civilization_id,leader_id,cities,units,selection_groups,active_window_wall_ms,active_window_cpu_ms,turn_total_wall_ms,turn_total_cpu_ms,do_turn_ms,do_turn_units_ms,ai_turn_pre_ms,ai_turn_pre_calls,ai_units_pre_ms,ai_units_pre_calls,ai_units_post_ms,ai_units_post_calls,ai_turn_post_ms,ai_turn_post_calls,found_values_ms,found_values_calls,resource_capacity_cache_ms,resource_capacity_cache_calls,selection_group_ai_update_ms,selection_group_ai_update_calls,unit_ai_update_ms,unit_ai_update_calls,power_up_ai_ms,power_up_ai_calls,composition_snapshot_ms,composition_snapshot_calls,ai_autoplay,autorun\n",
+			false, false);
+	m_bAIPerfLogInitialized = true;
+}
+
+void CvDLLLogger::initAIUnitMixLog()
+{
+	if (m_bAIUnitMixLogInitialized)
+		return;
+	SYSTEMTIME kTime;
+	GetLocalTime(&kTime);
+	std::sprintf(m_szAIUnitMixLogFile,
+			"AIUnitMix_%04d%02d%02d_%02d%02d%02d_%03d.csv",
+			kTime.wYear, kTime.wMonth, kTime.wDay, kTime.wHour,
+			kTime.wMinute, kTime.wSecond, kTime.wMilliseconds);
+	gDLL->logMsg(m_szAIUnitMixLogFile,
+			"record_kind,game_turn,elapsed_turns,player_id,civilization_id,leader_id,city_id,city_x,city_y,plot_group_id,unit_type,unit_type_id,category_id,unit_ai_role_id,unit_count,recruit_tier,recruit_sources,recruit_available\n",
+			false, false);
+	m_bAIUnitMixLogInitialized = true;
+}
+
+unsigned __int64 CvDLLLogger::getAIPerfCpuTicks() const
+{
+	FILETIME ftCreation, ftExit, ftKernel, ftUser;
+	if (!GetThreadTimes(GetCurrentThread(), &ftCreation, &ftExit,
+			&ftKernel, &ftUser))
+		return 0;
+	ULARGE_INTEGER uiKernel, uiUser;
+	uiKernel.LowPart = ftKernel.dwLowDateTime;
+	uiKernel.HighPart = ftKernel.dwHighDateTime;
+	uiUser.LowPart = ftUser.dwLowDateTime;
+	uiUser.HighPart = ftUser.dwHighDateTime;
+	return uiKernel.QuadPart + uiUser.QuadPart;
+}
+
+void CvDLLLogger::recordAIUnitMix(PlayerTypes ePlayer)
+{
+	if (ePlayer < 0 || ePlayer >= MAX_PLAYERS)
+		return;
+	CvGame const& kGame = GC.getGame();
+	// A five-turn sample keeps the diagnostic's logging cost bounded.
+	if (kGame.getGameTurn() % 5 != 0)
+		return;
+	AIPerfScope kPerfScope(*this, ePlayer, AI_PERF_COMPOSITION_SNAPSHOT);
+	initAIUnitMixLog();
+	CvPlayer const& kPlayer = GET_PLAYER(ePlayer);
+	std::vector<AIUnitMixEntry> aUnitMix;
+	int iUnitIter = 0;
+	for (CvUnit* pUnit = kPlayer.firstUnit(&iUnitIter); pUnit != NULL;
+		pUnit = kPlayer.nextUnit(&iUnitIter))
+	{
+		AIUnitMixEntry kEntry;
+		kEntry.m_iUnitType = (int)pUnit->getUnitType();
+		kEntry.m_iCategory = (int)pUnit->getUnitCategoryType();
+		kEntry.m_iUnitAI = (int)pUnit->AI_getUnitAIType();
+		aUnitMix.push_back(kEntry);
+	}
+	std::sort(aUnitMix.begin(), aUnitMix.end(), AIUnitMixEntryLess);
+	for (int iFirst = 0; iFirst < (int)aUnitMix.size();)
+	{
+		int iEnd = iFirst + 1;
+		while (iEnd < (int)aUnitMix.size() &&
+			AIUnitMixEntrySame(aUnitMix[iFirst], aUnitMix[iEnd]))
+		{
+			++iEnd;
+		}
+		char szOut[512];
+		TCHAR const* szUnitType =
+				GC.getUnitInfo((UnitTypes)aUnitMix[iFirst].m_iUnitType).getType();
+		if (szUnitType == NULL)
+			szUnitType = "UNKNOWN_UNIT_TYPE";
+		std::sprintf(szOut,
+				"UNIT,%d,%d,%d,%d,%d,-1,-1,-1,-1,%s,%d,%d,%d,%d,-1,-1,-1\n",
+				kGame.getGameTurn(), kGame.getElapsedGameTurns(), (int)ePlayer,
+				(int)kPlayer.getCivilizationType(), (int)kPlayer.getLeaderType(),
+				szUnitType, aUnitMix[iFirst].m_iUnitType,
+				aUnitMix[iFirst].m_iCategory, aUnitMix[iFirst].m_iUnitAI,
+				iEnd - iFirst);
+		gDLL->logMsg(m_szAIUnitMixLogFile, szOut, false, false);
+		iFirst = iEnd;
+	}
+	int iCityIter = 0;
+	for (CvCity* pCity = kPlayer.firstCity(&iCityIter); pCity != NULL;
+		pCity = kPlayer.nextCity(&iCityIter))
+	{
+		CvPlotGroup* pGroup = pCity->plotGroup(ePlayer);
+		int const iPlotGroup = (pGroup == NULL ? -1 : pGroup->getID());
+		for (int iTier = 0; iTier < 3; ++iTier)
+		{
+			char szOut[256];
+			std::sprintf(szOut,
+					"RECRUIT,%d,%d,%d,%d,%d,%d,%d,%d,%d,,,,,0,%d,%d,%d\n",
+					kGame.getGameTurn(), kGame.getElapsedGameTurns(),
+					(int)ePlayer, (int)kPlayer.getCivilizationType(),
+					(int)kPlayer.getLeaderType(), pCity->getID(),
+					pCity->getX(), pCity->getY(), iPlotGroup, iTier,
+					pCity->getResurrectionManpowerSourceCount(iTier),
+					pCity->getResurrectionManpowerAvailable(iTier));
+			gDLL->logMsg(m_szAIUnitMixLogFile, szOut, false, false);
+		}
+	}
+}
+
+void CvDLLLogger::beginAIPerfTurn(PlayerTypes ePlayer, bool bAIControlled)
+{
+	if (!bAIControlled || ePlayer < 0 || ePlayer >= MAX_PLAYERS ||
+		m_uiAIPerfFrequency == 0)
+		return;
+	AIPerfTurnStats& kTurn = m_aAIPerfTurn[ePlayer];
+	if (kTurn.m_bActive)
+		endAIPerfTurn(ePlayer);
+	std::memset(&kTurn, 0, sizeof(kTurn));
+	LARGE_INTEGER liNow;
+	if (!QueryPerformanceCounter(&liNow))
+		return;
+	kTurn.m_bActive = true;
+	kTurn.m_uiStartTicks = liNow.QuadPart;
+	kTurn.m_uiStartCpuTicks = getAIPerfCpuTicks();
+	initAIPerfLog();
+}
+
+void CvDLLLogger::markAIPerfActiveWindowEnd(PlayerTypes ePlayer)
+{
+	if (ePlayer < 0 || ePlayer >= MAX_PLAYERS)
+		return;
+	AIPerfTurnStats& kTurn = m_aAIPerfTurn[ePlayer];
+	if (!kTurn.m_bActive || kTurn.m_bActiveWindowCaptured)
+		return;
+	LARGE_INTEGER liNow;
+	if (QueryPerformanceCounter(&liNow))
+	{
+		kTurn.m_uiActiveWindowEndTicks = liNow.QuadPart;
+		kTurn.m_uiActiveWindowEndCpuTicks = getAIPerfCpuTicks();
+		kTurn.m_bActiveWindowCaptured = true;
+	}
+}
+
+void CvDLLLogger::endAIPerfTurn(PlayerTypes ePlayer)
+{
+	if (ePlayer < 0 || ePlayer >= MAX_PLAYERS)
+		return;
+	AIPerfTurnStats& kTurn = m_aAIPerfTurn[ePlayer];
+	if (!kTurn.m_bActive)
+		return;
+	recordAIUnitMix(ePlayer);
+	LARGE_INTEGER liNow;
+	if (!QueryPerformanceCounter(&liNow))
+	{
+		kTurn.m_bActive = false;
+		return;
+	}
+	unsigned __int64 uiActiveEnd = kTurn.m_uiActiveWindowEndTicks;
+	unsigned __int64 uiActiveCpuEnd = kTurn.m_uiActiveWindowEndCpuTicks;
+	if (!kTurn.m_bActiveWindowCaptured)
+	{
+		uiActiveEnd = liNow.QuadPart;
+		uiActiveCpuEnd = getAIPerfCpuTicks();
+	}
+	unsigned __int64 const uiEndCpu = getAIPerfCpuTicks();
+	CvPlayer const& kPlayer = GET_PLAYER(ePlayer);
+	CvGame const& kGame = GC.getGame();
+	AIPerfPhaseStats const* pStats = kTurn.m_aPhase;
+	char szOut[2048];
+	std::sprintf(szOut,
+			"%d,%d,%d,%d,%d,%d,%d,%d,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,"
+			"%.3f,%d,%.3f,%d,%.3f,%d,%.3f,%d,%.3f,%d,%.3f,%d,"
+			"%.3f,%d,%.3f,%d,%.3f,%d,%.3f,%d,%d,%d\n",
+			kGame.getGameTurn(), kGame.getElapsedGameTurns(), (int)ePlayer,
+			(int)kPlayer.getCivilizationType(), (int)kPlayer.getLeaderType(),
+			kPlayer.getNumCities(), kPlayer.getNumUnits(),
+			kPlayer.getNumSelectionGroups(),
+			AIPerfWallMilliseconds(uiActiveEnd - kTurn.m_uiStartTicks,
+					m_uiAIPerfFrequency),
+			AIPerfCpuMilliseconds(uiActiveCpuEnd >= kTurn.m_uiStartCpuTicks ?
+					uiActiveCpuEnd - kTurn.m_uiStartCpuTicks : 0),
+			AIPerfWallMilliseconds(liNow.QuadPart - kTurn.m_uiStartTicks,
+					m_uiAIPerfFrequency),
+			AIPerfCpuMilliseconds(uiEndCpu >= kTurn.m_uiStartCpuTicks ?
+					uiEndCpu - kTurn.m_uiStartCpuTicks : 0),
+			AIPerfWallMilliseconds(pStats[AI_PERF_PLAYER_DO_TURN].m_uiElapsedTicks,
+					m_uiAIPerfFrequency),
+			AIPerfWallMilliseconds(pStats[AI_PERF_PLAYER_DO_TURN_UNITS].m_uiElapsedTicks,
+					m_uiAIPerfFrequency),
+			AIPerfWallMilliseconds(pStats[AI_PERF_AI_DO_TURN_PRE].m_uiElapsedTicks,
+					m_uiAIPerfFrequency), pStats[AI_PERF_AI_DO_TURN_PRE].m_iCalls,
+			AIPerfWallMilliseconds(pStats[AI_PERF_AI_DO_TURN_UNITS_PRE].m_uiElapsedTicks,
+					m_uiAIPerfFrequency), pStats[AI_PERF_AI_DO_TURN_UNITS_PRE].m_iCalls,
+			AIPerfWallMilliseconds(pStats[AI_PERF_AI_DO_TURN_UNITS_POST].m_uiElapsedTicks,
+					m_uiAIPerfFrequency), pStats[AI_PERF_AI_DO_TURN_UNITS_POST].m_iCalls,
+			AIPerfWallMilliseconds(pStats[AI_PERF_AI_DO_TURN_POST].m_uiElapsedTicks,
+					m_uiAIPerfFrequency), pStats[AI_PERF_AI_DO_TURN_POST].m_iCalls,
+			AIPerfWallMilliseconds(pStats[AI_PERF_FOUND_VALUES].m_uiElapsedTicks,
+					m_uiAIPerfFrequency), pStats[AI_PERF_FOUND_VALUES].m_iCalls,
+			AIPerfWallMilliseconds(pStats[AI_PERF_RESOURCE_CAPACITY_CACHE].m_uiElapsedTicks,
+					m_uiAIPerfFrequency), pStats[AI_PERF_RESOURCE_CAPACITY_CACHE].m_iCalls,
+			AIPerfWallMilliseconds(pStats[AI_PERF_SELECTION_GROUP_UPDATE].m_uiElapsedTicks,
+					m_uiAIPerfFrequency), pStats[AI_PERF_SELECTION_GROUP_UPDATE].m_iCalls,
+			AIPerfWallMilliseconds(pStats[AI_PERF_UNIT_AI_UPDATE].m_uiElapsedTicks,
+					m_uiAIPerfFrequency), pStats[AI_PERF_UNIT_AI_UPDATE].m_iCalls,
+			AIPerfWallMilliseconds(pStats[AI_PERF_POWER_UP_AI].m_uiElapsedTicks,
+					m_uiAIPerfFrequency), pStats[AI_PERF_POWER_UP_AI].m_iCalls,
+			AIPerfWallMilliseconds(pStats[AI_PERF_COMPOSITION_SNAPSHOT].m_uiElapsedTicks,
+					m_uiAIPerfFrequency),
+			pStats[AI_PERF_COMPOSITION_SNAPSHOT].m_iCalls,
+			kGame.getAIAutoPlay(), gDLL->GetAutorun() ? 1 : 0);
+	gDLL->logMsg(m_szAIPerfLogFile, szOut, false, false);
+	kTurn.m_bActive = false;
+}
+
+bool CvDLLLogger::startAIPerfScope(PlayerTypes ePlayer, AIPerfPhase ePhase,
+	unsigned __int64& uiStartTicks)
+{
+	if (ePlayer < 0 || ePlayer >= MAX_PLAYERS ||
+		ePhase >= AI_PERF_NUM_PHASES || !m_aAIPerfTurn[ePlayer].m_bActive)
+		return false;
+	LARGE_INTEGER liNow;
+	if (!QueryPerformanceCounter(&liNow))
+		return false;
+	uiStartTicks = liNow.QuadPart;
+	return true;
+}
+
+void CvDLLLogger::recordAIPerfScope(PlayerTypes ePlayer, AIPerfPhase ePhase,
+	unsigned __int64 uiStartTicks)
+{
+	if (ePlayer < 0 || ePlayer >= MAX_PLAYERS ||
+		ePhase >= AI_PERF_NUM_PHASES || !m_aAIPerfTurn[ePlayer].m_bActive)
+		return;
+	LARGE_INTEGER liNow;
+	if (!QueryPerformanceCounter(&liNow))
+		return;
+	unsigned __int64 const uiNowTicks =
+			static_cast<unsigned __int64>(liNow.QuadPart);
+	if (uiNowTicks < uiStartTicks)
+		return;
+	AIPerfPhaseStats& kStats = m_aAIPerfTurn[ePlayer].m_aPhase[ePhase];
+	kStats.m_uiElapsedTicks += uiNowTicks - uiStartTicks;
+	++kStats.m_iCalls;
+}
+
+CvDLLLogger::AIPerfScope::AIPerfScope(CvDLLLogger& kLogger,
+	PlayerTypes ePlayer, AIPerfPhase ePhase)
+: m_pLogger(NULL), m_ePlayer(ePlayer), m_ePhase(ePhase), m_uiStartTicks(0)
+{
+	if (kLogger.startAIPerfScope(ePlayer, ePhase, m_uiStartTicks))
+		m_pLogger = &kLogger;
+}
+
+CvDLLLogger::AIPerfScope::~AIPerfScope()
+{
+	if (m_pLogger != NULL)
+		m_pLogger->recordAIPerfScope(m_ePlayer, m_ePhase, m_uiStartTicks);
+}
 
 // Cut from CvRandom::getInt
 void CvDLLLogger::logRandomNumber(const TCHAR* szMsg, unsigned short usNum,

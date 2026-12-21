@@ -4,6 +4,8 @@
 #include "CvInfo_Unit.h"
 #include "CvXMLLoadUtility.h"
 
+#include <vector>
+
 
 bool CvUnitInfo::m_bCanAnyMoveAllTerrain = false; // advc.opt (static initialization)
 
@@ -141,6 +143,11 @@ m_iCultureGarrisonValue(0),
 m_iExtraCost(0),
 m_iAssetValue(0),
 m_iPowerValue(0),
+m_iGangsterPurgeChance(-1),
+m_iGarrisonHappiness(0),
+m_iBuildGoldCostModifier(0),
+m_eTrainingExperienceBuilding(NO_BUILDING),
+m_iTrainingExperience(0),
 m_iEnslaveCount(0),
 m_eSlaveSpecialistType(NO_SPECIALIST),
 m_iFTTWRProjectFamily(FTTWR_PROJECT_FAMILY_REVIEW),
@@ -148,6 +155,16 @@ m_iFTTWRRecruitTier(FTTWR_RECRUIT_TIER_NONE),
 m_iFTTWRHumanCapacityCost(0),
 m_iFTTWRRobotCapacityCost(0),
 m_iFTTWRPopulationCapacityCost(0),
+m_bResourceCapacityConsumesOnCompletion(false),
+m_iJoinCityPopulationChange(0),
+m_iJoinCityPopulationLimit(0),
+m_iHealingAuraRadius(0),
+m_iCommandAuraRadius(0),
+m_iCommandAuraCombatPercent(0),
+m_iCommandAuraExperiencePercent(0),
+m_iCommandControlPoints(0),
+m_eCommandAuraCivicPrereq(NO_CIVIC),
+m_eJoinCityPopulationSpecialist(NO_SPECIALIST),
 m_iFTTWRCapacityCostCount(0),
 m_eUnitClassType(NO_UNITCLASS),
 m_eUnitCategoryType(NO_UNITCATEGORY),
@@ -662,89 +679,172 @@ int CvUnitInfo::getLeaderExperience() const
 	return m_iLeaderExperience;
 }
 
-bool CvUnitInfo::isPromotionValid(PromotionTypes ePromotion, bool bLeader) const
+namespace
 {
-	CvPromotionInfo& kPromotion = GC.getInfo(ePromotion);
-
-	if (getFreePromotions(ePromotion))
-		return true;
-
-	if (getUnitCombatType() == NO_UNITCOMBAT)
-		return false;
-
-	if (!bLeader && kPromotion.isLeader())
-		return false;
-
-	if (!kPromotion.getUnitCombat(getUnitCombatType()))
-		return false;
-
-	if (isOnlyDefensive())
+	class PromotionValidationPathGuard
 	{
-		if (kPromotion.getCityAttackPercent() != 0 ||
-			kPromotion.getWithdrawalChange() != 0 ||
-			kPromotion.getCollateralDamageChange() != 0 ||
-			kPromotion./*isBlitz()*/getBlitz() != 0 || // advc.164
-			kPromotion.isAmphib() ||
-			kPromotion.isRiver() ||
-			kPromotion.getHillsAttackPercent() != 0)
+	public:
+		PromotionValidationPathGuard(std::vector<bool>& abPath,
+			int iPromotion) : m_abPath(abPath), m_iPromotion(iPromotion),
+			m_bEntered(!abPath[iPromotion])
+		{
+			if (m_bEntered)
+				m_abPath[m_iPromotion] = true;
+		}
+
+		~PromotionValidationPathGuard()
+		{
+			if (m_bEntered)
+				m_abPath[m_iPromotion] = false;
+		}
+
+		bool isEntered() const { return m_bEntered; }
+
+	private:
+		std::vector<bool>& m_abPath;
+		int m_iPromotion;
+		bool m_bEntered;
+	};
+
+	bool isPromotionValidRecursive(CvUnitInfo const& kUnit,
+		PromotionTypes ePromotion, bool bLeader, std::vector<bool>& abPath)
+	{
+		int const iPromotion = (int)ePromotion;
+		if (iPromotion < 0 || iPromotion >= GC.getNumPromotionInfos())
+			return false;
+
+		PromotionValidationPathGuard kPathGuard(abPath, iPromotion);
+		if (!kPathGuard.isEntered())
+			return false;
+
+		CvPromotionInfo const& kPromotion = GC.getInfo(ePromotion);
+		// Keep MASH-only radius and healing-strength upgrades off other Gun units.
+		static UnitClassTypes const eMASHUnitClass = (UnitClassTypes)
+			GC.getInfoTypeForString("UNITCLASS_MASH", true);
+		static PromotionTypes const eForwardTriageI = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_FORWARD_TRIAGE_I", true);
+		static PromotionTypes const eForwardTriageII = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_FORWARD_TRIAGE_II", true);
+		static PromotionTypes const eCombatSurgeryI = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_COMBAT_SURGERY_I", true);
+		static PromotionTypes const eCombatSurgeryII = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_COMBAT_SURGERY_II", true);
+		static PromotionTypes const eCombatSurgeryIII = (PromotionTypes)
+			GC.getInfoTypeForString("PROMOTION_COMBAT_SURGERY_III", true);
+		if (ePromotion == eForwardTriageI ||
+			ePromotion == eForwardTriageII ||
+			ePromotion == eCombatSurgeryI ||
+			ePromotion == eCombatSurgeryII ||
+			ePromotion == eCombatSurgeryIII)
+		{
+			if (eMASHUnitClass == NO_UNITCLASS ||
+				kUnit.getUnitClassType() != eMASHUnitClass)
+			{
+				return false;
+			}
+		}
+		if (kUnit.getFreePromotions(ePromotion))
+			return true;
+
+		if (kUnit.getUnitCombatType() == NO_UNITCOMBAT)
+			return false;
+
+		if (!bLeader && kPromotion.isLeader())
+			return false;
+
+		if (!kPromotion.getUnitCombat(kUnit.getUnitCombatType()))
+			return false;
+
+		if (kUnit.isOnlyDefensive())
+		{
+			if (kPromotion.getCityAttackPercent() != 0 ||
+				kPromotion.getWithdrawalChange() != 0 ||
+				kPromotion.getCollateralDamageChange() != 0 ||
+				kPromotion./*isBlitz()*/getBlitz() != 0 || // advc.164
+				kPromotion.isAmphib() ||
+				kPromotion.isRiver() ||
+				kPromotion.getHillsAttackPercent() != 0)
+			{
+				return false;
+			}
+		}
+
+		if (kUnit.isIgnoreTerrainCost() &&
+			kPromotion.getMoveDiscountChange() != 0)
+			return false;
+		// advc.164: Check this in CvUnit::isPromotionValid instead
+		/*if (getMoves() == 1 && kPromotion.isBlitz())
+			return false;*/
+
+		if (kUnit.getCollateralDamage() == 0 ||
+			kUnit.getCollateralDamageLimit() == 0 ||
+			kUnit.getCollateralDamageMaxUnits() == 0)
+		{
+			if (kPromotion.getCollateralDamageChange() != 0)
+				return false;
+		}
+
+		if (kUnit.getInterceptionProbability() == 0 &&
+			kPromotion.getInterceptChange() != 0)
 		{
 			return false;
 		}
-	}
 
-	if (isIgnoreTerrainCost() && kPromotion.getMoveDiscountChange() != 0)
-		return false;
-	// advc.164: Check this in CvUnit::isPromotionValid instead
-	/*if (getMoves() == 1 && kPromotion.isBlitz())
-		return false;*/
-
-	if (getCollateralDamage() == 0 || getCollateralDamageLimit() == 0 ||
-		getCollateralDamageMaxUnits() == 0)
-	{
-		if (kPromotion.getCollateralDamageChange() != 0)
+		if (kPromotion.getPrereqPromotion() != NO_PROMOTION &&
+			!isPromotionValidRecursive(kUnit,
+			(PromotionTypes)kPromotion.getPrereqPromotion(), bLeader, abPath))
+		{
 			return false;
-	}
-
-	if (getInterceptionProbability() == 0 &&
-		kPromotion.getInterceptChange() != 0)
-	{
-		return false;
-	}
-
-	if (kPromotion.getPrereqPromotion() != NO_PROMOTION &&
-		!isPromotionValid((PromotionTypes)kPromotion.getPrereqPromotion(), bLeader))
-	{
-		return false;
-	}
-
-	PromotionTypes ePrereq1 = (PromotionTypes)kPromotion.getPrereqOrPromotion1();
-	PromotionTypes ePrereq2 = (PromotionTypes)kPromotion.getPrereqOrPromotion2();	
-	/*if (NO_PROMOTION != ePrereq1 || NO_PROMOTION != ePrereq2) {
-		bool bValid = false;
-		if (!bValid) {
-			if (NO_PROMOTION != ePrereq1 && isPromotionValid(ePrereq1, eUnit, bLeader))
-				bValid = true;
 		}
-		if (!bValid) {
-			if (NO_PROMOTION != ePrereq2 && isPromotionValid(ePrereq2, eUnit, bLeader))
-				bValid = true;
-		}*/ // BtS
-	// K-Mod, 14/jan/11: third optional preq.
-	PromotionTypes ePrereq3 = (PromotionTypes)kPromotion.getPrereqOrPromotion3();
-	if (ePrereq1 != NO_PROMOTION || ePrereq2 != NO_PROMOTION || ePrereq3 != NO_PROMOTION)
-	{
-		bool bValid = false;
-		if (ePrereq1 != NO_PROMOTION && isPromotionValid(ePrereq1, bLeader))
-			bValid = true;
-		if (ePrereq2 != NO_PROMOTION && isPromotionValid(ePrereq2, bLeader))
-			bValid = true;
-		if (ePrereq3 != NO_PROMOTION && isPromotionValid(ePrereq3, bLeader))
-			bValid = true;
-		if (!bValid)
-			return false;
-	} // K-Mod end
 
-	return true;
+		PromotionTypes ePrereq1 =
+			(PromotionTypes)kPromotion.getPrereqOrPromotion1();
+		PromotionTypes ePrereq2 =
+			(PromotionTypes)kPromotion.getPrereqOrPromotion2();
+		/*if (NO_PROMOTION != ePrereq1 || NO_PROMOTION != ePrereq2) {
+			bool bValid = false;
+			if (!bValid) {
+				if (NO_PROMOTION != ePrereq1 && isPromotionValid(ePrereq1, eUnit, bLeader))
+					bValid = true;
+			}
+			if (!bValid) {
+				if (NO_PROMOTION != ePrereq2 && isPromotionValid(ePrereq2, eUnit, bLeader))
+					bValid = true;
+			}*/ // BtS
+		// K-Mod, 14/jan/11: third optional preq.
+		PromotionTypes ePrereq3 =
+			(PromotionTypes)kPromotion.getPrereqOrPromotion3();
+		if (ePrereq1 != NO_PROMOTION || ePrereq2 != NO_PROMOTION ||
+			ePrereq3 != NO_PROMOTION)
+		{
+			bool bValid = false;
+			if (ePrereq1 != NO_PROMOTION && isPromotionValidRecursive(
+				kUnit, ePrereq1, bLeader, abPath))
+			{
+				bValid = true;
+			}
+			if (ePrereq2 != NO_PROMOTION && isPromotionValidRecursive(
+				kUnit, ePrereq2, bLeader, abPath))
+			{
+				bValid = true;
+			}
+			if (ePrereq3 != NO_PROMOTION && isPromotionValidRecursive(
+				kUnit, ePrereq3, bLeader, abPath))
+			{
+				bValid = true;
+			}
+			if (!bValid)
+				return false;
+		} // K-Mod end
+
+		return true;
+	}
+}
+
+bool CvUnitInfo::isPromotionValid(PromotionTypes ePromotion, bool bLeader) const
+{
+	std::vector<bool> abPath(GC.getNumPromotionInfos(), false);
+	return isPromotionValidRecursive(*this, ePromotion, bLeader, abPath);
 }
 
 const TCHAR* CvUnitInfo::getEarlyArtDefineTag(int i, UnitArtStyleTypes eStyle) const
@@ -923,6 +1023,53 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 		}
 		if ((uiFlag & FTTWR_UNIT_INFO_POPULATION_FLAG) != 0)
 			stream->Read(&m_iFTTWRPopulationCapacityCost);
+		if ((uiFlag & FTTWR_UNIT_INFO_RESOURCE_CONSUMPTION_FLAG) != 0)
+			stream->Read(&m_bResourceCapacityConsumesOnCompletion);
+		else m_bResourceCapacityConsumesOnCompletion = false;
+		if ((uiFlag & FTTWR_UNIT_INFO_JOIN_CITY_POPULATION_FLAG) != 0)
+		{
+			stream->Read(&m_iJoinCityPopulationChange);
+			stream->Read(&m_iJoinCityPopulationLimit);
+			stream->Read((int*)&m_eJoinCityPopulationSpecialist);
+		}
+		if ((uiFlag & FTTWR_UNIT_INFO_HEALING_AURA_RADIUS_FLAG) != 0)
+			stream->Read(&m_iHealingAuraRadius);
+		else m_iHealingAuraRadius = 0;
+		if ((uiFlag & FTTWR_UNIT_INFO_COMMAND_AURA_FLAG) != 0)
+		{
+			stream->Read(&m_iCommandAuraRadius);
+			stream->Read(&m_iCommandAuraCombatPercent);
+			stream->Read(&m_iCommandAuraExperiencePercent);
+			stream->Read(&m_iCommandControlPoints);
+			stream->Read((int*)&m_eCommandAuraCivicPrereq);
+		}
+		else
+		{
+			m_iCommandAuraRadius = 0;
+			m_iCommandAuraCombatPercent = 0;
+			m_iCommandAuraExperiencePercent = 0;
+			m_iCommandControlPoints = 0;
+			m_eCommandAuraCivicPrereq = NO_CIVIC;
+		}
+		if ((uiFlag & FTTWR_UNIT_INFO_GANGSTER_PURGE_CHANCE_FLAG) != 0)
+			stream->Read(&m_iGangsterPurgeChance);
+		else m_iGangsterPurgeChance = -1;
+		if ((uiFlag & FTTWR_UNIT_INFO_GARRISON_HAPPINESS_FLAG) != 0)
+			stream->Read(&m_iGarrisonHappiness);
+		else m_iGarrisonHappiness = 0;
+		if ((uiFlag & FTTWR_UNIT_INFO_BUILD_GOLD_COST_MODIFIER_FLAG) != 0)
+			stream->Read(&m_iBuildGoldCostModifier);
+		else m_iBuildGoldCostModifier = 0;
+		if ((uiFlag & FTTWR_UNIT_INFO_TRAINING_EXPERIENCE_FLAG) != 0)
+		{
+			stream->Read((int*)&m_eTrainingExperienceBuilding);
+			stream->Read(&m_iTrainingExperience);
+		}
+		else
+		{
+			m_eTrainingExperienceBuilding = NO_BUILDING;
+			m_iTrainingExperience = 0;
+		}
 	}
 	stream->Read((int*)&m_eUnitClassType);
 	stream->Read((int*)&m_eSpecialUnitType);
@@ -1036,6 +1183,25 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 		{
 			m_aePrereqOrCivics.resize(iPrereqOrCivics);
 			stream->Read(iPrereqOrCivics, (int*)&m_aePrereqOrCivics[0]);
+		}
+	}
+	if ((uiFlag & UNIT_OR_BUILDING_CLASS_GROUPS_INFO_SAVE_FLAG) != 0)
+	{
+		int iNumGroups;
+		stream->Read(&iNumGroups);
+		for (int iGroup = 0; iGroup < iNumGroups; ++iGroup)
+		{
+			int iNumClasses;
+			stream->Read(&iNumClasses);
+			std::vector<BuildingClassTypes> aeGroup;
+			aeGroup.resize(iNumClasses);
+			for (int iClass = 0; iClass < iNumClasses; ++iClass)
+			{
+				int iBuildingClass;
+				stream->Read(&iBuildingClass);
+				aeGroup[iClass] = (BuildingClassTypes)iBuildingClass;
+			}
+			m_aaePrereqOrBuildingClassGroups.push_back(aeGroup);
 		}
 	}
 	// <advc.905b>
@@ -1172,7 +1338,7 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 void CvUnitInfo::write(FDataStreamBase* stream)
 {
 	base_t::write(stream);
-	uint uiFlag = FTTWR_UNIT_INFO_SAVE_FLAG | FTTWR_UNIT_INFO_POPULATION_FLAG | FTTWR_UNIT_INFO_RANGED_LIMIT_FLAG | CIVIC_PREREQ_INFO_SAVE_FLAG | VAULT_PREREQ_INFO_SAVE_FLAG;
+	uint uiFlag = FTTWR_UNIT_INFO_SAVE_FLAG | FTTWR_UNIT_INFO_POPULATION_FLAG | FTTWR_UNIT_INFO_RANGED_LIMIT_FLAG | FTTWR_UNIT_INFO_JOIN_CITY_POPULATION_FLAG | FTTWR_UNIT_INFO_RESOURCE_CONSUMPTION_FLAG | FTTWR_UNIT_INFO_HEALING_AURA_RADIUS_FLAG | FTTWR_UNIT_INFO_COMMAND_AURA_FLAG | FTTWR_UNIT_INFO_GANGSTER_PURGE_CHANCE_FLAG | FTTWR_UNIT_INFO_GARRISON_HAPPINESS_FLAG | FTTWR_UNIT_INFO_BUILD_GOLD_COST_MODIFIER_FLAG | FTTWR_UNIT_INFO_TRAINING_EXPERIENCE_FLAG | CIVIC_PREREQ_INFO_SAVE_FLAG | VAULT_PREREQ_INFO_SAVE_FLAG | UNIT_OR_BUILDING_CLASS_GROUPS_INFO_SAVE_FLAG;
 	stream->Write(uiFlag);
 
 	stream->Write(m_iAIWeight);
@@ -1243,6 +1409,21 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 		stream->Write(m_aiFTTWRCapacityCost[i]);
 	}
 	stream->Write(m_iFTTWRPopulationCapacityCost);
+	stream->Write(m_bResourceCapacityConsumesOnCompletion);
+	stream->Write(m_iJoinCityPopulationChange);
+	stream->Write(m_iJoinCityPopulationLimit);
+	stream->Write(m_eJoinCityPopulationSpecialist);
+	stream->Write(m_iHealingAuraRadius);
+	stream->Write(m_iCommandAuraRadius);
+	stream->Write(m_iCommandAuraCombatPercent);
+	stream->Write(m_iCommandAuraExperiencePercent);
+	stream->Write(m_iCommandControlPoints);
+	stream->Write(m_eCommandAuraCivicPrereq);
+	stream->Write(m_iGangsterPurgeChance);
+	stream->Write(m_iGarrisonHappiness);
+	stream->Write(m_iBuildGoldCostModifier);
+	stream->Write(m_eTrainingExperienceBuilding);
+	stream->Write(m_iTrainingExperience);
 	stream->Write(m_eUnitClassType);
 	stream->Write(m_eSpecialUnitType);
 	stream->Write(m_eUnitCaptureClassType);
@@ -1338,6 +1519,17 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 		stream->Write(iPrereqOrCivics);
 		if (iPrereqOrCivics > 0)
 			stream->Write(iPrereqOrCivics, (int*)&m_aePrereqOrCivics[0]);
+	}
+	{
+		int iNumGroups = getNumPrereqOrBuildingClassGroups();
+		stream->Write(iNumGroups);
+		for (int iGroup = 0; iGroup < iNumGroups; ++iGroup)
+		{
+			int iNumClasses = getNumPrereqOrBuildingClasses(iGroup);
+			stream->Write(iNumClasses);
+			for (int iClass = 0; iClass < iNumClasses; ++iClass)
+				stream->Write((int)getPrereqOrBuildingClass(iGroup, iClass));
+		}
 	}
 	// <advc.905b>
 	stream->Write(getNumSpeedBonuses());
@@ -1774,6 +1966,52 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	}
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),
+		"PrereqOrBuildingClassGroups"))
+	{
+		if (pXML->SkipToNextVal())
+		{
+			int const iNumGroups = gDLL->getXMLIFace()->GetNumChildren(pXML->GetXML());
+			if (iNumGroups > 0 && gDLL->getXMLIFace()->SetToChild(pXML->GetXML()))
+			{
+				for (int iGroup = 0; iGroup < iNumGroups; ++iGroup)
+				{
+					std::vector<BuildingClassTypes> aeGroup;
+					int const iNumClasses =
+						gDLL->getXMLIFace()->GetNumChildren(pXML->GetXML());
+					if (iNumClasses > 0 &&
+						gDLL->getXMLIFace()->SetToChild(pXML->GetXML()))
+					{
+						for (int iClass = 0; iClass < iNumClasses; ++iClass)
+						{
+							CvString szTextVal;
+							bool bPrereq = true;
+							pXML->GetChildXmlValByName(szTextVal,
+								"BuildingClassType");
+							pXML->GetChildXmlValByName(&bPrereq,
+								"bPrereqBuildingClass", true);
+							int const iClassType = pXML->FindInInfoClass(szTextVal);
+							if (bPrereq && iClassType >= 0 &&
+								iClassType < GC.getNumBuildingClassInfos())
+							{
+								aeGroup.push_back((BuildingClassTypes)iClassType);
+							}
+							if (!gDLL->getXMLIFace()->NextSibling(pXML->GetXML()))
+								break;
+						}
+						gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+					}
+					if (!aeGroup.empty())
+						m_aaePrereqOrBuildingClassGroups.push_back(aeGroup);
+					if (!gDLL->getXMLIFace()->NextSibling(pXML->GetXML()))
+						break;
+				}
+				gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+			}
+		}
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),
 		"PrereqNotBuildingClasses"))
 	{
 		if (pXML->SkipToNextVal())
@@ -1900,6 +2138,22 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 			m_eSlaveSpecialistType = (SpecialistTypes)iSpecialist;
 	}
 	pXML->GetChildXmlValByName(&m_iEnslaveCount, "iEnslaveCount", 0);
+	pXML->GetChildXmlValByName(&m_iGangsterPurgeChance,
+		"GangsterPurgeChance", -1);
+	if (m_iGangsterPurgeChance < 0)
+		m_iGangsterPurgeChance = -1;
+	else m_iGangsterPurgeChance = std::min(100,
+		m_iGangsterPurgeChance);
+	pXML->GetChildXmlValByName(&m_iGarrisonHappiness, "GarrisonHappiness", 0);
+	pXML->GetChildXmlValByName(&m_iBuildGoldCostModifier,
+		"BuildGoldCostModifier", 0);
+	m_iBuildGoldCostModifier = std::max(0,
+		std::min(100, m_iBuildGoldCostModifier));
+	pXML->SetInfoIDFromChildXmlVal(m_eTrainingExperienceBuilding,
+		"TrainingExperienceBuilding");
+	pXML->GetChildXmlValByName(&m_iTrainingExperience,
+		"TrainingExperience", 0);
+	m_iTrainingExperience = std::max(0, m_iTrainingExperience);
 	pXML->GetChildXmlValByName(&m_bSlave, "bSlave", false);
 	pXML->GetChildXmlValByName(&m_bPrereqVault, "bPrereqVault", false);
 	pXML->GetChildXmlValByName(&m_bPrereqNoVault, "bPrereqNoVault", false);
@@ -1942,8 +2196,9 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 		{
 			if (szContract.CompareNoCase("BASIC") == 0)
 				m_iFTTWRRecruitTier = FTTWR_RECRUIT_TIER_BASIC;
-			else if (szContract.CompareNoCase("ADVANCED") == 0)
-				m_iFTTWRRecruitTier = FTTWR_RECRUIT_TIER_ADVANCED;
+			else if (szContract.CompareNoCase("ELITE") == 0 ||
+				szContract.CompareNoCase("ADVANCED") == 0)
+				m_iFTTWRRecruitTier = FTTWR_RECRUIT_TIER_ELITE;
 			else if (szContract.CompareNoCase("VETERAN") == 0)
 				m_iFTTWRRecruitTier = FTTWR_RECRUIT_TIER_VETERAN;
 		}
@@ -1957,6 +2212,60 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 			"PopulationCapacityCost", 0);
 		m_iFTTWRPopulationCapacityCost = std::max(0,
 			m_iFTTWRPopulationCapacityCost);
+		pXML->GetChildXmlValByName(&m_iJoinCityPopulationChange,
+			"JoinCityPopulationChange", 0);
+		pXML->GetChildXmlValByName(&m_iJoinCityPopulationLimit,
+			"JoinCityPopulationLimit", 0);
+		pXML->GetChildXmlValByName(&m_iHealingAuraRadius,
+			"HealingAuraRadius", 0);
+		m_iJoinCityPopulationChange = std::max(0,
+			m_iJoinCityPopulationChange);
+		m_iJoinCityPopulationLimit = std::max(0,
+			m_iJoinCityPopulationLimit);
+		m_iHealingAuraRadius = std::max(0, std::min(3,
+			m_iHealingAuraRadius));
+		pXML->GetChildXmlValByName(&m_iCommandAuraRadius,
+			"CommandAuraRadius", 0);
+		pXML->GetChildXmlValByName(&m_iCommandAuraCombatPercent,
+			"CommandAuraCombatPercent", 0);
+		pXML->GetChildXmlValByName(&m_iCommandAuraExperiencePercent,
+			"CommandAuraExperiencePercent", 0);
+		pXML->GetChildXmlValByName(&m_iCommandControlPoints,
+			"CommandControlPoints", 0);
+		m_iCommandAuraRadius = std::max(0, std::min(3,
+			m_iCommandAuraRadius));
+		m_iCommandAuraCombatPercent = std::max(0,
+			m_iCommandAuraCombatPercent);
+		m_iCommandAuraExperiencePercent = std::max(0,
+			m_iCommandAuraExperiencePercent);
+		m_iCommandControlPoints = std::max(0, m_iCommandControlPoints);
+		CvString szCommandAuraCivic;
+		if (pXML->GetChildXmlValByName(szCommandAuraCivic,
+			"CommandAuraCivicPrereq", "") && !szCommandAuraCivic.IsEmpty())
+		{
+			int const iCivic = GC.getInfoTypeForString(
+				szCommandAuraCivic.GetCString(), true);
+			if (iCivic >= 0 && iCivic < GC.getNumCivicInfos())
+				m_eCommandAuraCivicPrereq = (CivicTypes)iCivic;
+		}
+		CvString szJoinCityPopulationSpecialist;
+		if (pXML->GetChildXmlValByName(szJoinCityPopulationSpecialist,
+			"JoinCityPopulationSpecialist", ""))
+		{
+			int const iSpecialist = pXML->FindInInfoClass(
+				szJoinCityPopulationSpecialist);
+			if (iSpecialist >= 0)
+				m_eJoinCityPopulationSpecialist =
+					(SpecialistTypes)iSpecialist;
+		}
+		// Invalid or partial metadata must never create a join action.
+		if (m_iJoinCityPopulationChange <= 0 ||
+			m_eJoinCityPopulationSpecialist == NO_SPECIALIST)
+		{
+			m_iJoinCityPopulationChange = 0;
+			m_iJoinCityPopulationLimit = 0;
+			m_eJoinCityPopulationSpecialist = NO_SPECIALIST;
+		}
 
 		m_iFTTWRCapacityCostCount = 0;
 		for (int i = 0; i < FTTWRP1_MAX_CAPACITY_COSTS; ++i)
@@ -1987,6 +2296,8 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 				++m_iFTTWRCapacityCostCount;
 			}
 		}
+		pXML->GetChildXmlValByName(&m_bResourceCapacityConsumesOnCompletion,
+			"ResourceCapacityConsumesOnCompletion", false);
 	}
 
 	// Read the mesh groups elements
@@ -2325,6 +2636,11 @@ m_iNeutralHealChange(0),
 m_iFriendlyHealChange(0),
 m_iSameTileHealChange(0),
 m_iAdjacentTileHealChange(0),
+m_iHealingAuraRadiusChange(0),
+m_iCommandAuraRadiusChange(0),
+m_iCommandAuraCombatPercentChange(0),
+m_iCommandAuraExperiencePercentChange(0),
+m_iCommandControlPointsChange(0),
 m_iCombatPercent(0),
 m_iCityAttackPercent(0),
 m_iCityDefensePercent(0),
@@ -2334,6 +2650,8 @@ m_iCommandType(NO_COMMAND),
 m_iRevoltProtection(0),
 m_iCollateralDamageProtection(0),
 m_iPillageChange(0),
+m_iGangsterPurgeChanceChange(0),
+m_iBuildGoldCostModifierChange(0),
 m_iUpgradeDiscount(0),
 m_iExperiencePercent(0),
 m_iKamikazePercent(0),
@@ -2352,6 +2670,8 @@ m_bAlwaysHeal(false),
 	m_bPillageOnMove(false),
 	m_bPillageOnVictory(false),
 	m_bPillageResearch(false),
+	m_bPillageEffectsOnImprovement(false),
+	m_bPillageEffectsOnCombatVictory(false),
 	m_piTerrainAttackPercent(NULL),
 m_piTerrainDefensePercent(NULL),
 m_piFeatureAttackPercent(NULL),
@@ -2862,6 +3182,32 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 	if ((uiFlag & PROMOTION_RANGED_COMBAT_RANGE_INFO_SAVE_FLAG) != 0)
 		stream->Read(&m_iRangedCombatRangeChange);
 	else m_iRangedCombatRangeChange = 0;
+	if ((uiFlag & PROMOTION_HEALING_AURA_RADIUS_INFO_SAVE_FLAG) != 0)
+		stream->Read(&m_iHealingAuraRadiusChange);
+	else m_iHealingAuraRadiusChange = 0;
+	if ((uiFlag & PROMOTION_COMMAND_AURA_INFO_SAVE_FLAG) != 0)
+	{
+		stream->Read(&m_iCommandAuraRadiusChange);
+		stream->Read(&m_iCommandAuraCombatPercentChange);
+		stream->Read(&m_iCommandAuraExperiencePercentChange);
+		stream->Read(&m_iCommandControlPointsChange);
+	}
+	else
+	{
+		m_iCommandAuraRadiusChange = 0;
+		m_iCommandAuraCombatPercentChange = 0;
+		m_iCommandAuraExperiencePercentChange = 0;
+		m_iCommandControlPointsChange = 0;
+	}
+	if ((uiFlag & PROMOTION_GANGSTER_PURGE_CHANCE_INFO_SAVE_FLAG) != 0)
+		stream->Read(&m_iGangsterPurgeChanceChange);
+	else m_iGangsterPurgeChanceChange = 0;
+	if ((uiFlag & PROMOTION_GARRISON_HAPPINESS_INFO_SAVE_FLAG) != 0)
+		stream->Read(&m_iGarrisonHappinessChange);
+	else m_iGarrisonHappinessChange = 0;
+	if ((uiFlag & PROMOTION_BUILD_GOLD_COST_MODIFIER_INFO_SAVE_FLAG) != 0)
+		stream->Read(&m_iBuildGoldCostModifierChange);
+	else m_iBuildGoldCostModifierChange = 0;
 }
 
 void CvPromotionInfo::write(FDataStreamBase* stream)
@@ -2869,7 +3215,12 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	base_t::write(stream);
 	uint uiFlag = PROMOTION_COMBAT_LIMIT_INFO_SAVE_FLAG |
 		PROMOTION_RANGED_STRENGTH_PERCENT_INFO_SAVE_FLAG |
-		PROMOTION_RANGED_COMBAT_RANGE_INFO_SAVE_FLAG;
+		PROMOTION_RANGED_COMBAT_RANGE_INFO_SAVE_FLAG |
+		PROMOTION_HEALING_AURA_RADIUS_INFO_SAVE_FLAG |
+		PROMOTION_COMMAND_AURA_INFO_SAVE_FLAG |
+		PROMOTION_GANGSTER_PURGE_CHANCE_INFO_SAVE_FLAG |
+		PROMOTION_GARRISON_HAPPINESS_INFO_SAVE_FLAG |
+		PROMOTION_BUILD_GOLD_COST_MODIFIER_INFO_SAVE_FLAG;
 	if (m_pvBuildsLeaveFeature != NULL || !m_aiPendingBuildLeaveFeature.empty())
 		uiFlag |= PROMOTION_BUILD_LEAVE_FEATURE_INFO_SAVE_FLAG;
 	stream->Write(uiFlag);
@@ -2957,6 +3308,14 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 		}
 	}
 	stream->Write(m_iRangedCombatRangeChange);
+	stream->Write(m_iHealingAuraRadiusChange);
+	stream->Write(m_iCommandAuraRadiusChange);
+	stream->Write(m_iCommandAuraCombatPercentChange);
+	stream->Write(m_iCommandAuraExperiencePercentChange);
+	stream->Write(m_iCommandControlPointsChange);
+	stream->Write(m_iGangsterPurgeChanceChange);
+	stream->Write(m_iGarrisonHappinessChange);
+	stream->Write(m_iBuildGoldCostModifierChange);
 }
 #endif
 bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
@@ -2994,6 +3353,10 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bPillageOnMove, "bPillageOnMove", false);
 	pXML->GetChildXmlValByName(&m_bPillageOnVictory, "bPillageOnVictory", false);
 	pXML->GetChildXmlValByName(&m_bPillageResearch, "bPillageResearch", false);
+	pXML->GetChildXmlValByName(&m_bPillageEffectsOnImprovement,
+		"bPillageEffectsOnImprovement", false);
+	pXML->GetChildXmlValByName(&m_bPillageEffectsOnCombatVictory,
+		"bPillageEffectsOnCombatVictory", false);
 	pXML->GetChildXmlValByName(&m_iVisibilityChange, "iVisibilityChange");
 	pXML->GetChildXmlValByName(&m_iMovesChange, "iMovesChange");
 	pXML->GetChildXmlValByName(&m_iMoveDiscountChange, "iMoveDiscountChange");
@@ -3060,6 +3423,20 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iFriendlyHealChange, "iFriendlyHealChange");
 	pXML->GetChildXmlValByName(&m_iSameTileHealChange, "iSameTileHealChange");
 	pXML->GetChildXmlValByName(&m_iAdjacentTileHealChange, "iAdjacentTileHealChange");
+	pXML->GetChildXmlValByName(&m_iHealingAuraRadiusChange,
+		"iHealingAuraRadiusChange", 0);
+	m_iHealingAuraRadiusChange = std::max(-3, std::min(3,
+		m_iHealingAuraRadiusChange));
+	pXML->GetChildXmlValByName(&m_iCommandAuraRadiusChange,
+		"iCommandAuraRadiusChange", 0);
+	pXML->GetChildXmlValByName(&m_iCommandAuraCombatPercentChange,
+		"iCommandAuraCombatPercentChange", 0);
+	pXML->GetChildXmlValByName(&m_iCommandAuraExperiencePercentChange,
+		"iCommandAuraExperiencePercentChange", 0);
+	pXML->GetChildXmlValByName(&m_iCommandControlPointsChange,
+		"iCommandControlPointsChange", 0);
+	m_iCommandAuraRadiusChange = std::max(-3, std::min(3,
+		m_iCommandAuraRadiusChange));
 	pXML->GetChildXmlValByName(&m_iCombatPercent, "iCombatPercent");
 	pXML->GetChildXmlValByName(&m_iCityAttackPercent, "iCityAttack");
 	pXML->GetChildXmlValByName(&m_iCityDefensePercent, "iCityDefense");
@@ -3068,6 +3445,15 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iRevoltProtection, "iRevoltProtection");
 	pXML->GetChildXmlValByName(&m_iCollateralDamageProtection, "iCollateralDamageProtection");
 	pXML->GetChildXmlValByName(&m_iPillageChange, "iPillageChange");
+	pXML->GetChildXmlValByName(&m_iGangsterPurgeChanceChange,
+		"iGangsterPurgeChanceChange", 0);
+	m_iGangsterPurgeChanceChange = std::max(0,
+		m_iGangsterPurgeChanceChange);
+	pXML->GetChildXmlValByName(&m_iGarrisonHappinessChange, "iGarrisonHappinessChange", 0);
+	pXML->GetChildXmlValByName(&m_iBuildGoldCostModifierChange,
+		"iBuildGoldCostModifierChange", 0);
+	m_iBuildGoldCostModifierChange = std::max(0,
+		std::min(100, m_iBuildGoldCostModifierChange));
 	pXML->GetChildXmlValByName(&m_iUpgradeDiscount, "iUpgradeDiscount");
 	pXML->GetChildXmlValByName(&m_iExperiencePercent, "iExperiencePercent");
 	pXML->GetChildXmlValByName(&m_iKamikazePercent, "iKamikazePercent");

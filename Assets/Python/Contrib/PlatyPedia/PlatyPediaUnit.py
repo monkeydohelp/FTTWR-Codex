@@ -85,6 +85,22 @@ class CvPediaUnit:
 		screen.enableSelect(panelName, False)
 		
 		unitInfo = gc.getUnitInfo(self.iUnit)
+		szCategoryTextKey = ""
+		if hasattr(unitInfo, "getUnitCategoryType"):
+			iUnitCategory = unitInfo.getUnitCategoryType()
+			if iUnitCategory == gc.getInfoTypeForString("UNITCATEGORY_CIVILIAN"):
+				szCategoryTextKey = "TXT_KEY_UNITCATEGORY_CIVILIAN"
+			elif iUnitCategory == gc.getInfoTypeForString("UNITCATEGORY_MILITARY"):
+				szCategoryTextKey = "TXT_KEY_UNITCATEGORY_MILITARY"
+			elif iUnitCategory == gc.getInfoTypeForString("UNITCATEGORY_SECURITY"):
+				szCategoryTextKey = "TXT_KEY_UNITCATEGORY_SECURITY"
+			elif iUnitCategory == gc.getInfoTypeForString("UNITCATEGORY_OPERATIVE"):
+				szCategoryTextKey = "TXT_KEY_UNITCATEGORY_OPERATIVE"
+		if szCategoryTextKey:
+			szCategory = CyTranslator().getText(szCategoryTextKey, ())
+			szUnitType = CyTranslator().getText("TXT_KEY_PEDIA_UNIT_TYPE", (szCategory,))
+			self.top.appendPediaListText(screen, panelName, u"<font=5>" + szUnitType + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+
 		iStrength = unitInfo.getCombat()
 		if iStrength:
 			szStrength = u"<font=5>%s %d%c</font>" %(CyTranslator().getText("INTERFACE_PANE_STRENGTH", ()), iStrength, CyGame().getSymbolID(FontSymbols.STRENGTH_CHAR))

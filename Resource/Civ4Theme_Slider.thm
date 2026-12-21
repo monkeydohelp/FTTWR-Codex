@@ -1268,6 +1268,36 @@ with GFC_Control_Slider
 	
 
 
+	// Pedia chart slider: retain the standard skin but give its horizontal
+	// track a chart-width default instead of the stock 140px.
+	GFC_Control_PediaChartSlider_Style
+	{
+		with .Flag
+		{
+			.HGrip_Align			= GFlags(GSliderCtrl, GFC_CF_SLIDER_GRIP_CENTER);
+			.VGrip_Align			= GFlags(GSliderCtrl, GFC_CF_SLIDER_GRIP_CENTER);
+			.HItems_Align			= GFlags(GSliderCtrl, GFC_CF_SLIDER_ITEMS_TOPLEFT);
+			.VItems_Align			= GFlags(GSliderCtrl, GFC_CF_SLIDER_ITEMS_TOPLEFT);
+		}
+
+		with .StyleId
+		{
+			.VGrip					= GPropertyId(SF_CtrlTheme_Civ4_Control_Slider_VGripButton_Normal_Style);
+			.HGrip					= GPropertyId(SF_CtrlTheme_Civ4_Control_Slider_HGripButton_Normal_Style);
+		}
+
+		with .Size
+		{
+			.HDefault				= GSize(1536,30);
+			.HGripOffset			= GPoint(0,0);
+			.VGripOffset			= GPoint(0,0);
+		}
+
+		map SF_CtrlTheme_Civ4_Control_Slider					= GFC_Control_StandardSlider_Style;
+		map GFC_CtrlTheme_Bitmap_Control_Slider			= GFC_Control_StandardSlider_Style;
+		map GFC_Control										= GFC_Control_StandardSlider_Style;
+	}
+
 	GFC_Control_PointedUpSlider_Style
 	{
 		with .Flag

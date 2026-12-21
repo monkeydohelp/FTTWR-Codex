@@ -28,7 +28,7 @@
 				<iStateReligionCommerce>0</iStateReligionCommerce>
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
-			<Button>Art/Interface/Buttons/Religions/Jewish.dds</Button>
+			<Button>Art/Interface/Buttons/Civilizations/Enclave.dds</Button>
 			<TechButton>Art/Interface/Buttons/TechTree/Judaism.dds</TechButton>
 			<GenericTechButton>,Art/Interface/Buttons/TechTree/Judaism.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,4,3</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Judaism/Jud_Found.nif</MovieFile>
@@ -57,7 +57,7 @@
 				<iStateReligionCommerce>0</iStateReligionCommerce>
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
-			<Button>Art/Interface/Buttons/Religions/Christian.dds</Button>
+			<Button>Art/Interface/Buttons/Civilizations/Ghoul.dds</Button>
 			<TechButton>Art/Interface/Buttons/TechTree/Christianity.dds</TechButton>
 			<GenericTechButton>,Art/Interface/Buttons/TechTree/Christianity.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,1,3</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Christianity/Chr_Found.nif</MovieFile>
@@ -86,7 +86,7 @@
 				<iStateReligionCommerce>0</iStateReligionCommerce>
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
-			<Button>Art/Interface/Buttons/Religions/Islam.dds</Button>
+			<Button>Art/Interface/Buttons/Civilizations/BrotherhoodOfSteel.dds</Button>
 			<TechButton>Art/Interface/Buttons/TechTree/Islam.dds</TechButton>
 			<GenericTechButton>,Art/Interface/Buttons/TechTree/Islam.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,6,3</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Islam/Isl_Found.nif</MovieFile>
@@ -115,7 +115,7 @@
 				<iStateReligionCommerce>0</iStateReligionCommerce>
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
-			<Button>Art/Interface/Buttons/Religions/Hinduism.dds</Button>
+			<Button>Art/Interface/Buttons/Civilizations/SuperMutant.dds</Button>
 			<TechButton>Art/Interface/Buttons/TechTree/Hinduism.dds</TechButton>
 			<GenericTechButton>,Art/Interface/Buttons/TechTree/Hinduism.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,2,3</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Hinduism/Hin_Found.nif</MovieFile>
@@ -144,7 +144,7 @@
 				<iStateReligionCommerce>0</iStateReligionCommerce>
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
-			<Button>Art/Interface/Buttons/Religions/Buddhism.dds</Button>
+			<Button>Art/Interface/Buttons/Civilizations/Raiders.dds</Button>
 			<TechButton>Art/Interface/Buttons/TechTree/Buddhism.dds</TechButton>
 			<GenericTechButton>,Art/Interface/Buttons/TechTree/Buddhism.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,5,3</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Buddhism/Bud_Found.nif</MovieFile>
@@ -173,7 +173,7 @@
 				<iStateReligionCommerce>0</iStateReligionCommerce>
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
-			<Button>Art/Interface/Buttons/Religions/Confuscianism.dds</Button>
+			<Button>Art/Interface/Buttons/Civilizations/WastelandTribes.dds</Button>
 			<TechButton>Art/Interface/Buttons/TechTree/Confucianism.dds</TechButton>
 			<GenericTechButton>,Art/Interface/Buttons/TechTree/Confucianism.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,7,3</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Confucianism/Con_Found.nif</MovieFile>
@@ -202,7 +202,7 @@
 				<iStateReligionCommerce>0</iStateReligionCommerce>
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
-			<Button>Art/Interface/Buttons/Religions/Taoism.dds</Button>
+			<Button>Art/Interface/Buttons/Civilizations/NewCaliforniaRepublic.dds</Button>
 			<TechButton>Art/Interface/Buttons/TechTree/Taoism.dds</TechButton>
 			<GenericTechButton>,Art/Interface/Buttons/TechTree/Taoism.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,3,3</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Taoism/Tao_Found.nif</MovieFile>
@@ -231,7 +231,7 @@
 				<iStateReligionCommerce>0</iStateReligionCommerce>
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
-			<Button>Art/Interface/Buttons/Religions/Taoism.dds</Button>
+			<Button>Art/Interface/Buttons/Civilizations/NewRenoFamilies.dds</Button>
 			<TechButton>Art/Interface/Buttons/TechTree/Taoism.dds</TechButton>
 			<GenericTechButton>,Art/Interface/Buttons/TechTree/Taoism.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,3,3</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Taoism/Tao_Found.nif</MovieFile>
@@ -260,7 +260,7 @@
 				<iStateReligionCommerce>0</iStateReligionCommerce>
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
-			<Button>Art/Interface/Buttons/Religions/Taoism.dds</Button>
+			<Button>Art/Interface/Buttons/Civilizations/LEGION.dds</Button>
 			<TechButton>Art/Interface/Buttons/TechTree/Taoism.dds</TechButton>
 			<GenericTechButton>,Art/Interface/Buttons/TechTree/Taoism.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,3,3</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Taoism/Tao_Found.nif</MovieFile>
@@ -289,7 +289,7 @@
 				<iStateReligionCommerce>0</iStateReligionCommerce>
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
-			<Button>Art/Interface/Buttons/Religions/Taoism.dds</Button>
+			<Button>Art/Interface/Buttons/Civilizations/VEGAS.dds</Button>
 			<TechButton>Art/Interface/Buttons/TechTree/Taoism.dds</TechButton>
 			<GenericTechButton>,Art/Interface/Buttons/TechTree/Taoism.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,3,3</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Taoism/Tao_Found.nif</MovieFile>

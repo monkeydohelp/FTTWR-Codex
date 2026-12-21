@@ -74,8 +74,9 @@ g_iNumRightBonus = 0
 #MAX_DISPLAYABLE_TRADE_ROUTES = 4
 #MAX_BONUS_ROWS = 10
 MAX_CITIZEN_BUTTONS = 8
-SPECIALIST_POPUP_MAX_COLUMNS = 6
+SPECIALIST_POPUP_MAX_COLUMNS = 4
 SPECIALIST_CITY_TABLE_COLUMNS = 3
+SPECIALIST_CITY_TABLE_ROW_HEIGHT = 36
 # Initial anchor only; the city roster grows downward during city-screen updates.
 SPECIALIST_CITY_TABLE_ANCHOR_ROWS = 5
 # ACBase Test specialist roster controls use the same native Python-widget
@@ -85,7 +86,11 @@ SPECIALIST_POPUP_TOGGLE_DATA1 = 9481
 SPECIALIST_POPUP_CLOSE_DATA1 = 9482
 SPECIALIST_POPUP_FILTER_CLEAR_DATA1 = 9483
 SPECIALIST_POPUP_FILTER_DATA1 = 9484
+SPECIALIST_POPUP_TAB_DATA1 = 9485
 SPECIALIST_POPUP_DATA2 = -1
+SPECIALIST_POPUP_TAB_REGULAR = 0
+SPECIALIST_POPUP_TAB_GREAT = 1
+SPECIALIST_POPUP_TAB_COUNT = 2
 SPECIALIST_POPUP_FILTER_BASE_COUNT = (YieldTypes.NUM_YIELD_TYPES +
 		CommerceTypes.NUM_COMMERCE_TYPES)
 SPECIALIST_POPUP_FILTER_HEALTH = SPECIALIST_POPUP_FILTER_BASE_COUNT
@@ -120,6 +125,10 @@ BUILD_POPUP_BUILDING_OUTPUT_FILTER_HAPPINESS = (
 BUILD_POPUP_BUILDING_OUTPUT_FILTER_COUNT = (
 		BUILD_POPUP_BUILDING_OUTPUT_FILTER_BASE_COUNT + 2)
 BUILD_POPUP_MAX_COLUMNS = 6
+POWERUP_READY_DATA1 = 9496
+POWERUP_PROMOTION_DATA1 = 9497
+POWERUP_COMBAT_DATA1 = 9498
+POWERUP_MAX_COMBATS = 8
 #SELECTION_BUTTON_COLUMNS = 8
 #SELECTION_BUTTON_ROWS = 2
 #NUM_SELECTION_BUTTONS = SELECTION_BUTTON_ROWS * SELECTION_BUTTON_COLUMNS
@@ -563,6 +572,11 @@ class CvMainInterface:
 		# YieldTypes range first, followed by the CommerceTypes range, then
 		# the health and happiness specialist attributes.
 		self.iSpecialistPopupFilter = getattr(self, "iSpecialistPopupFilter", -1)
+		self.iSpecialistPopupTab = getattr(self, "iSpecialistPopupTab",
+			SPECIALIST_POPUP_TAB_REGULAR)
+		if self.iSpecialistPopupTab not in (
+				SPECIALIST_POPUP_TAB_REGULAR, SPECIALIST_POPUP_TAB_GREAT):
+			self.iSpecialistPopupTab = SPECIALIST_POPUP_TAB_REGULAR
 		# Keep the generic/default Citizen specialist separate from the
 		# scrollable roster.  It represents the un-specialised population and
 		# must remain visible even when the roster is filtered or scrolled.
@@ -571,6 +585,11 @@ class CvMainInterface:
 			self, "iSelectedCitySpecialist", -1)
 		self.specialistPopupSpecialists = getattr(
 			self, "specialistPopupSpecialists", [])
+		self.specialistPopupGreatSpecialists = getattr(
+			self, "specialistPopupGreatSpecialists", [])
+		self.specialistPopupCards = getattr(self, "specialistPopupCards", [])
+		self._specialistPopupExperienceValues = getattr(
+			self, "_specialistPopupExperienceValues", None)
 		# Tracks the last packed slot assigned to each attached card so the
 		# native image-button controls are only re-bound when a filter actually
 		# changes their position.
@@ -598,6 +617,15 @@ class CvMainInterface:
 			self, "buildPopupVisibleEntries", [])
 		self.buildPopupSlotEntries = getattr(
 			self, "buildPopupSlotEntries", [])
+		self.bPowerUpPickerOpen = getattr(self, "bPowerUpPickerOpen", False)
+		self.iPowerUpPickerBuilding = getattr(
+			self, "iPowerUpPickerBuilding", -1)
+		self.iPowerUpPickerCombat = getattr(
+			self, "iPowerUpPickerCombat", -1)
+		self.kPowerUpPickerCandidateKey = getattr(
+			self, "kPowerUpPickerCandidateKey", None)
+		self.aPowerUpPickerCandidates = getattr(
+			self, "aPowerUpPickerCandidates", [])
 		# <advc.092>
 		gSetRectangle("Top", RectLayout(None, 0, 0, self.xResolution, self.yResolution))
 		self.bScaleHUD = MainOpt.isEnlargeHUD()
@@ -1372,15 +1400,14 @@ class CvMainInterface:
 				0, -HLEN(6))
 		gRect("InterfaceUnitModel").adjustSize(
 				(gRect("InterfaceUnitModel").height() * 150) / 132, 0)
-		# Keep the animated model to the right of the widened stat table.
-		# Align its right edge to the responsive panel boundary rather than
-		# leaving it at the pre-expansion table position.
+		# Keep the selected city-build model within the left info panel. Its
+		# widget otherwise extends over the adjacent Buildings launcher and
+		# intercepts clicks on the launcher's left side. Narrow from the right
+		# while preserving the existing art position and a small click-safe gap.
+		gRect("InterfaceUnitModel").adjustSize(-HSPACE(30), 0)
 		gRect("InterfaceUnitModel").move(
-				gRect("LowerLeftCorner").xRight() + HLEN(2) -
+				gRect("LowerLeftCorner").xRight() - HSPACE(4) -
 				gRect("InterfaceUnitModel").xRight(), 0)
-		# The GFC unit art has a small internal left overhang; reserve a
-		# resolution-scaled gutter so it cannot cover the value column.
-		gRect("InterfaceUnitModel").move(HSPACE(24), 0)
 
 	# These are for the info pane, so this function ties in with the above;
 	# however, mustn't be executed until the PLE constants have been set.
@@ -1422,9 +1449,19 @@ class CvMainInterface:
 		for i in range(gc.getNumSpecialistInfos() - 1, -1, -1):
 			if (gc.getSpecialistInfo(i).isVisible()):
 				self.visibleSpecialists.append(i)
+		def specialistSortKey(iSpecialist):
+			return gc.getSpecialistInfo(iSpecialist).getDescription().lower()
+		self.visibleSpecialists.sort(key=specialistSortKey)
 		self.specialistPopupSpecialists = [
 			i for i in self.visibleSpecialists
 			if i != self.iCitizenSpecialist]
+		self.specialistPopupGreatSpecialists = [
+			i for i in range(gc.getNumSpecialistInfos() - 1, -1, -1)
+			if gc.getSpecialistInfo(i).getType().startswith(
+				"SPECIALIST_GREAT_")]
+		self.specialistPopupGreatSpecialists.sort(key=specialistSortKey)
+		self.specialistPopupCards = (self.specialistPopupSpecialists +
+			self.specialistPopupGreatSpecialists)
 		if self.iSelectedCitySpecialist not in self.visibleSpecialists:
 			if self.iCitizenSpecialist in self.visibleSpecialists:
 				self.iSelectedCitySpecialist = self.iCitizenSpecialist
@@ -1516,7 +1553,7 @@ class CvMainInterface:
 		# greater than the rows visible here. Keep the free/angry-citizen rows and
 		# Great People bar below the roster, and reserve a footer for its controls.
 		lCityContents = gRect("CityRightPanelContents")
-		iRosterCellSize = BTNSZ(28)
+		iRosterCellSize = BTNSZ(SPECIALIST_CITY_TABLE_ROW_HEIGHT)
 		iRosterRows = max(1, (len(self.visibleSpecialists) +
 				SPECIALIST_CITY_TABLE_COLUMNS - 1) /
 				SPECIALIST_CITY_TABLE_COLUMNS)
@@ -1566,7 +1603,7 @@ class CvMainInterface:
 		iAdjustBtnSize = (20 * iCitizenBtnSize) / 24
 		iSmallVSpace = VSPACE(3)
 		iRosterGap = VSPACE(3)
-		iRosterCellSize = BTNSZ(28)
+		iRosterCellSize = BTNSZ(SPECIALIST_CITY_TABLE_ROW_HEIGHT)
 		iRosterFooterHeight = BTNSZ(44)
 		iAngryCount = min(MAX_CITIZEN_BUTTONS, pCity.angryPopulation(0))
 		iFreeCount = 0
@@ -1639,10 +1676,11 @@ class CvMainInterface:
 		iCellHeight = getattr(self, "specialistPopupCellHeight", 0)
 		iIconSize = getattr(self, "specialistPopupIconSize", 0)
 		iAdjustButtonSize = getattr(self, "specialistPopupAdjustButtonSize", BTNSZ(22))
+		iGridTop = getattr(self, "specialistPopupGridTop", 0)
 		iColumn = iSlot % iColumns
 		iRow = iSlot / iColumns
 		iCellX = iGridMargin + iColumn * (iCellWidth + iCellGap)
-		iCellY = VSPACE(5) + iRow * (iCellHeight + iCellGap)
+		iCellY = iGridTop + VSPACE(5) + iRow * (iCellHeight + iCellGap)
 		iIconX = iCellX + (iCellWidth - iIconSize) / 2
 		iIconY = iCellY + VSPACE(2)
 		iCenterX = iCellX + iCellWidth / 2
@@ -1666,39 +1704,41 @@ class CvMainInterface:
 			iMinusX, iPlusX, iButtonsY,
 			iAdjustButtonSize) = self._specialistPopupSlotGeometry(iSlot)
 		szId = str(iSpecialist)
-		if self.specialistPopupPackedSlots.get(iSpecialist) != iSlot:
+		kPackedPosition = (iSlot, self.specialistPopupGridTop)
+		if self.specialistPopupPackedSlots.get(iSpecialist) != kPackedPosition:
+			if iSpecialist in self.specialistPopupGreatSpecialists:
+				iWidgetType = WidgetTypes.WIDGET_DISABLED_CITIZEN
+			else:
+				iWidgetType = WidgetTypes.WIDGET_CITIZEN
 			screen.setImageButtonAt("SpecialistPopupIcon" + szId,
 				"SpecialistPopupScroll",
 				gc.getSpecialistInfo(iSpecialist).getTexture(),
 				iIconX, iIconY, iIconWidth, iIconHeight,
-				# Use the native citizen-help widget on the specialist image so
-				# hovering the artwork itself opens the same specialist tooltip as
-				# the adjustment controls.
-				WidgetTypes.WIDGET_CITIZEN, iSpecialist, -1)
-			szMinus = "SpecialistPopupMinus" + szId
-			screen.setImageButtonAt(szMinus, "SpecialistPopupScroll",
-				ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_MINUS").getPath(),
-				iMinusX, iButtonsY, iAdjustButtonSize, iAdjustButtonSize,
-				WidgetTypes.WIDGET_CHANGE_SPECIALIST, iSpecialist, -1)
-			szPlus = "SpecialistPopupPlus" + szId
-			screen.setImageButtonAt(szPlus, "SpecialistPopupScroll",
-				ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_PLUS").getPath(),
-				iPlusX, iButtonsY, iAdjustButtonSize, iAdjustButtonSize,
-				WidgetTypes.WIDGET_CHANGE_SPECIALIST, iSpecialist, 1)
-			self.specialistPopupPackedSlots[iSpecialist] = iSlot
+				# Ordinary specialist images retain the native citizen help/action
+				# widget.  Great Specialists are informational only here.
+				iWidgetType, iSpecialist, -1)
+			if iSpecialist not in self.specialistPopupGreatSpecialists:
+				szMinus = "SpecialistPopupMinus" + szId
+				screen.setImageButtonAt(szMinus, "SpecialistPopupScroll",
+					ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_MINUS").getPath(),
+					iMinusX, iButtonsY, iAdjustButtonSize, iAdjustButtonSize,
+					WidgetTypes.WIDGET_CHANGE_SPECIALIST, iSpecialist, -1)
+				szPlus = "SpecialistPopupPlus" + szId
+				screen.setImageButtonAt(szPlus, "SpecialistPopupScroll",
+					ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_PLUS").getPath(),
+					iPlusX, iButtonsY, iAdjustButtonSize, iAdjustButtonSize,
+					WidgetTypes.WIDGET_CHANGE_SPECIALIST, iSpecialist, 1)
+			self.specialistPopupPackedSlots[iSpecialist] = kPackedPosition
 		return (iCenterX, iNameY, iCenterX, iCountY)
 
 	def setSpecialistPopupRects(self):
-		"""Set responsive rectangles for the ACBase Test specialist popup."""
+		"""Size the ACBase Test specialist popup to the usable city map area."""
 		iPanelMargin = HSPACE(10)
 		iPanelTop = gRect("TopCityPanelLeftAndRight").yBottom() + VSPACE(8)
 		iPanelBottom = gRect("CenterBottomPanel").y() - VSPACE(8)
-		iPanelWidth = min(
-			gRect("CityCenterColumn").width() - 2 * iPanelMargin,
-			HLEN(760))
-		iPanelWidth = max(HLEN(420), iPanelWidth)
-		iPanelHeight = min(VLEN(500), max(VLEN(300),
-			iPanelBottom - iPanelTop))
+		iPanelWidth = max(1,
+			gRect("CityCenterColumn").width() - 2 * iPanelMargin)
+		iPanelHeight = max(1, iPanelBottom - iPanelTop)
 		gSetRect("SpecialistPopupPanel", "CityCenterColumn",
 				RectLayout.CENTER, iPanelTop - gRect("CityCenterColumn").y(),
 				iPanelWidth, iPanelHeight)
@@ -1712,21 +1752,35 @@ class CvMainInterface:
 
 		iGridMargin = HSPACE(12)
 		iCellGap = HSPACE(5)
-		iTitleHeight = VSPACE(40)
-		# Citizen is a fixed, unfiltered row at the top of the popup.  The
-		# remaining roster starts below it and is the only content that scrolls.
-		iCitizenRowHeight = VSPACE(104)
+		# Keep the heading above two production-style tabs.  The scroll panel
+		# begins immediately below them; the fixed Citizen card overlays its top
+		# row in the regular tab, while Great Specialists can use that space.
+		iCitizenRowHeight = VSPACE(168)
 		iCitizenGap = VSPACE(6)
+		iTabButtonWidth = HLEN(144)
+		iTabButtonHeight = VSPACE(30)
+		iTabGap = HSPACE(4)
+		iTabRowWidth = (SPECIALIST_POPUP_TAB_COUNT * iTabButtonWidth +
+				(SPECIALIST_POPUP_TAB_COUNT - 1) * iTabGap)
+		iTabX = gRect("SpecialistPopupPanel").xCenter() - iTabRowWidth / 2
+		iTabY = gRect("SpecialistPopupPanel").y() + VSPACE(31)
+		for iTab in range(SPECIALIST_POPUP_TAB_COUNT):
+			gSetRect("SpecialistPopupTab" + str(iTab), "Top", iTabX,
+					iTabY, iTabButtonWidth, iTabButtonHeight)
+			gSetRect("SpecialistPopupTab" + str(iTab) + "Border", "Top",
+					iTabX, iTabY, iTabButtonWidth, iTabButtonHeight)
+			iTabX += iTabButtonWidth + iTabGap
+		iScrollTop = VSPACE(31) + iTabButtonHeight + VSPACE(6)
 		# The footer now has a full-size icon row.  Keep it outside the scroll
 		# panel so the output summary and filters remain fixed while the roster
 		# scrolls.  Reserve extra room for the native scrollbar arrow buttons,
 		# which extend slightly beyond the scroll-panel rectangle.
 		iFooterHeight = VSPACE(82)
 		gSetRect("SpecialistPopupScroll", "SpecialistPopupPanel",
-				RectLayout.CENTER, iTitleHeight + iCitizenRowHeight + iCitizenGap,
+				RectLayout.CENTER, iScrollTop,
 				gRect("SpecialistPopupPanel").width() - 2 * iGridMargin,
-				gRect("SpecialistPopupPanel").height() - iTitleHeight -
-					 iCitizenRowHeight - iCitizenGap - iFooterHeight - VSPACE(34))
+				gRect("SpecialistPopupPanel").height() - iScrollTop -
+					iFooterHeight - VSPACE(34))
 		gSetRect("SpecialistPopupSummaryPanel", "SpecialistPopupPanel",
 				RectLayout.CENTER,
 				gRect("SpecialistPopupPanel").height() - iFooterHeight - VSPACE(8),
@@ -1768,36 +1822,44 @@ class CvMainInterface:
 				"Top", iFilterX, iFilterY, iFilterButtonSize)
 
 		iColumns = min(SPECIALIST_POPUP_MAX_COLUMNS,
-				max(1, len(self.specialistPopupSpecialists)))
-		iRows = max(1, (len(self.specialistPopupSpecialists) + iColumns - 1) /
-				iColumns)
+				max(1, len(self.specialistPopupSpecialists),
+					len(self.specialistPopupGreatSpecialists)))
+		iRows = max(1,
+				(len(self.specialistPopupSpecialists) + iColumns - 1) / iColumns,
+				(len(self.specialistPopupGreatSpecialists) + iColumns - 1) /
+					iColumns)
 		iScrollBarAllowance = HSPACE(22)
 		iContentWidth = (gRect("SpecialistPopupScroll").width() -
 			2 * iGridMargin - iScrollBarAllowance)
 		iCellWidth = ((iContentWidth -
 				(iColumns - 1) * iCellGap) / iColumns)
-		# Keep the established large-icon appearance, but let the native scroll
-		# panel carry additional rows when the specialist list is taller than the
-		# available city-screen space.
-		iVisibleRows = max(1, (gRect("SpecialistPopupScroll").height() -
-				VSPACE(10)) / (VSPACE(104) + iCellGap))
-		iCellHeight = ((gRect("SpecialistPopupScroll").height() - VSPACE(10) -
+		# Preserve the normal tab's two-row card scale despite the scroll panel
+		# extending upward behind its fixed Citizen card.
+		iNormalRosterHeight = max(1,
+			gRect("SpecialistPopupScroll").height() -
+			iCitizenRowHeight - iCitizenGap)
+		iVisibleRows = max(1, (iNormalRosterHeight -
+			VSPACE(10) + iCellGap) / (VSPACE(168) + iCellGap))
+		iCellHeight = ((iNormalRosterHeight - VSPACE(10) -
 				(min(iRows, iVisibleRows) - 1) * iCellGap) /
 				max(1, min(iRows, iVisibleRows)))
-		iCellHeight = min(VSPACE(112), max(VSPACE(78), iCellHeight))
-		iIconSize = min(BTNSZ(48), iCellWidth - HSPACE(6),
-				iCellHeight - VSPACE(42))
+		iCellHeight = min(VSPACE(168), max(VSPACE(88), iCellHeight))
+		iIconSize = min(BTNSZ(120), iCellWidth - HSPACE(6),
+				iCellHeight - VSPACE(48))
 		iIconSize = max(BTNSZ(32), iIconSize)
 		iAdjustButtonSize = BTNSZ(22)
 		gSetPoint("SpecialistPopupTitle", PointLayout(
 				gRect("SpecialistPopupPanel").xCenter(),
 				gRect("SpecialistPopupPanel").y() + VSPACE(11)))
-		# Citizen is deliberately outside SpecialistPopupScroll so it stays
-		# visible while the specialist roster is scrolled or filtered.
+		self.specialistPopupCitizenRowHeight = iCitizenRowHeight
+		self.specialistPopupCitizenGap = iCitizenGap
+		self.specialistPopupGridTop = iCitizenRowHeight + iCitizenGap
+		# Citizen remains fixed in the regular tab and sits above the scroll
+		# content; the Great Specialist tab hides it and packs cards at the top.
 		if (self.iCitizenSpecialist >= 0 and
 				self.iCitizenSpecialist in self.visibleSpecialists):
 			iCitizenX = gRect("SpecialistPopupScroll").x() + iGridMargin
-			iCitizenY = gRect("SpecialistPopupPanel").y() + iTitleHeight
+			iCitizenY = gRect("SpecialistPopupScroll").y()
 			gSetRect("SpecialistPopupCitizenCell", "Top", iCitizenX,
 					iCitizenY, iCellWidth, iCitizenRowHeight)
 			gSetSquare("SpecialistPopupCitizenIcon",
@@ -1818,14 +1880,15 @@ class CvMainInterface:
 			gSetRect("SpecialistPopupCitizenPlus", "Top",
 					gRect("SpecialistPopupCitizenCell").xCenter() + HSPACE(3),
 					iCitizenButtonsY, iAdjustButtonSize, iAdjustButtonSize)
-		for i in range(len(self.specialistPopupSpecialists)):
-			iSpecialist = self.specialistPopupSpecialists[i]
+		for i in range(len(self.specialistPopupCards)):
+			iSpecialist = self.specialistPopupCards[i]
 			iColumn = i % iColumns
 			iRow = i / iColumns
 			iX = gRect("SpecialistPopupScroll").x() + iGridMargin + \
 				iColumn * (iCellWidth + iCellGap)
 			iY = gRect("SpecialistPopupScroll").y() + \
-				VSPACE(5) + iRow * (iCellHeight + iCellGap)
+				self.specialistPopupGridTop + VSPACE(5) + \
+				iRow * (iCellHeight + iCellGap)
 			szId = str(iSpecialist)
 			szCell = "SpecialistPopupCell" + szId
 			gSetRect(szCell, "Top", iX, iY, iCellWidth, iCellHeight)
@@ -1890,16 +1953,13 @@ class CvMainInterface:
 			iIconX, iIconY, iIconSize, iIconSize, iNameX, iNameY)
 
 	def setBuildPopupRects(self):
-		"""Set responsive rectangles for the ACBase Test production popup."""
+		"""Size the production popup to the usable city map area."""
 		iPanelMargin = HSPACE(10)
 		iPanelTop = gRect("TopCityPanelLeftAndRight").yBottom() + VSPACE(8)
 		iPanelBottom = gRect("CenterBottomPanel").y() - VSPACE(8)
-		iPanelWidth = min(
-			gRect("CityCenterColumn").width() - 2 * iPanelMargin,
-			HLEN(800))
-		iPanelWidth = max(HLEN(460), iPanelWidth)
-		iPanelHeight = min(VLEN(500), max(VLEN(300),
-			iPanelBottom - iPanelTop))
+		iPanelWidth = max(1,
+			gRect("CityCenterColumn").width() - 2 * iPanelMargin)
+		iPanelHeight = max(1, iPanelBottom - iPanelTop)
 		gSetRect("BuildPopupPanel", "CityCenterColumn",
 				RectLayout.CENTER, iPanelTop - gRect("CityCenterColumn").y(),
 				iPanelWidth, iPanelHeight)
@@ -1929,6 +1989,24 @@ class CvMainInterface:
 			gSetRect("BuildPopupTab" + str(iTab) + "Border", "Top", iTabX,
 					iTabY, iTabButtonWidth, iTabButtonHeight)
 			iTabX += iTabButtonWidth + iTabGap
+		iPowerUpGap = HSPACE(3)
+		iPowerUpAvailable = max(1, gRect("BuildPopupPanel").width() -
+				2 * HSPACE(12))
+		iPowerUpButtonWidth = max(1, (iPowerUpAvailable -
+			(POWERUP_MAX_COMBATS - 1) * iPowerUpGap) / POWERUP_MAX_COMBATS)
+		if (iPowerUpButtonWidth * POWERUP_MAX_COMBATS +
+			iPowerUpGap * (POWERUP_MAX_COMBATS - 1) > iPowerUpAvailable):
+			iPowerUpGap = 0
+			iPowerUpButtonWidth = max(1, iPowerUpAvailable / POWERUP_MAX_COMBATS)
+		iPowerUpX = gRect("BuildPopupPanel").x() + HSPACE(12)
+		iPowerUpY = iTabY
+		for iCombat in range(POWERUP_MAX_COMBATS):
+			szCombat = "PowerUpCombat" + str(iCombat)
+			gSetRect(szCombat, "Top", iPowerUpX, iPowerUpY,
+					iPowerUpButtonWidth, VSPACE(28))
+			gSetRect(szCombat + "Border", "Top", iPowerUpX, iPowerUpY,
+					iPowerUpButtonWidth, VSPACE(28))
+			iPowerUpX += iPowerUpButtonWidth + iPowerUpGap
 
 		iGridMargin = HSPACE(12)
 		iCellGap = HSPACE(8)
@@ -2436,6 +2514,15 @@ class CvMainInterface:
 				localText.getText("TXT_KEY_CONCEPT_SPECIALISTS", ()),
 				CvUtil.FONT_CENTER_JUSTIFY, FontTypes.GAME_FONT, -0.2)
 		screen.hide("SpecialistPopupTitle")
+		aSpecialistPopupTabLabels = (u"Specialists", u"Great Specialists")
+		for iTab in range(SPECIALIST_POPUP_TAB_COUNT):
+			szTab = "SpecialistPopupTab" + str(iTab)
+			self.addDDS(szTab + "Border", "ACBASE_SPECIALIST_FILTER_BORDER")
+			screen.hide(szTab + "Border")
+			self.setStyledButton(szTab, ButtonStyles.BUTTON_STYLE_LABEL,
+				WidgetTypes.WIDGET_PYTHON, SPECIALIST_POPUP_TAB_DATA1, iTab,
+				None, u"<font=2>%s</font>" % aSpecialistPopupTabLabels[iTab])
+			screen.hide(szTab)
 		self.addDDS("SpecialistPopupCloseBorder",
 				"ACBASE_SPECIALIST_FILTER_BORDER")
 		screen.hide("SpecialistPopupCloseBorder")
@@ -2476,8 +2563,10 @@ class CvMainInterface:
 					WidgetTypes.WIDGET_CHANGE_SPECIALIST,
 					self.iCitizenSpecialist, 1)
 			screen.hide("SpecialistPopupCitizenPlus")
-		for iSpecialist in self.specialistPopupSpecialists:
+		for iSpecialist in self.specialistPopupCards:
 			szId = str(iSpecialist)
+			bGreatSpecialist = (
+				iSpecialist in self.specialistPopupGreatSpecialists)
 			szCell = "SpecialistPopupCell" + szId
 			iCellX, iCellY, iCellW, iCellH = self._specialistPopupLocalRect(szCell)
 			screen.attachPanelAt("SpecialistPopupScroll", szCell, "", "", True,
@@ -2486,9 +2575,13 @@ class CvMainInterface:
 			screen.hide(szCell)
 			szIcon = "SpecialistPopupIcon" + szId
 			iIconX, iIconY, iIconW, iIconH = self._specialistPopupLocalRect(szIcon)
+			if bGreatSpecialist:
+				eIconWidget = WidgetTypes.WIDGET_DISABLED_CITIZEN
+			else:
+				eIconWidget = WidgetTypes.WIDGET_CITIZEN
 			screen.setImageButtonAt(szIcon, "SpecialistPopupScroll",
 					gc.getSpecialistInfo(iSpecialist).getTexture(), iIconX, iIconY,
-					iIconW, iIconH, WidgetTypes.WIDGET_CITIZEN, iSpecialist, -1)
+					iIconW, iIconH, eIconWidget, iSpecialist, -1)
 			screen.hide("SpecialistPopupIcon" + szId)
 			iNameX, iNameY = self._specialistPopupLocalPoint("SpecialistPopupName" + szId)
 			screen.setLabelAt("SpecialistPopupName" + szId, "SpecialistPopupScroll",
@@ -2502,11 +2595,15 @@ class CvMainInterface:
 			screen.hide("SpecialistPopupCount" + szId)
 			iMinusX, iMinusY, iMinusW, iMinusH = self._specialistPopupLocalRect(
 				"SpecialistPopupMinus" + szId)
+			if bGreatSpecialist:
+				eAdjustWidget = WidgetTypes.WIDGET_GENERAL
+			else:
+				eAdjustWidget = WidgetTypes.WIDGET_CHANGE_SPECIALIST
 			screen.setImageButtonAt("SpecialistPopupMinus" + szId,
 					"SpecialistPopupScroll",
 					ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_MINUS").getPath(),
 					iMinusX, iMinusY, iMinusW, iMinusH,
-					WidgetTypes.WIDGET_CHANGE_SPECIALIST, iSpecialist, -1)
+					eAdjustWidget, iSpecialist, -1)
 			screen.hide("SpecialistPopupMinus" + szId)
 			iPlusX, iPlusY, iPlusW, iPlusH = self._specialistPopupLocalRect(
 				"SpecialistPopupPlus" + szId)
@@ -2514,7 +2611,7 @@ class CvMainInterface:
 					"SpecialistPopupScroll",
 					ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_PLUS").getPath(),
 					iPlusX, iPlusY, iPlusW, iPlusH,
-					WidgetTypes.WIDGET_CHANGE_SPECIALIST, iSpecialist, 1)
+					eAdjustWidget, iSpecialist, 1)
 			screen.hide("SpecialistPopupPlus" + szId)
 # ACBase Test specialist roster popup - end
 
@@ -2625,6 +2722,15 @@ class CvMainInterface:
 				WidgetTypes.WIDGET_PYTHON, BUILD_POPUP_TAB_DATA1, iTab,
 				None, u"<font=2>%s</font>" % aBuildPopupTabLabels[iTab])
 			screen.hide(szTab)
+		for iCombat in range(POWERUP_MAX_COMBATS):
+			szCombat = "PowerUpCombat" + str(iCombat)
+			self.addDDS(szCombat + "Border",
+				"ACBASE_SPECIALIST_FILTER_BORDER")
+			screen.hide(szCombat + "Border")
+			self.setStyledButton(szCombat, ButtonStyles.BUTTON_STYLE_LABEL,
+				WidgetTypes.WIDGET_PYTHON, POWERUP_COMBAT_DATA1, -1, None,
+				u"<font=1></font>")
+			screen.hide(szCombat)
 		# Pre-create one card for each possible unit/building class.  The update
 		# pass packs only currently valid entries into the first slots and hides
 		# the unused cards, which gives the scroll panel a stable widget set.
@@ -4668,24 +4774,24 @@ class CvMainInterface:
 		return iCount + pCity.getFreeSpecialistCount(iSpecialist)
 
 	def _specialistPopupAssignedCount(self, pCity, iSpecialist):
-		"""Return the adjustable specialist count, excluding free slots."""
+		"""Return specialists currently assigned, excluding forced targets."""
+		return pCity.getSpecialistCount(iSpecialist)
+
+	def _specialistPopupRequestedCount(self, pCity, iSpecialist):
+		"""Include automated-city targets when enforcing the population cap."""
 		iCount = pCity.getSpecialistCount(iSpecialist)
 		if pCity.isCitizensAutomated():
 			iCount = max(iCount, pCity.getForceSpecialistCount(iSpecialist))
 		return iCount
 
 	def _specialistPopupMaxCount(self, pCity, iSpecialist, iCount):
-		"""Return the displayed capacity for one popup specialist."""
-		if iSpecialist == self.iCitizenSpecialist:
-			# DEFAULT_SPECIALIST is population-backed rather than slot-backed.
-			# Match the established city-screen stacker calculation: all
-			# non-angry population can become generic citizens, with free
-			# specialists adding capacity without consuming population.
-			iMax = (pCity.getPopulation() - pCity.angryPopulation(0) +
-				pCity.totalFreeSpecialists())
-		else:
-			iMax = pCity.getMaxSpecialistCount(iSpecialist)
-		return max(iMax, iCount)
+		"""Return the currently assignable limit, not the forced target."""
+		iMax = (pCity.getPopulation() - pCity.angryPopulation(0) +
+			pCity.totalFreeSpecialists())
+		if (iSpecialist != self.iCitizenSpecialist and
+				not gc.getPlayer(pCity.getOwner()).isSpecialistValid(iSpecialist)):
+			iMax = min(iMax, pCity.getMaxSpecialistCount(iSpecialist))
+		return max(0, iMax)
 
 	def _specialistPopupWellBeingValuesFromXML(self):
 		"""Load optional specialist health/happiness fields for old DLLs."""
@@ -4746,6 +4852,43 @@ class CvMainInterface:
 			return aValues[0]
 		return aValues[1]
 
+	def _specialistPopupExperienceValue(self, iSpecialist):
+		"""Read a specialist's unit-training experience bonus when exposed."""
+		pInfo = gc.getSpecialistInfo(iSpecialist)
+		try:
+			return pInfo.getExperience()
+		except:
+			pass
+		if self._specialistPopupExperienceValues is None:
+			dValues = {}
+			try:
+				import os
+				from xml.dom import minidom
+				szModDir = BugPath.getModDir()
+				szPath = BugPath.join(szModDir, "Assets", "XML", "GameInfo",
+						"CIV4SpecialistInfos.xml")
+				if not szPath or not os.path.exists(szPath):
+					raise IOError
+				kDocument = minidom.parse(szPath)
+				for kInfo in kDocument.getElementsByTagName("SpecialistInfo"):
+					kTypeNodes = kInfo.getElementsByTagName("Type")
+					if not kTypeNodes or not kTypeNodes[0].childNodes:
+						continue
+					szType = kTypeNodes[0].childNodes[0].data.strip()
+					iInfo = gc.getInfoTypeForString(szType)
+					if iInfo < 0:
+						continue
+					iExperience = 0
+					kNodes = kInfo.getElementsByTagName("iExperience")
+					if kNodes and kNodes[0].childNodes:
+						iExperience = int(kNodes[0].childNodes[0].data.strip())
+					dValues[iInfo] = iExperience
+				kDocument.unlink()
+			except:
+				dValues = {}
+			self._specialistPopupExperienceValues = dValues
+		return self._specialistPopupExperienceValues.get(iSpecialist, 0)
+
 	def _specialistPopupFilterMatches(self, pPlayer, iSpecialist):
 		# Citizen is the un-specialised population indicator.  It is always
 		# shown so output filters never hide available citizens.
@@ -4766,21 +4909,36 @@ class CvMainInterface:
 		return False
 
 	def _specialistPopupOutputText(self, pCity):
-		"""Format the combined output of active specialists."""
+		"""Format the combined output for the selected specialist roster."""
 		pPlayer = gc.getPlayer(pCity.getOwner())
+		bGreatTab = (self.iSpecialistPopupTab == SPECIALIST_POPUP_TAB_GREAT)
+		if bGreatTab:
+			aOutputSpecialists = self.specialistPopupGreatSpecialists
+			szOutputLabel = u"Great Specialist Output:"
+		else:
+			aOutputSpecialists = self.visibleSpecialists
+			szOutputLabel = u"Specialist Output:"
 		lOutput = []
 		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
 			iTotal = 0
-			for iSpecialist in self.visibleSpecialists:
-				iTotal += (self._specialistPopupActiveCount(pCity, iSpecialist) *
+			for iSpecialist in aOutputSpecialists:
+				if bGreatTab:
+					iCount = pCity.getSpecialistCount(iSpecialist)
+				else:
+					iCount = self._specialistPopupActiveCount(pCity, iSpecialist)
+				iTotal += (iCount *
 					pPlayer.specialistYield(iSpecialist, iYield))
 			if iTotal != 0:
 				lOutput.append(u"%+d%c" % (iTotal,
 						gc.getYieldInfo(iYield).getChar()))
 		for iCommerce in range(CommerceTypes.NUM_COMMERCE_TYPES):
 			iTotal = 0
-			for iSpecialist in self.visibleSpecialists:
-				iTotal += (self._specialistPopupActiveCount(pCity, iSpecialist) *
+			for iSpecialist in aOutputSpecialists:
+				if bGreatTab:
+					iCount = pCity.getSpecialistCount(iSpecialist)
+				else:
+					iCount = self._specialistPopupActiveCount(pCity, iSpecialist)
+				iTotal += (iCount *
 					pPlayer.specialistCommerce(iSpecialist, iCommerce))
 			if iTotal != 0:
 				lOutput.append(u"%+d%c" % (iTotal,
@@ -4789,8 +4947,12 @@ class CvMainInterface:
 				(True, FontSymbols.HEALTHY_CHAR, FontSymbols.UNHEALTHY_CHAR),
 				(False, FontSymbols.HAPPY_CHAR, FontSymbols.UNHAPPY_CHAR)):
 			iTotal = 0
-			for iSpecialist in self.visibleSpecialists:
-				iTotal += (self._specialistPopupActiveCount(pCity, iSpecialist) *
+			for iSpecialist in aOutputSpecialists:
+				if bGreatTab:
+					iCount = pCity.getSpecialistCount(iSpecialist)
+				else:
+					iCount = self._specialistPopupActiveCount(pCity, iSpecialist)
+				iTotal += (iCount *
 					self._specialistPopupWellBeingValue(iSpecialist, bHealth))
 			if iTotal > 0:
 				lOutput.append(u"+%d%c" % (iTotal,
@@ -4798,9 +4960,16 @@ class CvMainInterface:
 			elif iTotal < 0:
 				lOutput.append(u"-%d%c" % (-iTotal,
 						CyGame().getSymbolID(iNegativeChar)))
+		if bGreatTab:
+			iTotalExperience = 0
+			for iSpecialist in aOutputSpecialists:
+				iTotalExperience += (pCity.getSpecialistCount(iSpecialist) *
+					self._specialistPopupExperienceValue(iSpecialist))
+			if iTotalExperience:
+				lOutput.append(u"+%d XP" % iTotalExperience)
 		if not lOutput:
-			return u"<font=1>Specialist Output:</font> 0"
-		return u"<font=1>Specialist Output:</font> " + u" ".join(lOutput)
+			return u"<font=1>%s</font> 0" % szOutputLabel
+		return u"<font=1>%s</font> " % szOutputLabel + u" ".join(lOutput)
 
 	def _buildPopupInfoValue(self, pInfo, szMethod, *aArgs):
 		"""Read an optional info field without requiring it in every ruleset."""
@@ -5050,6 +5219,10 @@ class CvMainInterface:
 			szTab = "BuildPopupTab" + str(iTab)
 			screen.hide(szTab + "Border")
 			screen.hide(szTab)
+		for iCombat in range(POWERUP_MAX_COMBATS):
+			szCombat = "PowerUpCombat" + str(iCombat)
+			screen.hide(szCombat + "Border")
+			screen.hide(szCombat)
 		for iSlot in range(getattr(self, "buildPopupMaxSlots", 0)):
 			szSlot = str(iSlot)
 			screen.hide("BuildPopupCell" + szSlot)
@@ -5057,6 +5230,185 @@ class CvMainInterface:
 			screen.hide("BuildPopupName" + szSlot)
 		if bReset:
 			self.bBuildPopupOpen = False
+			self.bPowerUpPickerOpen = False
+			self.iPowerUpPickerBuilding = -1
+			self.iPowerUpPickerCombat = -1
+
+	def getFTTWRPowerUpReadyCombat(self, pCity, iBuilding):
+		if not pCity or iBuilding < 0 or iBuilding >= gc.getNumBuildingInfos():
+			return -1
+		if not pCity.isFTTWRPowerUpActive(iBuilding):
+			return -1
+		for iIndex in range(pCity.getFTTWRPowerUpUnitCombatCount(iBuilding)):
+			iCombat = pCity.getFTTWRPowerUpUnitCombat(iBuilding, iIndex)
+			iThreshold = pCity.getFTTWRPowerUpNextThreshold(
+				iBuilding, iCombat)
+			if (iThreshold > 0 and pCity.getFTTWRPowerUpProgress(
+					iBuilding, iCombat) >= iThreshold):
+				return iCombat
+		return -1
+
+	def openFTTWRPowerUpPicker(self, pCity, iBuilding, iCombat = -1):
+		if not pCity:
+			return
+		iCombatCount = pCity.getFTTWRPowerUpUnitCombatCount(iBuilding)
+		if iCombatCount <= 0:
+			return
+		if iCombat < 0:
+			iCombat = self.getFTTWRPowerUpReadyCombat(pCity, iBuilding)
+			if iCombat < 0:
+				iCombat = pCity.getFTTWRPowerUpUnitCombat(iBuilding, 0)
+		if self.bSpecialistPopupOpen:
+			self.bSpecialistPopupOpen = False
+			self.hideSpecialistPopup()
+		self.bBuildPopupOpen = True
+		self.bPowerUpPickerOpen = True
+		self.iPowerUpPickerBuilding = iBuilding
+		self.iPowerUpPickerCombat = iCombat
+		self.kPowerUpPickerCandidateKey = None
+		self.updateBuildPopup(pCity)
+
+	def updatePowerUpPicker(self, pCity):
+		screen = self.screen
+		if (not self.bBuildPopupOpen or not self.bPowerUpPickerOpen or
+				not pCity or not CyInterface().isCityScreenUp() or
+				CyInterface().getShowInterface() !=
+					InterfaceVisibility.INTERFACE_SHOW):
+			self.hideBuildPopup(not CyInterface().isCityScreenUp())
+			return
+		iBuilding = self.iPowerUpPickerBuilding
+		if (iBuilding < 0 or iBuilding >= gc.getNumBuildingInfos() or
+				pCity.getNumBuilding(iBuilding) <= 0):
+			self.hideBuildPopup(True)
+			return
+		if not pCity.isFTTWRPowerUpActive(iBuilding):
+			self.hideBuildPopup(True)
+			return
+		iCombatCount = min(POWERUP_MAX_COMBATS,
+			pCity.getFTTWRPowerUpUnitCombatCount(iBuilding))
+		if iCombatCount <= 0:
+			self.hideBuildPopup(True)
+			return
+		aCombats = [pCity.getFTTWRPowerUpUnitCombat(iBuilding, iIndex)
+			for iIndex in range(iCombatCount)]
+		if self.iPowerUpPickerCombat not in aCombats:
+			self.iPowerUpPickerCombat = aCombats[0]
+		iCombat = self.iPowerUpPickerCombat
+		iProgress = pCity.getFTTWRPowerUpProgress(iBuilding, iCombat)
+		iThreshold = pCity.getFTTWRPowerUpNextThreshold(iBuilding, iCombat)
+		iCost = pCity.getFTTWRPowerUpPromotionCost(iBuilding, iCombat)
+		pBuildingInfo = gc.getBuildingInfo(iBuilding)
+		pCombatInfo = gc.getUnitCombatInfo(iCombat)
+		szTitle = u"%s - %s  %d / %d" % (
+			pBuildingInfo.getDescription(), pCombatInfo.getDescription(),
+			iProgress, iThreshold)
+		screen.show("BuildPopupPanel")
+		screen.show("BuildPopupScroll")
+		screen.setLabel("BuildPopupTitle", "Background", szTitle,
+			CvUtil.FONT_CENTER_JUSTIFY, gRect("BuildPopupPanel").xCenter(),
+			gRect("BuildPopupPanel").y() + VSPACE(10), -0.2,
+			FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.show("BuildPopupTitle")
+		screen.show("BuildPopupCloseBorder")
+		screen.show("BuildPopupClose")
+		screen.hide("BuildPopupFilterPanel")
+		screen.hide("BuildPopupFilterLabel")
+		screen.hide("BuildPopupPrereqFilterBorder")
+		screen.hide("BuildPopupPrereqFilterOff")
+		screen.hide("BuildPopupPrereqFilterOn")
+		self._hideBuildPopupCategoryFilters()
+		for iTab in range(BUILD_POPUP_TAB_COUNT):
+			szTab = "BuildPopupTab" + str(iTab)
+			screen.hide(szTab + "Border")
+			screen.hide(szTab)
+		for iSection in range(3):
+			screen.hide("BuildPopupSectionHeader" + str(iSection))
+		for iSlot in range(getattr(self, "buildPopupMaxSlots", 0)):
+			szSlot = str(iSlot)
+			screen.hide("BuildPopupCell" + szSlot)
+			screen.hide("BuildPopupIcon" + szSlot)
+			screen.hide("BuildPopupName" + szSlot)
+		for iCombatIndex in range(POWERUP_MAX_COMBATS):
+			szCombat = "PowerUpCombat" + str(iCombatIndex)
+			if iCombatIndex < len(aCombats):
+				iCategoryCombat = aCombats[iCombatIndex]
+				pCategoryInfo = gc.getUnitCombatInfo(iCategoryCombat)
+				szCategory = pCategoryInfo.getDescription()
+				if len(szCategory) > 10:
+					szCategory = szCategory[:10]
+				screen.setLabel(szCombat, "Background",
+					u"<font=1>%s</font>" % szCategory,
+					CvUtil.FONT_CENTER_JUSTIFY,
+					gRect(szCombat).xCenter(),
+					gRect(szCombat).yCenter(), -0.2,
+					FontTypes.SMALL_FONT, WidgetTypes.WIDGET_PYTHON,
+					POWERUP_COMBAT_DATA1, iCategoryCombat)
+				screen.show(szCombat + "Border")
+				screen.show(szCombat)
+				if iCategoryCombat == iCombat:
+					screen.moveToFront(szCombat + "Border")
+					screen.moveToFront(szCombat)
+			else:
+				screen.hide(szCombat + "Border")
+				screen.hide(szCombat)
+		iPromotionCount = pCity.getFTTWRPowerUpPromotionCount(
+			iBuilding, iCombat)
+		kCandidateKey = (pCity.getOwner(), pCity.getID(), iBuilding, iCombat,
+			iPromotionCount, pOwner.getStateReligion(), gc.getGame().getGameTurn())
+		if self.kPowerUpPickerCandidateKey != kCandidateKey:
+			aCandidates = []
+			for iPromotion in range(gc.getNumPromotionInfos()):
+				if not pCity.isFTTWRPowerUpPromotionValid(
+						iBuilding, iCombat, iPromotion):
+					continue
+				pPromotionInfo = gc.getPromotionInfo(iPromotion)
+				aCandidates.append((iPromotion, pPromotionInfo.getButton(),
+					pPromotionInfo.getDescription()))
+			self.kPowerUpPickerCandidateKey = kCandidateKey
+			self.aPowerUpPickerCandidates = aCandidates
+		aPromotionEntries = []
+		bCanPurchase = (iThreshold > 0 and iProgress >= iThreshold and
+			pOwner.getGold() >= iCost)
+		for kCandidate in self.aPowerUpPickerCandidates:
+			aPromotionEntries.append((kCandidate[0], kCandidate[1],
+				kCandidate[2], bCanPurchase))
+		self.buildPopupVisibleEntries = aPromotionEntries
+		self.buildPopupSlotEntries = aPromotionEntries
+		iGoldChar = gc.getCommerceInfo(CommerceTypes.COMMERCE_GOLD).getChar()
+		screen.setLabelAt("BuildPopupSectionHeader0", "BuildPopupScroll",
+			u"<font=2>%s: %d%c</font>" % (
+				localText.getText("TXT_KEY_FTTWR_POWERUP_COST", ()),
+				iCost, iGoldChar), CvUtil.FONT_LEFT_JUSTIFY, HSPACE(12),
+			VSPACE(6), -0.2, FontTypes.SMALL_FONT,
+			WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.show("BuildPopupSectionHeader0")
+		if not aPromotionEntries:
+			screen.setLabelAt("BuildPopupSectionHeader1", "BuildPopupScroll",
+				u"<font=2>%s</font>" % localText.getText(
+					"TXT_KEY_FTTWR_POWERUP_NO_PROMOTIONS", ()),
+				CvUtil.FONT_LEFT_JUSTIFY, HSPACE(12), VSPACE(34), -0.2,
+				FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.show("BuildPopupSectionHeader1")
+		for iSlot, kEntry in enumerate(aPromotionEntries):
+			if iSlot >= getattr(self, "buildPopupMaxSlots", 0):
+				break
+			iPromotion, szButton, szDescription, bEnabled = kEntry
+			(iCellX, iCellY, iCellW, iCellH,
+				iIconX, iIconY, iIconW, iIconH,
+				iNameX, iNameY) = self._buildPopupSlotGeometry(iSlot, VSPACE(34))
+			szSlot = str(iSlot)
+			screen.setImageButtonAt("BuildPopupIcon" + szSlot,
+				"BuildPopupScroll", szButton, iIconX, iIconY,
+				iIconW, iIconH, WidgetTypes.WIDGET_PYTHON,
+				POWERUP_PROMOTION_DATA1, iPromotion)
+			screen.show("BuildPopupIcon" + szSlot)
+			screen.setLabelAt("BuildPopupName" + szSlot,
+				"BuildPopupScroll", u"<font=1>%s</font>" % szDescription,
+				CvUtil.FONT_CENTER_JUSTIFY, iNameX, iNameY, -0.2,
+				FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.show("BuildPopupName" + szSlot)
+			screen.enable("BuildPopupIcon" + szSlot, bEnabled)
+		self._raiseBuildPopupWidgets()
 
 	def updateBuildPopup(self, pHeadSelectedCity):
 		"""Refresh the production popup while retaining native build actions."""
@@ -5065,12 +5417,19 @@ class CvMainInterface:
 				CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_SHOW):
 			self.hideBuildPopup(not CyInterface().isCityScreenUp())
 			return
+		if self.bPowerUpPickerOpen:
+			self.updatePowerUpPicker(pHeadSelectedCity)
+			return
 		screen = self.screen
 		screen.show("BuildPopupPanel")
 		screen.show("BuildPopupScroll")
 		screen.show("BuildPopupTitle")
 		screen.show("BuildPopupCloseBorder")
 		screen.show("BuildPopupClose")
+		for iCombat in range(POWERUP_MAX_COMBATS):
+			szCombat = "PowerUpCombat" + str(iCombat)
+			screen.hide(szCombat + "Border")
+			screen.hide(szCombat)
 		for iTab in range(BUILD_POPUP_TAB_COUNT):
 			szTab = "BuildPopupTab" + str(iTab)
 			screen.show(szTab + "Border")
@@ -5154,6 +5513,10 @@ class CvMainInterface:
 			szTab = "BuildPopupTab" + str(iTab)
 			aNames.append(szTab + "Border")
 			aNames.append(szTab)
+		if self.bPowerUpPickerOpen:
+			for iCombat in range(POWERUP_MAX_COMBATS):
+				szCombat = "PowerUpCombat" + str(iCombat)
+				aNames.extend((szCombat + "Border", szCombat))
 		for iSlot in range(len(getattr(self, "buildPopupVisibleEntries", []))):
 			szSlot = str(iSlot)
 			aNames.append("BuildPopupIcon" + szSlot)
@@ -5296,11 +5659,17 @@ class CvMainInterface:
 			return
 		self.bBuildPopupOpen = not self.bBuildPopupOpen
 		if self.bBuildPopupOpen:
+			self.bPowerUpPickerOpen = False
+			self.iPowerUpPickerBuilding = -1
+			self.iPowerUpPickerCombat = -1
 			if self.bSpecialistPopupOpen:
 				self.bSpecialistPopupOpen = False
 				self.hideSpecialistPopup()
 			self.updateBuildPopup(CyInterface().getHeadSelectedCity())
 		else:
+			self.bPowerUpPickerOpen = False
+			self.iPowerUpPickerBuilding = -1
+			self.iPowerUpPickerCombat = -1
 			self.hideBuildPopup()
 
 	def handleBuildPopupToggleInput(self, inputClass):
@@ -5314,12 +5683,26 @@ class CvMainInterface:
 		if (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED or
 				inputClass.getNotifyCode() == 11):
 			self.bBuildPopupOpen = False
+			self.bPowerUpPickerOpen = False
+			self.iPowerUpPickerBuilding = -1
+			self.iPowerUpPickerCombat = -1
 			self.hideBuildPopup()
 			return 1
 		return 0
 
 	def setSpecialistPopupFilter(self, iFilter):
 		self.iSpecialistPopupFilter = iFilter
+		if self.bSpecialistPopupOpen:
+			self.updateSpecialistPopup(CyInterface().getHeadSelectedCity())
+
+	def setSpecialistPopupTab(self, iTab):
+		if iTab < SPECIALIST_POPUP_TAB_REGULAR or iTab >= SPECIALIST_POPUP_TAB_COUNT:
+			return
+		if self.iSpecialistPopupTab == iTab:
+			return
+		self.iSpecialistPopupTab = iTab
+		# Great and ordinary entries use independent scroll-grid origins.
+		self.specialistPopupPackedSlots = {}
 		if self.bSpecialistPopupOpen:
 			self.updateSpecialistPopup(CyInterface().getHeadSelectedCity())
 
@@ -5335,6 +5718,10 @@ class CvMainInterface:
 			screen.hide("SpecialistPopupFilter" + str(iFilter) + "Border")
 			screen.hide("SpecialistPopupFilter" + str(iFilter))
 		screen.hide("SpecialistPopupTitle")
+		for iTab in range(SPECIALIST_POPUP_TAB_COUNT):
+			szTab = "SpecialistPopupTab" + str(iTab)
+			screen.hide(szTab + "Border")
+			screen.hide(szTab)
 		screen.hide("SpecialistPopupCloseBorder")
 		screen.hide("SpecialistPopupClose")
 		if (self.iCitizenSpecialist >= 0 and
@@ -5345,7 +5732,7 @@ class CvMainInterface:
 			screen.hide("SpecialistPopupCitizenCount")
 			screen.hide("SpecialistPopupCitizenMinus")
 			screen.hide("SpecialistPopupCitizenPlus")
-		for iSpecialist in self.specialistPopupSpecialists:
+		for iSpecialist in self.specialistPopupCards:
 			szId = str(iSpecialist)
 			screen.hide("SpecialistPopupCell" + szId)
 			screen.hide("SpecialistPopupIcon" + szId)
@@ -5363,6 +5750,9 @@ class CvMainInterface:
 		if self.bSpecialistPopupOpen:
 			if self.bBuildPopupOpen:
 				self.bBuildPopupOpen = False
+				self.bPowerUpPickerOpen = False
+				self.iPowerUpPickerBuilding = -1
+				self.iPowerUpPickerCombat = -1
 				self.hideBuildPopup()
 			self.updateSpecialistPopup(CyInterface().getHeadSelectedCity())
 		else:
@@ -5401,18 +5791,27 @@ class CvMainInterface:
 			screen.show("SpecialistPopupFilter" + str(iFilter) + "Border")
 			screen.show("SpecialistPopupFilter" + str(iFilter))
 		screen.show("SpecialistPopupTitle")
+		for iTab in range(SPECIALIST_POPUP_TAB_COUNT):
+			szTab = "SpecialistPopupTab" + str(iTab)
+			screen.show(szTab + "Border")
+			screen.show(szTab)
 		screen.show("SpecialistPopupCloseBorder")
 		screen.show("SpecialistPopupClose")
+		bGreatTab = (self.iSpecialistPopupTab == SPECIALIST_POPUP_TAB_GREAT)
+		for iSpecialist in self.specialistPopupCards:
+			szId = str(iSpecialist)
+			for szSuffix in ("Cell", "Icon", "Name", "Count", "Minus", "Plus"):
+				screen.hide("SpecialistPopup" + szSuffix + szId)
 		self.setLabel("SpecialistPopupOutput", "",
 				self._specialistPopupOutputText(pHeadSelectedCity),
 				CvUtil.FONT_LEFT_JUSTIFY, FontTypes.SMALL_FONT)
 		bCanAdjust = (pHeadSelectedCity.getOwner() == gc.getGame().getActivePlayer() or
 				gc.getGame().isDebugMode())
 		pPlayer = gc.getPlayer(pHeadSelectedCity.getOwner())
-		# Citizen is a fixed, filter-independent entry.  Its capacity is the
-		# number of non-angry citizens that could be assigned to the generic
-		# specialist, plus any free-specialist capacity.
-		if (self.iCitizenSpecialist >= 0 and
+		# The regular tab keeps Citizen as a fixed, filter-independent entry.
+		# Its capacity is the assignable population plus any free-specialist
+		# capacity.
+		if (not bGreatTab and self.iCitizenSpecialist >= 0 and
 				self.iCitizenSpecialist in self.visibleSpecialists):
 			iCitizen = self.iCitizenSpecialist
 			screen.show("SpecialistPopupCitizenCell")
@@ -5425,6 +5824,8 @@ class CvMainInterface:
 					CvUtil.FONT_CENTER_JUSTIFY, FontTypes.SMALL_FONT)
 			iCitizenCount = self._specialistPopupAssignedCount(
 				pHeadSelectedCity, iCitizen)
+			iCitizenRequested = self._specialistPopupRequestedCount(
+				pHeadSelectedCity, iCitizen)
 			iCitizenMax = self._specialistPopupMaxCount(
 				pHeadSelectedCity, iCitizen, iCitizenCount)
 			self.setLabel("SpecialistPopupCitizenCount", "",
@@ -5435,32 +5836,46 @@ class CvMainInterface:
 			screen.show("SpecialistPopupCitizenPlus")
 			bCitizenCanIncrease = (bCanAdjust and
 				pHeadSelectedCity.isSpecialistValid(iCitizen, 1) and
-				iCitizenCount < iCitizenMax)
+				iCitizenRequested < iCitizenMax)
 			screen.enable("SpecialistPopupCitizenMinus",
-				bCanAdjust and iCitizenCount > 0)
+				bCanAdjust and iCitizenRequested > 0)
 			screen.enable("SpecialistPopupCitizenPlus", bCitizenCanIncrease)
+		elif (self.iCitizenSpecialist >= 0 and
+				self.iCitizenSpecialist in self.visibleSpecialists):
+			for szSuffix in ("Cell", "Icon", "Name", "Count", "Minus", "Plus"):
+				screen.hide("SpecialistPopupCitizen" + szSuffix)
 
-		# First collect the matching roster in its original deterministic order,
-		# while hiding excluded cards.  The second pass assigns the matches to
-		# consecutive row-major slots, so a filter never leaves holes behind.
+		# Collect the selected tab's matches in deterministic order.  All cards
+		# were hidden above, so packing these into consecutive row-major slots
+		# keeps output filters from leaving holes behind.
 		aMatchingSpecialists = []
-		for iSpecialist in self.specialistPopupSpecialists:
-			szId = str(iSpecialist)
+		if bGreatTab:
+			aRosterSpecialists = self.specialistPopupGreatSpecialists
+		else:
+			aRosterSpecialists = self.specialistPopupSpecialists
+		for iSpecialist in aRosterSpecialists:
 			if self._specialistPopupFilterMatches(pPlayer, iSpecialist):
 				aMatchingSpecialists.append(iSpecialist)
 			else:
 				self.specialistPopupPackedSlots.pop(iSpecialist, None)
-				screen.hide("SpecialistPopupCell" + szId)
-				screen.hide("SpecialistPopupIcon" + szId)
-				screen.hide("SpecialistPopupName" + szId)
-				screen.hide("SpecialistPopupCount" + szId)
-				screen.hide("SpecialistPopupMinus" + szId)
-				screen.hide("SpecialistPopupPlus" + szId)
+		iRows = max(1, (len(aMatchingSpecialists) +
+			getattr(self, "specialistPopupColumns", 1) - 1) /
+			max(1, getattr(self, "specialistPopupColumns", 1)))
+		iRosterHeight = (iRows * self.specialistPopupCellHeight +
+			(iRows - 1) * self.specialistPopupCellGap)
+		if bGreatTab:
+			self.specialistPopupGridTop = max(VSPACE(5),
+				(gRect("SpecialistPopupScroll").height() - iRosterHeight) / 2)
+		else:
+			self.specialistPopupGridTop = (
+				self.specialistPopupCitizenRowHeight +
+				self.specialistPopupCitizenGap)
 
 		for iSlot in range(len(aMatchingSpecialists)):
 			iSpecialist = aMatchingSpecialists[iSlot]
 			szId = str(iSpecialist)
-			screen.show("SpecialistPopupCell" + szId)
+			if not bGreatTab:
+				screen.show("SpecialistPopupCell" + szId)
 			screen.show("SpecialistPopupIcon" + szId)
 			screen.show("SpecialistPopupName" + szId)
 			screen.show("SpecialistPopupCount" + szId)
@@ -5472,31 +5887,40 @@ class CvMainInterface:
 					u"<font=1>%s</font>" % pSpecialistInfo.getDescription(),
 					CvUtil.FONT_CENTER_JUSTIFY, iNameX, iNameY, -0.2,
 					FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-			iSpecialistCount = self._specialistPopupAssignedCount(
-				pHeadSelectedCity, iSpecialist)
-			iMaxSpecialistCount = self._specialistPopupMaxCount(
-				pHeadSelectedCity, iSpecialist, iSpecialistCount)
+			if bGreatTab:
+				iSpecialistCount = pHeadSelectedCity.getSpecialistCount(
+					iSpecialist)
+				szCount = u"<font=1>%d</font>" % iSpecialistCount
+			else:
+				iSpecialistCount = self._specialistPopupAssignedCount(
+					pHeadSelectedCity, iSpecialist)
+				iSpecialistRequested = self._specialistPopupRequestedCount(
+					pHeadSelectedCity, iSpecialist)
+				iMaxSpecialistCount = self._specialistPopupMaxCount(
+					pHeadSelectedCity, iSpecialist, iSpecialistCount)
+				szCount = u"<font=1>%d/%d</font>" % (
+					iSpecialistCount, iMaxSpecialistCount)
 			screen.setLabelAt("SpecialistPopupCount" + szId,
-					"SpecialistPopupScroll",
-					u"<font=1>%d/%d</font>" %
-					(iSpecialistCount, iMaxSpecialistCount),
+					"SpecialistPopupScroll", szCount,
 					CvUtil.FONT_CENTER_JUSTIFY, iCountX, iCountY, -0.2,
 					FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-
-			if bCanAdjust:
-				bCanIncrease = (pHeadSelectedCity.isSpecialistValid(iSpecialist, 1) and
-						(pHeadSelectedCity.isCitizensAutomated() or
-						iSpecialistCount < (pHeadSelectedCity.getPopulation() +
-						pHeadSelectedCity.totalFreeSpecialists())))
+			if bGreatTab:
+				screen.hide("SpecialistPopupMinus" + szId)
+				screen.hide("SpecialistPopupPlus" + szId)
 			else:
-				bCanIncrease = False
-			bCanDecrease = bCanAdjust and iSpecialistCount > 0
-			szMinus = "SpecialistPopupMinus" + szId
-			szPlus = "SpecialistPopupPlus" + szId
-			screen.show(szMinus)
-			screen.show(szPlus)
-			screen.enable(szMinus, bCanDecrease)
-			screen.enable(szPlus, bCanIncrease)
+				if bCanAdjust:
+					bCanIncrease = (
+						pHeadSelectedCity.isSpecialistValid(iSpecialist, 1) and
+						iSpecialistRequested < iMaxSpecialistCount)
+				else:
+					bCanIncrease = False
+				bCanDecrease = bCanAdjust and iSpecialistRequested > 0
+				szMinus = "SpecialistPopupMinus" + szId
+				szPlus = "SpecialistPopupPlus" + szId
+				screen.show(szMinus)
+				screen.show(szPlus)
+				screen.enable(szMinus, bCanDecrease)
+				screen.enable(szPlus, bCanIncrease)
 
 	def updateCitizenButtons_hide(self):
 		screen = self.screen
@@ -5528,7 +5952,7 @@ class CvMainInterface:
 
 		screen.hide("SpecialistLabelBackground")
 		screen.hide("SpecialistLabel")
-		screen.hide("SpecialistTable")
+		screen.hide("SpecialistRosterScroll")
 		screen.hide("SelectedSpecialistIncrease")
 		screen.hide("SelectedSpecialistDecrease")
 		screen.hide("SelectedSpecialistIcon")
@@ -5560,19 +5984,19 @@ class CvMainInterface:
 		self.updateFreeSpecialistButtons(pHeadSelectedCity)
 
 		lTable = gRect("SpecialistTableRect")
-		iCellSize = BTNSZ(28)
+		iRowHeight = BTNSZ(SPECIALIST_CITY_TABLE_ROW_HEIGHT)
+		iIconSize = BTNSZ(28)
 		iColumns = SPECIALIST_CITY_TABLE_COLUMNS
 		iColumnWidth = lTable.width() / iColumns
-		screen.addTableControlGFC("SpecialistTable", iColumns,
+		# The native table scales its cell art with row height, so use a scroll
+		# panel with explicitly sized icons to leave a visible gap between rows.
+		screen.addScrollPanel("SpecialistRosterScroll", u"",
 				lTable.x(), lTable.y(), lTable.width(), lTable.height(),
-				False, False, iCellSize, iCellSize,
-				TableStyles.TABLE_STYLE_EMPTY)
-		for iColumn in range(iColumns):
-			screen.setTableColumnHeader("SpecialistTable", iColumn, "",
-					iColumnWidth)
-		iNumRows = ((len(self.visibleSpecialists) + iColumns - 1) / iColumns)
-		for iRow in range(iNumRows):
-			screen.appendTableRow("SpecialistTable")
+				PanelStyles.PANEL_STYLE_EMPTY)
+		for iSpecialist in range(gc.getNumSpecialistInfos()):
+			szId = str(iSpecialist)
+			screen.hide("SpecialistRosterIcon" + szId)
+			screen.hide("SpecialistRosterCount" + szId)
 
 		pPlayer = gc.getPlayer(pHeadSelectedCity.getOwner())
 		for i in range(len(self.visibleSpecialists)):
@@ -5589,11 +6013,26 @@ class CvMainInterface:
 				szFont = "2b"
 			sText = u"<font=%s>%d/%s</font>" % (szFont, iCount, sMax)
 			sText = BugUtil.colorText(sText, "COLOR_FTTWR_UI_TEXT")
-			screen.setTableText("SpecialistTable",
-					i % iColumns, i / iColumns, sText,
-					pSpecialistInfo.getButton(), WidgetTypes.WIDGET_CITIZEN,
-					iSpecialist, 1, CvUtil.FONT_LEFT_JUSTIFY)
-		screen.show("SpecialistTable")
+			iColumn = i % iColumns
+			iRow = i / iColumns
+			iCellX = iColumn * iColumnWidth
+			iCellY = iRow * iRowHeight
+			iIconX = iCellX + HSPACE(2)
+			iIconY = iCellY + (iRowHeight - iIconSize) / 2
+			szId = str(iSpecialist)
+			screen.setImageButtonAt("SpecialistRosterIcon" + szId,
+					"SpecialistRosterScroll", pSpecialistInfo.getButton(),
+					iIconX, iIconY, iIconSize, iIconSize,
+					WidgetTypes.WIDGET_CITIZEN, iSpecialist, 1)
+			screen.show("SpecialistRosterIcon" + szId)
+			iCountX = iIconX + iIconSize + HSPACE(3)
+			iCountY = iCellY + (iRowHeight - BTNSZ(12)) / 2
+			screen.setLabelAt("SpecialistRosterCount" + szId,
+					"SpecialistRosterScroll", sText,
+					CvUtil.FONT_LEFT_JUSTIFY, iCountX, iCountY, -0.2,
+					FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.show("SpecialistRosterCount" + szId)
+		screen.show("SpecialistRosterScroll")
 		self.updateCitySpecialistControls(pHeadSelectedCity)
 
 	def updateCitySpecialistControls(self, pCity):
@@ -5609,6 +6048,8 @@ class CvMainInterface:
 				iSpecialist, 1)
 		screen.show("SelectedSpecialistIcon")
 		iCount = pCity.getSpecialistCount(iSpecialist)
+		iAssignableCount = self._specialistPopupRequestedCount(
+				pCity, iSpecialist)
 		sMax = str(pCity.getMaxSpecialistCount(iSpecialist))
 		pPlayer = gc.getPlayer(pCity.getOwner())
 		if (pPlayer.isSpecialistValid(iSpecialist) or
@@ -5625,15 +6066,15 @@ class CvMainInterface:
 
 		bCanAdjust = (pCity.getOwner() == CyGame().getActivePlayer() or
 				CyGame().isDebugMode())
+		iAssignableMax = self._specialistPopupMaxCount(
+				pCity, iSpecialist, iCount)
 		bCanIncrease = (pCity.isSpecialistValid(iSpecialist, 1) and
-				(pCity.isCitizensAutomated() or
-				iCount < (pCity.getPopulation() +
-				pCity.totalFreeSpecialists())))
+				iAssignableCount < iAssignableMax)
 		for szName, iDelta, bEnabled in (
 				("SelectedSpecialistIncrease", 1,
 				bCanAdjust and bCanIncrease),
 				("SelectedSpecialistDecrease", -1,
-				bCanAdjust and iCount > 0)):
+				bCanAdjust and iAssignableCount > 0)):
 			lButton = gRect(szName)
 			eButtonStyle = ButtonStyles.BUTTON_STYLE_CITY_PLUS
 			if iDelta < 0:
@@ -5731,10 +6172,10 @@ class CvMainInterface:
 		else:
 			iSpecialistCount = pHeadSelectedCity.getSpecialistCount(iSpecialist)
 		screen = self.screen
+		iAssignableMax = self._specialistPopupMaxCount(
+				pHeadSelectedCity, iSpecialist, iSpecialistCount)
 		if (pHeadSelectedCity.isSpecialistValid(iSpecialist, 1) and
-				(pHeadSelectedCity.isCitizensAutomated() or
-				iSpecialistCount < (pHeadSelectedCity.getPopulation() +
-				pHeadSelectedCity.totalFreeSpecialists()))):
+				iSpecialistCount < iAssignableMax):
 			szName = "IncreaseSpecialist" + str(iSpecialist)
 			screen.show(szName)
 			szName = "SpecialistDisabledButton" + str(iSpecialist)
@@ -6511,7 +6952,7 @@ class CvMainInterface:
 			self.hideBuildPopup()
 			screen.hide("SpecialistPopupToggle")
 			screen.hide("BuildPopupToggle")
-			screen.hide("SpecialistTable")
+			screen.hide("SpecialistRosterScroll")
 			screen.hide("SelectedSpecialistIncrease")
 			screen.hide("SelectedSpecialistDecrease")
 			screen.hide("SelectedSpecialistIcon")
@@ -6544,7 +6985,7 @@ class CvMainInterface:
 			self.hideBuildPopup()
 			screen.hide("SpecialistPopupToggle")
 			screen.hide("BuildPopupToggle")
-			screen.hide("SpecialistTable")
+			screen.hide("SpecialistRosterScroll")
 			screen.hide("SelectedSpecialistIncrease")
 			screen.hide("SelectedSpecialistDecrease")
 			screen.hide("SelectedSpecialistIcon")
@@ -7186,12 +7627,23 @@ class CvMainInterface:
 					szIcon = gc.getBuildingInfo(iBuilding).getButton() # from BAT mod
 				# </advc.097>
 				# Fallout's city screen uses mint green consistently for building names.
+				iPowerUpReadyCombat = self.getFTTWRPowerUpReadyCombat(
+						pHeadSelectedCity, iBuilding)
+				eBuildingWidget = WidgetTypes.WIDGET_HELP_BUILDING
+				iBuildingData1 = iBuilding
+				iBuildingData2 = -1
+				if iPowerUpReadyCombat >= 0:
+					szLeftBuffer += u"  %s" % localText.getText(
+						"TXT_KEY_FTTWR_POWERUP_READY", ())
+					eBuildingWidget = WidgetTypes.WIDGET_PYTHON
+					iBuildingData1 = POWERUP_READY_DATA1
+					iBuildingData2 = iBuilding
 				szLeftBuffer = BugUtil.colorText(
 						szLeftBuffer, "COLOR_FTTWR_UI_TEXT")
 				szFontStart = "<font="+ str(self.iBldgFontSize) + ">" # advc.092
 				screen.setTableText("BuildingListTable", 0, iNumBuildings,
 						szFontStart + szLeftBuffer + "</font>", szIcon,
-						WidgetTypes.WIDGET_HELP_BUILDING, iBuilding, -1,
+						eBuildingWidget, iBuildingData1, iBuildingData2,
 						CvUtil.FONT_LEFT_JUSTIFY)
 				screen.setTableText("BuildingListTable", 1, iNumBuildings,
 						szFontStart + szRightBuffer + "</font>", "",
@@ -9299,15 +9751,6 @@ class CvMainInterface:
 	# Will handle the input for this screen...
 	def handleInput (self, inputClass):
 #		BugUtil.debugInput(inputClass)
-		if (inputClass.getNotifyCode() ==
-				NotifyCode.NOTIFY_LISTBOX_ITEM_SELECTED and
-				inputClass.getFunctionName() == "SpecialistTable"):
-			iSpecialist = inputClass.getData1()
-			if iSpecialist in self.visibleSpecialists:
-				self.iSelectedCitySpecialist = iSpecialist
-				self.updateCitySpecialistControls(
-						CyInterface().getHeadSelectedCity())
-			return 1
 		if (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED or
 				inputClass.getNotifyCode() == 11):
 			try:
@@ -9318,6 +9761,13 @@ class CvMainInterface:
 				szFunctionName = ""
 				iData1 = -1
 				iData2 = -1
+			if szFunctionName.startswith("SpecialistRosterIcon"):
+				if iData1 in self.visibleSpecialists:
+					self.iSelectedCitySpecialist = iData1
+					self.updateCitySpecialistControls(
+							CyInterface().getHeadSelectedCity())
+				# Let the native WIDGET_CITIZEN action process the click as usual.
+				return 0
 			if (iData1 == SPECIALIST_POPUP_TOGGLE_DATA1 and
 					iData2 == SPECIALIST_POPUP_DATA2 or
 					szFunctionName.startswith("SpecialistPopupToggle")):
@@ -9329,6 +9779,10 @@ class CvMainInterface:
 				self.bSpecialistPopupOpen = False
 				self.hideSpecialistPopup()
 				return 1
+			if ((iData1 == SPECIALIST_POPUP_TAB_DATA1 and iData2 >= 0) or
+					szFunctionName.startswith("SpecialistPopupTab")):
+				self.setSpecialistPopupTab(iData2)
+				return 1
 			if (iData1 == SPECIALIST_POPUP_FILTER_CLEAR_DATA1 and
 					iData2 == SPECIALIST_POPUP_DATA2 or
 					szFunctionName.startswith("SpecialistPopupFilterClear")):
@@ -9339,6 +9793,25 @@ class CvMainInterface:
 					szFunctionName.startswith("SpecialistPopupFilter")):
 				self.setSpecialistPopupFilter(iData2)
 				return 1
+			if iData1 == POWERUP_READY_DATA1 and iData2 >= 0:
+				self.openFTTWRPowerUpPicker(
+					CyInterface().getHeadSelectedCity(), iData2)
+				return 1
+			if (iData1 == POWERUP_COMBAT_DATA1 and
+					self.bPowerUpPickerOpen and iData2 >= 0):
+				self.iPowerUpPickerCombat = iData2
+				self.updateBuildPopup(CyInterface().getHeadSelectedCity())
+				return 1
+			if (iData1 == POWERUP_PROMOTION_DATA1 and
+					self.bPowerUpPickerOpen and iData2 >= 0):
+				pCity = CyInterface().getHeadSelectedCity()
+				if pCity and pCity.purchaseFTTWRPowerUpPromotion(
+						self.iPowerUpPickerBuilding,
+						self.iPowerUpPickerCombat, iData2):
+					CyInterface().setDirty(
+						InterfaceDirtyBits.CityScreen_DIRTY_BIT, True)
+					self.updateBuildPopup(pCity)
+				return 1
 			if ((iData1 == BUILD_POPUP_TOGGLE_DATA1 and
 					iData2 == BUILD_POPUP_DATA2) or
 					szFunctionName.startswith("BuildPopupToggle")):
@@ -9348,6 +9821,9 @@ class CvMainInterface:
 					iData2 == BUILD_POPUP_DATA2) or
 					szFunctionName.startswith("BuildPopupClose")):
 				self.bBuildPopupOpen = False
+				self.bPowerUpPickerOpen = False
+				self.iPowerUpPickerBuilding = -1
+				self.iPowerUpPickerCombat = -1
 				self.hideBuildPopup()
 				return 1
 			if ((iData1 == BUILD_POPUP_TAB_DATA1 and

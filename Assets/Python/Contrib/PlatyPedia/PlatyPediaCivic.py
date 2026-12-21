@@ -1,5 +1,6 @@
 from CvPythonExtensions import *
 import CvUtil
+import CivicSpawnHelp
 import ScreenInput
 import CvScreenEnums
 gc = CyGlobalContext()
@@ -107,6 +108,7 @@ class CvPediaCivic:
 ## Anarchy Length ##
 		if self.bDisplayAnarchy:
 			szSpecialText += "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + CyTranslator().getText("TXT_KEY_WB_ANARCHY", (gc.getCivicInfo(self.iCivic).getAnarchyLength(),))
+		szSpecialText += CivicSpawnHelp.getCivicSpawnHelp(self.iCivic)
 ## Anarchy Length ##
 		self.top.addPediaBodyText(screen, self.top.getNextWidgetName(), szSpecialText, self.X_SPECIAL +5, self.Y_SPECIAL + 30, self.W_SPECIAL - 10, self.H_SPECIAL - 30, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 		

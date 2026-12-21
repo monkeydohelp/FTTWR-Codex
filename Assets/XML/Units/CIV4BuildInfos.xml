@@ -24,7 +24,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildRoad.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,1,8</Button>
+			<Button>Art/Interface/Buttons/Builds/BuildRoad.dds</Button>
 		</BuildInfo>
 		<BuildInfo>
 			<Type>BUILD_RAILROAD</Type>
@@ -43,15 +43,57 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>1</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildRailroad.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,3,9</Button>
+			<Button>Art/Interface/Buttons/Builds/BuildRailroad.dds</Button>
+		</BuildInfo>
+		<BuildInfo>
+			<Type>BUILD_GARDEN</Type>
+			<Description>TXT_KEY_BUILD_GARDEN</Description>
+			<Help />
+			<PrereqTech>TECH_GARDENING</PrereqTech>
+			<iTime>300</iTime>
+			<iCost>100</iCost>
+			<bKill>0</bKill>
+			<ImprovementType>IMPROVEMENT_GARDEN</ImprovementType>
+			<RouteType>NONE</RouteType>
+			<EntityEvent>ENTITY_EVENT_IRRIGATE</EntityEvent>
+			<FeatureStructs>
+				<FeatureStruct>
+					<FeatureType>FEATURE_RAD_WEEDS</FeatureType>
+					<PrereqTech>NONE</PrereqTech>
+					<iTime>400</iTime>
+					<iProduction>0</iProduction>
+					<bRemove>1</bRemove>
+				</FeatureStruct>
+				<FeatureStruct>
+					<FeatureType>FEATURE_FOREST</FeatureType>
+					<PrereqTech>TECH_BASIC_TOOLS</PrereqTech>
+					<iTime>300</iTime>
+					<iProduction>30</iProduction>
+					<bRemove>1</bRemove>
+				</FeatureStruct>
+				<!-- kekm.9 -->
+				<FeatureStruct>
+					<FeatureType>FEATURE_FALLOUT</FeatureType>
+					<PrereqTech>NONE</PrereqTech>
+					<iTime>600</iTime>
+					<iProduction>0</iProduction>
+					<bRemove>1</bRemove>
+				</FeatureStruct>
+			</FeatureStructs>
+			<HotKey>KB_I</HotKey>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<Button>Art/Interface/Buttons/Builds/BuildFarm.dds</Button>
 		</BuildInfo>
 		<BuildInfo>
 			<Type>BUILD_FARM</Type>
 			<Description>TXT_KEY_BUILD_FARM</Description>
 			<Help />
-			<PrereqTech>TECH_GARDENING</PrereqTech>
+			<PrereqTech>TECH_HOUSING</PrereqTech>
 			<iTime>500</iTime>
-			<iCost>0</iCost>
+			<iCost>500</iCost>
 			<bKill>0</bKill>
 			<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
 			<RouteType>NONE</RouteType>
@@ -85,7 +127,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildFarm.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,3,7</Button>
+			<Button>Art/Interface/Buttons/Builds/BuildFarm.dds</Button>
 		</BuildInfo>
 		<BuildInfo>
 			<Type>BUILD_FISHING_BOATS</Type>
@@ -147,7 +189,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildMine.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,6,7</Button>
+			<Button>Art/Interface/Buttons/Builds/BuildMine.dds</Button>
 		</BuildInfo>
 		
 		
@@ -196,7 +238,7 @@
 			<bShiftDown>1</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>1</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildPasture.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,8,7</Button>
+			<Button>Art/Interface/Buttons/Builds/BuildPasture.dds</Button>
 		</BuildInfo>
 		
 		
@@ -242,7 +284,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildCottage.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,7</Button>
+			<Button>Art/Interface/Buttons/Builds/BuildCottage.dds</Button>
 		</BuildInfo>
 		<BuildInfo>
 			<Type>BUILD_FORT</Type>
@@ -270,35 +312,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>1</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildFort.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,9</Button>
-		</BuildInfo>
-		<BuildInfo>
-			<Type>BUILD_ACBASE_SPAWN_TEST</Type>
-			<Description>TXT_KEY_BUILD_ACBASE_SPAWN_TEST</Description>
-			<Help />
-			<PrereqTech>NONE</PrereqTech>
-			<iTime>50</iTime>
-			<iCost>0</iCost>
-			<bKill>0</bKill>
-			<ImprovementType>IMPROVEMENT_ACBASE_SPAWN_TEST</ImprovementType>
-			<RouteType>NONE</RouteType>
-			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
-			<!-- kekm.9 -->
-			<FeatureStructs>
-				<FeatureStruct>
-					<FeatureType>FEATURE_FALLOUT</FeatureType>
-					<PrereqTech>NONE</PrereqTech>
-					<iTime>600</iTime>
-					<iProduction>0</iProduction>
-					<bRemove>1</bRemove>
-				</FeatureStruct>
-			</FeatureStructs>
-			<HotKey>KB_Y</HotKey>
-			<bAltDown>0</bAltDown>
-			<bShiftDown>0</bShiftDown>
-			<bCtrlDown>1</bCtrlDown>
-			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildFort.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,9</Button>
+			<Button>Art/Interface/Buttons/Builds/BuildFort.dds</Button>
 		</BuildInfo>
 		<BuildInfo>
 			<Type>BUILD_REMOVE_JUNGLE</Type>
@@ -325,7 +339,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildChopDown.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,8</Button>
+			<Button>Art/Interface/Buttons/Builds/BuildChopDown.dds</Button>
 		</BuildInfo>
 		<BuildInfo>
 			<Type>BUILD_REMOVE_FOREST</Type>
@@ -352,7 +366,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildChopDown.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,8</Button>
+			<Button>Art/Interface/Buttons/Builds/BuildChopDown.dds</Button>
 		</BuildInfo>
 		<BuildInfo>
 			<Type>BUILD_SCRUB_FALLOUT</Type>
@@ -438,7 +452,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Builds/BuildPavedRoad.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/BuildPavedRoad.dds</Button>
 		</BuildInfo>
 <BuildInfo> <!-- Highway -->
 			<Type>BUILD_HIGHWAY</Type>
@@ -467,13 +481,13 @@
 			<iTime>1000</iTime>
 			<iCost>1000</iCost>
 			<bKill>0</bKill>
-			<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
+			<ImprovementType>IMPROVEMENT_MODERN_FARM</ImprovementType>
 			<RouteType>NONE</RouteType>
 			<EntityEvent>ENTITY_EVENT_IRRIGATE</EntityEvent>
 			<FeatureStructs>
 				<FeatureStruct>
 					<FeatureType>FEATURE_RAD_WEEDS</FeatureType>
-					<PrereqTech>TECH_BASIC_TOOLS</PrereqTech>
+					<PrereqTech>NONE</PrereqTech>
 					<iTime>400</iTime>
 					<iProduction>0</iProduction>
 					<bRemove>1</bRemove>
@@ -483,6 +497,14 @@
 					<PrereqTech>TECH_BASIC_TOOLS</PrereqTech>
 					<iTime>300</iTime>
 					<iProduction>30</iProduction>
+					<bRemove>1</bRemove>
+				</FeatureStruct>
+				<!-- kekm.9 -->
+				<FeatureStruct>
+					<FeatureType>FEATURE_FALLOUT</FeatureType>
+					<PrereqTech>NONE</PrereqTech>
+					<iTime>600</iTime>
+					<iProduction>0</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 			</FeatureStructs>
@@ -1069,5 +1091,24 @@
 			<iHotKeyPriority>1</iHotKeyPriority>
 			<Button>Art/Interface/Buttons/Builds/BuildSeabridge_nwse.dds</Button>
 		</BuildInfo>
-</BuildInfos>
+		<BuildInfo>
+			<Type>BUILD_REFUGEE_CAMP</Type>
+			<Description>TXT_KEY_BUILD_REFUGEE_CAMP</Description>
+			<Help>TXT_KEY_BUILD_REFUGEE_CAMP_HELP</Help>
+			<PrereqTech>NONE</PrereqTech>
+			<iTime>1000</iTime>
+			<iCost>0</iCost>
+			<bKill>1</bKill>
+			<ImprovementType>IMPROVEMENT_REFUGEE_CAMP</ImprovementType>
+			<RouteType>NONE</RouteType>
+			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
+			<FeatureStructs/>
+			<HotKey/>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>1</iHotKeyPriority>
+			<Button>Art/Interface/Buttons/Builds/BuildScav.dds</Button>
+		</BuildInfo>
+	</BuildInfos>
 </Civ4BuildInfos>

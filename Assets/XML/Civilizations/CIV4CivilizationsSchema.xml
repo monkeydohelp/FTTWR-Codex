@@ -367,6 +367,14 @@
 	<ElementType name="bNoPillageReward" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bCapitalReceivesPillage" content="textOnly" dt:type="boolean"/>
 	<ElementType name="SpecialistType" content="textOnly"/>
+	<ElementType name="bValid" content="textOnly" dt:type="boolean"/>
+	<ElementType name="SpecialistValid" content="eltOnly">
+		<element type="SpecialistType"/>
+		<element type="bValid"/>
+	</ElementType>
+	<ElementType name="SpecialistValids" content="eltOnly">
+		<element type="SpecialistValid" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="YieldChanges" content="eltOnly">
 		<element type="iYield" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
@@ -473,6 +481,7 @@
 		<element type="SpecialistYieldModifiers" minOccurs="0"/>
 		<element type="SpecialistCommerceChanges" minOccurs="0"/>
 		<element type="SpecialistCommerceModifiers" minOccurs="0"/>
+		<element type="SpecialistValids" minOccurs="0"/>
 		<element type="bNoPillageReward" minOccurs="0"/>
 		<element type="bCapitalReceivesPillage" minOccurs="0"/>
 		<element type="FreePromotions"/>

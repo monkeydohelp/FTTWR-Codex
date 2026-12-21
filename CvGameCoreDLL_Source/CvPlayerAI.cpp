@@ -1,5 +1,6 @@
 #include "CvGameCoreDLL.h"
 #include "CvPlayerAI.h"
+#include "CvDLLLogger.h"
 #include "CitySiteEvaluator.h"
 #include "CoreAI.h"
 #include "CvCityAI.h"
@@ -15,6 +16,7 @@
 #include "BarbarianWeightMap.h" // advc.304
 #include "CvDiploParameters.h"
 #include "CvInfo_City.h"
+#include "FTTWRCapacityContract.h"
 #include "CvInfo_Terrain.h"
 #include "CvInfo_GameOption.h"
 #include "CvInfo_Civics.h"
@@ -386,6 +388,8 @@ void CvPlayerAI::AI_updateCacheData()
 void CvPlayerAI::AI_doTurnPre()
 {
 	PROFILE_FUNC();
+	CvDLLLogger::AIPerfScope kAIPerfScope(GC.getLogger(), getID(),
+			AI_PERF_AI_DO_TURN_PRE);
 
 	FAssertMsg(getPersonalityType() != NO_LEADER, "getPersonalityType() is not expected to be equal with NO_LEADER");
 	FAssertMsg(getLeaderType() != NO_LEADER, "getLeaderType() is not expected to be equal with NO_LEADER");
@@ -428,6 +432,8 @@ void CvPlayerAI::AI_doTurnPre()
 void CvPlayerAI::AI_doTurnPost()
 {
 	PROFILE_FUNC();
+	CvDLLLogger::AIPerfScope kAIPerfScope(GC.getLogger(), getID(),
+			AI_PERF_AI_DO_TURN_POST);
 
 	if (isMinorCiv())
 		return;
@@ -463,6 +469,8 @@ void CvPlayerAI::AI_doTurnPost()
 void CvPlayerAI::AI_doTurnUnitsPre()
 {
 	PROFILE_FUNC();
+	CvDLLLogger::AIPerfScope kAIPerfScope(GC.getLogger(), getID(),
+			AI_PERF_AI_DO_TURN_UNITS_PRE);
 
 	AI_updateFoundValues();
 
@@ -502,6 +510,8 @@ struct DescByExperience
 void CvPlayerAI::AI_doTurnUnitsPost()
 {
 	PROFILE_FUNC();
+	CvDLLLogger::AIPerfScope kAIPerfScope(GC.getLogger(), getID(),
+			AI_PERF_AI_DO_TURN_UNITS_POST);
 
 	//if (!isHuman() || isOption(PLAYEROPTION_AUTO_PROMOTION))
 	// advc.mnai: Do non-human civ promotions after upgrades
@@ -1061,6 +1071,8 @@ bool CvPlayerAI::AI_willOfferPeace(PlayerTypes eTo) const
 void CvPlayerAI::AI_updateFoundValues(bool bStarting)  // advc: refactored
 {
 	PROFILE_FUNC();
+	CvDLLLogger::AIPerfScope kAIPerfScope(GC.getLogger(), getID(),
+			AI_PERF_FOUND_VALUES);
 	// <advc.303>
 	if(isBarbarian())
 		return;
@@ -1122,7 +1134,7 @@ void CvPlayerAI::AI_updateFoundValues(bool bStarting)  // advc: refactored
 				iValue = 0;
 			else
 			{
-				int const iVaultSiteFloor = AI_getMinFoundValue() + 1;
+				int const iVaultSiteFloor = AI_getVaultFoundValue();
 				if (iValue < iVaultSiteFloor)
 					iValue = truncIntCast<short>(iVaultSiteFloor);
 			}
@@ -2684,6 +2696,15 @@ int CvPlayerAI::AI_calculateEspionageWeight() const
 	} // </k146>
 
 	int iWeight = GC.getInfo(COMMERCE_ESPIONAGE).getAIWeightPercent();
+	int const iBaseWeight = iWeight;
+	int iWeightAfterPointScale = iWeight;
+	int iWeightAfterUnspentScale = iWeight;
+	int iWeightAfterStrategyScale = iWeight;
+	int iWeightAfterTargetScale = iWeight;
+	int iWeightAfterPersonalityScale = iWeight;
+	int iUnspentExcess = 0;
+	int iUnspentReductionFactor = 100;
+	bool bUsedUnspentReduction = false;
 
 	int iEspBehindWeight = 0;
 	int iEspAttackWeight = 0;
@@ -2758,28 +2779,42 @@ int CvPlayerAI::AI_calculateEspionageWeight() const
 	iWeight *= std::min(iOurPtsEver + 3 * iMedianPtsEver + 10 * iGameTurn,
 			5 * iMedianPtsEver);
 	iWeight /= std::max(1, 4 * iMedianPtsEver);
+	iWeightAfterPointScale = iWeight;
 	/*	lower weight if we have spent less than a third of our total points -
 		but only if we aren't explicitly trying to get espionage. */
 	if (getCommercePercent(COMMERCE_ESPIONAGE) == 0)
 	{
-		iWeight *= 100 - 270 * std::max(
-				iTotalUnspent - std::max(2*iOurPtsEver/3, 8*iGameTurn), 0) /
-				std::max(1,iOurPtsEver);
+		iUnspentExcess = std::max(iTotalUnspent -
+				std::max(2*iOurPtsEver/3, 8*iGameTurn), 0);
+		// Free/bonus points can make unspent points exceed points ever earned.
+		// Keep that case from turning the AI weight negative (and widen the multiply).
+		__int64 llUnspentReduction = 100 - 270 *
+				static_cast<__int64>(iUnspentExcess) /
+				std::max(1, iOurPtsEver);
+		if (llUnspentReduction < 0)
+			llUnspentReduction = 0;
+		iUnspentReductionFactor = static_cast<int>(llUnspentReduction);
+		iWeight *= iUnspentReductionFactor;
 		iWeight /= 100;
+		bUsedUnspentReduction = true;
 	}
+	iWeightAfterUnspentScale = iWeight;
 	if (AI_isDoStrategy(AI_STRATEGY_BIG_ESPIONAGE))
 	{
 		iWeight *= 3;
 		iWeight /= 2;
 	}
+	iWeightAfterStrategyScale = iWeight;
 	iWeight *= //2*(iEspBehindWeight+iEspAttackWeight) + 3*iTargets/4 + 2
 			/*	advc.120: It's a bit too much in general, and
 				BehindWeight seems like it could lead to a feedback loop. */
 			iEspBehindWeight + 2 * iEspAttackWeight + (3 * iTargets) / 4 + 1;
+	iWeightAfterTargetScale = iWeight;
 	iWeight *= isHuman() ? 100 :
 			GC.getInfo(getPersonalityType()).getEspionageWeight();
 	iWeight /= (iLocalTargets + iTargets)/2 + 2;
 	iWeight /= 100;
+	iWeightAfterPersonalityScale = iWeight;
 
 	if (AI_isDoStrategy(AI_STRATEGY_ESPIONAGE_ECONOMY) ||
 		(isHuman() && getCommercePercent(COMMERCE_ESPIONAGE) >= 60))
@@ -2794,6 +2829,34 @@ int CvPlayerAI::AI_calculateEspionageWeight() const
 	// <advc.test>
 	if (iWeight < 0)
 	{
+	#ifdef FASSERT_ENABLE
+		__int64 const llPointScaleWide = std::min(
+				static_cast<__int64>(iOurPtsEver) +
+				3 * static_cast<__int64>(iMedianPtsEver) +
+				10 * static_cast<__int64>(iGameTurn),
+				5 * static_cast<__int64>(iMedianPtsEver));
+		__int64 llUnspentReductionWide = 100;
+		if (bUsedUnspentReduction)
+			llUnspentReductionWide -= 270 *
+				static_cast<__int64>(iUnspentExcess) /
+				std::max(1, iOurPtsEver);
+		char szOut[1024];
+		std::sprintf(szOut,
+				"Negative espionage weight: turn=%d player=%d team=%d human=%d base=%d targets=%d local=%d behind=%d attack=%d ourEver=%d medianEver=%d totalUnspent=%d pointScaleWide=%I64d unspentCutApplied=%d excess=%d cut=%d cutWide=%I64d commercePercent=%d personalityWeight=%d bigEsp=%d espEconomy=%d stages=%d,%d,%d,%d,%d final=%d\n",
+				GC.getGame().getGameTurn(), (int)getID(), (int)getTeam(), isHuman(),
+				iBaseWeight, iTargets, iLocalTargets, iEspBehindWeight,
+				iEspAttackWeight, iOurPtsEver, iMedianPtsEver, iTotalUnspent,
+				llPointScaleWide, bUsedUnspentReduction, iUnspentExcess,
+				iUnspentReductionFactor, llUnspentReductionWide,
+				getCommercePercent(COMMERCE_ESPIONAGE), isHuman() ? 100 :
+				GC.getInfo(getPersonalityType()).getEspionageWeight(),
+				AI_isDoStrategy(AI_STRATEGY_BIG_ESPIONAGE),
+				AI_isDoStrategy(AI_STRATEGY_ESPIONAGE_ECONOMY),
+				iWeightAfterPointScale, iWeightAfterUnspentScale,
+				iWeightAfterStrategyScale, iWeightAfterTargetScale,
+				iWeightAfterPersonalityScale, iWeight);
+		gDLL->logMsg("EspionageWeight.log", szOut, false, false);
+	#endif
 		iWeight = 0;
 		FErrorMsg("Negative espionage weight");
 	} // </advc.test>
@@ -5255,25 +5318,32 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech,
 					iYieldValue += iTempValue;
 				}
 				// advc.036: Apply this to later-era start too
+				__int64 llYieldValue = iYieldValue;
 				if (getCurrentEra() > 0)//GC.getGame().getStartEra())
 				{
-					iYieldValue -= 100; // compare to a hypothetical low-value improvement
+					llYieldValue -= 100; // compare to a hypothetical low-value improvement
 					// Bonuses might be outside of our city borders.
 					/*  advc.036: Moved this into the getCurrentEra branch. It's unlikely
 						that owned resources are outside of city radii in the early game.
 						Also, make it times 3/4 or 2/3 (depending on bRevealed) instead of
 						2/3 or 1/2. I don't think unworkable resources are that common. */
-					iYieldValue *= (bRevealed ? 3 : 2) * iBonuses;
-					iYieldValue /= (bRevealed ? 4 : 3);
+					llYieldValue *= static_cast<__int64>(bRevealed ? 3 : 2) * iBonuses;
+					llYieldValue /= (bRevealed ? 4 : 3);
 				}
 				if (kFinalImprovement.isWater())
-					iYieldValue = iYieldValue * 2/3;
+					llYieldValue = llYieldValue * 2/3;
+				/*	The AI curve is intentionally bounded: beyond this point the
+					yield score would add no useful distinction, and ScaledNum's 1.5
+					power can no longer represent it. */
+				llYieldValue = std::max<__int64>(-MAX_AI_YIELD_POWER_INPUT,
+						std::min<__int64>(llYieldValue, MAX_AI_YIELD_POWER_INPUT));
+				iYieldValue = static_cast<int>(llYieldValue);
 				/*  <advc.036> Since iBonusVal no longer overestimates early-game health,
 				high-yield tiles need to be appreciated more. */
 				if (iYieldValue > 0)
 				{
 					// This makes iYieldValue=225 a fixpoint
-					iYieldValue = (scaled(iYieldValue).pow(fixp(1.5)) / 15).round();
+					iYieldValue = (aiYieldPower15Capped(iYieldValue) / 15).round();
 				}
 				/*  At the start of the game, extra yields are very important,
 					but we need to be sure that the tile isn't blocked by a feature
@@ -5295,7 +5365,8 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech,
 							}
 						}
 					}
-					if (bValid)
+					// Negative yield scores are discarded below; uround is nonnegative-only.
+					if (bValid && iYieldValue > 0)
 						iYieldValue = intdiv::uround(3 * iYieldValue, 2);
 				} // </advc.036>
 				// Convert to O(4)
@@ -7797,10 +7868,10 @@ int CvPlayerAI::AI_getAttitudeVal(PlayerTypes ePlayer, bool bForced) const
 		return ::range(GET_PLAYER(ePlayer).AI_getAttitudeVal(getID()),
 				GC.getDefineINT(CvGlobals::RELATIONS_THRESH_ANNOYED) - 1, 0);
 	} // </advc.130u>
-	// <advc.003n> Moved out of the bForced branch and assert added
+	// <advc.003n> Barbarians have no diplomatic attitude. Keep the sentinel
+	// return for generic AI/UI queries that can still reach this function.
 	if (isBarbarian() || ePlayer == BARBARIAN_PLAYER)
 	{
-		FErrorMsg("Barbarian attitude shouldn't matter");
 		return -100;
 	} // </advc.003n>
 	if (bForced)
@@ -11546,6 +11617,26 @@ int CvPlayerAI::AI_bonusVal(BonusTypes eBonus, int iChange, bool bAssumeEnabled,
 
 /*	Value sans corporation
 	(K-Mod note: very vague units. roughly 4x gold / turn / city.) */
+namespace
+{
+int recruitBonusRank(BonusTypes eBonus)
+{
+	if (eBonus == (BonusTypes)GC.getInfoTypeForString("BONUS_RECRUITS", true))
+		return 1;
+	if (eBonus == (BonusTypes)GC.getInfoTypeForString(
+			"BONUS_RECRUITS_VETERAN", true))
+	{
+		return 2;
+	}
+	if (eBonus == (BonusTypes)GC.getInfoTypeForString(
+			"BONUS_RECRUITS_ADVANCED", true))
+	{
+		return 3;
+	}
+	return 0;
+}
+}
+
 int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus, /* advc.036: */ bool bTrade) const
 {
 	//recalculate if not defined
@@ -11687,11 +11778,12 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus, /* advc.036: */ bool bTrade) 
 	{
 		scaled rUnitValue;
 		int iUnitsEnabled = 0; // advc.036b
+		int const iRecruitBonusRank = recruitBonusRank(eBonus);
 		for (int i = 0; i < kCiv.getNumUnits(); i++)
 		{
 			// <advc.036b>
 			scaled rLoopValue = AI_baseBonusUnitVal(eBonus, kCiv.unitAt(i),
-					pCapital, pCoastalCity, bTrade);
+					pCapital, pCoastalCity, bTrade, iRecruitBonusRank);
 			if (rLoopValue.isPositive())
 				iUnitsEnabled++;
 			if (rLoopValue.isNegative()) // (future-proofing)
@@ -11756,7 +11848,8 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus, /* advc.036: */ bool bTrade) 
 // advc: K-Mod code cut from AI_baseBonusVal. (Original BtS code deleted.)
 // K-Mod: Similar, but much better. (maybe)
 int CvPlayerAI::AI_baseBonusUnitVal(BonusTypes eBonus, UnitTypes eUnit,
-	CvCity const* pCapital, CvCity const* pCoastalCity, bool bTrade) const
+	CvCity const* pCapital, CvCity const* pCoastalCity, bool bTrade,
+	int iRecruitBonusRank) const
 {
 	CvUnitInfo const& kUnit = GC.getInfo(eUnit);
 	int iBaseValue = /* <advc.031> */ 10; // was 30
@@ -11769,6 +11862,36 @@ int CvPlayerAI::AI_baseBonusUnitVal(BonusTypes eBonus, UnitTypes eUnit,
 		iBaseValue = std::max(iBaseValue, (12 * scaled(iPowerValue).sqrt()).uround());
 	// </advc.031>
 	int iValue = 0;
+	int const iRequiredRecruitRank = FTTWRRecruitTierRank(
+			kUnit.getResourceCapacityTier());
+	bool const bRecruitPrerequisite =
+			(kUnit.getResourceCapacityFamily() ==
+			FTTWR_PROJECT_FAMILY_EXCEPTIONAL &&
+			kUnit.getResourceCapacityHumanCost() > 0 &&
+		iRequiredRecruitRank > 0 &&
+		iRecruitBonusRank >= iRequiredRecruitRank);
+	bool bOtherBonusPrerequisitesMet = true;
+	BonusTypes const eAndBonus = kUnit.getPrereqAndBonus();
+	if (eAndBonus != NO_BONUS && eAndBonus != eBonus &&
+		getNumAvailableBonuses(eAndBonus) <= 0)
+	{
+		bOtherBonusPrerequisitesMet = false;
+	}
+	if (kUnit.getNumPrereqOrBonuses() > 0)
+	{
+		bool bHasOrBonus = false;
+		for (int i = 0; i < kUnit.getNumPrereqOrBonuses(); ++i)
+		{
+			BonusTypes const eOrBonus = kUnit.getPrereqOrBonuses(i);
+			if (eOrBonus == eBonus || getNumAvailableBonuses(eOrBonus) > 0)
+			{
+				bHasOrBonus = true;
+				break;
+			}
+		}
+		if (!bHasOrBonus)
+			bOtherBonusPrerequisitesMet = false;
+	}
 	if (kUnit.getPrereqAndBonus() == eBonus)
 		iValue = iBaseValue;
 	else
@@ -11797,6 +11920,8 @@ int CvPlayerAI::AI_baseBonusUnitVal(BonusTypes eBonus, UnitTypes eUnit,
 			iValue = iBaseValue * 2 / (1 + iOrBonuses + 2 * iOrBonusesWeHave);
 		}
 	}
+	if (bRecruitPrerequisite && bOtherBonusPrerequisitesMet)
+		iValue = std::max(iValue, iBaseValue);
 	//bool bCanTrain = false; // advc.036: no longer used
 	if (iValue > 0)
 	{
@@ -13727,7 +13852,9 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI,
 
 		case UNITAI_EXPLORE:
 			// if (u.getCombat() > 0)
-			if (!u.isNoRevealMap() && (u.getCombat() > 0 || u.isInvisible())) // K-Mod
+			// Invisible spies have a dedicated espionage role; don't spend them as explorers.
+			if (!u.isSpy() && !u.isNoRevealMap() &&
+				(u.getCombat() > 0 || u.isInvisible())) // K-Mod
 			{
 				if (!AI_isAnyImpassable(eUnit))
 					bValid = true;
@@ -16683,8 +16810,13 @@ int CvPlayerAI::AI_unitTargetMissionAIs(CvUnit const& kUnit,
 		if (iMaxPathTurns >= 0 && kUnit.plot() != NULL &&
 			pLoopSelectionGroup->plot() != NULL)
 		{
+			/* <FTTWR> This AI distance estimate can inspect a target group that
+				isn't AI-controlled. Use the full movement allowance rather than
+				querying a human-controlled group with NO_MOVEMENT_FLAGS. */
+			MovementFlags ePathFlags = (pLoopSelectionGroup->isAIControlled() ?
+					NO_MOVEMENT_FLAGS : MOVE_MAX_MOVES);
 			pLoopSelectionGroup->generatePath(pLoopSelectionGroup->getPlot(),
-					kUnit.getPlot(), NO_MOVEMENT_FLAGS, false, &iPathTurns,
+					kUnit.getPlot(), ePathFlags, false, &iPathTurns,
 					iMaxPathTurns); // advc.opt
 			if (!pLoopSelectionGroup->canAllMove())
 				iPathTurns++;
@@ -18059,6 +18191,186 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 			}
 		}
 	} // K-Mod end
+
+	/*	FTTWR: value civic-gated Recruit supply before adopting the civic. The
+		city AI values Recruit-source buildings once available; this forward
+		value helps the civic AI recognize access to that supply. */
+	{
+		int aiBestRecruitGrantValue[4] = { 0, 0, 0, 0 };
+		BonusTypes const aeRecruitBonus[4] = { NO_BONUS,
+				(BonusTypes)GC.getInfoTypeForString("BONUS_RECRUITS", true),
+				(BonusTypes)GC.getInfoTypeForString(
+				"BONUS_RECRUITS_VETERAN", true),
+				(BonusTypes)GC.getInfoTypeForString(
+				"BONUS_RECRUITS_ADVANCED", true) };
+		CvCivilization const& kCiv = getCivilization();
+		CivicOptionTypes const eCandidateOption = kCivic.getCivicOptionType();
+		for (int i = 0; i < kCiv.getNumBuildings(); i++)
+		{
+			BuildingTypes const eBuilding = kCiv.buildingAt(i);
+			CvBuildingInfo const& kBuilding = GC.getInfo(eBuilding);
+			CivicTypes const eGrantCivic = kBuilding.getFreeBonusGrantCivic();
+			int const iOwnedCount = getBuildingClassCount(
+					kCiv.buildingClassAt(i));
+
+			bool bCivicPrereqsMet = true;
+			bool bCivicPrereqsMetBefore = true;
+			bool bCandidateCivicUnlocksBuilding = false;
+			for (int j = 0; j < kBuilding.getNumPrereqAndCivics(); j++)
+			{
+				CivicTypes const ePrereqCivic =
+						kBuilding.getPrereqAndCivic(j);
+				if (ePrereqCivic == eCivic)
+					bCandidateCivicUnlocksBuilding = true;
+				if (!isCivic(ePrereqCivic))
+					bCivicPrereqsMetBefore = false;
+				if (GC.getInfo(ePrereqCivic).getCivicOptionType() ==
+					eCandidateOption)
+				{
+					if (ePrereqCivic != eCivic)
+						bCivicPrereqsMet = false;
+				}
+				else if (!isCivic(ePrereqCivic))
+					bCivicPrereqsMet = false;
+			}
+			if (kBuilding.getNumPrereqOrCivics() > 0)
+			{
+				bool bOrCivicMet = false;
+				bool bOrCivicMetBefore = false;
+				bool bCandidateInOrCivics = false;
+				bool bOtherCurrentOrCivicMet = false;
+				for (int j = 0; j < kBuilding.getNumPrereqOrCivics(); j++)
+				{
+					CivicTypes const ePrereqCivic =
+							kBuilding.getPrereqOrCivic(j);
+					if (ePrereqCivic == eCivic)
+					{
+						bOrCivicMet = true;
+						bCandidateInOrCivics = true;
+					}
+					if (isCivic(ePrereqCivic))
+						bOrCivicMetBefore = true;
+					if (ePrereqCivic != eCivic && isCivic(ePrereqCivic))
+					{
+						bOrCivicMet = true;
+						bOtherCurrentOrCivicMet = true;
+					}
+				}
+				if (!bOrCivicMet)
+					bCivicPrereqsMet = false;
+				if (!bOrCivicMetBefore)
+					bCivicPrereqsMetBefore = false;
+				if (bCandidateInOrCivics && !bOtherCurrentOrCivicMet)
+					bCandidateCivicUnlocksBuilding = true;
+			}
+			if (!bCivicPrereqsMet)
+				continue;
+
+			bool const bGrantCivicMet = (eGrantCivic == NO_CIVIC ||
+					eGrantCivic == eCivic ||
+					(GC.getInfo(eGrantCivic).getCivicOptionType() !=
+					eCandidateOption && isCivic(eGrantCivic)));
+			bool const bCandidateEnablesGrant = (eGrantCivic == eCivic);
+			if (!bGrantCivicMet || (!bCandidateCivicUnlocksBuilding &&
+				!bCandidateEnablesGrant))
+			{
+				continue;
+			}
+
+			if (iOwnedCount <= 0)
+			{
+				if (kBuilding.getProductionCost() < 0 ||
+					getNumCities() < kBuilding.getNumCitiesPrereq())
+				{
+					continue;
+				}
+				TechTypes const ePrereqTech = kBuilding.getPrereqAndTech();
+				if (ePrereqTech != NO_TECH &&
+					!kTeam.isHasTech(ePrereqTech) && !canResearch(ePrereqTech))
+				{
+					continue;
+				}
+				bool bTechPrereqsReachable = true;
+				for (int j = 0; j < kBuilding.getNumPrereqAndTechs() &&
+					bTechPrereqsReachable; j++)
+				{
+					TechTypes const ePrereqAndTech =
+							kBuilding.getPrereqAndTechs(j);
+					bTechPrereqsReachable = (kTeam.isHasTech(ePrereqAndTech) ||
+							canResearch(ePrereqAndTech));
+				}
+				if (!bTechPrereqsReachable)
+					continue;
+				BonusTypes const ePrereqAndBonus =
+						kBuilding.getPrereqAndBonus();
+				if (ePrereqAndBonus != NO_BONUS &&
+					getNumAvailableBonuses(ePrereqAndBonus) <= 0)
+				{
+					continue;
+				}
+				if (kBuilding.getNumPrereqOrBonuses() > 0)
+				{
+					bool bOrBonusMet = false;
+					for (int j = 0; j < kBuilding.getNumPrereqOrBonuses(); j++)
+					{
+						if (getNumAvailableBonuses(
+								kBuilding.getPrereqOrBonuses(j)) > 0)
+						{
+							bOrBonusMet = true;
+							break;
+						}
+					}
+					if (!bOrBonusMet)
+						continue;
+				}
+			}
+			else if (!bCivicPrereqsMetBefore &&
+				!bCandidateCivicUnlocksBuilding &&
+				!bCandidateEnablesGrant)
+			{
+				continue;
+			}
+
+			int aiBuildingRecruitAmount[4] = { 0, 0, 0, 0 };
+			BonusTypes const eFreeBonus = kBuilding.getFreeBonus();
+			int const iFreeBonusRank = recruitBonusRank(eFreeBonus);
+			if (iFreeBonusRank > 0)
+			{
+				aiBuildingRecruitAmount[iFreeBonusRank] +=
+						kGame.getNumFreeBonuses(eBuilding);
+			}
+			for (int j = 0; j < kBuilding.getFreeBonusGrantCount(); j++)
+			{
+				BonusTypes const eGrantBonus =
+						kBuilding.getFreeBonusGrantResource(j);
+				int const iRecruitRank = recruitBonusRank(eGrantBonus);
+				if (iRecruitRank > 0)
+				{
+					aiBuildingRecruitAmount[iRecruitRank] +=
+							kBuilding.getFreeBonusGrantAmount(j);
+				}
+			}
+			for (int j = 1; j <= 3; j++)
+			{
+				if (aiBuildingRecruitAmount[j] <= 0)
+					continue;
+				int const iRecruitSlots = std::min(2,
+						aiBuildingRecruitAmount[j] *
+						std::min(2, std::max(1, iOwnedCount)));
+				int iGrantValue = AI_bonusVal(aeRecruitBonus[j], 0) *
+						iRecruitSlots / 2;
+				if (j == 1)
+					iGrantValue /= 2;
+				aiBestRecruitGrantValue[j] = std::max(
+						aiBestRecruitGrantValue[j], iGrantValue);
+			}
+		}
+		int const iRecruitAccessValue = std::min(40,
+				(aiBestRecruitGrantValue[1] +
+				aiBestRecruitGrantValue[2] +
+				aiBestRecruitGrantValue[3]) / 4);
+		iValue += iS * iRecruitAccessValue;
+	}
 
 	if (getFavoriteCivic() == eCivic &&
 		iValue > 0) // advc.131: Just to make sure
@@ -26469,7 +26781,9 @@ void CvPlayerAI::AI_calculateAverages()
 			FAssert(m_aiAverageCommerceMultiplier[eLoopCommerce] > 0);
 		}
 		m_iAverageGreatPeopleMultiplier /= iTotalPopulation;
-		FAssert(m_iAverageGreatPeopleMultiplier > 0);
+		// A player may have a zero GP modifier in every city (e.g. without a
+		// state religion under Computer Simulation), so zero is a valid average.
+		FAssert(m_iAverageGreatPeopleMultiplier >= 0);
 	}
 	else
 	{
@@ -27982,6 +28296,10 @@ void CvPlayerAI::AI_doAdvancedStart(bool bNoExit)
 
 void CvPlayerAI::AI_recalculateFoundValues(int iX, int iY, int iInnerRadius, int iOuterRadius) const
 {
+	/* The resource-capacity cache depends on the player and city state, not on
+	   the plot being evaluated. Reuse one evaluator for this local sweep instead
+	   of rebuilding that cache for every revealed plot. */
+	CitySiteEvaluator citySiteEval(*this);
 	for (SquareIter it(iX, iY, iOuterRadius, false); it.hasNext(); ++it)
 	{
 		CvPlot& p = *it;
@@ -27993,7 +28311,7 @@ void CvPlayerAI::AI_recalculateFoundValues(int iX, int iY, int iInnerRadius, int
 		{
 			short iValue = GC.getPythonCaller()->AI_foundValue(getID(), p);
 			if (iValue == -1)
-				iValue = AI_foundValue(p.getX(), p.getY());
+				iValue = citySiteEval.evaluate(p);
 			/* Keep the local recalculation path consistent with
 			   AI_updateFoundValues.  This path is used immediately after a site
 			   is selected, and Python may otherwise reintroduce ordinary plots or
@@ -28007,7 +28325,7 @@ void CvPlayerAI::AI_recalculateFoundValues(int iX, int iY, int iInnerRadius, int
 					iValue = 0;
 				else
 				{
-					int const iVaultSiteFloor = AI_getMinFoundValue() + 1;
+					int const iVaultSiteFloor = AI_getVaultFoundValue();
 					if (iValue < iVaultSiteFloor)
 						iValue = truncIntCast<short>(iVaultSiteFloor);
 				}
@@ -28066,6 +28384,16 @@ int CvPlayerAI::AI_getMinFoundValue() const
 	// advc.031:
 	rValue /= scaled::min(1, fixp(1.65) * AI_amortizationMultiplier(15));
 	return rValue.round();
+}
+
+
+int CvPlayerAI::AI_getVaultFoundValue() const
+{
+	int const iMinFoundValue = AI_getMinFoundValue();
+	/* A Vault site enables the city's Vault-only building chain. Treat that
+		long-term building potential as one additional ordinary city site's value.
+		The cap keeps the result representable by the found-value short. */
+	return (iMinFoundValue >= 16383 ? 32767 : 2 * iMinFoundValue + 1);
 }
 
 
@@ -28130,7 +28458,7 @@ void CvPlayerAI::AI_updateCitySites(int iMinFoundValueThreshold, int iMaxSites)
 				!kPlot.isCity() && canFound(kPlot, false, true, false);
 			if (bLegalVaultSite)
 			{
-				int const iVaultSiteFloor = std::max(1, iMinFoundValueThreshold + 1);
+				int const iVaultSiteFloor = AI_getVaultFoundValue();
 				if (iValue < iVaultSiteFloor)
 					iValue = truncIntCast<short>(iVaultSiteFloor);
 			}
@@ -28943,7 +29271,9 @@ int CvPlayerAI::AI_disbandValue(CvUnitAI const& kUnit, bool bMilitaryOnly) const
 ReligionTypes CvPlayerAI::AI_chooseReligion()
 {
 	ReligionTypes eFavorite = getFavoriteReligion();
-	if (eFavorite != NO_RELIGION && !GC.getGame().isReligionFounded(eFavorite))
+	if (eFavorite != NO_RELIGION &&
+		GC.getInfo(eFavorite).getTechPrereq() != NO_TECH &&
+		!GC.getGame().isReligionFounded(eFavorite))
 		return eFavorite;
 
 	//std::vector<ReligionTypes> aeReligions; // BtS
@@ -28958,8 +29288,11 @@ ReligionTypes CvPlayerAI::AI_chooseReligion()
 		// <advc.171>
 		int iValue = 0;
 		TechTypes eLoopTech = GC.getInfo(eLoopReligion).getTechPrereq();
-		if (eLoopTech != NO_TECH)
-			iValue = GC.getInfo(eLoopTech).getResearchCost();
+		// No-tech faction Authorities are founded by their authority building,
+		// never as substitutes for a religion unlocked by a technology.
+		if (eLoopTech == NO_TECH)
+			continue;
+		iValue = GC.getInfo(eLoopTech).getResearchCost();
 		if (iValue < iSmallest)
 		{
 			eBestReligion = eLoopReligion;

@@ -25,6 +25,7 @@ m_iFreeExperience(0),
 m_iWorkerSpeedModifier(0),
 m_iImprovementUpgradeRateModifier(0),
 m_iMilitaryProductionModifier(0),
+m_iImprovementPillageGoldModifier(0),
 m_iBaseFreeUnits(0),
 m_iBaseFreeMilitaryUnits(0),
 m_iFreeUnitsPopulationPercent(0),
@@ -358,12 +359,22 @@ void CvCivicInfo::read(FDataStreamBase* stream)
 		SpecialistHappinessChange().read(stream);
 		SpecialistHealthChange().read(stream);
 	}
+	if ((uiFlag & CIVIC_SPECIALIST_EXPERIENCE_INFO_SAVE_FLAG) != 0)
+		SpecialistExperienceChange().read(stream);
+	if ((uiFlag & CIVIC_IMPROVEMENT_PILLAGE_GOLD_INFO_SAVE_FLAG) != 0)
+		stream->Read(&m_iImprovementPillageGoldModifier);
+	else m_iImprovementPillageGoldModifier = 0;
+	if ((uiFlag & CIVIC_UNIT_COMBAT_STRENGTH_INFO_SAVE_FLAG) != 0)
+		UnitCombatStrengthModifier().read(stream);
 }
 
 void CvCivicInfo::write(FDataStreamBase* stream)
 {
 	base_t::write(stream);
-	uint uiFlag = CIVIC_SPECIALIST_OUTPUT_INFO_SAVE_FLAG;
+	uint uiFlag = CIVIC_SPECIALIST_OUTPUT_INFO_SAVE_FLAG |
+		CIVIC_SPECIALIST_EXPERIENCE_INFO_SAVE_FLAG |
+		CIVIC_IMPROVEMENT_PILLAGE_GOLD_INFO_SAVE_FLAG |
+		CIVIC_UNIT_COMBAT_STRENGTH_INFO_SAVE_FLAG;
 	stream->Write(uiFlag);
 
 	stream->Write(m_eCivicOptionType);
@@ -442,6 +453,9 @@ void CvCivicInfo::write(FDataStreamBase* stream)
 	SpecialistCommerceModifier().write(stream);
 	SpecialistHappinessChange().write(stream);
 	SpecialistHealthChange().write(stream);
+	SpecialistExperienceChange().write(stream);
+	stream->Write(m_iImprovementPillageGoldModifier);
+	UnitCombatStrengthModifier().write(stream);
 }
 #endif
 bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
@@ -474,6 +488,8 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iWorkerSpeedModifier, "iWorkerSpeedModifier");
 	pXML->GetChildXmlValByName(&m_iImprovementUpgradeRateModifier, "iImprovementUpgradeRateModifier");
 	pXML->GetChildXmlValByName(&m_iMilitaryProductionModifier, "iMilitaryProductionModifier");
+	pXML->GetChildXmlValByName(&m_iImprovementPillageGoldModifier,
+		"iImprovementPillageGoldModifier", 0);
 	pXML->GetChildXmlValByName(&m_iBaseFreeUnits, "iBaseFreeUnits");
 	pXML->GetChildXmlValByName(&m_iBaseFreeMilitaryUnits, "iBaseFreeMilitaryUnits");
 	pXML->GetChildXmlValByName(&m_iFreeUnitsPopulationPercent, "iFreeUnitsPopulationPercent");
@@ -559,6 +575,8 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 			"UnitCategoryProductionModifiers", GC.getNumUnitCategoryInfos());
 	pXML->SetVariableListTagPair(&m_piUnitRaceProductionModifier,
 			"UnitRaceProductionModifiers", GC.getNumRaceInfos());
+	pXML->SetVariableListTagPair(this->UnitCombatStrengthModifier(),
+			"UnitCombatStrengthModifiers");
 
 	pXML->SetVariableListTagRate(this->SpecialistYieldChange(),
 			"SpecialistYieldChange", "SpecialistType", "YieldChanges");
@@ -566,6 +584,8 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 			"SpecialistHappinessChanges");
 	pXML->SetVariableListTagPair(this->SpecialistHealthChange(),
 			"SpecialistHealthChanges");
+	pXML->SetVariableListTagPair(this->SpecialistExperienceChange(),
+			"SpecialistExperienceChanges");
 	pXML->SetVariableListTagRate(this->SpecialistYieldModifier(),
 			"SpecialistYieldModifier", "SpecialistType", "YieldModifiers");
 	pXML->SetVariableListTagRate(this->SpecialistCommerceChange(),

@@ -20,6 +20,41 @@ using std::pair;
 using std::make_pair;
 typedef UWAICache::City City;
 
+namespace
+{
+	scaled saturatingEstimateAdd(scaled rLeft, scaled rRight)
+	{
+		scaled const rMax(scaled::MAX);
+		/*	These are nonnegative cost estimates. A negative input can only be
+			an earlier fixed-point wraparound; treat it as saturated cost. */
+		if (rLeft < 0 || rRight < 0 || rLeft >= rMax ||
+			rRight >= rMax - rLeft)
+		{
+			return rMax;
+		}
+		return rLeft + rRight;
+	}
+
+	scaled saturatingEstimateMultiply(scaled rLeft, scaled rRight)
+	{
+		scaled const rMax(scaled::MAX);
+		/*	All inputs at the call sites are nonnegative. A negative value here
+			indicates an earlier wraparound in an estimate. */
+		if (rLeft < 0 || rRight < 0)
+			return rMax;
+		if (rLeft == 0 || rRight == 0)
+			return 0;
+		/*	Multiplication by a value <= 1 can't exceed the other operand.
+			Leave one production point of headroom for division rounding. */
+		if (rLeft > 1 && rRight > 1 &&
+			rLeft > (rMax - 1) / rRight)
+		{
+			return rMax;
+		}
+		return rLeft * rRight;
+	}
+}
+
 /*	These player and team data are accessed a lot in this file. Refer to the agent
 	as "we" and to the current rival (set by evaluate(MilitaryAnalyst const&))
 	as "they" -- for brevity, also in comments. */
@@ -2800,10 +2835,13 @@ int Effort::preEvaluate()
 			continue;
 		scaled const rTypicalPow = kBranch.getTypicalPower(eOurTeam);
 		scaled rLostBranchUnits = rLostBranchPow / rTypicalPow;
-		rOurLostUnits += rLostBranchUnits;
+		rOurLostUnits = saturatingEstimateAdd(rOurLostUnits,
+				rLostBranchUnits);
 		scaled const rTypicalCost = kBranch.getTypicalCost(eOurTeam);
 		FAssert(rTypicalCost > 0);
-		rOurLostProductionInUnits += rTypicalCost * rLostBranchUnits;
+		rOurLostProductionInUnits = saturatingEstimateAdd(
+				rOurLostProductionInUnits,
+				saturatingEstimateMultiply(rTypicalCost, rLostBranchUnits));
 	}
 	/*	How useful are units that survive the war going forward?
 		If we'll be far more powerful than our most dangerous rival, we probably
@@ -2823,14 +2861,19 @@ int Effort::preEvaluate()
 				scaled(kOurPersonality.getBuildUnitProb(), 500));
 	}
 	scaled const rInvested = militAnalyst().militaryProduction(eWe);
-	scaled const rOurLostProduction = rOurLostProductionInUnits * rFutureUse +
-			rInvested *
-			/*	Total vs. limited war is already reflected by ArmamentForecast,
-				but a strong focus on military build-up is extra harmful b/c
-				even essential buildings may not get constructed then. */
-			(1 - rFutureUse) * (m_kParams.isTotal() ? fixp(1.1) : 1) *
-			// Future use of transports is a long shot
-			(m_kParams.isNaval() ? fixp(1.2) : 1);
+	scaled rInvestmentCost = saturatingEstimateMultiply(rInvested,
+			1 - rFutureUse);
+	/*	Total vs. limited war is already reflected by ArmamentForecast,
+		but a strong focus on military build-up is extra harmful b/c
+		even essential buildings may not get constructed then. */
+	if (m_kParams.isTotal())
+		rInvestmentCost = saturatingEstimateMultiply(rInvestmentCost, fixp(1.1));
+	// Future use of transports is a long shot
+	if (m_kParams.isNaval())
+		rInvestmentCost = saturatingEstimateMultiply(rInvestmentCost, fixp(1.2));
+	scaled const rOurLostProduction = saturatingEstimateAdd(
+			saturatingEstimateMultiply(rOurLostProductionInUnits, rFutureUse),
+			rInvestmentCost);
 	log("Production value of lost units: %d, invested production: %d,"
 			" multiplier for future use of trained units: %d percent, "
 			"adjusted production value of build-up and losses: %d",
@@ -2844,7 +2887,9 @@ int Effort::preEvaluate()
 			better than the AI; that ought to cancel out.
 			Halved because some of the simulated turns may be preparation,
 			and even fighting units aren't constantly in foreign borders. */
-		rSupplyCost = militAnalyst().turnsSimulated() * fixp(0.5) * rOurLostUnits;
+		rSupplyCost = saturatingEstimateMultiply(
+			saturatingEstimateMultiply(scaled(militAnalyst().turnsSimulated()),
+				fixp(0.5)), rOurLostUnits);
 		if (militAnalyst().conqueredCities(eWe).empty())
 		{	// Not clear that we're on the offensive
 			rSupplyCost /= 2;
@@ -2852,7 +2897,8 @@ int Effort::preEvaluate()
 		log("Estimated gold for supply: %d (%d turns simulated, %d units lost)",
 				rSupplyCost.uround(), militAnalyst().turnsSimulated(),
 				rOurLostUnits.uround());
-		rSupplyCost *= kWeAI.amortizationMultiplier();
+		rSupplyCost = saturatingEstimateMultiply(rSupplyCost,
+				kWeAI.amortizationMultiplier());
 	}
 	/*	If the war has been going on for a long time, increase rGoldPerProduction
 		because opportunities for peaceful development might get overlooked
@@ -2870,9 +2916,13 @@ int Effort::preEvaluate()
 		log("Gold per production adjusted to %.2f based on war duration (%d turns)",
 				rGoldPerProduction.getFloat(), iDuration);
 	}
-	scaled rTradeVal = rSupplyCost + rGoldPerProduction * rOurLostProduction;
+	scaled rTradeVal = saturatingEstimateAdd(rSupplyCost,
+			saturatingEstimateMultiply(rGoldPerProduction,
+			rOurLostProduction));
 	log("Trade value of build-up and war effort: %d", rTradeVal.uround());
-	rUtility += kWeAI.tradeValToUtility(rTradeVal);
+	rUtility = saturatingEstimateAdd(rUtility,
+			saturatingEstimateMultiply(rTradeVal,
+			kWeAI.tradeValUtilityConversionRate()));
 	/*	Nukes are included in army, and therefore already covered by the costs above.
 		But these don't take into account that nukes are always lost when used.
 		Therefore add some extra cost. */
@@ -2884,11 +2934,15 @@ int Effort::preEvaluate()
 		/*	Not clear that we have to replace the fired nukes.
 			Reduce the lost production to about a third for that reason,
 			and b/c already partially covered by army losses. */
-		scaled rNukeProduction = fixp(0.3) * rFired * kNukeBranch.getTypicalCost();
-		scaled rNukeCost = kWeAI.tradeValToUtility(rGoldPerProduction * rNukeProduction);
+		scaled rNukeProduction = saturatingEstimateMultiply(
+			saturatingEstimateMultiply(fixp(0.3), rFired),
+			kNukeBranch.getTypicalCost());
+		scaled rNukeCost = saturatingEstimateMultiply(
+			saturatingEstimateMultiply(rGoldPerProduction, rNukeProduction),
+			kWeAI.tradeValUtilityConversionRate());
 		log("Extra cost for fired nukes: %d; lost prod: %d",
 				rNukeCost.uround(), rNukeProduction.uround());
-		rUtility += rNukeCost;
+		rUtility = saturatingEstimateAdd(rUtility, rNukeCost);
 	}
 	return -std::min(200, rUtility.round());
 }

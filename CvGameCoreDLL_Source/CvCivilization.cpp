@@ -44,6 +44,12 @@ UnitTypes CvCivilization::getUnit(UnitClassTypes eUnitClass) const
 {
 	if (eUnitClass == NO_UNITCLASS)
 		return NO_UNIT;
+	// advc: Keep nationally capped units out of the Barbarian unit roster.
+	if (GC.getInfo(eUnitClass).isNationalUnit() &&
+		_tcscmp(m_kInfo.getType(), TEXT("CIVILIZATION_BARBARIAN")) == 0)
+	{
+		return NO_UNIT;
+	}
 	return m_kInfo.getCivilizationUnits(eUnitClass);
 }
 

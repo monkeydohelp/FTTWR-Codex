@@ -122,7 +122,7 @@
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>
-			<Type>UNIT_ARTSTYLE_MIDDLE_EAST</Type>
+			<Type>UNIT_ARTSTYLE_GHOUL</Type>
 			<StyleUnits>
 				<!--<StyleUnit>
 					<UnitType>UNIT_SPEARMAN</UnitType>
@@ -459,9 +459,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_EXECUTIVE_IGUANA_BOB_S_BITES</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_GHOULS_CEO_3</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_GHOULS_CEO_3</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_GHOULS_CEO_3</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_GHOULS_IGUANA_BOBS_BITES_CEO_3</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_GHOULS_IGUANA_BOBS_BITES_CEO_3</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_GHOULS_IGUANA_BOBS_BITES_CEO_3</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -496,6 +496,30 @@
 						<MiddleArtDefineTag>ART_DEF_UNIT_GHOULS_CEO_7</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>					
+				<StyleUnit>
+					<UnitType>UNIT_SCOUT</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_GHOUL_SCOUT</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_GHOUL_SCOUT</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_GHOUL_SCOUT</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_IMMIGRANT</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_GHOUL_SETTLER_LEAD</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_GHOUL_SETTLER_LEAD</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_GHOUL_SETTLER_LEAD</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_TRIBAL_SETTLER</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_GHOUL_SETTLER_LEAD</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_GHOUL_SETTLER_LEAD</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_GHOUL_SETTLER_LEAD</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>
@@ -645,9 +669,9 @@
 				<StyleUnit>
 					<UnitType>UNIT_EXECUTIVE_IGUANA_BOB_S_BITES</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SUPER_MUTANTS_CEO_3</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SUPER_MUTANTS_CEO_3</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SUPER_MUTANTS_CEO_3</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SUPER_MUTANTS_IGUANA_BOBS_BITES_CEO_3</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_SUPER_MUTANTS_IGUANA_BOBS_BITES_CEO_3</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_SUPER_MUTANTS_IGUANA_BOBS_BITES_CEO_3</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>

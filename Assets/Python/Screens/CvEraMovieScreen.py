@@ -53,19 +53,20 @@ class CvEraMovieScreen:
 
 		screen.setButtonGFC("EraExit" + str(iEra), localText.getText("TXT_KEY_MAIN_MENU_OK", ()), "", self.X_EXIT, self.Y_EXIT, self.W_EXIT, self.H_EXIT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1, ButtonStyles.BUTTON_STYLE_STANDARD )
 
-		# Play the movie
-		if iEra == 1:
-			szMovie = "Art/Movies/Era/Era01-Classical.dds"
-		elif iEra == 2:
-			szMovie = "Art/Movies/Era/Era02-Medeival.dds"
-		elif iEra == 3:
-			szMovie = "Art/Movies/Era/Era03-Renaissance.dds"
-		elif iEra == 4:
-			szMovie = "Art/Movies/Era/Era04-Industrial.dds"
-		else:
-			szMovie = "Art/Movies/Era/Era05-Modern.dds"
+		# Era splash art. Medieval is not used by FTTW-R, so retain its original image.
+		dEraArt = {
+			0: "Art/Movies/Era/Era-FTTWR-Emergence.dds",
+			1: "Art/Movies/Era/Era-FTTWR-Founding.dds",
+			2: "Art/Movies/Era/Era02-Medeivial.dds",
+			3: "Art/Movies/Era/Era-FTTWR-Reclamation.dds",
+			4: "Art/Movies/Era/Era-FTTWR-WastelandPowers.dds",
+			5: "Art/Movies/Era/Era-FTTWR-WarNeverChanges.dds",
+			6: "Art/Movies/Era/Era-FTTWR-WastelandRenaissance.dds"
+		}
+		szMovie = dEraArt.get(iEra, "Art/Movies/Era/Era05-Modern.dds")
 
-		screen.addDDSGFC("EraMovieMovie" + str(iEra), szMovie, 27, 50, 720, 540, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		# Display the square art without stretching it to the old 4:3 movie frame.
+		screen.addDDSGFC("EraMovieMovie" + str(iEra), szMovie, 131, 50, 512, 512, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
 		return 0
 

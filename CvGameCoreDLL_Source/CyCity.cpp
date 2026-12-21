@@ -1939,6 +1939,85 @@ int CyCity::getFTTWRBonusOutput(int iOutputType)
 	return m_pCity ? m_pCity->getFTTWRBonusOutput(iOutputType) : -1;
 }
 
+bool CyCity::isFTTWRPowerUpActive(int /*BuildingTypes*/ eBuilding)
+{
+	return m_pCity && m_pCity->isFTTWRPowerUpActive(
+		(BuildingTypes)eBuilding);
+}
+
+int CyCity::getFTTWRPowerUpUnitCombatCount(int /*BuildingTypes*/ eBuilding)
+{
+	return m_pCity ? m_pCity->getFTTWRPowerUpUnitCombatCount(
+		(BuildingTypes)eBuilding) : 0;
+}
+
+int CyCity::getFTTWRPowerUpUnitCombat(int /*BuildingTypes*/ eBuilding,
+	int iIndex)
+{
+	return m_pCity ? (int)m_pCity->getFTTWRPowerUpUnitCombat(
+		(BuildingTypes)eBuilding, iIndex) : (int)NO_UNITCOMBAT;
+}
+
+int CyCity::getFTTWRPowerUpProgress(int /*BuildingTypes*/ eBuilding,
+	int /*UnitCombatTypes*/ eUnitCombat)
+{
+	return m_pCity ? m_pCity->getFTTWRPowerUpProgress(
+		(BuildingTypes)eBuilding, (UnitCombatTypes)eUnitCombat) : 0;
+}
+
+int CyCity::getFTTWRPowerUpNextThreshold(int /*BuildingTypes*/ eBuilding,
+	int /*UnitCombatTypes*/ eUnitCombat)
+{
+	return m_pCity ? m_pCity->getFTTWRPowerUpNextThreshold(
+		(BuildingTypes)eBuilding, (UnitCombatTypes)eUnitCombat) : 0;
+}
+
+int CyCity::getFTTWRPowerUpPromotionCount(int /*BuildingTypes*/ eBuilding,
+	int /*UnitCombatTypes*/ eUnitCombat)
+{
+	return m_pCity ? m_pCity->getFTTWRPowerUpPromotionCount(
+		(BuildingTypes)eBuilding, (UnitCombatTypes)eUnitCombat) : 0;
+}
+
+int CyCity::getFTTWRPowerUpPromotion(int /*BuildingTypes*/ eBuilding,
+	int /*UnitCombatTypes*/ eUnitCombat, int iIndex)
+{
+	return m_pCity ? (int)m_pCity->getFTTWRPowerUpPromotion(
+		(BuildingTypes)eBuilding, (UnitCombatTypes)eUnitCombat, iIndex) :
+		(int)NO_PROMOTION;
+}
+
+int CyCity::getFTTWRPowerUpPromotionCost(int /*BuildingTypes*/ eBuilding,
+	int /*UnitCombatTypes*/ eUnitCombat)
+{
+	return m_pCity ? m_pCity->getFTTWRPowerUpPromotionCost(
+		(BuildingTypes)eBuilding, (UnitCombatTypes)eUnitCombat) : 0;
+}
+
+bool CyCity::isFTTWRPowerUpPromotionValid(int /*BuildingTypes*/ eBuilding,
+	int /*UnitCombatTypes*/ eUnitCombat, int /*PromotionTypes*/ ePromotion)
+{
+	return m_pCity && m_pCity->isFTTWRPowerUpPromotionValid(
+		(BuildingTypes)eBuilding, (UnitCombatTypes)eUnitCombat,
+		(PromotionTypes)ePromotion);
+}
+
+bool CyCity::canPurchaseFTTWRPowerUpPromotion(int /*BuildingTypes*/ eBuilding,
+	int /*UnitCombatTypes*/ eUnitCombat, int /*PromotionTypes*/ ePromotion)
+{
+	return m_pCity && m_pCity->canPurchaseFTTWRPowerUpPromotion(
+		(BuildingTypes)eBuilding, (UnitCombatTypes)eUnitCombat,
+		(PromotionTypes)ePromotion);
+}
+
+bool CyCity::purchaseFTTWRPowerUpPromotion(int /*BuildingTypes*/ eBuilding,
+	int /*UnitCombatTypes*/ eUnitCombat, int /*PromotionTypes*/ ePromotion)
+{
+	return m_pCity && m_pCity->purchaseFTTWRPowerUpPromotion(
+		(BuildingTypes)eBuilding, (UnitCombatTypes)eUnitCombat,
+		(PromotionTypes)ePromotion);
+}
+
 int CyCity::getResourceCapacitySourceCount(int iBonus)
 {
 	return m_pCity ? m_pCity->getResourceCapacitySourceCount(iBonus) : -1;

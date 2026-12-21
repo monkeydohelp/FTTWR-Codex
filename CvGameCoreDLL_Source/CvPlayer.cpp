@@ -1,5 +1,6 @@
 #include "CvGameCoreDLL.h"
 #include "CvPlayer.h"
+#include "CvDLLLogger.h"
 #include "CvDPF.h"
 #include "CvAgents.h"
 #include "CoreAI.h"
@@ -654,6 +655,8 @@ void CvPlayer::processTraits(int iChange)
 		if (GC.getInfo(eUnit).isFound())
 			setUnitExtraCost(kCiv.unitClass(eUnit), getNewCityProductionValue());
 	}
+	// Dynamic trait claims can change specialist permissions; refresh city assignment.
+	AI_makeAssignWorkDirty();
 }
 
 /*	advc (note): The Change Player mod has copied this from CvPlayer::init.
@@ -1513,6 +1516,8 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	FAssert(!bConquest || !bTrade); // advc: mutually exclusive
 	// advc.ctr: bForFree isn't meaningful for conquests
 	FAssert(!bForFree || bTrade);
+	if (pOldCity->getOwner() != getID())
+		pOldCity->resetFTTWRPowerUpTracks();
 	CvPlot& kCityPlot = *pOldCity->plot();
 	// Kill ICBMs
 	//CLinkList<IDInfo> oldUnits; ... // advc: Deleted; unnecessary.
@@ -1657,6 +1662,19 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 			(GET_PLAYER(eHighestCulturePlayer).getTeam() == getTeam()) : false);
 	int const iGameTurnFounded = pOldCity->getGameTurnFounded();
 	int const iPopulation = pOldCity->getPopulation();
+	EagerEnumMap<PlayerTypes,int,char> aiGangsterCount;
+	int iGangsterCount = 0;
+	FOR_EACH_ENUM(CivPlayer)
+	{
+		PlayerTypes const eGangsterOwner =
+				static_cast<PlayerTypes>(eLoopCivPlayer);
+		int const iCount = pOldCity->getGangsterCount(eGangsterOwner);
+		if (iCount > 0)
+		{
+			aiGangsterCount.set(eGangsterOwner, iCount);
+			iGangsterCount += iCount;
+		}
+	}
 	int const iHighestPopulation = pOldCity->getHighestPopulation();
 	int const iHurryAngerTimer = pOldCity->getHurryAngerTimer();
 	int const iConscriptAngerTimer = pOldCity->getConscriptAngerTimer();
@@ -1782,7 +1800,16 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	kNewCity.setOriginalOwner(eOriginalOwner);
 	kNewCity.setGameTurnFounded(iGameTurnFounded);
 	kNewCity.setPopulation((bConquest && !bRecapture) ?
-			std::max(1, iPopulation - 1) : iPopulation);
+			std::max(iGangsterCount + 1, std::max(1, iPopulation - 1)) :
+			iPopulation);
+	FOR_EACH_ENUM(CivPlayer)
+	{
+		PlayerTypes const eGangsterOwner =
+				static_cast<PlayerTypes>(eLoopCivPlayer);
+		int const iCount = aiGangsterCount.get(eGangsterOwner);
+		if (iCount > 0)
+			kNewCity.restoreGangsterCount(eGangsterOwner, iCount);
+	}
 	kNewCity.setHighestPopulation(iHighestPopulation);
 	kNewCity.setName(szName, /* advc.106k: */ false, true);
 	kNewCity.setNeverLost(false);
@@ -2827,6 +2854,8 @@ TCHAR const* CvPlayer::getUnitButton(UnitTypes eUnit) const
 void CvPlayer::doTurn()
 {
 	PROFILE_FUNC();
+	CvDLLLogger::AIPerfScope kAIPerfScope(GC.getLogger(), getID(),
+			AI_PERF_PLAYER_DO_TURN);
 
 	FAssert(isAlive());
 	FAssertMsg(!hasBusyUnit() || GC.getGame().isMPOption(MPOPTION_SIMULTANEOUS_TURNS) ||
@@ -2977,6 +3006,8 @@ void CvPlayer::doTurn()
 void CvPlayer::doTurnUnits()
 {
 	PROFILE_FUNC();
+	CvDLLLogger::AIPerfScope kAIPerfScope(GC.getLogger(), getID(),
+			AI_PERF_PLAYER_DO_TURN_UNITS);
 
 	AI().AI_doTurnUnitsPre();
 	FOR_EACH_GROUP_VAR(pLoopSelectionGroup, *this)
@@ -5951,7 +5982,8 @@ void CvPlayer::processBuilding(BuildingTypes eBuilding, int iChange, CvArea& kAr
 
 
 bool CvPlayer::canBuild(CvPlot const& kPlot, BuildTypes eBuild, bool bTestEra,
-	bool bTestVisible, /* advc.181: */ bool bIgnoreFoW) const
+	bool bTestVisible, /* advc.181: */ bool bIgnoreFoW,
+	int iBuildGoldCostModifier) const
 {
 	//PROFILE_FUNC(); // advc.003o
 	if (!kPlot.canBuild(eBuild, getID(), bTestVisible,
@@ -5994,7 +6026,8 @@ bool CvPlayer::canBuild(CvPlot const& kPlot, BuildTypes eBuild, bool bTestEra,
 			}
 		}
 
-		if (std::max(0, getGold()) < getBuildCost(kPlot, eBuild))
+		if (std::max(0, getGold()) < getBuildCost(kPlot, eBuild,
+			iBuildGoldCostModifier))
 			return false;
 	}
 
@@ -6002,13 +6035,17 @@ bool CvPlayer::canBuild(CvPlot const& kPlot, BuildTypes eBuild, bool bTestEra,
 }
 
 
-int CvPlayer::getBuildCost(CvPlot const& kPlot, BuildTypes eBuild) const  // advc: 1st param was pointer
+int CvPlayer::getBuildCost(CvPlot const& kPlot, BuildTypes eBuild,
+	int iBuildGoldCostModifier) const  // advc: 1st param was pointer
 {
 	if (kPlot.getBuildProgress(eBuild) > 0)
 		return 0;
 
-	return std::max(0, GC.getInfo(eBuild).getCost() *
+	int iCost = std::max(0, GC.getInfo(eBuild).getCost() *
 			(100 + calculateInflationRate())) / 100;
+	iBuildGoldCostModifier = std::max(0,
+		std::min(100, iBuildGoldCostModifier));
+	return iCost * (100 - iBuildGoldCostModifier) / 100;
 }
 
 
@@ -6276,7 +6313,11 @@ int CvPlayer::calculateUnitCost(int& iFreeUnits, int& iFreeMilitaryUnits, int& i
 	int iSupport = iUnitCost + iMilitaryCost + iExtraCost;
 	// K-Mod end
 
-	FAssert(iSupport >= 0);
+	/*  Some civics (e.g. Military Science) deliberately discount military
+		support below zero; the total is clamped to zero by the return below. */
+	FAssert(iUnitCost >= 0);
+	FAssert(iExtraCost >= 0);
+	FAssert(iMilitaryCost >= 0 || getGoldPerMilitaryUnit() < 0);
 
 	return std::max(0, iSupport);
 }
@@ -6552,6 +6593,13 @@ int CvPlayer::calculateGoldRate() const
 	return iRate;*/ // BtS
 	// K-Mod. (Just moved from calculateBaseNetGold.)
 	int iNetGold = getCommerceRate(COMMERCE_GOLD) + getGoldPerTurn();
+	static CivicTypes const eGang = (CivicTypes)
+			GC.getInfoTypeForString("CIVIC_GANG", true);
+	if (eGang != NO_CIVIC && isCivic(eGang))
+	{
+		FOR_EACH_CITY(pCity, *this)
+			iNetGold += pCity->getGangsterCount();
+	}
 	iNetGold -= calculateInflatedCosts();
 	return iNetGold;
 	// K-Mod end
@@ -7534,8 +7582,17 @@ int CvPlayer::greatPeopleThreshold(bool bMilitary) const
 
 int CvPlayer::specialistYield(SpecialistTypes eSpecialist, YieldTypes eYield) const
 {
-	int const iBase = std::max(0, GC.getInfo(eSpecialist).getYieldChange(eYield) +
-			getSpecialistExtraYield(eSpecialist, eYield));
+	static SpecialistTypes const eEnslavedWorker = (SpecialistTypes)
+		GC.getInfoTypeForString("SPECIALIST_ENSLAVED_WORKER", true);
+	static CivicTypes const eSlavery = (CivicTypes)
+		GC.getInfoTypeForString("CIVIC_SLAVERY", true);
+	static CivicTypes const ePenalSystem = (CivicTypes)
+		GC.getInfoTypeForString("CIVIC_PENAL_SYSTEM", true);
+	if (eSpecialist == eEnslavedWorker && !isCivic(eSlavery) &&
+		!isCivic(ePenalSystem))
+		return 0;
+	int const iBase = GC.getInfo(eSpecialist).getYieldChange(eYield) +
+			getSpecialistExtraYield(eSpecialist, eYield);
 	int const iModifier = std::max(0, 100 +
 			getSpecialistYieldModifier(eSpecialist, eYield));
 	return iBase * iModifier / 100;
@@ -7544,6 +7601,15 @@ int CvPlayer::specialistYield(SpecialistTypes eSpecialist, YieldTypes eYield) co
 
 int CvPlayer::specialistHappinessChange(SpecialistTypes eSpecialist) const
 {
+	static SpecialistTypes const eEnslavedWorker = (SpecialistTypes)
+		GC.getInfoTypeForString("SPECIALIST_ENSLAVED_WORKER", true);
+	static CivicTypes const eSlavery = (CivicTypes)
+		GC.getInfoTypeForString("CIVIC_SLAVERY", true);
+	static CivicTypes const ePenalSystem = (CivicTypes)
+		GC.getInfoTypeForString("CIVIC_PENAL_SYSTEM", true);
+	if (eSpecialist == eEnslavedWorker && !isCivic(eSlavery) &&
+		!isCivic(ePenalSystem))
+		return 0;
 	int iChange = 0;
 	FOR_EACH_ENUM(CivicOption)
 	{
@@ -7562,6 +7628,15 @@ int CvPlayer::specialistHappinessChange(SpecialistTypes eSpecialist) const
 
 int CvPlayer::specialistHealthChange(SpecialistTypes eSpecialist) const
 {
+	static SpecialistTypes const eEnslavedWorker = (SpecialistTypes)
+		GC.getInfoTypeForString("SPECIALIST_ENSLAVED_WORKER", true);
+	static CivicTypes const eSlavery = (CivicTypes)
+		GC.getInfoTypeForString("CIVIC_SLAVERY", true);
+	static CivicTypes const ePenalSystem = (CivicTypes)
+		GC.getInfoTypeForString("CIVIC_PENAL_SYSTEM", true);
+	if (eSpecialist == eEnslavedWorker && !isCivic(eSlavery) &&
+		!isCivic(ePenalSystem))
+		return 0;
 	int iChange = 0;
 	FOR_EACH_ENUM(CivicOption)
 	{
@@ -7580,9 +7655,18 @@ int CvPlayer::specialistHealthChange(SpecialistTypes eSpecialist) const
 
 int CvPlayer::specialistCommerce(SpecialistTypes eSpecialist, CommerceTypes eCommerce) const
 {
-	int const iBase = std::max(0, GC.getInfo(eSpecialist).getCommerceChange(eCommerce) +
+	static SpecialistTypes const eEnslavedWorker = (SpecialistTypes)
+		GC.getInfoTypeForString("SPECIALIST_ENSLAVED_WORKER", true);
+	static CivicTypes const eSlavery = (CivicTypes)
+		GC.getInfoTypeForString("CIVIC_SLAVERY", true);
+	static CivicTypes const ePenalSystem = (CivicTypes)
+		GC.getInfoTypeForString("CIVIC_PENAL_SYSTEM", true);
+	if (eSpecialist == eEnslavedWorker && !isCivic(eSlavery) &&
+		!isCivic(ePenalSystem))
+		return 0;
+	int const iBase = GC.getInfo(eSpecialist).getCommerceChange(eCommerce) +
 			getSpecialistExtraCommerce(eCommerce) +
-			getSpecialistExtraCommerce(eSpecialist, eCommerce));
+			getSpecialistExtraCommerce(eSpecialist, eCommerce);
 	int const iModifier = std::max(0, 100 +
 			getSpecialistCommerceModifier(eSpecialist, eCommerce));
 	return iBase * iModifier / 100;
@@ -8077,11 +8161,44 @@ void CvPlayer::changeNumNukeUnits(int iChange)
 }
 
 
-void CvPlayer::changeNumOutsideUnits(int iChange)
+void CvPlayer::changeNumOutsideUnits(int iChange, char const* szContext)
 {
 	if (iChange != 0)
 	{
-		m_iNumOutsideUnits += iChange;
+		int const iOldCount = m_iNumOutsideUnits;
+		int iNewCount = iOldCount + iChange;
+		if (iNewCount < 0)
+		{
+			/*  <advc.004b> The cached count is derived from unit positions. Rebuild
+				it only on underflow, when a stale count would otherwise become
+				negative and charge the wrong supply on later turns. At every current
+				decrement callsite, the unit being removed from outside status is still
+				present in the player's unit list and its old plot is still available. */
+			int iRecounted = 0;
+			FOR_EACH_UNIT_VAR(pLoopUnit, *this)
+			{
+				CvPlot* pUnitPlot = pLoopUnit->plot();
+				if (pUnitPlot != NULL && pUnitPlot->getTeam() != pLoopUnit->getTeam() &&
+					(pUnitPlot->getTeam() == NO_TEAM ||
+					!GET_TEAM(pUnitPlot->getTeam()).isVassal(pLoopUnit->getTeam())))
+				{
+					iRecounted++;
+				}
+			}
+			CvString szError = CvString::format(
+					"Outside-unit count mismatch: player=%d cached=%d recounted=%d change=%d; %s",
+					(int)getID(), iOldCount, iRecounted, iChange,
+					szContext != NULL ? szContext : "caller context unavailable");
+			gDLL->logMsg("OutsideUnits.log", szError.c_str(), false, false);
+			if (iRecounted + iChange >= 0)
+			{
+				m_iNumOutsideUnits = iRecounted;
+				iNewCount = m_iNumOutsideUnits + iChange;
+			}
+			else FAssertMsg(false, szError.c_str());
+			// </advc.004b>
+		}
+		m_iNumOutsideUnits = iNewCount;
 		FAssert(getNumOutsideUnits() >= 0);
 		if (isActive())
 			gDLL->UI().setDirty(GameData_DIRTY_BIT, true);
@@ -8966,8 +9083,15 @@ void CvPlayer::setAlive(bool bNewValue)
 	if (!bNewValue)
 	{
 		setCapital(NULL);
-		killUnits(); // </advc.003m>
-	}
+		killUnits();
+		FOR_EACH_ENUM(CivPlayer)
+		{
+			CvPlayer& kCityOwner = GET_PLAYER(
+					static_cast<PlayerTypes>(eLoopCivPlayer));
+			FOR_EACH_CITY_VAR(pCity, kCityOwner)
+				pCity->removeGangstersAttributedTo(getID());
+		}
+	} // </advc.003m>
 	bool const bEverAlive = isEverAlive();
 	m_bAlive = bNewValue;
 	CvGame& kGame = GC.getGame();
@@ -9164,6 +9288,8 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 	CvGame& kGame = GC.getGame();
 	if (isTurnActive())
 	{
+		GC.getLogger().beginAIPerfTurn(getID(), !isHuman() ||
+				kGame.getAIAutoPlay() > 0 || gDLL->GetAutorun());
 		FAssert(isAlive());
 		// <advc.001x> (or move this to the very end of doTurn?)
 		changeGoldenAgeTurns(getGoldenAgeLength() * m_iScheduledGoldenAges);
@@ -9274,6 +9400,7 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 	}
 	else
 	{
+		GC.getLogger().markAIPerfActiveWindowEnd(getID());
 		GC.getLogger().logTurnActive(getID()); // advc.003t
 
 		if (isActive())
@@ -9294,6 +9421,7 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 			{
 				if (isAlive())
 					doTurn();
+				GC.getLogger().endAIPerfTurn(getID());
 
 				if ((kGame.isPbem() || kGame.isHotSeat()) && isHuman() &&
 					kGame.countHumanPlayersAlive() > 1)
@@ -9332,7 +9460,9 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 					}
 				}
 			}
+			else GC.getLogger().endAIPerfTurn(getID());
 		}
+		else GC.getLogger().endAIPerfTurn(getID());
 	}
 	gDLL->UI().updateCursorType();
 	gDLL->UI().setDirty(Score_DIRTY_BIT, true);
@@ -10092,7 +10222,7 @@ bool CvPlayer::setCommercePercent(CommerceTypes eCommerce, int iNewValue, bool b
 /*	advc.157: Based on the BtS getCommerceRate(CommerceTypes) function.
 	The part that redistributes rounding errors is new - and the reason
 	why all all commerce rates are updated at once. */
-void CvPlayer::updateCommerceRates()
+void CvPlayer::updateCommerceRates(bool bAssertCacheConsistency)
 {
 	/*	In CvPlayer::updateCommerce, it should suffice to call updateCommerceRates
 		only once in the end and to suppress the calls currently coming from CvCity.
@@ -10110,11 +10240,57 @@ void CvPlayer::updateCommerceRates()
 		int iTotalRate = 0;
 		FOR_EACH_CITY(pCity, *this)
 			iTotalRate += pCity->getCommerceRateTimes100(eCommerce);
-		FAssertMsg(!GC.getGame().isAllGameDataRead() || // advc.201: Updates may occur while loading old saves
-				iTotalRate == iRate, "Player's special commerce did not equal the sum of their cities'");
+		if (GC.getGame().isAllGameDataRead() && iTotalRate != iRate)
+		{
+			static int iLastLoggedTurn = -1;
+			static int iLastLoggedPlayer = -1;
+			static int iLastLoggedCommerce = -1;
+			int const iGameTurn = GC.getGame().getGameTurn();
+			if (iLastLoggedTurn != iGameTurn ||
+				iLastLoggedPlayer != (int)getID() ||
+				iLastLoggedCommerce != (int)eCommerce)
+			{
+				char szOut[320];
+				std::sprintf(szOut,
+						"Commerce cache mismatch: turn=%d player=%d commerce=%d cached=%d citySum=%d delta=%d cities=%d\n",
+						iGameTurn, (int)getID(), (int)eCommerce, iRate,
+						iTotalRate, iTotalRate - iRate, getNumCities());
+				gDLL->logMsg("CommerceCache.log", szOut, false, false);
+				FOR_EACH_CITY(pCity, *this)
+				{
+					std::sprintf(szOut,
+							"  city=%d owner=%d xy=%d,%d rate=%d base=%d modifier=%d capital=%d disorder=%d\n",
+							pCity->getID(), (int)pCity->getOwner(), pCity->getX(),
+							pCity->getY(), pCity->getCommerceRateTimes100(eCommerce),
+							pCity->getBaseCommerceRateTimes100(eCommerce),
+							pCity->getTotalCommerceRateModifier(eCommerce),
+							pCity->isCapital(), pCity->isDisorder());
+					gDLL->logMsg("CommerceCache.log", szOut, false, false);
+				}
+				iLastLoggedTurn = iGameTurn;
+				iLastLoggedPlayer = (int)getID();
+				iLastLoggedCommerce = (int)eCommerce;
+			}
+		}
+		char szAssertMsg[256];
+		std::sprintf(szAssertMsg,
+				"Commerce cache: player=%d commerce=%d cached=%d citySum=%d delta=%d",
+				(int)getID(), (int)eCommerce, iRate, iTotalRate, iTotalRate - iRate);
+		FAssertMsg(!bAssertCacheConsistency || !GC.getGame().isAllGameDataRead() || // advc.201: Updates may occur while loading old saves
+				iTotalRate == iRate, szAssertMsg);
 }
 #endif
 		// </advc>
+		if (eCommerce == COMMERCE_GOLD)
+		{
+			FOR_EACH_ENUM(CivPlayer)
+			{
+				CvPlayer& kCityOwner = GET_PLAYER(
+						static_cast<PlayerTypes>(eLoopCivPlayer));
+				FOR_EACH_CITY(pCity, kCityOwner)
+					iRate += pCity->getGangsterGoldSiphonTimes100(getID());
+			}
+		}
 		if (GC.getGame().isOption(GAMEOPTION_NO_ESPIONAGE))
 		{
 			if (eCommerce == COMMERCE_CULTURE)
@@ -10152,6 +10328,37 @@ void CvPlayer::updateCommerceRates()
 	// <advc.004x>
 	static int const iBASE_RESEARCH_RATE = GC.getDefineINT("BASE_RESEARCH_RATE"); // advc.910
 	m_aiCommerceRate.add(COMMERCE_RESEARCH, iBASE_RESEARCH_RATE); // </advc.004x>
+#ifdef FASSERT_ENABLE
+	FOR_EACH_ENUM(Commerce)
+	{
+		int const iRate = getCommerceRate(eLoopCommerce);
+		if (iRate < 0)
+		{
+			int iCitySum = 0;
+			FOR_EACH_CITY(pCity, *this)
+				iCitySum += pCity->getCommerceRateTimes100(eLoopCommerce);
+			char szOut[512];
+			std::sprintf(szOut,
+					"Negative commerce output: turn=%d player=%d alive=%d commerce=%d rate=%d cacheTimes100=%d citySumTimes100=%d cities=%d\n",
+					GC.getGame().getGameTurn(), (int)getID(), isAlive(),
+					(int)eLoopCommerce, iRate,
+					m_aiCommerceRateTimes100.get(eLoopCommerce), iCitySum,
+					getNumCities());
+			gDLL->logMsg("CommerceUnderflow.log", szOut, false, false);
+			FOR_EACH_CITY(pCity, *this)
+			{
+				std::sprintf(szOut,
+						"  city=%d xy=%d,%d rate=%d base=%d modifier=%d capital=%d disorder=%d\n",
+						pCity->getID(), pCity->getX(), pCity->getY(),
+						pCity->getCommerceRateTimes100(eLoopCommerce),
+						pCity->getBaseCommerceRateTimes100(eLoopCommerce),
+						pCity->getTotalCommerceRateModifier(eLoopCommerce),
+						pCity->isCapital(), pCity->isDisorder());
+				gDLL->logMsg("CommerceUnderflow.log", szOut, false, false);
+			}
+		}
+	}
+#endif
 }
 
 
@@ -10159,8 +10366,42 @@ void CvPlayer::changeCommerceRateTimes100(CommerceTypes eCommerce, int iChange)
 {
 	if (iChange != 0)
 	{
+#ifdef FASSERT_ENABLE
+		int const iOldCache = m_aiCommerceRateTimes100.get(eCommerce);
+		int const iNewCache = iOldCache + iChange;
+		int const iOldRate = getCommerceRate(eCommerce);
+		if (iOldRate < 0 || iNewCache < 0)
+		{
+			int iCitySum = 0;
+			FOR_EACH_CITY(pCity, *this)
+				iCitySum += pCity->getCommerceRateTimes100(eCommerce);
+			char szOut[512];
+			std::sprintf(szOut,
+					"Commerce ledger underflow: turn=%d player=%d alive=%d commerce=%d oldRate=%d oldCacheTimes100=%d change=%d newCacheTimes100=%d citySumTimes100=%d cities=%d\n",
+					GC.getGame().getGameTurn(), (int)getID(), isAlive(),
+					(int)eCommerce, iOldRate, iOldCache, iChange, iNewCache,
+					iCitySum, getNumCities());
+			gDLL->logMsg("CommerceUnderflow.log", szOut, false, false);
+			FOR_EACH_CITY(pCity, *this)
+			{
+				std::sprintf(szOut,
+						"  city=%d xy=%d,%d rate=%d base=%d modifier=%d capital=%d disorder=%d\n",
+						pCity->getID(), pCity->getX(), pCity->getY(),
+						pCity->getCommerceRateTimes100(eCommerce),
+						pCity->getBaseCommerceRateTimes100(eCommerce),
+						pCity->getTotalCommerceRateModifier(eCommerce),
+						pCity->isCapital(), pCity->isDisorder());
+				gDLL->logMsg("CommerceUnderflow.log", szOut, false, false);
+			}
+		}
+#endif
 		m_aiCommerceRateTimes100.add(eCommerce, iChange);
-		FAssert(getCommerceRate(eCommerce) >= 0);
+		char szAssertMsg[256];
+		std::sprintf(szAssertMsg,
+				"Commerce rate: player=%d commerce=%d rate=%d change=%d cacheTimes100=%d",
+				(int)getID(), (int)eCommerce, getCommerceRate(eCommerce),
+				iChange, m_aiCommerceRateTimes100.get(eCommerce));
+		FAssertMsg(getCommerceRate(eCommerce) >= 0, szAssertMsg);
 		updateCommerceRates(); // advc.157
 		if (isActive())
 			gDLL->UI().setDirty(GameData_DIRTY_BIT, true);
@@ -10209,7 +10450,8 @@ void CvPlayer::changeSpecialistExtraCommerce(CommerceTypes eCommerce, int iChang
 	if (iChange != 0)
 	{
 		m_aiSpecialistExtraCommerce.add(eCommerce, iChange);
-		FAssert(getSpecialistExtraCommerce(eCommerce) >= 0);
+		// Signed modifiers are supported; e.g. the Wealth civic penalizes
+		// non-merchant specialists' gold commerce.
 		updateSpecialistCommerce();
 		updateCommerce(eCommerce);
 		AI_makeAssignWorkDirty();
@@ -10381,8 +10623,38 @@ void CvPlayer::changeBonusImport(BonusTypes eBonus, int iChange)
 }
 
 
-void CvPlayer::changeImprovementCount(ImprovementTypes eImprov, int iChange)
+void CvPlayer::changeImprovementCount(ImprovementTypes eImprov, int iChange,
+	char const* szContext)
 {
+	int const iOldCount = getImprovementCount(eImprov);
+	if (iOldCount + iChange < 0)
+	{
+		/*  <advc.004b> This count is a cache of owned plots. Rebuild it only
+			on underflow; this can happen after long-running plot ownership or
+			improvement changes, and a stale cache should not make the game stop. */
+		int iRecounted = 0;
+		for (int iPlot = 0; iPlot < GC.getMap().numPlots(); iPlot++)
+		{
+			CvPlot* pPlot = GC.getMap().plotByIndex(iPlot);
+			if (pPlot != NULL && pPlot->getOwner() == getID() &&
+				pPlot->getImprovementType() == eImprov)
+			{
+				iRecounted++;
+			}
+		}
+		bool const bCanApplyChange = (iRecounted + iChange >= 0);
+		CvString szError = CvString::format(
+				"Improvement-count underflow: player=%d improvement=%d cached=%d recounted=%d change=%d; %s",
+				(int)getID(), (int)eImprov, iOldCount, iRecounted, iChange,
+				szContext != NULL ? szContext : "caller context unavailable");
+		gDLL->logMsg("ImprovementCount.log", szError.c_str(), false, false);
+
+		// Keep the cache aligned with the plots even if the decrement was stale.
+		m_aiImprovementCount.add(eImprov, iRecounted - iOldCount);
+		if (!bCanApplyChange)
+			iChange = 0;
+		// </advc.004b>
+	}
 	m_aiImprovementCount.add(eImprov, iChange);
 	FAssert(getImprovementCount(eImprov) >= 0);
 }
@@ -10393,22 +10665,17 @@ void CvPlayer::changeFreeBuildingCount(BuildingTypes eBuilding, int iChange)
 	if(iChange == 0)
 		return;
 
-	int const iOldFreeBuildingCount = getFreeBuildingCount(eBuilding);
-
 	m_aiFreeBuildingCount.add(eBuilding, iChange);
 	FAssert(getFreeBuildingCount(eBuilding) >= 0);
-
-	if (iOldFreeBuildingCount == 0)
+	/* Reconcile on every source-count change, not just the zero/positive
+		boundary. A city with a real copy needs no free copy; a city without one
+		gets exactly one while any source remains active. */
+	FOR_EACH_CITY_VAR(pLoopCity, *this)
 	{
-		FAssert(getFreeBuildingCount(eBuilding) > 0);
-		FOR_EACH_CITY_VAR(pLoopCity, *this)
-			pLoopCity->setNumFreeBuilding(eBuilding, 1);
-	}
-	else if (getFreeBuildingCount(eBuilding) == 0)
-	{
-		FAssert(iOldFreeBuildingCount > 0);
-		FOR_EACH_CITY_VAR(pLoopCity, *this)
-			pLoopCity->setNumFreeBuilding(eBuilding, 0);
+		int const iDesiredFreeBuildingCount =
+			(isBuildingFree(eBuilding) &&
+			pLoopCity->getNumRealBuilding(eBuilding) == 0 ? 1 : 0);
+		pLoopCity->setNumFreeBuilding(eBuilding, iDesiredFreeBuildingCount);
 	}
 
 }
@@ -10448,8 +10715,13 @@ bool CvPlayer::isUnitClassMaxedOut(UnitClassTypes eUnitClass, int iExtra) const
 {
 	if (!GC.getInfo(eUnitClass).isNationalUnit())
 		return false;
-	FAssert(getUnitClassCount(eUnitClass) <= GC.getInfo(eUnitClass).getMaxPlayerInstances());
-	return (getUnitClassCount(eUnitClass) + iExtra >= GC.getInfo(eUnitClass).getMaxPlayerInstances());
+	int iUnitClassCount = getUnitClassCount(eUnitClass);
+	int iMaxPlayerInstances = GC.getInfo(eUnitClass).getMaxPlayerInstances();
+	FAssertMsg(iUnitClassCount <= iMaxPlayerInstances,
+		CvString::format("Player %d; UnitClass %d (%s); count=%d; maxPlayer=%d; extra=%d; making=%d",
+		getID(), eUnitClass, GC.getInfo(eUnitClass).getType(), iUnitClassCount,
+		iMaxPlayerInstances, iExtra, getUnitClassMaking(eUnitClass)).c_str());
+	return (iUnitClassCount + iExtra >= iMaxPlayerInstances);
 }
 
 
@@ -10791,7 +11063,19 @@ void CvPlayer::setCivics(CivicOptionTypes eCivicOption, CivicTypes eNewValue)
 	CivicTypes const eOldCivic = getCivics(eCivicOption);
 	if(eOldCivic == eNewValue)
 		return;
+	static CivicTypes const eSlavery = (CivicTypes)
+		GC.getInfoTypeForString("CIVIC_SLAVERY", true);
+	static CivicTypes const ePenalSystem = (CivicTypes)
+		GC.getInfoTypeForString("CIVIC_PENAL_SYSTEM", true);
+	static SpecialistTypes const eEnslavedWorker = (SpecialistTypes)
+		GC.getInfoTypeForString("SPECIALIST_ENSLAVED_WORKER", true);
+	bool const bHadLaborCivic = (eSlavery != NO_CIVIC && isCivic(eSlavery)) ||
+		(ePenalSystem != NO_CIVIC && isCivic(ePenalSystem));
 
+	static CivicTypes const eRefuge = (CivicTypes)
+		GC.getInfoTypeForString("CIVIC_REFUGE", true);
+	bool const bRefugeeCampCivicChanged = (eOldCivic == eRefuge ||
+		eNewValue == eRefuge);
 	bool const bWasStateReligion = isStateReligion(); // advc.106
 
 	bool const bReprocessCivicBuildingEffects = GC.getGame().isFinalInitialized();
@@ -10835,10 +11119,20 @@ void CvPlayer::setCivics(CivicOptionTypes eCivicOption, CivicTypes eNewValue)
 		}
 	}
 	m_aeCivics.set(eCivicOption, eNewValue);
+	bool const bHasLaborCivic = (eSlavery != NO_CIVIC && isCivic(eSlavery)) ||
+		(ePenalSystem != NO_CIVIC && isCivic(ePenalSystem));
 	if (eOldCivic != NO_CIVIC)
 		processCivics(eOldCivic, -1);
 	if (getCivics(eCivicOption) != NO_CIVIC)
 		processCivics(getCivics(eCivicOption), 1);
+	int iPowerUpUnitIter = -1;
+	for (CvUnit* pUnit = firstUnit(&iPowerUpUnitIter); pUnit != NULL;
+		pUnit = nextUnit(&iPowerUpUnitIter))
+		pUnit->updateFTTWRPowerUpPromotionsActive();
+	int iPowerUpCityIter = -1;
+	for (CvCity* pCity = firstCity(&iPowerUpCityIter); pCity != NULL;
+		pCity = nextCity(&iPowerUpCityIter))
+		pCity->refreshFTTWRPowerUpAIReady();
 	if (bReprocessCivicBuildingEffects)
 	{
 		int iCityIter = -1;
@@ -10848,6 +11142,37 @@ void CvPlayer::setCivics(CivicOptionTypes eCivicOption, CivicTypes eNewValue)
 			pCity->reprocessCivicBuildingEffects(true);
 			pCity->updateWorkableRadiusOverride();
 			pCity->updateCultureFlipResistance();
+			pCity->updateGarrisonHappiness();
+		}
+	}
+	if (bHadLaborCivic != bHasLaborCivic &&
+		eEnslavedWorker != NO_SPECIALIST)
+	{
+		int iCityIter = -1;
+		for (CvCity* pCity = firstCity(&iCityIter); pCity != NULL;
+			pCity = nextCity(&iCityIter))
+		{
+			int const iCount = pCity->getSpecialistCount(eEnslavedWorker) +
+				pCity->getFreeSpecialistCount(eEnslavedWorker);
+			int const iDirection = (bHasLaborCivic ? 1 : -1);
+			CvSpecialistInfo const& kSpecialist = GC.getInfo(eEnslavedWorker);
+			pCity->changeExtraHealth(iDirection * iCount * kSpecialist.getHealth());
+			pCity->changeExtraHappiness(iDirection * iCount *
+				kSpecialist.getHappiness());
+			pCity->updateExtraSpecialistYield();
+			pCity->updateSpecialistCommerce();
+		}
+	}
+	if (bRefugeeCampCivicChanged)
+	{
+		int iCityIter = -1;
+		for (CvCity* pCity = firstCity(&iCityIter); pCity != NULL;
+			pCity = nextCity(&iCityIter))
+		{
+			pCity->verifyWorkingPlots();
+			pCity->updateYield();
+			pCity->updateCommerce();
+			pCity->AI_setAssignWorkDirty(true);
 		}
 	}
 	if (bReprocessCivicBuildingEffects)
@@ -12041,6 +12366,7 @@ void CvPlayer::doGold()
 	if(isBarbarian())
 		return; // </advc.300>
 
+	int iGoldBefore = getGold();
 	int iGoldChange = calculateGoldRate();
 
 	//FAssert(isHuman() || isBarbarian() || ((getGold() + iGoldChange) >= 0) || isAnarchy());
@@ -12064,13 +12390,30 @@ void CvPlayer::doGold()
 		if (getStrikeTurns() > 1)
 		{
 			int iDisbandUnit = (getStrikeTurns() / 2); // XXX mod?
-			// advc.131: Can happen, but should be quite rare.
-			FAssert(isHuman() || isAnarchy());
+			int iUnitsBeforeDisband = getNumUnits();
+			int iGoldRateAfterDisband = 0;
 			for (int iI = 0; iI < iDisbandUnit; iI++)
 			{
 				disbandUnit(true);
-				if (calculateGoldRate() >= 0)
+				iGoldRateAfterDisband = calculateGoldRate();
+				if (iGoldRateAfterDisband >= 0)
 					break;
+			}
+			// advc.131: AI strikes can occur, though they should be rare. Keep
+			// the existing recovery path running and record the budget state
+			// instead of interrupting autoplay with an assertion dialog.
+			if (!isHuman() && !isAnarchy())
+			{
+				char szOut[512];
+				std::sprintf(szOut,
+						"turn=%d,elapsed=%d,player=%d,civ=%d,leader=%d,gold_before=%d,"
+						"gold_change=%d,strike_turns=%d,cities=%d,units_before=%d,"
+						"units_after=%d,gold_rate_after=%d\n",
+						GC.getGame().getGameTurn(), GC.getGame().getElapsedGameTurns(),
+						getID(), (int)getCivilizationType(), (int)getLeaderType(),
+						iGoldBefore, iGoldChange, getStrikeTurns(), getNumCities(),
+						iUnitsBeforeDisband, getNumUnits(), iGoldRateAfterDisband);
+				gDLL->logMsg("AIGoldStrike.log", szOut, false, false);
 			}
 		}
 	}
@@ -14754,8 +15097,16 @@ void CvPlayer::read(FDataStreamBase* pStream)
 		m_aiCommercePercent.read(pStream);
 		m_aiCommerceRateTimes100.read(pStream);
 		// <advc.157>
-		if (uiFlag >= 17)
+		if (uiFlag >= 25)
 			m_aiCommerceRate.read(pStream);
+		else if (uiFlag >= 17)
+		{
+			/* <advc.157> Older saves stored this cache in a signed short. Read
+				it to advance the stream; CvGame::onAllGameDataRead rebuilds the
+				full-width cache after every player's cities have been loaded. */
+			EagerEnumMap<CommerceTypes,int,short> aiLegacyCommerceRate;
+			aiLegacyCommerceRate.read(pStream);
+		}
 		else updateCommerceRates(); // </advc.157>
 		m_aiCommerceRateModifier.read(pStream);
 		m_aiCapitalCommerceRateModifier.read(pStream);
@@ -15159,7 +15510,8 @@ void CvPlayer::read(FDataStreamBase* pStream)
 		}
 	} // </advc.912c>
 	// <advc>
-	if (uiFlag < 22)
+	/* This is derived from city data. Rebuild it on every load so a save made
+		after an ignored commerce-cache assertion cannot preserve a stale total. */
 	{
 		FOR_EACH_ENUM(Commerce)
 		{
@@ -15210,7 +15562,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	//uiFlag = 19; // advc.708
 	//uiFlag = 20; // advc.912g
 	//uiFlag = 21; // advc.enum: Bugfix in bool-valued ArrayEnumMap
-	uiFlag = 24; // Per-specialist yield/commerce modifiers
+	uiFlag = 25; // 24: Per-specialist yield/commerce modifiers; 25: 32-bit commerce-rate cache
 	pStream->Write(uiFlag);
 
 	// <advc.027>

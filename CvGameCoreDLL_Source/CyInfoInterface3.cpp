@@ -262,6 +262,7 @@ void CyInfoPythonInterface3()
 		.def("getSpecialistYieldModifier", &CvTraitInfo::py_getSpecialistYieldModifier, "int (int i, int j)")
 		.def("getSpecialistCommerceChange", &CvTraitInfo::py_getSpecialistCommerceChange, "int (int i, int j)")
 		.def("getSpecialistCommerceModifier", &CvTraitInfo::py_getSpecialistCommerceModifier, "int (int i, int j)")
+		.def("isSpecialistValid", &CvTraitInfo::isSpecialistValid, "bool (int i)")
 
 		.def("isFreePromotion", &CvTraitInfo::isFreePromotion, "bool (int i)")
 		;

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <Civ4GameText xmlns="http://www.firaxis.com">
-    <TEXT><Tag>TXT_KEY_PROMOTION_ACBASE_WORKER_TEST</Tag><English>Skilled Worker</English></TEXT>
     <TEXT><Tag>TXT_KEY_UNITCOMBAT_WORKER</Tag><English>Worker Units</English></TEXT>
-    <TEXT><Tag>TXT_KEY_PROMOTION_ACBASE_PILLAGE_TEST</Tag><English>Raider</English></TEXT>
 	<TEXT><Tag>TXT_KEY_PROMOTION_WORK_RATE_MODIFY_TEXT</Tag><English>Worker speed +%d1%%.</English></TEXT>
     <TEXT><Tag>TXT_KEY_PROMOTION_KEEP_FEATURE_BUILD_TEXT</Tag><English>Preserves %s1 when building %s2.</English></TEXT>
     <TEXT><Tag>TXT_KEY_PROMOTION_PILLAGE_ON_MOVE_TEXT</Tag><English>Automatically pillages enemy improvements on movement.</English></TEXT>

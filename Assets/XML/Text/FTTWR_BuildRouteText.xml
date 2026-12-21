@@ -2,12 +2,13 @@
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT><Tag>TXT_KEY_BUILD_ADV_OUTPOST</Tag><English>Build an Advanced Outpost</English></TEXT>
 	<TEXT><Tag>TXT_KEY_BUILD_CAMP</Tag><English>Build a Camp</English></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILD_GARDEN</Tag><English>Plant a Garden</English></TEXT>
 	<TEXT><Tag>TXT_KEY_BUILD_GHOUL_FARM</Tag><English>Plant a Ghoul Farm</English></TEXT>
 	<TEXT><Tag>TXT_KEY_BUILD_HIGHWAY</Tag><English>Build Highway</English></TEXT>
 	<TEXT><Tag>TXT_KEY_BUILD_LOG_CAMP</Tag><English>Build a Logging Camp</English></TEXT>
 	<TEXT><Tag>TXT_KEY_BUILD_LOGGER</Tag><English>Send Woodsman</English></TEXT>
 	<TEXT><Tag>TXT_KEY_BUILD_LUMBERMILL</Tag><English>Build a Lumbermill</English></TEXT>
-	<TEXT><Tag>TXT_KEY_BUILD_MODERN_FARM</Tag><English>Build a Farm</English></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILD_MODERN_FARM</Tag><English>Build a Modern Farm</English></TEXT>
 	<TEXT><Tag>TXT_KEY_BUILD_NO_GO</Tag><English>Make a No Go Zone</English></TEXT>
 	<TEXT><Tag>TXT_KEY_BUILD_OUTPOST</Tag><English>Build an Outpost</English></TEXT>
 	<TEXT><Tag>TXT_KEY_BUILD_PATH</Tag><English>Lay Path</English></TEXT>

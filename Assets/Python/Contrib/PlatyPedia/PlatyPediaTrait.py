@@ -55,7 +55,7 @@ class CvPediaTrait:
 		screen = self.top.getScreen()
 		self.top.addPediaPanel(screen, self.top.getNextWidgetName(), CyTranslator().getText("TXT_KEY_PEDIA_EFFECTS", ()), "", true, false, self.top.X_ITEMS_PANE, self.Y_CONCEPT, self.W_EFFECTS, self.H_CONCEPT, PanelStyles.PANEL_STYLE_MAIN_BLACK50 )	
 		TraitInfo = gc.getTraitInfo(self.iTrait)
-		szSpecialText = CyGameTextMgr().parseTraits(self.iTrait, -1, True)
+		szSpecialText = CyGameTextMgr().parseTraits(self.iTrait, -1, False)
 		szSpecialText += CyGameTextMgr().parseTraitProgression(self.iTrait)
 		self.top.addPediaBodyText(screen, self.top.getNextWidgetName(), szSpecialText, self.top.X_ITEMS_PANE+5, self.Y_CONCEPT+30, self.W_EFFECTS-10, self.H_CONCEPT-10, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 

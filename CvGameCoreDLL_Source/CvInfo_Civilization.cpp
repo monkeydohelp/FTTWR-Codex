@@ -1123,8 +1123,9 @@ m_paiCommerceModifier(NULL),
 m_paiPillageCommerceModifier(NULL),
 m_paiUnitCategoryProductionModifier(NULL),
 m_paiUnitRaceProductionModifier(NULL),
-m_pabFreePromotionUnitCombat(NULL),
-m_pabFreePromotion(NULL)
+m_pabSpecialistValid(NULL),
+m_pabFreePromotion(NULL),
+m_pabFreePromotionUnitCombat(NULL)
 {}
 
 CvTraitInfo::~CvTraitInfo()
@@ -1136,6 +1137,7 @@ CvTraitInfo::~CvTraitInfo()
 	SAFE_DELETE_ARRAY(m_paiPillageCommerceModifier);
 	SAFE_DELETE_ARRAY(m_paiUnitCategoryProductionModifier);
 	SAFE_DELETE_ARRAY(m_paiUnitRaceProductionModifier);
+	SAFE_DELETE_ARRAY(m_pabSpecialistValid);
 	SAFE_DELETE_ARRAY(m_pabFreePromotionUnitCombat);
 	SAFE_DELETE_ARRAY(m_pabFreePromotion);
 }
@@ -1249,6 +1251,12 @@ int CvTraitInfo::getUnitRaceProductionModifier(int i) const
 	return m_paiUnitRaceProductionModifier ? m_paiUnitRaceProductionModifier[i] : 0;
 }
 
+bool CvTraitInfo::isSpecialistValid(int i) const
+{
+	FAssertBounds(0, GC.getNumSpecialistInfos(), i);
+	return m_pabSpecialistValid ? m_pabSpecialistValid[i] : false;
+}
+
 bool CvTraitInfo::isFreePromotion(int i) const // advc.003t: Return type was int
 {
 	FAssertBounds(0, GC.getNumPromotionInfos(), i);
@@ -1341,6 +1349,8 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 			"SpecialistCommerceChange", "SpecialistType", "CommerceChanges");
 	pXML->SetVariableListTagRate(this->SpecialistCommerceModifier(),
 			"SpecialistCommerceModifier", "SpecialistType", "CommerceModifiers");
+	pXML->SetVariableListTagPair(&m_pabSpecialistValid,
+			"SpecialistValids", GC.getNumSpecialistInfos());
 
 	pXML->SetVariableListTagPair(&m_pabFreePromotion, "FreePromotions", GC.getNumPromotionInfos());
 

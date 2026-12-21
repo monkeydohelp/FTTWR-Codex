@@ -5,6 +5,7 @@
 
 #include "CvDLLEntity.h"
 #include "FTTWRP1QueueState.h"
+#include <vector>
 
 // Optional city-state payload for Archid slavery.  The high-bit marker keeps
 // older saves readable; it is independent of the unit slavery payload.
@@ -18,7 +19,9 @@ enum
 	WORKABLE_RADIUS_CITY_SAVE_FLAG = 0x08000000,
 	// Append the derived culture-flip-resistance total without changing the
 	// legacy city payload order.
-	CULTURE_FLIP_RESISTANCE_CITY_SAVE_FLAG = 0x04000000
+	CULTURE_FLIP_RESISTANCE_CITY_SAVE_FLAG = 0x04000000,
+	FTTWR_POWERUP_CITY_SAVE_FLAG = 0x02000000,
+	GANGSTER_CITY_SAVE_FLAG = 0x01000000
 };
 
 class CvPlot;
@@ -27,8 +30,17 @@ class CvArea;
 class CvGenericBuilding;
 class CvArtInfoBuilding;
 class CvBuildingInfo;
+class CvUnit;
 class CvCityAI; // advc.003u
 class CvCivilization; // advc.003w
+
+struct FTTWRPowerUpTrack
+{
+	BuildingTypes m_eBuilding;
+	UnitCombatTypes m_eUnitCombat;
+	int m_iProgress;
+	std::vector<int> m_aiPromotions;
+};
 
 
 class CvCity : public CvDLLCityEntity
@@ -128,6 +140,8 @@ public:
 			BonusTypes eAssumeAvailable = NO_BONUS) const;
 	int getResourceCapacityDeficit(UnitTypes eUnit,
 			BonusTypes eAssumeAvailable = NO_BONUS) const;
+	int getResourceCapacityDeficit(UnitTypes eUnit, BonusTypes eAssumeAvailable,
+			int iAdditionalSources) const;
 	// Earlier candidate names remain source-compatibility aliases.
 	bool canTrainFTTWR(UnitTypes eUnit, bool bTestVisible = false,
 			BonusTypes eAssumeAvailable = NO_BONUS) const;
@@ -244,6 +258,9 @@ public:
 	int getBonusYieldRateModifier(YieldTypes eYield, BonusTypes eBonus) const;									// Exposed to Python
 
 	void processBonus(BonusTypes eBonus, int iChange);
+	void processBonusPower(BonusTypes eBonus, int iOldBonusCount,
+		int iNewBonusCount);
+	void rebuildPowerCounts();
 	void processBuilding(BuildingTypes eBuilding, int iChange, bool bObsolete = false);
 	bool isBuildingCivicPrereqMet(BuildingTypes eBuilding) const;
 	void reprocessCivicBuildingEffects(bool bEnable);
@@ -357,6 +374,7 @@ public:
 	bool hasVicinityFeature(FeatureTypes eFeature) const;
 	bool hasVicinityImprovement(ImprovementTypes eImprovement) const;
 	bool isSlaveMarket() const;															// Exposed to Python
+	bool isPrisonWorkCamp() const;
 	int getNumBuilding(BuildingClassTypes eBuildingClass) const; // advc.003w
 	int getNumActiveBuilding(BuildingTypes eBuilding) const;													// Exposed to Python
 	bool hasActiveWorldWonder() const																			// Exposed to Python
@@ -429,6 +447,13 @@ public:
 	void changeWorkingPopulation(int iChange);
 	int getSpecialistPopulation() const { return m_iSpecialistPopulation; }										// Exposed to Python
 	void changeSpecialistPopulation(int iChange);
+	int getGangsterCount() const;
+	int getGangsterCount(PlayerTypes eOriginalOwner) const;
+	int getGangsterGoldSiphonTimes100() const;
+	int getGangsterGoldSiphonTimes100(PlayerTypes eOriginalOwner) const;
+	void changeGangsterCount(PlayerTypes eOriginalOwner, int iChange);
+	void restoreGangsterCount(PlayerTypes eOriginalOwner, int iCount);
+	void removeGangstersAttributedTo(PlayerTypes eOriginalOwner);
 
 	int getNumGreatPeople() const { return m_iNumGreatPeople; }													// Exposed to Python
 	void changeNumGreatPeople(int iChange);
@@ -552,6 +577,8 @@ public:
 	void changeBonusBadHealth(int iChange);
 
 	int getMilitaryHappiness() const;																			// Exposed to Python
+	int getGarrisonHappiness() const;
+	void updateGarrisonHappiness();
 	int getMilitaryHappinessUnits() const { return m_iMilitaryHappinessUnits; }									// Exposed to Python
 	void changeMilitaryHappinessUnits(int iChange);
 	void updateMilitaryHappinessUnits(); // advc.184
@@ -590,7 +617,10 @@ public:
 	int getReligionHappiness(ReligionTypes eReligion) const;													// Exposed to Python
 	void updateReligionHappiness();
 
-	int getExtraHappiness() const { return m_iExtraHappiness; }													// Exposed to Python
+	int getExtraHappiness() const
+	{
+		return m_iExtraHappiness - 2 * getGangsterCount();
+	}													// Exposed to Python
 	void changeExtraHappiness(int iChange);																		// Exposed to Python
 	int getExtraHealth() const { return m_iExtraHealth; }														// Exposed to Python
 	void changeExtraHealth(int iChange);																		// Exposed to Python
@@ -784,12 +814,12 @@ public:
 
 	int getBaseYieldRate(YieldTypes eYield) const												// Exposed to Python
 	{
-		// Keep m_aiBaseYieldRate as the normal AdvCiv cache and add the
-		// ResourceCapacity contribution as a read-only, live calculation.  This
-		// makes connected-copy and queue changes visible without delta bookkeeping
-		// or stale accumulation, while callers that maintain the cache continue to
-		// operate on the raw value (see set/changeBaseYieldRate).
-		return m_aiBaseYieldRate.get(eYield) + getResourceCapacityYieldOutput(eYield);
+		// Keep signed contributions in the raw cache and add the ResourceCapacity
+		// output as a read-only overlay. Yield penalties can exceed sources, so
+		// expose a zero floor while retaining the deficit for later cache deltas.
+		int const iYield = m_aiBaseYieldRate.get(eYield) +
+				getResourceCapacityYieldOutput(eYield);
+		return (iYield > 0 ? iYield : 0);
 	}
 	int getBaseYieldRateModifier(YieldTypes eYield, int iExtra = 0) const;										// Exposed to Python
 	int getYieldRate(YieldTypes eYield) const																	// Exposed to Python
@@ -1032,6 +1062,8 @@ public:
 	// connected-city resource ledger plus generic queue commitments.
 	int getResourceCapacitySourceCount(int iBonus) const;
 	int getResourceCapacityAvailableBonusCount(BonusTypes eBonus) const;
+	int getResourceCapacityAdditionalAvailableBonusCount(BonusTypes eBonus,
+		int iAdditionalSources) const;
 	int getResourceCapacityBuildingLeaseCount(BonusTypes eBonus) const;
 	void getResourceCapacityAvailability(std::vector<int>& aiAvailable) const;
 	int getPopulationCapacityFloor() const;
@@ -1071,6 +1103,30 @@ public:
 	int getFTTWRCapacitySourceCount(int iBonus) const;
 	int getFTTWRAvailableBonusCount(BonusTypes eBonus) const;
 	int getFTTWRBonusOutput(int iOutputType) const;
+	void resetFTTWRPowerUpTracks();
+	void refreshFTTWRPowerUpAIReady();
+	bool isFTTWRPowerUpActive(BuildingTypes eBuilding) const;
+	int getFTTWRPowerUpUnitCombatCount(BuildingTypes eBuilding) const;
+	UnitCombatTypes getFTTWRPowerUpUnitCombat(BuildingTypes eBuilding,
+		int iIndex) const;
+	int getFTTWRPowerUpProgress(BuildingTypes eBuilding,
+		UnitCombatTypes eUnitCombat) const;
+	int getFTTWRPowerUpNextThreshold(BuildingTypes eBuilding,
+		UnitCombatTypes eUnitCombat) const;
+	int getFTTWRPowerUpPromotionCount(BuildingTypes eBuilding,
+		UnitCombatTypes eUnitCombat) const;
+	PromotionTypes getFTTWRPowerUpPromotion(BuildingTypes eBuilding,
+		UnitCombatTypes eUnitCombat, int iIndex) const;
+	int getFTTWRPowerUpPromotionCost(BuildingTypes eBuilding,
+		UnitCombatTypes eUnitCombat) const;
+	bool isFTTWRPowerUpPromotionValid(BuildingTypes eBuilding,
+		UnitCombatTypes eUnitCombat, PromotionTypes ePromotion) const;
+	bool canPurchaseFTTWRPowerUpPromotion(BuildingTypes eBuilding,
+		UnitCombatTypes eUnitCombat, PromotionTypes ePromotion) const;
+	bool purchaseFTTWRPowerUpPromotion(BuildingTypes eBuilding,
+		UnitCombatTypes eUnitCombat, PromotionTypes ePromotion);
+	void applyFTTWRPowerUpPromotions(CvUnit* pUnit, UnitTypes eUnit) const;
+	void recordFTTWRPowerUpUnitBuilt(UnitTypes eUnit);
 	int getNumCorpProducedBonuses(BonusTypes eBonus) const
 	{
 		return m_aiNumCorpProducedBonuses.get(eBonus);
@@ -1424,6 +1480,11 @@ public:
 	virtual void AI_setAssignWorkDirty(bool bNewValue) = 0;
 
 protected:
+	void ensureFTTWRPowerUpTracks(BuildingTypes eBuilding);
+	void resetFTTWRPowerUpBuilding(BuildingTypes eBuilding);
+	void doFTTWRPowerUpAI();
+	int findFTTWRPowerUpTrack(BuildingTypes eBuilding,
+		UnitCombatTypes eUnitCombat) const;
 	// <advc.003u>
 	CvCity();
 	/*  Subclasses need to call this; not called by base.
@@ -1568,12 +1629,15 @@ protected:
 	ArrayEnumMap<DomainTypes,int,char> m_aiDomainFreeExperience;
 	ArrayEnumMap<DomainTypes,int,short> m_aiDomainProductionModifier;
 	EagerEnumMap<PlayerTypes,int> m_aiCulture;
+	EagerEnumMap<PlayerTypes,int,char> m_aiGangsterCountByOriginalOwner;
 	ListEnumMap<PlayerTypes,int,short> m_aiNumRevolts;
 	ListEnumMap<BonusTypes,int,char> m_aiNoBonus;
 	ListEnumMap<BonusTypes,int,char> m_aiFreeBonus;
 	EagerEnumMap<BonusTypes,int,short> m_aiNumBonuses;
 	ListEnumMap<BonusTypes,int,short> m_aiNumCorpProducedBonuses;
 	FTTWRP1QueueState m_kFTTWRQueueState;
+	std::vector<FTTWRPowerUpTrack> m_aFTTWRPowerUpTracks;
+	bool m_bFTTWRPowerUpAIReady;
 	mutable std::vector<int> m_aiResourceCapacityBuildingLeaseCount;
 	mutable bool m_bResourceCapacityBuildingLeaseCountDirty;
 	ListEnumMap<ProjectTypes,int> m_aiProjectProduction;

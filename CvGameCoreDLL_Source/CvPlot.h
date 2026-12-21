@@ -46,6 +46,8 @@ public:
 	void doImprovement();
 	void doImprovementUpgrade();
 	void doSpawn(); // Improvement unit spawning
+	void spawnUnitOnImprovementBuild(ImprovementTypes eImprovement,
+		PlayerTypes eActor, ImprovementTypes ePreviousImprovement); // Civic-gated improvement spawns
 
 	void updateCulture(bool bBumpUnits, bool bUpdatePlotGroups);
 	void updateFog();
@@ -403,7 +405,9 @@ public:
 	{	// advc.912f (note): Now times 100, divisions at call locations not commented.
 		return m_iUpgradeProgress;
 	}
-	int getUpgradeTimeLeft(ImprovementTypes eImprovement, PlayerTypes ePlayer) const;				// Exposed to Python
+	int getUpgradeTimeLeft(ImprovementTypes eImprovement, PlayerTypes ePlayer) const;
+    int getRefugeeCampProgress() const { return m_iRefugeeCampProgress; }
+    void setRefugeeCampProgress(int iNewValue) { m_iRefugeeCampProgress = iNewValue; }				// Exposed to Python
 	void setUpgradeProgress(int iNewValue);															// Exposed to Python
 	void changeUpgradeProgress(int iChange);														// Exposed to Python
 
@@ -906,6 +910,7 @@ protected:
 
 	// advc.912f: Was short - which would overflow too easily at times-100 precision.
 	int m_iUpgradeProgress;
+    int m_iRefugeeCampProgress; // worked-turn arrival cycle for Refugee Camps
 	// SuperForts: dedicated fort defense state; do not share upgrade progress.
 	int m_iDefenseDamage;
 	bool m_bBombarded;

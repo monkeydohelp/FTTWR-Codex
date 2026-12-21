@@ -44,6 +44,10 @@ public:
 	// (The comments below about the found settings are from K-Mod)
 	// culture required to pop the 2nd borders (as in BtS)
 	int getClaimThreshold() const { return m_iClaimThreshold; }
+	/* Value, for current ResourceCapacity buildings on the network a new city
+		can join, of the iCopy-th additional connected copy of eBonus. */
+	int getResourceCapacityCopyValue(CvPlot const& kSite, BonusTypes eBonus,
+		int iCopy) const;
 	/*	doesn't need vision of a plot to know what's there
 		[But doesn't necessarily reveal resources; see AIFoundValue::getBonus.] */
 	bool isAllSeeing() const { return m_bAllSeeing; }
@@ -66,6 +70,15 @@ public:
 	void logSettings() const; // </advc.031c>
 
 private:
+	struct ResourceCapacityGroupValue
+	{
+		ResourceCapacityGroupValue(int iGroup, int iNumBonuses)
+		: iPlotGroup(iGroup), aiMarginalValues(iNumBonuses * NUM_CITY_PLOTS, 0) {}
+		int iPlotGroup;
+		std::vector<int> aiMarginalValues;
+	};
+	void cacheResourceCapacityGroupValues();
+	int getResourceCapacityPlotGroup(CvPlot const& kSite) const;
 	CvPlayerAI const& m_kPlayer;
 	bool m_bStartingLoc;
 	bool m_bScenario; // advc
@@ -84,6 +97,7 @@ private:
 	bool m_bDefensive;
 	bool m_bSeafaring;
 	bool m_bExpansive;
+	std::vector<ResourceCapacityGroupValue> m_aResourceCapacityGroupValues;
 };
 
 /*  AIFoundValue::evaluate corresponds to K-Mod's CvPlayerAI::AI_foundValue_bulk
@@ -169,6 +183,8 @@ private:
 	int evaluateFreshWater(CvPlot const& p, int const* aiYield, bool bSteal,
 			int& iRiverTiles, int& iGreenTiles) const;
 	int foundOnResourceValue(int const* aiBonusImprovementYield) const;
+	int connectedResourceCapacityValue(CvPlot const& p, BonusTypes eBonus,
+		int iCopy) const;
 	int applyCultureModifier(CvPlot const& p, int iPlotValue, int iCultureModifier,
 			bool bShare) const;
 	int nonYieldBonusValue(CvPlot const& p, BonusTypes eBonus, bool bCanTrade,
@@ -201,7 +217,8 @@ private:
 	int adjustToBarbarianSurroundings(int iValue) const;
 	int adjustToCivSurroundings(int iValue, int iStealPercent) const;
 	int adjustToCitiesPerArea(int iValue) const;
-	int adjustToBonusCount(int iValue, std::vector<int> const& aiBonusCount) const;
+	int adjustToBonusCount(int iValue, std::vector<int> const& aiBonusCount,
+		int iProtectedResourceValue) const;
 	int adjustToBadTiles(int iValue, int iBadTiles) const;
 	int adjustToBadHealth(int iValue, int iGoodHealth) const;
 	int countDeadlockedBonuses() const;

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Alex Mantzaris (Firaxis Games) -->
 <Civ4CivicInfos xmlns="x-schema:CIV4GameInfoSchema.xml">
 	<!-- Sid Meier's Civilization 4 -->
@@ -26,9 +26,10 @@
 			<iNumCitiesMaintenanceModifier>0</iNumCitiesMaintenanceModifier>
 			<iCorporationMaintenanceModifier>0</iCorporationMaintenanceModifier>
 			<iExtraHealth>0</iExtraHealth>
+			<iExtraHappiness>-12</iExtraHappiness>
 			<iFreeExperience>0</iFreeExperience>
-			<iWorkerSpeedModifier>100</iWorkerSpeedModifier>
-			<iImprovementUpgradeRateModifier>50</iImprovementUpgradeRateModifier>
+			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
+			<iImprovementUpgradeRateModifier>25</iImprovementUpgradeRateModifier>
 			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
 			<iBaseFreeUnits>0</iBaseFreeUnits>
 			<iBaseFreeMilitaryUnits>0</iBaseFreeMilitaryUnits>
@@ -64,6 +65,23 @@
 			<CommerceModifiers />
 			<CapitalCommerceModifiers />
 			<SpecialistExtraCommerces />
+			<SpecialistYieldChanges>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_ENSLAVED_WORKER</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>							<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+			</SpecialistYieldChanges>
 			<Hurrys>
 				<Hurry>
 					<HurryType>HURRY_POPULATION</HurryType>
@@ -134,6 +152,16 @@
 			<CommerceModifiers />
 			<CapitalCommerceModifiers />
 			<SpecialistExtraCommerces />
+			<SpecialistYieldChanges>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_COOK</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>2</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+			</SpecialistYieldChanges>
 			<Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
@@ -283,7 +311,35 @@
 						<iYieldChange>0</iYieldChange>
 					</YieldChanges>
 				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_LABOUR</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_SUPER_MUTANT</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
 			</SpecialistYieldChanges>
+			<SpecialistHappinessChanges>
+				<SpecialistHappinessChange>
+					<SpecialistType>SPECIALIST_LABOUR</SpecialistType>
+					<iSpecialistHappinessChange>1</iSpecialistHappinessChange>
+				</SpecialistHappinessChange>
+			</SpecialistHappinessChanges>
+			<SpecialistHealthChanges>
+				<SpecialistHealthChange>
+					<SpecialistType>SPECIALIST_LABOUR</SpecialistType>
+					<iSpecialistHealthChange>-1</iSpecialistHealthChange>
+				</SpecialistHealthChange>
+			</SpecialistHealthChanges>
 			<SpecialistCommerceChanges>
 				<SpecialistCommerceChange>
 					<SpecialistType>SPECIALIST_GREAT_GENERAL</SpecialistType>
@@ -291,6 +347,24 @@
 						<iCommerceChange>0</iCommerceChange>
 						<iCommerceChange>0</iCommerceChange>
 						<iCommerceChange>10</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_PROTECTOR</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>2</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_SUPER_MUTANT</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>1</iCommerceChange>
 						<iCommerceChange>0</iCommerceChange>
 					</CommerceChanges>
 				</SpecialistCommerceChange>
@@ -326,7 +400,7 @@
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
 			<iStateReligionGreatPeopleRateModifier>0</iStateReligionGreatPeopleRateModifier>
 			<iDistanceMaintenanceModifier>0</iDistanceMaintenanceModifier>
-			<iNumCitiesMaintenanceModifier>50</iNumCitiesMaintenanceModifier>
+			<iNumCitiesMaintenanceModifier>20</iNumCitiesMaintenanceModifier>
 			<iCorporationMaintenanceModifier>-50</iCorporationMaintenanceModifier>
 			<iExtraHealth>0</iExtraHealth>
 			<iFreeExperience>0</iFreeExperience>
@@ -383,32 +457,21 @@
 					<YieldChanges>
 						<iYieldChange>0</iYieldChange>
 						<iYieldChange>0</iYieldChange>
-						<iYieldChange>5</iYieldChange>
-					</YieldChanges>
-				</SpecialistYieldChange>
-				<SpecialistYieldChange>
-					<SpecialistType>SPECIALIST_GREAT_MERCHANT</SpecialistType>
-					<YieldChanges>
-						<iYieldChange>0</iYieldChange>
-						<iYieldChange>0</iYieldChange>
-						<iYieldChange>5</iYieldChange>
+						<iYieldChange>2</iYieldChange>
 					</YieldChanges>
 				</SpecialistYieldChange>
 			</SpecialistYieldChanges>
+			<SpecialistHappinessChanges>
+				<SpecialistHappinessChange>
+					<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+					<iSpecialistHappinessChange>-1</iSpecialistHappinessChange>
+				</SpecialistHappinessChange>
+			</SpecialistHappinessChanges>
 			<SpecialistCommerceChanges>
 				<SpecialistCommerceChange>
 					<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
 					<CommerceChanges>
-						<iCommerceChange>5</iCommerceChange>
-						<iCommerceChange>0</iCommerceChange>
-						<iCommerceChange>0</iCommerceChange>
-						<iCommerceChange>0</iCommerceChange>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_GREAT_MERCHANT</SpecialistType>
-					<CommerceChanges>
-						<iCommerceChange>5</iCommerceChange>
+						<iCommerceChange>8</iCommerceChange>
 						<iCommerceChange>0</iCommerceChange>
 						<iCommerceChange>0</iCommerceChange>
 						<iCommerceChange>0</iCommerceChange>
@@ -442,7 +505,7 @@
 			<Upkeep>UPKEEP_HIGH</Upkeep>
 			<iAIWeight>0</iAIWeight>
 			<iGreatPeopleRateModifier>-50</iGreatPeopleRateModifier>
-			<iGreatGeneralRateModifier>50</iGreatGeneralRateModifier>
+			<iGreatGeneralRateModifier>30</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
 			<iStateReligionGreatPeopleRateModifier>0</iStateReligionGreatPeopleRateModifier>
 			<iDistanceMaintenanceModifier>0</iDistanceMaintenanceModifier>
@@ -497,12 +560,24 @@
 				<SpecialistYieldChange>
 					<SpecialistType>SPECIALIST_MILITARY_TRAINER</SpecialistType>
 					<YieldChanges>
-						<iYieldChange>0</iYieldChange>
-						<iYieldChange>5</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>2</iYieldChange>
 						<iYieldChange>0</iYieldChange>
 					</YieldChanges>
 				</SpecialistYieldChange>
 			</SpecialistYieldChanges>
+			<SpecialistHappinessChanges>
+				<SpecialistHappinessChange>
+					<SpecialistType>SPECIALIST_MILITARY_TRAINER</SpecialistType>
+					<iSpecialistHappinessChange>1</iSpecialistHappinessChange>
+				</SpecialistHappinessChange>
+			</SpecialistHappinessChanges>
+			<SpecialistExperienceChanges>
+				<SpecialistExperienceChange>
+					<SpecialistType>SPECIALIST_MILITARY_TRAINER</SpecialistType>
+					<iSpecialistExperienceChange>1</iSpecialistExperienceChange>
+				</SpecialistExperienceChange>
+			</SpecialistExperienceChanges>
 			<SpecialistCommerceChanges>
 				<SpecialistCommerceChange>
 					<SpecialistType>SPECIALIST_GREAT_GENERAL</SpecialistType>
@@ -516,9 +591,9 @@
 				<SpecialistCommerceChange>
 					<SpecialistType>SPECIALIST_MILITARY_TRAINER</SpecialistType>
 					<CommerceChanges>
-						<iCommerceChange>-10</iCommerceChange>
 						<iCommerceChange>0</iCommerceChange>
-						<iCommerceChange>10</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>2</iCommerceChange>
 						<iCommerceChange>0</iCommerceChange>
 					</CommerceChanges>
 				</SpecialistCommerceChange>
@@ -578,10 +653,10 @@
 			<iCivicPercentAnger>50</iCivicPercentAnger>
 			<bStateReligion>0</bStateReligion>
 			<bNoNonStateReligionSpread>0</bNoNonStateReligionSpread>
-			<iStateReligionHappiness>0</iStateReligionHappiness>
+			<iStateReligionHappiness>2</iStateReligionHappiness>
 			<iNonStateReligionHappiness>0</iNonStateReligionHappiness>
-			<iStateReligionUnitProductionModifier>0</iStateReligionUnitProductionModifier>
-			<iStateReligionBuildingProductionModifier>0</iStateReligionBuildingProductionModifier>
+			<iStateReligionUnitProductionModifier>20</iStateReligionUnitProductionModifier>
+			<iStateReligionBuildingProductionModifier>20</iStateReligionBuildingProductionModifier>
 			<iStateReligionFreeExperience>0</iStateReligionFreeExperience>
 			<YieldModifiers />
 			<CapitalYieldModifiers />
@@ -589,6 +664,27 @@
 			<CommerceModifiers />
 			<CapitalCommerceModifiers />
 			<SpecialistExtraCommerces />
+			<SpecialistYieldChanges>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_POLITICIAN</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+			</SpecialistYieldChanges>
+			<SpecialistCommerceChanges>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_POLITICIAN</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>-4</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+			</SpecialistCommerceChanges>
 			<Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
@@ -611,8 +707,8 @@
 			<CivicOptionType>CIVICOPTION_LEGAL</CivicOptionType>
 			<Type>CIVIC_GANG</Type>
 			<Description>TXT_KEY_CIVIC_GANG</Description>
-			<Civilopedia>TXT_KEY_CIVIC_BARBARISM_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_BARBARISM_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_CIVIC_GANG_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_GANG_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_GANG_HELP</Help>
 			<Button>,Art/Interface/Buttons/Civics/Barbarism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,1,1</Button>
 			<TechPrereq>NONE</TechPrereq>
@@ -672,7 +768,36 @@
 					<iProductionModifier>20</iProductionModifier>
 				</UnitCategoryProductionModifier>
 			</UnitCategoryProductionModifiers>
-			<SpecialistExtraCommerces />
+			<SpecialistExtraCommerces /> 			<SpecialistYieldChanges> 				<SpecialistYieldChange> 					<SpecialistType>SPECIALIST_PROTECTOR</SpecialistType> 					<YieldChanges> 						<iYieldChange>0</iYieldChange> 						<iYieldChange>1</iYieldChange> 						<iYieldChange>0</iYieldChange> 					</YieldChanges> 				</SpecialistYieldChange>
+			</SpecialistYieldChanges> 			<SpecialistHappinessChanges> 				<SpecialistHappinessChange> 					<SpecialistType>SPECIALIST_ENSLAVED_WORKER</SpecialistType> 					<iSpecialistHappinessChange>1</iSpecialistHappinessChange> 				</SpecialistHappinessChange> 				<SpecialistHappinessChange> 					<SpecialistType>SPECIALIST_PROTECTOR</SpecialistType> 					<iSpecialistHappinessChange>-1</iSpecialistHappinessChange> 				</SpecialistHappinessChange> 				<SpecialistHappinessChange> 					<SpecialistType>SPECIALIST_LABOUR</SpecialistType> 					<iSpecialistHappinessChange>-1</iSpecialistHappinessChange> 				</SpecialistHappinessChange> 			</SpecialistHappinessChanges> 			<SpecialistCommerceChanges>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_ENSLAVED_WORKER</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>3</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_PROTECTOR</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>4</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>2</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_LABOUR</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>2</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+			</SpecialistCommerceChanges>
 			<Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
@@ -686,8 +811,8 @@
 			<CivicOptionType>CIVICOPTION_LEGAL</CivicOptionType>
 			<Type>CIVIC_BANDITRY</Type>
 			<Description>TXT_KEY_CIVIC_BANDITRY</Description>
-			<Civilopedia>TXT_KEY_CIVIC_BUREAUCRACY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_BUREAUCRACY_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_CIVIC_BANDITRY_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_BANDITRY_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_BANDITRY_HELP</Help>
 			<Button>,Art/Interface/Buttons/Civics/Bureaucracy.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,2,1</Button>
 			<TechPrereq>TECH_GUERILLA_WARFARE</TechPrereq>
@@ -705,7 +830,8 @@
 			<iFreeExperience>0</iFreeExperience>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iImprovementUpgradeRateModifier>0</iImprovementUpgradeRateModifier>
-			<iMilitaryProductionModifier>20</iMilitaryProductionModifier>
+			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
+			<iImprovementPillageGoldModifier>50</iImprovementPillageGoldModifier>
 			<iBaseFreeUnits>0</iBaseFreeUnits>
 			<iBaseFreeMilitaryUnits>0</iBaseFreeMilitaryUnits>
 			<iFreeUnitsPopulationPercent>0</iFreeUnitsPopulationPercent>
@@ -737,7 +863,7 @@
 			<CapitalYieldModifiers />
 			<TradeYieldModifiers />
 			<CommerceModifiers>
-				<iCommerce>20</iCommerce>
+				<iCommerce>0</iCommerce>
 				<iCommerce>-20</iCommerce>
 				<iCommerce>0</iCommerce>
 			</CommerceModifiers>
@@ -749,6 +875,16 @@
 				</UnitCategoryProductionModifier>
 			</UnitCategoryProductionModifiers>
 			<SpecialistExtraCommerces />
+			<SpecialistYieldChanges>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_SCAVENGER</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+			</SpecialistYieldChanges>
 			<Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
@@ -762,8 +898,8 @@
 			<CivicOptionType>CIVICOPTION_LEGAL</CivicOptionType>
 			<Type>CIVIC_PROFESSIONAL_MILITARY</Type>
 			<Description>TXT_KEY_CIVIC_PROFESSIONAL_MILITARY</Description>
-			<Civilopedia>TXT_KEY_CIVIC_NATIONHOOD_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_NATIONHOOD_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_CIVIC_PROFESSIONAL_MILITARY_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_PROFESSIONAL_MILITARY_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_PROFESSIONAL_MILITARY_HELP</Help>
 			<Button>,Art/Interface/Buttons/Civics/Nationhood.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,1,2</Button>
 			<TechPrereq>TECH_MILITARY_OUT_POSTS</TechPrereq>
@@ -781,7 +917,7 @@
 			<iFreeExperience>5</iFreeExperience>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iImprovementUpgradeRateModifier>0</iImprovementUpgradeRateModifier>
-			<iMilitaryProductionModifier>-50</iMilitaryProductionModifier>
+			<iMilitaryProductionModifier>-25</iMilitaryProductionModifier>
 			<iBaseFreeUnits>0</iBaseFreeUnits>
 			<iBaseFreeMilitaryUnits>0</iBaseFreeMilitaryUnits>
 			<iFreeUnitsPopulationPercent>0</iFreeUnitsPopulationPercent>
@@ -813,13 +949,40 @@
 			<CapitalYieldModifiers />
 			<TradeYieldModifiers />
 			<CommerceModifiers>
-				<iCommerce>-10</iCommerce>
+				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>10</iCommerce>
 				<iCommerce>0</iCommerce>
 			</CommerceModifiers>
 			<CapitalCommerceModifiers />
 			<SpecialistExtraCommerces />
+						<SpecialistYieldChanges>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_MILITARY_TRAINER</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>5</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+			</SpecialistYieldChanges>
+			<SpecialistExperienceChanges>
+				<SpecialistExperienceChange>
+					<SpecialistType>SPECIALIST_MILITARY_TRAINER</SpecialistType>
+					<iSpecialistExperienceChange>2</iSpecialistExperienceChange>
+				</SpecialistExperienceChange>
+			</SpecialistExperienceChanges>
+			<SpecialistCommerceChanges>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_MILITARY_TRAINER</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>3</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+			</SpecialistCommerceChanges>
 			<Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
@@ -838,8 +1001,8 @@
 			<CivicOptionType>CIVICOPTION_LEGAL</CivicOptionType>
 			<Type>CIVIC_ROBOTIC_ARMIES</Type>
 			<Description>TXT_KEY_CIVIC_ROBOTIC_ARMIES</Description>
-			<Civilopedia>TXT_KEY_CIVIC_FREE_SPEECH_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_FREE_SPEECH_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_CIVIC_ROBOTIC_ARMIES_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_ROBOTIC_ARMIES_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_ROBOTIC_ARMIES_HELP</Help>
 			<Button>,Art/Interface/Buttons/Civics/Free_Speech.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,2,3</Button>
 			<TechPrereq>TECH_DEMOCRATIC_LEADERSHIP</TechPrereq>
@@ -853,8 +1016,8 @@
 			<iDistanceMaintenanceModifier>0</iDistanceMaintenanceModifier>
 			<iNumCitiesMaintenanceModifier>0</iNumCitiesMaintenanceModifier>
 			<iCorporationMaintenanceModifier>-20</iCorporationMaintenanceModifier>
-			<iExtraHealth>10</iExtraHealth>
-			<iExtraHappiness>10</iExtraHappiness>
+			<iExtraHealth>0</iExtraHealth>
+			<iExtraHappiness>0</iExtraHappiness>
 			<iFreeExperience>0</iFreeExperience>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iImprovementUpgradeRateModifier>0</iImprovementUpgradeRateModifier>
@@ -870,7 +1033,7 @@
 			<iMaxConscript>0</iMaxConscript>
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
-			<iLargestCityHappiness>2</iLargestCityHappiness>
+			<iLargestCityHappiness>0</iLargestCityHappiness>
 			<iWarWearinessModifier>-50</iWarWearinessModifier>
 			<iFreeSpecialist>0</iFreeSpecialist>
 			<iTradeRoutes>0</iTradeRoutes>
@@ -902,6 +1065,37 @@
 				</UnitRaceProductionModifier>
 			</UnitRaceProductionModifiers>
 			<SpecialistExtraCommerces />
+			<SpecialistYieldChanges>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_ROBOT</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>5</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+			</SpecialistYieldChanges>
+			<SpecialistHappinessChanges />
+			<SpecialistHealthChanges />
+			<SpecialistExperienceChanges>
+				<SpecialistExperienceChange>
+					<SpecialistType>SPECIALIST_ROBOT</SpecialistType>
+					<iSpecialistExperienceChange>1</iSpecialistExperienceChange>
+				</SpecialistExperienceChange>
+			</SpecialistExperienceChanges>
+			<SpecialistYieldModifiers />
+			<SpecialistCommerceChanges>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_ROBOT</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>3</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+			</SpecialistCommerceChanges>
+			<SpecialistCommerceModifiers />
 			<Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
@@ -931,11 +1125,11 @@
 			<iNumCitiesMaintenanceModifier>50</iNumCitiesMaintenanceModifier>
 			<iCorporationMaintenanceModifier>0</iCorporationMaintenanceModifier>
 			<iExtraHealth>0</iExtraHealth>
-			<iFreeExperience>0</iFreeExperience>
+			<iFreeExperience>1</iFreeExperience>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iImprovementUpgradeRateModifier>0</iImprovementUpgradeRateModifier>
 			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
-			<iBaseFreeUnits>5</iBaseFreeUnits>
+			<iBaseFreeUnits>0</iBaseFreeUnits>
 			<iBaseFreeMilitaryUnits>0</iBaseFreeMilitaryUnits>
 			<iFreeUnitsPopulationPercent>0</iFreeUnitsPopulationPercent>
 			<iFreeMilitaryUnitsPopulationPercent>0</iFreeMilitaryUnitsPopulationPercent>
@@ -962,14 +1156,42 @@
 			<iStateReligionBuildingProductionModifier>0</iStateReligionBuildingProductionModifier>
 			<iStateReligionFreeExperience>0</iStateReligionFreeExperience>
 			<YieldModifiers>
-				<iYield>20</iYield>
-				<iYield>-20</iYield>
+				<iYield>10</iYield>
+				<iYield>-10</iYield>
 			</YieldModifiers>
 			<CapitalYieldModifiers />
 			<TradeYieldModifiers />
-			<CommerceModifiers />
+			<CommerceModifiers>
+				<iCommerce>-10</iCommerce>
+				<iCommerce>-10</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+			</CommerceModifiers>
 			<CapitalCommerceModifiers />
-			<SpecialistExtraCommerces />
+			<UnitCombatStrengthModifiers>
+				<UnitCombatStrengthModifier>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iStrengthPercent>5</iStrengthPercent>
+				</UnitCombatStrengthModifier>
+				<UnitCombatStrengthModifier>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iStrengthPercent>5</iStrengthPercent>
+				</UnitCombatStrengthModifier>
+				<UnitCombatStrengthModifier>
+					<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+					<iStrengthPercent>5</iStrengthPercent>
+				</UnitCombatStrengthModifier>
+			</UnitCombatStrengthModifiers>			<SpecialistExtraCommerces />
+			<SpecialistYieldChanges>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_SCAVENGER</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+			</SpecialistYieldChanges>
 			<Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
@@ -998,10 +1220,10 @@
 			<iDistanceMaintenanceModifier>50</iDistanceMaintenanceModifier>
 			<iNumCitiesMaintenanceModifier>0</iNumCitiesMaintenanceModifier>
 			<iCorporationMaintenanceModifier>0</iCorporationMaintenanceModifier>
-			<iExtraHealth>10</iExtraHealth>
-			<iExtraHappiness>10</iExtraHappiness>
+			<iExtraHealth>0</iExtraHealth>
+			<iExtraHappiness>0</iExtraHappiness>
 			<iFreeExperience>0</iFreeExperience>
-			<iWorkerSpeedModifier>25</iWorkerSpeedModifier>
+			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iImprovementUpgradeRateModifier>0</iImprovementUpgradeRateModifier>
 			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
 			<iBaseFreeUnits>0</iBaseFreeUnits>
@@ -1080,27 +1302,27 @@
 			<Button>,Art/Interface/Buttons/Civics/Caste_System.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,3,1</Button>
 			<TechPrereq>TECH_PENAL_SYSTEM</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
-			<Upkeep>UPKEEP_HIGH</Upkeep>
+			<Upkeep>UPKEEP_MEDIUM</Upkeep>
 			<iAIWeight>0</iAIWeight>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
 			<iStateReligionGreatPeopleRateModifier>0</iStateReligionGreatPeopleRateModifier>
-			<iDistanceMaintenanceModifier>100</iDistanceMaintenanceModifier>
+			<iDistanceMaintenanceModifier>0</iDistanceMaintenanceModifier>
 			<iNumCitiesMaintenanceModifier>0</iNumCitiesMaintenanceModifier>
 			<iCorporationMaintenanceModifier>0</iCorporationMaintenanceModifier>
 			<iExtraHealth>0</iExtraHealth>
 			<iExtraHappiness>-10</iExtraHappiness>
 			<iFreeExperience>0</iFreeExperience>
-			<iWorkerSpeedModifier>30</iWorkerSpeedModifier>
+			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iImprovementUpgradeRateModifier>0</iImprovementUpgradeRateModifier>
 			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
 			<iBaseFreeUnits>0</iBaseFreeUnits>
 			<iBaseFreeMilitaryUnits>0</iBaseFreeMilitaryUnits>
 			<iFreeUnitsPopulationPercent>0</iFreeUnitsPopulationPercent>
 			<iFreeMilitaryUnitsPopulationPercent>0</iFreeMilitaryUnitsPopulationPercent>
-			<iGoldPerUnit>200</iGoldPerUnit>
-			<iGoldPerMilitaryUnit>100</iGoldPerMilitaryUnit>
+			<iGoldPerUnit>0</iGoldPerUnit>
+			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>5</iHappyPerMilitaryUnit>
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<bAllowsSlavery>1</bAllowsSlavery>
@@ -1128,7 +1350,28 @@
 			<CommerceModifiers />
 			<CapitalCommerceModifiers />
 			<SpecialistExtraCommerces />
-			<Hurrys />
+			<SpecialistYieldChanges>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_PROTECTOR</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+			</SpecialistYieldChanges>
+										<SpecialistCommerceChanges>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_PROTECTOR</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>1</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+			</SpecialistCommerceChanges>
+				<Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
 			<BuildingHappinessChanges />
@@ -1165,8 +1408,8 @@
 			<iDistanceMaintenanceModifier>100</iDistanceMaintenanceModifier>
 			<iNumCitiesMaintenanceModifier>100</iNumCitiesMaintenanceModifier>
 			<iCorporationMaintenanceModifier>0</iCorporationMaintenanceModifier>
-			<iExtraHealth>-10</iExtraHealth>
-			<iExtraHappiness>-10</iExtraHappiness>
+			<iExtraHealth>0</iExtraHealth>
+			<iExtraHappiness>0</iExtraHappiness>
 			<iFreeExperience>0</iFreeExperience>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iImprovementUpgradeRateModifier>0</iImprovementUpgradeRateModifier>
@@ -1175,8 +1418,8 @@
 			<iBaseFreeMilitaryUnits>0</iBaseFreeMilitaryUnits>
 			<iFreeUnitsPopulationPercent>0</iFreeUnitsPopulationPercent>
 			<iFreeMilitaryUnitsPopulationPercent>0</iFreeMilitaryUnitsPopulationPercent>
-			<iGoldPerUnit>500</iGoldPerUnit>
-			<iGoldPerMilitaryUnit>500</iGoldPerMilitaryUnit>
+			<iGoldPerUnit>100</iGoldPerUnit>
+			<iGoldPerMilitaryUnit>100</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
@@ -1216,13 +1459,13 @@
 			<SpecialistHappinessChanges>
 				<SpecialistHappinessChange>
 					<SpecialistType>SPECIALIST_CITIZEN</SpecialistType>
-					<iSpecialistHappinessChange>-1</iSpecialistHappinessChange>
+					<iSpecialistHappinessChange>-4</iSpecialistHappinessChange>
 				</SpecialistHappinessChange>
 			</SpecialistHappinessChanges>
 			<SpecialistHealthChanges>
 				<SpecialistHealthChange>
 					<SpecialistType>SPECIALIST_CITIZEN</SpecialistType>
-					<iSpecialistHealthChange>-1</iSpecialistHealthChange>
+					<iSpecialistHealthChange>-4</iSpecialistHealthChange>
 				</SpecialistHealthChange>
 			</SpecialistHealthChanges>
 			<SpecialistCommerceChanges>
@@ -1238,7 +1481,12 @@
 			</SpecialistCommerceChanges>
 			<Hurrys />
 			<SpecialBuildingNotRequireds />
-			<SpecialistValids />
+			<SpecialistValids>
+				<SpecialistValid>
+					<SpecialistType>SPECIALIST_CITIZEN</SpecialistType>
+					<bValid>1</bValid>
+				</SpecialistValid>
+			</SpecialistValids>
 			<BuildingHappinessChanges />
 			<BuildingHealthChanges />
 			<FeatureHappinessChanges />
@@ -1249,8 +1497,8 @@
 			<CivicOptionType>CIVICOPTION_ECONOMY</CivicOptionType>
 			<Type>CIVIC_BARTER</Type>
 			<Description>TXT_KEY_CIVIC_BARTER</Description>
-			<Civilopedia>TXT_KEY_CIVIC_DECENTRALIZATION_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_DECENTRALIZATION_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_CIVIC_BARTER_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_BARTER_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_BARTER_HELP</Help>
 			<Button>,Art/Interface/Buttons/Civics/Decentralization.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,4,1</Button>
 			<TechPrereq>NONE</TechPrereq>
@@ -1262,7 +1510,7 @@
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
 			<iStateReligionGreatPeopleRateModifier>0</iStateReligionGreatPeopleRateModifier>
 			<iDistanceMaintenanceModifier>0</iDistanceMaintenanceModifier>
-			<iNumCitiesMaintenanceModifier>0</iNumCitiesMaintenanceModifier>
+			<iNumCitiesMaintenanceModifier>25</iNumCitiesMaintenanceModifier>
 			<iCorporationMaintenanceModifier>0</iCorporationMaintenanceModifier>
 			<iExtraHealth>0</iExtraHealth>
 			<iFreeExperience>0</iFreeExperience>
@@ -1301,7 +1549,34 @@
 			<CommerceModifiers />
 			<CapitalCommerceModifiers />
 			<SpecialistExtraCommerces />
-			<Hurrys />
+			<SpecialistYieldChanges>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_SCAVENGER</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>2</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+			</SpecialistYieldChanges><SpecialistCommerceChanges>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>-2</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+			</SpecialistCommerceChanges><Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
 			<BuildingHappinessChanges />
@@ -1339,8 +1614,8 @@
 			<CivicOptionType>CIVICOPTION_ECONOMY</CivicOptionType>
 			<Type>CIVIC_BOTTLE_CAPS</Type>
 			<Description>TXT_KEY_CIVIC_BOTTLE_CAPS</Description>
-			<Civilopedia>TXT_KEY_CIVIC_MERCANTILISM_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_MERCANTILISM_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_CIVIC_BOTTLE_CAPS_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_BOTTLE_CAPS_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_BOTTLE_CAPS_HELP</Help>
 			<Button>,Art/Interface/Buttons/Civics/Mercantilism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,4,3</Button>
 			<TechPrereq>TECH_BARTERING</TechPrereq>
@@ -1391,7 +1666,16 @@
 			<CommerceModifiers />
 			<CapitalCommerceModifiers />
 			<SpecialistExtraCommerces />
-			<Hurrys />
+			<SpecialistYieldChanges>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_SCAVENGER</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>-1</iYieldChange>
+						<iYieldChange>-1</iYieldChange>
+						<iYieldChange>2</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+			</SpecialistYieldChanges><Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
 			<BuildingHappinessChanges />
@@ -1429,13 +1713,13 @@
 			<CivicOptionType>CIVICOPTION_ECONOMY</CivicOptionType>
 			<Type>CIVIC_STOCKS_AND_SHARES</Type>
 			<Description>TXT_KEY_CIVIC_STOCKS_AND_SHARES</Description>
-			<Civilopedia>TXT_KEY_CIVIC_FREE_MARKET_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_FREE_MARKET_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_CIVIC_STOCKS_AND_SHARES_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_STOCKS_AND_SHARES_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_STOCKS_AND_SHARES_HELP</Help>
 			<Button>,Art/Interface/Buttons/Civics/Free_Market.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,8,1</Button>
 			<TechPrereq>TECH_MINING_COMPANIES</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
-			<Upkeep>UPKEEP_HIGH</Upkeep>
+			<Upkeep>UPKEEP_MEDIUM</Upkeep>
 			<iAIWeight>0</iAIWeight>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
@@ -1443,7 +1727,7 @@
 			<iStateReligionGreatPeopleRateModifier>0</iStateReligionGreatPeopleRateModifier>
 			<iDistanceMaintenanceModifier>0</iDistanceMaintenanceModifier>
 			<iNumCitiesMaintenanceModifier>0</iNumCitiesMaintenanceModifier>
-			<iCorporationMaintenanceModifier>100</iCorporationMaintenanceModifier>
+			<iCorporationMaintenanceModifier>50</iCorporationMaintenanceModifier>
 			<iExtraHealth>0</iExtraHealth>
 			<iExtraHappiness>-10</iExtraHappiness>
 			<iFreeExperience>0</iFreeExperience>
@@ -1499,8 +1783,43 @@
 						<iYieldChange>5</iYieldChange>
 					</YieldChanges>
 				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>2</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_GREAT_ENGINEER</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>5</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
 			</SpecialistYieldChanges>
-			<Hurrys />
+			<SpecialistCommerceChanges>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>2</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_GREAT_SCIENTIST</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>5</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+			</SpecialistCommerceChanges><Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
 			<BuildingHappinessChanges />
@@ -1508,27 +1827,27 @@
 			<FeatureHappinessChanges />
 			<ImprovementYieldChanges>
 				<ImprovementYieldChange>
-					<ImprovementType>IMPROVEMENT_GARDEN</ImprovementType>
-					<ImprovementYields>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-						<iYield>1</iYield>
-					</ImprovementYields>
-				</ImprovementYieldChange>
-				<ImprovementYieldChange>
-					<ImprovementType>IMPROVEMENT_FARMSTEAD</ImprovementType>
-					<ImprovementYields>
-						<iYield>-2</iYield>
-						<iYield>0</iYield>
-						<iYield>4</iYield>
-					</ImprovementYields>
-				</ImprovementYieldChange>
-				<ImprovementYieldChange>
 					<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
 					<ImprovementYields>
 						<iYield>0</iYield>
 						<iYield>0</iYield>
-						<iYield>2</iYield>
+						<iYield>5</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_QUARRY</ImprovementType>
+					<ImprovementYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>5</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType>
+					<ImprovementYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>5</iYield>
 					</ImprovementYields>
 				</ImprovementYieldChange>
 				<ImprovementYieldChange>
@@ -1536,7 +1855,23 @@
 					<ImprovementYields>
 						<iYield>0</iYield>
 						<iYield>0</iYield>
-						<iYield>2</iYield>
+						<iYield>5</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType>
+					<ImprovementYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>5</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_WATERMILL</ImprovementType>
+					<ImprovementYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>5</iYield>
 					</ImprovementYields>
 				</ImprovementYieldChange>
 			</ImprovementYieldChanges>
@@ -1546,8 +1881,8 @@
 			<CivicOptionType>CIVICOPTION_ECONOMY</CivicOptionType>
 			<Type>CIVIC_MILITARY_CONTROL</Type>
 			<Description>TXT_KEY_CIVIC_MILITARY_CONTROL</Description>
-			<Civilopedia>TXT_KEY_CIVIC_STATE_PROPERTY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_STATE_PROPERTY_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_CIVIC_MILITARY_CONTROL_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_MILITARY_CONTROL_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_MILITARY_CONTROL_HELP</Help>
 			<Button>,Art/Interface/Buttons/Civics/State_Property.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,5,3</Button>
 			<TechPrereq>TECH_CONQUEST</TechPrereq>
@@ -1604,7 +1939,53 @@
 			<CommerceModifiers />
 			<CapitalCommerceModifiers />
 			<SpecialistExtraCommerces />
-			<Hurrys />
+			<SpecialistYieldChanges>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_PROTECTOR</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>2</iYieldChange>
+						<iYieldChange>-2</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_MILITARY_TRAINER</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>2</iYieldChange>
+						<iYieldChange>-2</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_GREAT_GENERAL</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>5</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_GREAT_PROTECTOR</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>5</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+			</SpecialistYieldChanges><SpecialistExperienceChanges>
+				<SpecialistExperienceChange>
+					<SpecialistType>SPECIALIST_MILITARY_TRAINER</SpecialistType>
+					<iSpecialistExperienceChange>1</iSpecialistExperienceChange>
+				</SpecialistExperienceChange>
+				<SpecialistExperienceChange>
+					<SpecialistType>SPECIALIST_GREAT_GENERAL</SpecialistType>
+					<iSpecialistExperienceChange>5</iSpecialistExperienceChange>
+				</SpecialistExperienceChange>
+				<SpecialistExperienceChange>
+					<SpecialistType>SPECIALIST_GREAT_PROTECTOR</SpecialistType>
+					<iSpecialistExperienceChange>5</iSpecialistExperienceChange>
+				</SpecialistExperienceChange>
+			</SpecialistExperienceChanges><Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
 			<BuildingHappinessChanges />
@@ -1617,8 +1998,8 @@
 			<CivicOptionType>CIVICOPTION_ECONOMY</CivicOptionType>
 			<Type>CIVIC_PRINTED_CURRENCY</Type>
 			<Description>TXT_KEY_CIVIC_PRINTED_CURRENCY</Description>
-			<Civilopedia>TXT_KEY_CIVIC_ENVIRONMENTALISM_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_ENVIRONMENTALISM_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_CIVIC_PRINTED_CURRENCY_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_PRINTED_CURRENCY_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_PRINTED_CURRENCY_HELP</Help>
 			<Button>,Art/Interface/Buttons/Civics/Environmentalism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,7,1</Button>
 			<TechPrereq>TECH_BOOK_PUBLISHING</TechPrereq>
@@ -1673,7 +2054,32 @@
 			<CommerceModifiers />
 			<CapitalCommerceModifiers />
 			<SpecialistExtraCommerces />
-			<Hurrys />
+			<SpecialistYieldChanges>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_CITIZEN</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_POLITICIAN</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_GREAT_POLITICIAN</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>2</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+			</SpecialistYieldChanges><Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
 			<BuildingHappinessChanges />
@@ -1850,6 +2256,14 @@
 					</YieldChanges>
 				</SpecialistYieldChange>
 				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_DOCTOR</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+				<SpecialistYieldChange>
 					<SpecialistType>SPECIALIST_GREAT_SCIENTIST</SpecialistType>
 					<YieldChanges>
 						<iYieldChange>0</iYieldChange>
@@ -1865,6 +2279,14 @@
 						<iYieldChange>0</iYieldChange>
 					</YieldChanges>
 				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_GHOUL</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
 			</SpecialistYieldChanges>
 			<SpecialistHappinessChanges>
 				<SpecialistHappinessChange>
@@ -1872,7 +2294,15 @@
 					<iSpecialistHappinessChange>2</iSpecialistHappinessChange>
 				</SpecialistHappinessChange>
 				<SpecialistHappinessChange>
+					<SpecialistType>SPECIALIST_GHOUL</SpecialistType>
+					<iSpecialistHappinessChange>2</iSpecialistHappinessChange>
+				</SpecialistHappinessChange>
+				<SpecialistHappinessChange>
 					<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+					<iSpecialistHappinessChange>-2</iSpecialistHappinessChange>
+				</SpecialistHappinessChange>
+				<SpecialistHappinessChange>
+					<SpecialistType>SPECIALIST_DOCTOR</SpecialistType>
 					<iSpecialistHappinessChange>-2</iSpecialistHappinessChange>
 				</SpecialistHappinessChange>
 			</SpecialistHappinessChanges>
@@ -1882,13 +2312,30 @@
 					<iSpecialistHealthChange>2</iSpecialistHealthChange>
 				</SpecialistHealthChange>
 				<SpecialistHealthChange>
+					<SpecialistType>SPECIALIST_GHOUL</SpecialistType>
+					<iSpecialistHealthChange>2</iSpecialistHealthChange>
+				</SpecialistHealthChange>
+				<SpecialistHealthChange>
 					<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+					<iSpecialistHealthChange>-2</iSpecialistHealthChange>
+				</SpecialistHealthChange>
+				<SpecialistHealthChange>
+					<SpecialistType>SPECIALIST_DOCTOR</SpecialistType>
 					<iSpecialistHealthChange>-2</iSpecialistHealthChange>
 				</SpecialistHealthChange>
 			</SpecialistHealthChanges>
 			<SpecialistCommerceChanges>
 				<SpecialistCommerceChange>
 					<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>10</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_DOCTOR</SpecialistType>
 					<CommerceChanges>
 						<iCommerceChange>0</iCommerceChange>
 						<iCommerceChange>10</iCommerceChange>
@@ -1907,6 +2354,15 @@
 				</SpecialistCommerceChange>
 				<SpecialistCommerceChange>
 					<SpecialistType>SPECIALIST_ENSLAVED_WORKER</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>5</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_GHOUL</SpecialistType>
 					<CommerceChanges>
 						<iCommerceChange>0</iCommerceChange>
 						<iCommerceChange>5</iCommerceChange>

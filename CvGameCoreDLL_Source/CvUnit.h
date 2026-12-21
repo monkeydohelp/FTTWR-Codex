@@ -5,6 +5,7 @@
 
 #include "CvDLLEntity.h"
 #include "FTTWRCapacityContract.h"
+#include <vector>
 
 class CvPlot;
 class CvCity;
@@ -24,6 +25,10 @@ enum
 	RESOURCE_CAPACITY_UNIT_SAVE_FLAG = 0x20000000,
 	ARCHID_SLAVERY_UNIT_COUNTS_SAVE_FLAG = 0x08000000,
 	ARCHID_SLAVERY_UNIT_SPECIALIST_SAVE_FLAG = 0x10000000,
+	ARCHID_SLAVERY_UNIT_LABOR_COUNTS_SAVE_FLAG = 0x01000000,
+	COMMAND_AURA_UNIT_SAVE_FLAG = 0x04000000,
+	FTTWR_POWERUP_UNIT_SAVE_FLAG = 0x02000000,
+	FTTWR_POWERUP_CIVIC_SAVE_FLAG = 0x00800000,
 	ARCHID_SLAVERY_UNIT_SAVE_FLAG = 0x40000000,
 	BORDER_CITY_TIED_UNIT_SAVE_FLAG = 0x80000000
 };
@@ -229,16 +234,38 @@ public:
 	int getSlaveCount() const { return getSlaveCountTotal(); }
 	int getSlaveCount(SpecialistTypes eSpecialist) const;
 	int getSlaveCountTotal() const;
+	int getCarriedSlaveUnitCount() const;
+	int getCarriedSlaveUnitCount(SpecialistTypes eSpecialist) const;
+	int getCarriedChainGangCount() const;
+	int getCarriedChainGangCount(SpecialistTypes eSpecialist) const;
 	void changeSlaveCount(int iChange);
 	void changeSlaveCount(SpecialistTypes eSpecialist, int iChange);
+	void changeCarriedSlaveUnitCount(SpecialistTypes eSpecialist, int iChange);
+	void changeCarriedChainGangCount(SpecialistTypes eSpecialist, int iChange);
 	int getEnslaveCountExtra() const { return m_iEnslaveCountExtra; }
 	void changeEnslaveCountExtra(int iChange);
 	int getMaxSlaves() const;
 	bool canEnslave() const;
-	bool captureUnitAsSlave(CvUnit const* pLoser, CvPlot const* pPlot = NULL);
+	bool captureUnitAsSlave(CvUnit* pLoser, CvPlot const* pPlot = NULL);
 	int getSlaveSaleValue() const;
 	bool canSellSlave(CvPlot const* pPlot) const;
 	bool sellSlaves();
+	bool canSentenceChainGang(CvPlot const* pPlot) const;
+	bool sentenceChainGangs();
+	ReligionTypes getAuthorityTargetReligion(CvPlot const* pPlot) const;
+	int getAuthorityRemovalPriority(ReligionTypes eAuthority) const;
+	bool canRemoveAuthority(CvPlot const* pPlot) const;
+	bool removeForeignAuthority();
+	int getGangsterPurgeChance() const;
+	bool canPurgeGangster(CvPlot const* pPlot, bool bTestVisible = false) const;
+	bool purgeGangster();
+	bool canForage(CvPlot const* pPlot) const;
+	bool forage();
+	void doForage();
+	bool isForager() const;
+	int getForageFood() const;
+	int getForageProduction() const;
+	int getSurvivalismHunterFoodReward(int iBaseReward) const;
 	bool isSlave() const;
 	bool isCivicPrereqMet() const;
 	CvWString getCivicPrereqHelp() const;
@@ -432,6 +459,7 @@ public:
 	bool canBuildRoute() const;																				// Exposed to Python
 	DllExport BuildTypes getBuildType() const;																// Exposed to Python
 	int workRate(bool bMax) const;																			// Exposed to Python
+	int getBuildGoldCostModifier() const;
 
 	bool isAnimal() const																					// Exposed to Python
 	{
@@ -453,6 +481,7 @@ public:
 	}
 	bool isMilitaryHappiness() const;																		// Exposed to Python
 	bool isGarrisonInTeamCity() const; // advc.184
+	int getGarrisonHappiness() const;
 	int garrisonStrength() const; // advc.101
 	bool isInvestigate() const																				// Exposed to Python
 	{
@@ -868,6 +897,18 @@ public:
 
 	int getAdjacentTileHeal() const;																		// Exposed to Python
 	void changeAdjacentTileHeal(int iChange);
+	int getHealingAuraRadius() const;
+	int getCommandAuraRadius() const;
+	int getCommandAuraCombatPercent() const;
+	int getCommandAuraExperiencePercent() const;
+	int getCommandControlPointsCapacity() const;
+	int getCommandAuraSupportCombatPercent() const;
+	int getNearbyCommandAuraExperiencePercent() const;
+	CvUnit const* getBestCommandAuraSource(bool bRequireControlPoints) const;
+	CvUnit const* getBestCommandAuraExperienceSource() const;
+	void refreshCommandAuraControlPoints();
+	void assignCommandAuraSupportForCombat();
+	void awardCommandAuraVictoryExperience();
 
 	int getExtraCombatPercent() const { return m_iExtraCombatPercent; }										// Exposed to Python
 	void changeExtraCombatPercent(int iChange);
@@ -1086,6 +1127,10 @@ public:
 	}
 	void setHasPromotion(PromotionTypes ePromotion, bool bNewValue);										// Exposed to Python
 
+	void addFTTWRPowerUpPromotion(PromotionTypes ePromotion,
+		CivicTypes eCivicGate);
+	void updateFTTWRPowerUpPromotionsActive();
+
 	int getSubUnitCount() const;
 	DllExport int getSubUnitsAlive() const;
 	int getSubUnitsAlive(int iDamage) const;
@@ -1212,6 +1257,12 @@ protected:
 	int m_iReconY;
 	int m_iLastReconTurn; // advc.029
 	int m_iGameTurnCreated;
+	int m_iCommandAuraControlPointsRemaining;
+	int m_iCommandAuraControlPointsTurn;
+	int m_iCommandAuraSupportTurn;
+	int m_iCommandAuraSupportOwner;
+	int m_iCommandAuraSupportUnit;
+	int m_iCommandAuraSupportCombatPercent;
 	int m_iHotKeyNumber;
 	int m_iDamage;
 	int m_iMoves;
@@ -1223,6 +1274,8 @@ protected:
 	int m_iEnslaveCountExtra;
 	int m_iSlaveSpecialistType;
 	EagerEnumMap<SpecialistTypes,int,short> m_aiSlaveCount;
+	EagerEnumMap<SpecialistTypes,int,short> m_aiCarriedSlaveUnits;
+	EagerEnumMap<SpecialistTypes,int,short> m_aiCarriedChainGangs;
 	int m_iAttackPlotX;
 	int m_iAttackPlotY;
 	// <advc.048c>
@@ -1315,6 +1368,8 @@ protected:
 
 	// <advc.enum>
 	ArrayEnumMap<PromotionTypes,bool> m_abHasPromotion;
+	std::vector<int> m_aiFTTWRPowerUpPromotions;
+	std::vector<int> m_aiFTTWRPowerUpPromotionCivics;
 	ArrayEnumMap<DomainTypes,int,short> m_aiExtraDomainModifier;
 	ArrayEnumMap<TerrainTypes,int,short> m_aiTerrainDoubleMoveCount;
 	ArrayEnumMap<TerrainTypes,int,short> m_aiExtraTerrainAttackPercent;
@@ -1334,8 +1389,10 @@ protected:
 	// <advc.111>
 	bool pillageImprovement();
 	bool pillageRoute();
+	int getPillageChangeForContext(bool bCombatVictory) const;
 	void grantPillageRewards(CvPlot const& kPlot, ImprovementTypes eImprovement);
-	void grantPillagePromotionRewards(CvPlot const& kPlot, int iPillageGold);
+	void grantPillagePromotionRewards(CvPlot const& kPlot, int iPillageGold,
+		TeamTypes eEspionageTargetTeam, bool bCombatVictory);
 	void doPillageOnMove(CvPlot* pPlot);
 	void doPillageOnVictory(CvUnit* pDefeated, bool bAttacking);
 	void rebuildPillagePromotionEffects();
