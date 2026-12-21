@@ -28,6 +28,7 @@ enum
 	ARCHID_SLAVERY_UNIT_LABOR_COUNTS_SAVE_FLAG = 0x01000000,
 	COMMAND_AURA_UNIT_SAVE_FLAG = 0x04000000,
 	FTTWR_POWERUP_UNIT_SAVE_FLAG = 0x02000000,
+	FTTWR_POWERUP_CIVIC_SAVE_FLAG = 0x00800000,
 	ARCHID_SLAVERY_UNIT_SAVE_FLAG = 0x40000000,
 	BORDER_CITY_TIED_UNIT_SAVE_FLAG = 0x80000000
 };
@@ -1126,8 +1127,9 @@ public:
 	}
 	void setHasPromotion(PromotionTypes ePromotion, bool bNewValue);										// Exposed to Python
 
-	void addFTTWRPowerUpPromotion(PromotionTypes ePromotion);
-	void setFTTWRPowerUpPromotionsActive(bool bActive);
+	void addFTTWRPowerUpPromotion(PromotionTypes ePromotion,
+		CivicTypes eCivicGate);
+	void updateFTTWRPowerUpPromotionsActive();
 
 	int getSubUnitCount() const;
 	DllExport int getSubUnitsAlive() const;
@@ -1367,6 +1369,7 @@ protected:
 	// <advc.enum>
 	ArrayEnumMap<PromotionTypes,bool> m_abHasPromotion;
 	std::vector<int> m_aiFTTWRPowerUpPromotions;
+	std::vector<int> m_aiFTTWRPowerUpPromotionCivics;
 	ArrayEnumMap<DomainTypes,int,short> m_aiExtraDomainModifier;
 	ArrayEnumMap<TerrainTypes,int,short> m_aiTerrainDoubleMoveCount;
 	ArrayEnumMap<TerrainTypes,int,short> m_aiExtraTerrainAttackPercent;

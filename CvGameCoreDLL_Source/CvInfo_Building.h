@@ -157,6 +157,20 @@ public:
 			m_aiPowerUpThreshold[iIndex] : 0;
 	}
 	int getPowerUpGoldMultiplier() const { return m_iPowerUpGoldMultiplier; }
+	int getPowerUpThresholdIncrement() const
+		{ return m_iPowerUpThresholdIncrement; }
+	CivicTypes getPowerUpCivic() const { return m_ePowerUpCivic; }
+	CivicTypes getPowerUpPromotionCivicGate() const
+		{ return m_ePowerUpPromotionCivicGate; }
+	int getPowerUpPromotionPoolCount() const
+		{ return m_iPowerUpPromotionPoolCount; }
+	PromotionTypes getPowerUpPromotionPool(int iIndex) const
+	{
+		return (iIndex >= 0 && iIndex < m_iPowerUpPromotionPoolCount &&
+			iIndex < FTTWRP1_MAX_POWERUP_PRIORITIES) ?
+			(PromotionTypes)m_aiPowerUpPromotionPool[iIndex] : NO_PROMOTION;
+	}
+	bool isPowerUpPromotionInPool(PromotionTypes ePromotion) const;
 	int getPowerUpPromotionPriorityCount(UnitCombatTypes eUnitCombat) const;
 	PromotionTypes getPowerUpPromotionPriority(UnitCombatTypes eUnitCombat,
 		int iIndex) const;
@@ -542,6 +556,11 @@ protected:
 	int m_iPowerUpThresholdCount;
 	int m_aiPowerUpThreshold[FTTWRP1_MAX_POWERUP_THRESHOLDS];
 	int m_iPowerUpGoldMultiplier;
+	int m_iPowerUpThresholdIncrement;
+	CivicTypes m_ePowerUpCivic;
+	CivicTypes m_ePowerUpPromotionCivicGate;
+	int m_iPowerUpPromotionPoolCount;
+	int m_aiPowerUpPromotionPool[FTTWRP1_MAX_POWERUP_PRIORITIES];
 	int m_aiPowerUpPromotionPriorityCount[FTTWRP1_MAX_POWERUP_UNITCOMBATS];
 	int m_aiPowerUpPromotionPriority[FTTWRP1_MAX_POWERUP_UNITCOMBATS]
 		[FTTWRP1_MAX_POWERUP_PRIORITIES];

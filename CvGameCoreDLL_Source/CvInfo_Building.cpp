@@ -76,6 +76,10 @@ m_iFreeBonusGrantCount(0),
 	m_iPowerUpUnitCombatCount(0),
 	m_iPowerUpThresholdCount(0),
 	m_iPowerUpGoldMultiplier(0),
+	m_iPowerUpThresholdIncrement(0),
+	m_ePowerUpCivic(NO_CIVIC),
+	m_ePowerUpPromotionCivicGate(NO_CIVIC),
+	m_iPowerUpPromotionPoolCount(0),
 m_eFreeBuildingClass(NO_BUILDINGCLASS),
 m_eFreePromotion(NO_PROMOTION),
 m_eCivicOption(NO_CIVICOPTION),
@@ -255,6 +259,18 @@ PromotionTypes CvBuildingInfo::getPowerUpPromotionPriority(
 			return (PromotionTypes)m_aiPowerUpPromotionPriority[iCombat][iIndex];
 	}
 	return NO_PROMOTION;
+}
+
+bool CvBuildingInfo::isPowerUpPromotionInPool(PromotionTypes ePromotion) const
+{
+	if (m_iPowerUpPromotionPoolCount <= 0)
+		return true;
+	for (int i = 0; i < m_iPowerUpPromotionPoolCount; ++i)
+	{
+		if (m_aiPowerUpPromotionPool[i] == (int)ePromotion)
+			return true;
+	}
+	return false;
 }
 
 void CvBuildingInfo::addResourceCapacityOutput(int iResource, int iOutputType,
@@ -822,6 +838,27 @@ ProductionTraits().read(stream);
 				m_aiPowerUpPromotionPriority[iCombat][i] = NO_PROMOTION;
 		}
 	}
+	if ((uiFlag & BUILDING_POWERUP_CONFIG_SAVE_FLAG) != 0)
+	{
+		stream->Read(&m_iPowerUpThresholdIncrement);
+		stream->Read(&m_ePowerUpCivic);
+		stream->Read(&m_ePowerUpPromotionCivicGate);
+		stream->Read(&m_iPowerUpPromotionPoolCount);
+		m_iPowerUpPromotionPoolCount = std::max(0, std::min(
+			m_iPowerUpPromotionPoolCount,
+			(int)FTTWRP1_MAX_POWERUP_PRIORITIES));
+		for (int i = 0; i < FTTWRP1_MAX_POWERUP_PRIORITIES; ++i)
+			stream->Read(&m_aiPowerUpPromotionPool[i]);
+	}
+	else
+	{
+		m_iPowerUpThresholdIncrement = 0;
+		m_ePowerUpCivic = NO_CIVIC;
+		m_ePowerUpPromotionCivicGate = NO_CIVIC;
+		m_iPowerUpPromotionPoolCount = 0;
+		for (int i = 0; i < FTTWRP1_MAX_POWERUP_PRIORITIES; ++i)
+			m_aiPowerUpPromotionPool[i] = NO_PROMOTION;
+	}
 	// </advc.003t>
 }
 
@@ -841,6 +878,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	BUILDING_FREE_BONUS_GRANT_CIVIC_SAVE_FLAG |
 		BUILDING_POWERUP_INFO_SAVE_FLAG |
 		BUILDING_POWERUP_PRIORITY_SAVE_FLAG |
+		BUILDING_POWERUP_CONFIG_SAVE_FLAG |
 		BUILDING_LOCAL_SPECIALIST_OUTPUT_INFO_SAVE_FLAG;
 	stream->Write(uiFlag);
 
@@ -1073,6 +1111,12 @@ ProductionTraits().write(stream);
 		for (int i = 0; i < FTTWRP1_MAX_POWERUP_PRIORITIES; ++i)
 			stream->Write(m_aiPowerUpPromotionPriority[iCombat][i]);
 	}
+	stream->Write(m_iPowerUpThresholdIncrement);
+	stream->Write(m_ePowerUpCivic);
+	stream->Write(m_ePowerUpPromotionCivicGate);
+	stream->Write(m_iPowerUpPromotionPoolCount);
+	for (int i = 0; i < FTTWRP1_MAX_POWERUP_PRIORITIES; ++i)
+		stream->Write(m_aiPowerUpPromotionPool[i]);
 	// </advc.003t>
 }
 #endif
@@ -1424,6 +1468,12 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	m_iPowerUpUnitCombatCount = 0;
 	m_iPowerUpThresholdCount = 0;
 	m_iPowerUpGoldMultiplier = 0;
+	m_iPowerUpThresholdIncrement = 0;
+	m_ePowerUpCivic = NO_CIVIC;
+	m_ePowerUpPromotionCivicGate = NO_CIVIC;
+	m_iPowerUpPromotionPoolCount = 0;
+	for (int i = 0; i < FTTWRP1_MAX_POWERUP_PRIORITIES; ++i)
+		m_aiPowerUpPromotionPool[i] = NO_PROMOTION;
 	for (int i = 0; i < FTTWRP1_MAX_POWERUP_UNITCOMBATS; ++i)
 		m_aiPowerUpUnitCombat[i] = NO_UNITCOMBAT;
 	for (int i = 0; i < FTTWRP1_MAX_POWERUP_THRESHOLDS; ++i)
@@ -1475,6 +1525,37 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	}
 	pXML->GetChildXmlValByName(&m_iPowerUpGoldMultiplier,
 		"PowerUpGoldMultiplier", 0);
+	pXML->GetChildXmlValByName(&m_iPowerUpThresholdIncrement,
+		"PowerUpThresholdIncrement", 0);
+	pXML->SetInfoIDFromChildXmlVal(m_ePowerUpCivic, "PowerUpCivic");
+	pXML->SetInfoIDFromChildXmlVal(m_ePowerUpPromotionCivicGate,
+		"PowerUpPromotionCivicGate");
+	{
+		CvString szPromotionPool = "";
+		if (pXML->GetChildXmlValByName(szPromotionPool,
+			"PowerUpPromotionPoolList", "") && !szPromotionPool.IsEmpty())
+		{
+			std::vector<CvString> aPromotions;
+			szPromotionPool.getTokens(";,", aPromotions);
+			for (std::vector<CvString>::const_iterator it = aPromotions.begin();
+				it != aPromotions.end() && m_iPowerUpPromotionPoolCount <
+				FTTWRP1_MAX_POWERUP_PRIORITIES; ++it)
+			{
+				int const iPromotion = pXML->FindInInfoClass(*it);
+				if (iPromotion < 0)
+					continue;
+				bool bDuplicate = false;
+				for (int i = 0; i < m_iPowerUpPromotionPoolCount; ++i)
+				{
+					if (m_aiPowerUpPromotionPool[i] == iPromotion)
+						bDuplicate = true;
+				}
+				if (!bDuplicate)
+					m_aiPowerUpPromotionPool[m_iPowerUpPromotionPoolCount++] =
+						iPromotion;
+			}
+		}
+	}
 	{
 		CvString szPriorityList = "";
 		if (pXML->GetChildXmlValByName(szPriorityList,

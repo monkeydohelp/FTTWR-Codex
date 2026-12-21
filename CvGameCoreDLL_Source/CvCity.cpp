@@ -748,10 +748,7 @@ void CvCity::doTurn()
 	doPlotCultureTimes100(false, kOwner.getID(),
 			getCommerceRateTimes100(COMMERCE_CULTURE), true); // </K-Mod>
 	doProduction(!bForceProduction);
-	static CivicTypes const eProfessionalMilitary = (CivicTypes)
-		GC.getInfoTypeForString("CIVIC_PROFESSIONAL_MILITARY", true);
-	if (!isHuman() && eProfessionalMilitary != NO_CIVIC &&
-		kOwner.isCivic(eProfessionalMilitary) && m_bFTTWRPowerUpAIReady)
+	if (!isHuman() && m_bFTTWRPowerUpAIReady)
 		doFTTWRPowerUpAI();
 	doDecay();
 	doReligion();
@@ -10112,6 +10109,8 @@ void CvCity::refreshFTTWRPowerUpAIReady()
 	for (size_t iTrack = 0; iTrack < m_aFTTWRPowerUpTracks.size(); ++iTrack)
 	{
 		FTTWRPowerUpTrack const& kTrack = m_aFTTWRPowerUpTracks[iTrack];
+		if (!isFTTWRPowerUpActive(kTrack.m_eBuilding))
+			continue;
 		int const iThreshold = getFTTWRPowerUpNextThreshold(
 			kTrack.m_eBuilding, kTrack.m_eUnitCombat);
 		if (iThreshold > 0 && kTrack.m_iProgress >= iThreshold)
@@ -10120,6 +10119,20 @@ void CvCity::refreshFTTWRPowerUpAIReady()
 			return;
 		}
 	}
+}
+
+bool CvCity::isFTTWRPowerUpActive(BuildingTypes eBuilding) const
+{
+	if (eBuilding < 0 || eBuilding >= GC.getNumBuildingInfos() ||
+		getNumBuilding(eBuilding) <= 0 ||
+		!isBuildingCivicPrereqMet(eBuilding))
+		return false;
+	CvBuildingInfo const& kBuilding = GC.getInfo(eBuilding);
+	CivicTypes const eCivic = kBuilding.getPowerUpCivic();
+	if (eCivic != NO_CIVIC && !GET_PLAYER(getOwner()).isCivic(eCivic))
+		return false;
+	return kBuilding.getObsoleteTech() == NO_TECH ||
+		!GET_TEAM(getTeam()).isHasTech(kBuilding.getObsoleteTech());
 }
 
 int CvCity::getFTTWRPowerUpUnitCombatCount(BuildingTypes eBuilding) const
@@ -10157,8 +10170,13 @@ int CvCity::getFTTWRPowerUpNextThreshold(BuildingTypes eBuilding,
 		return 0;
 	if (iPurchases < iScheduleCount)
 		return kBuilding.getPowerUpThreshold(iPurchases);
+	if ((kBuilding.getPowerUpPromotionPoolCount() > 0 &&
+		iPurchases >= kBuilding.getPowerUpPromotionPoolCount()) ||
+		kBuilding.getPowerUpThresholdIncrement() <= 0)
+		return 0;
 	return kBuilding.getPowerUpThreshold(iScheduleCount - 1) +
-		100 * (iPurchases - iScheduleCount + 1);
+		kBuilding.getPowerUpThresholdIncrement() *
+		(iPurchases - iScheduleCount + 1);
 }
 
 int CvCity::getFTTWRPowerUpPromotionCount(BuildingTypes eBuilding,
@@ -10201,19 +10219,12 @@ bool CvCity::isFTTWRPowerUpPromotionValid(BuildingTypes eBuilding,
 	eUnitCombat < 0 || eUnitCombat >= GC.getNumUnitCombatInfos())
 		return false;
 	int const iTrack = findFTTWRPowerUpTrack(eBuilding, eUnitCombat);
-	if (iTrack < 0 || getNumBuilding(eBuilding) <= 0 ||
-		!isBuildingCivicPrereqMet(eBuilding))
-		return false;
-	static CivicTypes const eProfessionalMilitary = (CivicTypes)
-		GC.getInfoTypeForString("CIVIC_PROFESSIONAL_MILITARY", true);
-	CvPlayer const& kOwner = GET_PLAYER(getOwner());
-	if (eProfessionalMilitary == NO_CIVIC ||
-		!kOwner.isCivic(eProfessionalMilitary))
+	if (iTrack < 0 || !isFTTWRPowerUpActive(eBuilding))
 		return false;
 	CvBuildingInfo const& kBuilding = GC.getInfo(eBuilding);
-	if (kBuilding.getObsoleteTech() != NO_TECH &&
-		GET_TEAM(getTeam()).isHasTech(kBuilding.getObsoleteTech()))
+	if (!kBuilding.isPowerUpPromotionInPool(ePromotion))
 		return false;
+	CvPlayer const& kOwner = GET_PLAYER(getOwner());
 	for (size_t i = 0; i < m_aFTTWRPowerUpTracks[iTrack].m_aiPromotions.size(); ++i)
 	{
 		if (m_aFTTWRPowerUpTracks[iTrack].m_aiPromotions[i] == (int)ePromotion)
@@ -10330,22 +10341,20 @@ void CvCity::applyFTTWRPowerUpPromotions(CvUnit* pUnit, UnitTypes eUnit) const
 	for (size_t i = 0; i < m_aFTTWRPowerUpTracks.size(); ++i)
 	{
 		FTTWRPowerUpTrack const& kTrack = m_aFTTWRPowerUpTracks[i];
-		if (kTrack.m_eUnitCombat != eCombat)
+		if (kTrack.m_eUnitCombat != eCombat ||
+			!isFTTWRPowerUpActive(kTrack.m_eBuilding))
 			continue;
+		CivicTypes const eCivicGate = GC.getInfo(kTrack.m_eBuilding)
+			.getPowerUpPromotionCivicGate();
 		for (size_t j = 0; j < kTrack.m_aiPromotions.size(); ++j)
 			pUnit->addFTTWRPowerUpPromotion(
-				(PromotionTypes)kTrack.m_aiPromotions[j]);
+				(PromotionTypes)kTrack.m_aiPromotions[j], eCivicGate);
 	}
 }
 
 void CvCity::recordFTTWRPowerUpUnitBuilt(UnitTypes eUnit)
 {
 	if (eUnit < 0 || eUnit >= GC.getNumUnitInfos())
-		return;
-	static CivicTypes const eProfessionalMilitary = (CivicTypes)
-		GC.getInfoTypeForString("CIVIC_PROFESSIONAL_MILITARY", true);
-	if (eProfessionalMilitary == NO_CIVIC ||
-		!GET_PLAYER(getOwner()).isCivic(eProfessionalMilitary))
 		return;
 	UnitCombatTypes const eCombat = GC.getInfo(eUnit).getUnitCombatType();
 	if (eCombat == NO_UNITCOMBAT)
@@ -10355,10 +10364,7 @@ void CvCity::recordFTTWRPowerUpUnitBuilt(UnitTypes eUnit)
 		eBuilding = (BuildingTypes)(eBuilding + 1))
 	{
 		CvBuildingInfo const& kBuilding = GC.getInfo(eBuilding);
-		if (getNumBuilding(eBuilding) <= 0 ||
-			!isBuildingCivicPrereqMet(eBuilding) ||
-			(kBuilding.getObsoleteTech() != NO_TECH &&
-			GET_TEAM(getTeam()).isHasTech(kBuilding.getObsoleteTech())))
+		if (!isFTTWRPowerUpActive(eBuilding))
 			continue;
 		bool bTracksCombat = false;
 		for (int i = 0; i < kBuilding.getPowerUpUnitCombatCount(); ++i)
@@ -10386,24 +10392,14 @@ void CvCity::doFTTWRPowerUpAI()
 			AI_PERF_POWER_UP_AI);
 	if (isHuman())
 		return;
-	static CivicTypes const eProfessionalMilitary = (CivicTypes)
-		GC.getInfoTypeForString("CIVIC_PROFESSIONAL_MILITARY", true);
-	if (eProfessionalMilitary == NO_CIVIC ||
-		!GET_PLAYER(getOwner()).isCivic(eProfessionalMilitary))
-		return;
 	for (size_t iTrack = 0; iTrack < m_aFTTWRPowerUpTracks.size(); ++iTrack)
 	{
 		FTTWRPowerUpTrack const& kTrack = m_aFTTWRPowerUpTracks[iTrack];
 		BuildingTypes const eBuilding = kTrack.m_eBuilding;
 		UnitCombatTypes const eCombat = kTrack.m_eUnitCombat;
-		if (eBuilding < 0 || eBuilding >= GC.getNumBuildingInfos() ||
-			getNumBuilding(eBuilding) <= 0 ||
-			!isBuildingCivicPrereqMet(eBuilding))
+		if (!isFTTWRPowerUpActive(eBuilding))
 			continue;
 		CvBuildingInfo const& kBuilding = GC.getInfo(eBuilding);
-		if (kBuilding.getObsoleteTech() != NO_TECH &&
-			GET_TEAM(getTeam()).isHasTech(kBuilding.getObsoleteTech()))
-			continue;
 		while (getFTTWRPowerUpNextThreshold(eBuilding, eCombat) > 0 &&
 			getFTTWRPowerUpProgress(eBuilding, eCombat) >=
 			getFTTWRPowerUpNextThreshold(eBuilding, eCombat))
@@ -11092,6 +11088,14 @@ void CvCity::setNumRealBuildingTimed(BuildingTypes eBuilding, int iNewValue, boo
 
 	int const iOldNumBuilding = getNumBuilding(eBuilding);
 	m_aiNumRealBuilding.set(eBuilding, iNewValue);
+	/* A FreeBuilding grant is an entitlement, not an extra copy. Keep a free
+		copy only while the player has an active grant and this city has no real
+		copy. Reconcile the raw count here so the normal total-count delta below
+		accounts for the real/free transition exactly once. */
+	int const iDesiredFreeBuildingCount = (getOwner() != NO_PLAYER &&
+		GET_PLAYER(getOwner()).isBuildingFree(eBuilding) &&
+		getNumRealBuilding(eBuilding) == 0 ? 1 : 0);
+	m_aiNumFreeBuilding.set(eBuilding, iDesiredFreeBuildingCount);
 	m_bResourceCapacityBuildingLeaseCountDirty = true;
 	if (getNumRealBuilding(eBuilding) > 0)
 	{
@@ -11303,8 +11307,10 @@ void CvCity::setNumFreeBuilding(BuildingTypes eBuilding, int iNewValue)
 
 	int const iOldNumBuilding = getNumBuilding(eBuilding);
 	m_aiNumFreeBuilding.set(eBuilding, iNewValue);
-	if (iOldNumBuilding != getNumBuilding(eBuilding))
-		processBuilding(eBuilding, iNewValue - iOldNumBuilding);
+	int const iNewNumBuilding = getNumBuilding(eBuilding);
+	if (iOldNumBuilding != iNewNumBuilding)
+		processBuilding(eBuilding, iNewNumBuilding - iOldNumBuilding);
+	m_bResourceCapacityBuildingLeaseCountDirty = true;
 	if (GC.getInfo(eBuilding).getPowerUpUnitCombatCount() > 0)
 	{
 		if (getNumBuilding(eBuilding) > 0)

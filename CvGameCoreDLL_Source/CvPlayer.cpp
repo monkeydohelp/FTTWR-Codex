@@ -10665,22 +10665,17 @@ void CvPlayer::changeFreeBuildingCount(BuildingTypes eBuilding, int iChange)
 	if(iChange == 0)
 		return;
 
-	int const iOldFreeBuildingCount = getFreeBuildingCount(eBuilding);
-
 	m_aiFreeBuildingCount.add(eBuilding, iChange);
 	FAssert(getFreeBuildingCount(eBuilding) >= 0);
-
-	if (iOldFreeBuildingCount == 0)
+	/* Reconcile on every source-count change, not just the zero/positive
+		boundary. A city with a real copy needs no free copy; a city without one
+		gets exactly one while any source remains active. */
+	FOR_EACH_CITY_VAR(pLoopCity, *this)
 	{
-		FAssert(getFreeBuildingCount(eBuilding) > 0);
-		FOR_EACH_CITY_VAR(pLoopCity, *this)
-			pLoopCity->setNumFreeBuilding(eBuilding, 1);
-	}
-	else if (getFreeBuildingCount(eBuilding) == 0)
-	{
-		FAssert(iOldFreeBuildingCount > 0);
-		FOR_EACH_CITY_VAR(pLoopCity, *this)
-			pLoopCity->setNumFreeBuilding(eBuilding, 0);
+		int const iDesiredFreeBuildingCount =
+			(isBuildingFree(eBuilding) &&
+			pLoopCity->getNumRealBuilding(eBuilding) == 0 ? 1 : 0);
+		pLoopCity->setNumFreeBuilding(eBuilding, iDesiredFreeBuildingCount);
 	}
 
 }
@@ -11130,22 +11125,14 @@ void CvPlayer::setCivics(CivicOptionTypes eCivicOption, CivicTypes eNewValue)
 		processCivics(eOldCivic, -1);
 	if (getCivics(eCivicOption) != NO_CIVIC)
 		processCivics(getCivics(eCivicOption), 1);
-	static CivicTypes const eProfessionalMilitary = (CivicTypes)
-		GC.getInfoTypeForString("CIVIC_PROFESSIONAL_MILITARY", true);
-	if (eProfessionalMilitary != NO_CIVIC &&
-		(eOldCivic == eProfessionalMilitary ||
-		eNewValue == eProfessionalMilitary))
-	{
-		bool const bPowerUpActive = isCivic(eProfessionalMilitary);
-		int iPowerUpUnitIter = -1;
-		for (CvUnit* pUnit = firstUnit(&iPowerUpUnitIter); pUnit != NULL;
-			pUnit = nextUnit(&iPowerUpUnitIter))
-			pUnit->setFTTWRPowerUpPromotionsActive(bPowerUpActive);
-		int iPowerUpCityIter = -1;
-		for (CvCity* pCity = firstCity(&iPowerUpCityIter); pCity != NULL;
-			pCity = nextCity(&iPowerUpCityIter))
-			pCity->refreshFTTWRPowerUpAIReady();
-	}
+	int iPowerUpUnitIter = -1;
+	for (CvUnit* pUnit = firstUnit(&iPowerUpUnitIter); pUnit != NULL;
+		pUnit = nextUnit(&iPowerUpUnitIter))
+		pUnit->updateFTTWRPowerUpPromotionsActive();
+	int iPowerUpCityIter = -1;
+	for (CvCity* pCity = firstCity(&iPowerUpCityIter); pCity != NULL;
+		pCity = nextCity(&iPowerUpCityIter))
+		pCity->refreshFTTWRPowerUpAIReady();
 	if (bReprocessCivicBuildingEffects)
 	{
 		int iCityIter = -1;

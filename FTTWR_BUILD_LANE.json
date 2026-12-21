@@ -9,7 +9,7 @@
   "mechanics_contract_parent": "outputs/FTTWR_ACBASE_MECHANICS_CONTRACT_20260822.md",
   "dll": {
     "path": "Assets/CvGameCoreDLL.dll",
-    "sha256": "22BEA634304B5A6A6F3CC53E81475149F59BBEABF03F2BC2B224631C3E9C71A2"
+    "sha256": "1B92326B4FB1CBC1B7079E971B79D14785C0DC76420028CD9C3D63F43452FD2B"
   },
   "latest_ai_performance_instrumentation_build": {
     "date": "2026-11-01",
@@ -519,7 +519,7 @@
     "runtime_dll_sha256": "663C208E5CC1CC19E74CDCBF9B7242D3E29B2A31FAC2F423ABE8AD4C76BBB5DC",
     "pdb_sha256": "558E005E8B6B3C2C7C57361C01F707116382FD2553D38E3E15A5331DEB4388BE",
     "previous_runtime_backup": "DevKit/Backups/20261001-unitclass-cap-context-predeploy-01",
-    "runtime_reproduction": "The user-provided turn-192 screenshot shows the assertion in CvPlayer::isUnitClassMaxedOut (CvPlayer.cpp line 10451). Saved reproduction: the unit-cap reproduction save (local path withheld), SHA-256 9F05B70933C24AB0A3265920565E7744DAD1C63721A15D888CA8EE4DBBFC15FA. The diagnostic DLL/PDB are deployed; replay and runtime capture remain pending."
+    "runtime_reproduction": "The user-provided turn-192 screenshot shows the assertion in CvPlayer::isUnitClassMaxedOut (CvPlayer.cpp line 10451). Saved reproduction: C:/Users/johnn/Documents/My Games/Beyond the Sword/Saves/single/unit cap error.CivBeyondSwordSave, SHA-256 9F05B70933C24AB0A3265920565E7744DAD1C63721A15D888CA8EE4DBBFC15FA. The diagnostic DLL/PDB are deployed; replay and runtime capture remain pending."
   },
   "latest_behavioral_fix": {
     "date": "2026-10-01",
@@ -996,7 +996,21 @@
     "build_script": "DevKit/Scripts/Build-ScaledNumCallerAssert.cmd",
     "runtime_verification": "Installed in FTTW-R Test with Civ4 closed. Pending reproduction; load the same save and advance through the failing turn."
   },
-  "latest_recruitment_immigrant_limit_build": {"date":"2026-12-15","scope":"Remove the Immigrant join-city population cap in FTTW-R Test","implementation":"JoinCityPopulationLimit=0 now means unlimited. UnitInfo validation accepts zero, CvUnit applies a configured cap only when it is positive, and the join-action widget selects the uncapped Help key. Civic Help, unit Help, and Civilopedia text were updated.","static_validation":"Compiled 169 C++ sources plus the precompiled-header translation unit and linked an x86 PE32 Assert DLL. Candidate named-export count is 1277 and matches the previous Test DLL. UnitInfo and CivicInfo XDR validation passed. Changed game text parsed successfully.","build_configuration":"VC++ Toolkit 2003 13.10.3077, Windows SDK 7.0A, Boost 1.32, Python 2.4. Full Assert build with /Zd, /DEBUG, /WX, /W4, and FASSERT_ENABLE.","runtime_dll_sha256":"799745BE36910137CDD6FEBCC74603027B76637394BB0C65312F650775FB4417","pdb_sha256":"E93BD4574148783D2A0C6D50B34DE1DAD38E5B998931AD22AA241C48B543C5F6","candidate_map_sha256":"D2E68E603B1A748D015A17D99E1AA82D47EDED1BCBD02979D813DC2CEDEF5EBC","predeploy_backup":"DevKit/Backups/20261215-recruitment-unlimited-immigrant-predeploy-01","build_log":"DevKit/Reports/20261215-recruitment-immigrant-limit-vc71-local01-build.log","build_report":"DevKit/Reports/20261215-recruitment-immigrant-limit-build.md","build_script":"DevKit/Scripts/Build-RecruitmentImmigrantLimit-VC71-Local.ps1","runtime_verification":"Installed in FTTW-R Test. No game launch, settlement above population seven, save/reload, or uncapped-tooltip runtime verification has been performed. Stable FTTW-R was not changed."},
+  "latest_recruitment_immigrant_limit_build": {
+    "date": "2026-12-15",
+    "scope": "Remove the Immigrant join-city population cap in FTTW-R Test",
+    "implementation": "JoinCityPopulationLimit=0 now means unlimited. UnitInfo validation accepts zero, CvUnit applies a configured cap only when it is positive, and the join-action widget selects the uncapped Help key. Civic Help, unit Help, and Civilopedia text were updated.",
+    "static_validation": "Compiled 169 C++ sources plus the precompiled-header translation unit and linked an x86 PE32 Assert DLL. Candidate named-export count is 1277 and matches the previous Test DLL. UnitInfo and CivicInfo XDR validation passed. Changed game text parsed successfully.",
+    "build_configuration": "VC++ Toolkit 2003 13.10.3077, Windows SDK 7.0A, Boost 1.32, Python 2.4. Full Assert build with /Zd, /DEBUG, /WX, /W4, and FASSERT_ENABLE.",
+    "runtime_dll_sha256": "799745BE36910137CDD6FEBCC74603027B76637394BB0C65312F650775FB4417",
+    "pdb_sha256": "E93BD4574148783D2A0C6D50B34DE1DAD38E5B998931AD22AA241C48B543C5F6",
+    "candidate_map_sha256": "D2E68E603B1A748D015A17D99E1AA82D47EDED1BCBD02979D813DC2CEDEF5EBC",
+    "predeploy_backup": "DevKit/Backups/20261215-recruitment-unlimited-immigrant-predeploy-01",
+    "build_log": "DevKit/Reports/20261215-recruitment-immigrant-limit-vc71-local01-build.log",
+    "build_report": "DevKit/Reports/20261215-recruitment-immigrant-limit-build.md",
+    "build_script": "DevKit/Scripts/Build-RecruitmentImmigrantLimit-VC71-Local.ps1",
+    "runtime_verification": "Installed in FTTW-R Test. No game launch, settlement above population seven, save/reload, or uncapped-tooltip runtime verification has been performed. Stable FTTW-R was not changed."
+  },
   "latest_recruitment_survivalism_combat_strength_build": {
     "date": "2026-12-15",
     "scope": "Add the approved Survivalism land combat-strength modifier in FTTW-R Test.",
@@ -1025,27 +1039,63 @@
     "build_report": "DevKit/Reports/20261216-citizen-police-build.md",
     "runtime_verification": "Civ4 was closed during deployment and was not launched. Garrison display and stacking, promotion acquisition, civic switching, capacity release, save/reload, and AI use remain pending. Stable FTTW-R was not changed."
   },
-  "latest_recruitment_civics_build": {"date":"2026-12-16","scope":"Complete the approved first-pass Recruitment civic branch implementation in FTTW-R Test.","implementation":"Recruitment content and previously approved mechanics are implemented for Refuge, Citizenship, Survivalism, Penal System, and Slavery. Corrected Immigrant civic gating, unlimited Citizen specialist access, Forager Crab eligibility and Crab yields, invalid Slave build data, Chain Gang promotion text references, and legacy Text XML encoding.","static_validation":"All 12 affected owning XDR collections passed. All 93 Text XML files parsed. Twelve affected Type collections had no duplicate IDs. A fresh Test startup reached Begin MenuManager; the updated XML load had no failure/error/assert/exception matches and PythonErr.log was empty.","build_configuration":"Clean isolated full-source VC7.1 Assert build, Toolkit 2003 compiler 13.10.3077, Windows SDK 7.0A, Boost 1.32, Python 2.4, /Zd, /WX, /W4, /DEBUG, FASSERT_ENABLE.","compiled_translation_units":170,"machine":"PE32 x86","named_exports":1277,"candidate_dll_sha256":"22BEA634304B5A6A6F3CC53E81475149F59BBEABF03F2BC2B224631C3E9C71A2","runtime_dll_sha256":"22BEA634304B5A6A6F3CC53E81475149F59BBEABF03F2BC2B224631C3E9C71A2","pdb_sha256":"336A44E5820B739AE52E57CB43D6135F3E421D2ECDE62D827AB5A90021D7E709","predeploy_backup":"DevKit/Backups/20261216-recruitment-final-predeploy-01","build_script":"DevKit/Scripts/Build-Recruitment-Final-VC71-Assert02-20261216.ps1","build_log":"DevKit/Reports/20261216-recruitment-final-vc71-assert02-build.log","build_report":"DevKit/Reports/20261216-recruitment-civics-final-build.md","runtime_verification":"User confirmed launch. init.log records Mods\\FTTW-R Test and Begin MenuManager. Startup/menu smoke only; civic mechanics, AI, civic switching, save/reload, and balance gameplay remain to be exercised. Stable FTTW-R was not changed in this pass."},
-  "latest_usa_map_vault_spacing_fix": {
-    "date": "2026-12-18",
-    "scope": "Prevent Vault features from clustering in the FTTWR_USA Phase 1 working map.",
-    "spacing_rule": "Minimum Civ4 plot distance 4, leaving at least three intervening plots; diagonal distance is included.",
-    "implementation": "Initial placement and a final feature-layer audit enforce the same threshold. Conflicting Vaults are moved to legal land within radius 6 where possible, or removed if no legal site exists.",
-    "map_script": "PrivateMaps/FTTWR_USA.py",
-    "map_script_sha256": "0BF0D9B142B8831ED2CC6611B6C042A8226FB62B62B34D7457B0BAC5474385CE",
+  "latest_recruitment_civics_build": {
+    "date": "2026-12-16",
+    "scope": "Complete the approved first-pass Recruitment civic branch implementation in FTTW-R Test.",
+    "implementation": "Recruitment content and previously approved mechanics are implemented for Refuge, Citizenship, Survivalism, Penal System, and Slavery. Corrected Immigrant civic gating, unlimited Citizen specialist access, Forager Crab eligibility and Crab yields, invalid Slave build data, Chain Gang promotion text references, and legacy Text XML encoding.",
+    "static_validation": "All 12 affected owning XDR collections passed. All 93 Text XML files parsed. Twelve affected Type collections had no duplicate IDs. A fresh Test startup reached Begin MenuManager; the updated XML load had no failure/error/assert/exception matches and PythonErr.log was empty.",
+    "build_configuration": "Clean isolated full-source VC7.1 Assert build, Toolkit 2003 compiler 13.10.3077, Windows SDK 7.0A, Boost 1.32, Python 2.4, /Zd, /WX, /W4, /DEBUG, FASSERT_ENABLE.",
+    "compiled_translation_units": 170,
+    "machine": "PE32 x86",
+    "named_exports": 1277,
+    "candidate_dll_sha256": "22BEA634304B5A6A6F3CC53E81475149F59BBEABF03F2BC2B224631C3E9C71A2",
     "runtime_dll_sha256": "22BEA634304B5A6A6F3CC53E81475149F59BBEABF03F2BC2B224631C3E9C71A2",
-    "static_validation": "Source review confirmed candidate-site spacing and final Vault feature-layer spacing use the same four-plot threshold; failed relocation removes the conflicting feature.",
-    "runtime_verification": "User reports earlier successful in-game script runs. The latest pre-correction map had adjacent Vaults. No new map has been generated since this correction; runtime spacing verification is pending."
+    "pdb_sha256": "336A44E5820B739AE52E57CB43D6135F3E421D2ECDE62D827AB5A90021D7E709",
+    "predeploy_backup": "DevKit/Backups/20261216-recruitment-final-predeploy-01",
+    "build_script": "DevKit/Scripts/Build-Recruitment-Final-VC71-Assert02-20261216.ps1",
+    "build_log": "DevKit/Reports/20261216-recruitment-final-vc71-assert02-build.log",
+    "build_report": "DevKit/Reports/20261216-recruitment-civics-final-build.md",
+    "runtime_verification": "User confirmed launch. init.log records Mods\\FTTW-R Test and Begin MenuManager. Startup/menu smoke only; civic mechanics, AI, civic switching, save/reload, and balance gameplay remain to be exercised. Stable FTTW-R was not changed in this pass."
   },
-  "latest_test_lane_candidate": {
-    "date": "2026-12-18",
-    "source_base_revision": "86c28c02ac30a4d1ffc28d5ce43731fd50ef9c01",
-    "candidate_revision": "115d44d9e47e7a10b08389f9733ca636505008f3",
-    "tracked_file_count": 3196,
-    "changed_file_count": 1111,
-    "runtime_dll_sha256": "22BEA634304B5A6A6F3CC53E81475149F59BBEABF03F2BC2B224631C3E9C71A2",
-    "map_script_sha256": "0BF0D9B142B8831ED2CC6611B6C042A8226FB62B62B34D7457B0BAC5474385CE",
-    "design_report": "DevKit/Reports/20261218-usa-map-vault-spacing.md",
-    "runtime_verification": "User confirms prior in-game map-script runs; the Vault-spacing correction still needs a fresh generated map and pairwise spacing check."
+  "latest_seasonal_calendar_build": {
+    "date": "2026-12-19",
+    "scope": "Implement eight-step seasonal calendar across all configured game speeds in FTTW-R Test.",
+    "implementation": "CALENDAR_SEASONS with a 2100 start; eight Early/Late season labels; shared DLL progression maps each selected game speed turn range to 1600 ticks over 200 years, clamping the final playable date to 2300.",
+    "game_speed_turn_counts": {
+      "GAMESPEED_MARATHON": 1250,
+      "GAMESPEED_EPIC": 750,
+      "GAMESPEED_NORMAL": 500,
+      "GAMESPEED_QUICK": 335
+    },
+    "static_validation": "Changed XML parsed; all eight season labels resolve; start/calendar values confirmed; static endpoints reach 2100 and 2300 for all four speeds.",
+    "build_configuration": "Clean full-source VC++ Toolkit 2003 / VC7.1 Assert build, /Zd, FASSERT_ENABLE, /WX, /W4, /DEBUG; 170 translation units; PE32 x86. NMAKE sandbox process spawn failed, then direct compiler launch hit Windows error 623; successful build used the direct local compiler/linker route.",
+    "compiled_translation_units": 170,
+    "machine": "PE32 x86",
+    "runtime_dll_sha256": "BF34E4DBC1B2D97221F36CC96101E150D664CCD28274CF17F0CC79EC4026C268",
+    "pdb_sha256": "1637802AE016AF967A5DCBCB19EA2156C79F3E02ED53A69D78BF40F496FFF124",
+    "predeploy_backup": "DevKit/Backups/20261219-seasonal-calendar-predeploy-01",
+    "build_script": "DevKit/Scripts/Build-SeasonalCalendar-VC71-Assert-20261219-Retry01.ps1",
+    "build_log": "DevKit/Reports/20261219-seasonal-calendar-vc71-assert-direct-retry01-build.log",
+    "nmake_failure_log": "DevKit/Reports/20261219-seasonal-calendar-vc71-assert-build.log",
+    "restricted_compiler_failure_log": "DevKit/Reports/20261219-seasonal-calendar-vc71-assert-direct-build.log",
+    "runtime_verification": "Installed in FTTW-R Test with Civ IV closed. The game was not launched. In-game XML/date display and save/reload remain pending. Faster speeds skip some seasonal labels between turns because their turn counts are below the 1600 seasonal ticks. Stable FTTW-R was not changed."
+  },
+  "latest_economy_civics_build": {
+    "date": "2026-12-20",
+    "scope": "Implement the approved Economy civic group in FTTW-R Test: Barter, Bottle Caps, Stocks and Shares, Military Control, and Printed Currency.",
+    "implementation": "Added 12 building types and classes, including the Bottle Caps, Printed Currency, and Currency Trust synthetic network resources. Applied approved specialist and improvement effects, resource-linked local buildings, National/World Wonder grants, and the Military Control Logistics Corp Office/Supply Depot. The Office uses XML-configured land-combat tracks, 5/15/30/50/80/120 thresholds, a 5 Gold multiplier, and six curated Supply Network/Forward Logistics promotions with per-category priorities. Existing shared Power Up support handles production-earned progress, city/category persistence, capture reset, and civic pause/purchased-promotion retention. Existing shared FreeBuilding behavior avoids duplicate copies where cities already own the granted building. Removed only CIVIC_PRINTED_CURRENCY from the two Cash Printer civic prerequisite lists; retained technology, local Bank variant, and city-type gates. No unit records were added.",
+    "static_validation": "Five owning XDR schema validations passed (CivicInfo, BuildingInfo, BuildingClassInfo, BonusInfo, PromotionInfo); changed Text XML parsed. Semantic audit passed for 12 buildings/classes, 3 resource IDs, 6 promotions, references, Power Up categories/pool/priorities, Cash Printer gates, and duplicate Type IDs in affected collections. Generator rerun was byte-identical for all six XML files.",
+    "build_configuration": "Clean isolated VC++ Toolkit 2003 / VC7.1 Assert build, Windows SDK 7.0A, Boost 1.32, Python 2.4, /Zd, FASSERT_ENABLE, /WX, /W4, full-source PCH rebuild and 170 translation units. A restricted compiler launch failed before compilation with Windows Illegal System DLL Relocation; the documented local-toolchain invocation compiled and linked successfully.",
+    "compiled_translation_units": 170,
+    "machine": "PE32 x86",
+    "candidate_dll_sha256": "1B92326B4FB1CBC1B7079E971B79D14785C0DC76420028CD9C3D63F43452FD2B",
+    "runtime_dll_sha256": "1B92326B4FB1CBC1B7079E971B79D14785C0DC76420028CD9C3D63F43452FD2B",
+    "pdb_sha256": "8749584452FEF464C000B1EAB8408B1DF0A52AD40D98969AD7848DBE27C602D2",
+    "predeploy_backup": "DevKit/Backups/20261220-economy-civics-predeploy-01",
+    "build_script": "DevKit/Scripts/Build-EconomyCivics-VC71-Assert-20261220-02.ps1",
+    "build_log": "DevKit/Reports/20261220-economy-civics-vc71-assert-02-build.log",
+    "restricted_compiler_failure_log": "DevKit/Reports/20261220-economy-civics-vc71-assert-01-build.log",
+    "build_report": "DevKit/Reports/20261220-economy-civics-build.md",
+    "runtime_verification": "User reports the game launched successfully after deployment, confirming startup smoke only. No gameplay mechanics, AI, grants, Power Up purchases, civic switching, save/reload, or balance behavior has been verified yet. Stable FTTW-R was not changed."
   }
 }

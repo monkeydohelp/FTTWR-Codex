@@ -13530,36 +13530,49 @@ int CvUnit::collateralDamageMaxUnits() const
 }
 
 
-void CvUnit::addFTTWRPowerUpPromotion(PromotionTypes ePromotion)
+void CvUnit::addFTTWRPowerUpPromotion(PromotionTypes ePromotion,
+	CivicTypes eCivicGate)
 {
-	if (ePromotion < 0 || ePromotion >= GC.getNumPromotionInfos() ||
-		isHasPromotion(ePromotion))
+	if (ePromotion < 0 || ePromotion >= GC.getNumPromotionInfos())
 		return;
 	for (size_t i = 0; i < m_aiFTTWRPowerUpPromotions.size(); ++i)
 	{
-		if (m_aiFTTWRPowerUpPromotions[i] == (int)ePromotion)
+		if (m_aiFTTWRPowerUpPromotions[i] == (int)ePromotion &&
+			m_aiFTTWRPowerUpPromotionCivics[i] == (int)eCivicGate)
 			return;
 	}
+	if (isHasPromotion(ePromotion) &&
+		std::find(m_aiFTTWRPowerUpPromotions.begin(),
+			m_aiFTTWRPowerUpPromotions.end(), (int)ePromotion) ==
+			m_aiFTTWRPowerUpPromotions.end())
+		return;
 	m_aiFTTWRPowerUpPromotions.push_back((int)ePromotion);
-	static CivicTypes const eProfessionalMilitary = (CivicTypes)
-		GC.getInfoTypeForString("CIVIC_PROFESSIONAL_MILITARY", true);
-	if (eProfessionalMilitary != NO_CIVIC &&
-		GET_PLAYER(getOwner()).isCivic(eProfessionalMilitary))
-		setHasPromotion(ePromotion, true);
+	m_aiFTTWRPowerUpPromotionCivics.push_back((int)eCivicGate);
+	updateFTTWRPowerUpPromotionsActive();
 }
 
-void CvUnit::setFTTWRPowerUpPromotionsActive(bool bActive)
+void CvUnit::updateFTTWRPowerUpPromotionsActive()
 {
-	static CivicTypes const eProfessionalMilitary = (CivicTypes)
-		GC.getInfoTypeForString("CIVIC_PROFESSIONAL_MILITARY", true);
-	bool const bApply = bActive && eProfessionalMilitary != NO_CIVIC &&
-		GET_PLAYER(getOwner()).isCivic(eProfessionalMilitary);
 	for (size_t i = 0; i < m_aiFTTWRPowerUpPromotions.size(); ++i)
 	{
 		int const iPromotion = m_aiFTTWRPowerUpPromotions[i];
 		if (iPromotion < 0 || iPromotion >= GC.getNumPromotionInfos())
 			continue;
 		PromotionTypes const ePromotion = (PromotionTypes)iPromotion;
+		bool bApply = false;
+		for (size_t j = 0; j < m_aiFTTWRPowerUpPromotions.size(); ++j)
+		{
+			if (m_aiFTTWRPowerUpPromotions[j] != iPromotion)
+				continue;
+			int const iCivic = m_aiFTTWRPowerUpPromotionCivics[j];
+			if (iCivic == NO_CIVIC ||
+				(iCivic >= 0 && iCivic < GC.getNumCivicInfos() &&
+				GET_PLAYER(getOwner()).isCivic((CivicTypes)iCivic)))
+			{
+				bApply = true;
+				break;
+			}
+		}
 		if (bApply && !m_abHasPromotion.get(ePromotion))
 			setHasPromotion(ePromotion, true);
 		else if (!bApply && m_abHasPromotion.get(ePromotion))
@@ -14015,6 +14028,7 @@ void CvUnit::read(FDataStreamBase* pStream)
 			m_iCommandAuraSupportCombatPercent);
 	}
 	m_aiFTTWRPowerUpPromotions.clear();
+	m_aiFTTWRPowerUpPromotionCivics.clear();
 	if ((uiFlag & FTTWR_POWERUP_UNIT_SAVE_FLAG) != 0)
 	{
 		int iPowerUpPromotionCount = 0;
@@ -14024,7 +14038,32 @@ void CvUnit::read(FDataStreamBase* pStream)
 			int iPromotion = NO_PROMOTION;
 			pStream->Read(&iPromotion);
 			if (iPromotion >= 0 && iPromotion < GC.getNumPromotionInfos())
+			{
 				m_aiFTTWRPowerUpPromotions.push_back(iPromotion);
+				m_aiFTTWRPowerUpPromotionCivics.push_back((int)
+					GC.getInfoTypeForString("CIVIC_PROFESSIONAL_MILITARY", true));
+			}
+		}
+	}
+	if ((uiFlag & FTTWR_POWERUP_CIVIC_SAVE_FLAG) != 0)
+	{
+		m_aiFTTWRPowerUpPromotions.clear();
+		m_aiFTTWRPowerUpPromotionCivics.clear();
+		int iPowerUpPromotionCount = 0;
+		pStream->Read(&iPowerUpPromotionCount);
+		iPowerUpPromotionCount = std::max(0, std::min(iPowerUpPromotionCount,
+			GC.getNumPromotionInfos() * 2));
+		for (int i = 0; i < iPowerUpPromotionCount; ++i)
+		{
+			int iPromotion = NO_PROMOTION;
+			int iCivic = NO_CIVIC;
+			pStream->Read(&iPromotion);
+			pStream->Read(&iCivic);
+			if (iPromotion >= 0 && iPromotion < GC.getNumPromotionInfos())
+			{
+				m_aiFTTWRPowerUpPromotions.push_back(iPromotion);
+				m_aiFTTWRPowerUpPromotionCivics.push_back(iCivic);
+			}
 		}
 	}
 	// Promotion arrays are not serialized separately; rebuild them from the
@@ -14032,10 +14071,7 @@ void CvUnit::read(FDataStreamBase* pStream)
 	rebuildRaceCategoryModifiers();
 	rebuildWorkerPromotionEffects();
 	rebuildPillagePromotionEffects();
-	static CivicTypes const eProfessionalMilitary = (CivicTypes)
-		GC.getInfoTypeForString("CIVIC_PROFESSIONAL_MILITARY", true);
-	setFTTWRPowerUpPromotionsActive(eProfessionalMilitary != NO_CIVIC &&
-		GET_PLAYER(getOwner()).isCivic(eProfessionalMilitary));
+	updateFTTWRPowerUpPromotionsActive();
 }
 
 
@@ -14055,7 +14091,7 @@ void CvUnit::write(FDataStreamBase* pStream)
 		ARCHID_SLAVERY_UNIT_LABOR_COUNTS_SAVE_FLAG |
 		static_cast<uint>(BORDER_CITY_TIED_UNIT_SAVE_FLAG) |
 		static_cast<uint>(COMMAND_AURA_UNIT_SAVE_FLAG) |
-		static_cast<uint>(FTTWR_POWERUP_UNIT_SAVE_FLAG);
+		static_cast<uint>(FTTWR_POWERUP_CIVIC_SAVE_FLAG);
 	// advc.313 plus optional ResourceCapacity and Archid slavery blocks.
 	pStream->Write(uiFlag);
 	REPRO_TEST_BEGIN_WRITE(CvString::format("Unit(%d,%d,%d)", getID(), getX(), getY()));
@@ -14181,7 +14217,10 @@ void CvUnit::write(FDataStreamBase* pStream)
 	pStream->Write((int)m_aiFTTWRPowerUpPromotions.size());
 	for (size_t iPowerUp = 0; iPowerUp < m_aiFTTWRPowerUpPromotions.size();
 		++iPowerUp)
+	{
 		pStream->Write(m_aiFTTWRPowerUpPromotions[iPowerUp]);
+		pStream->Write(m_aiFTTWRPowerUpPromotionCivics[iPowerUp]);
+	}
 	REPRO_TEST_END_WRITE();
 }
 

@@ -101,6 +101,10 @@
 	<ElementType name="PowerUpUnitCombatList" content="textOnly"/>
 	<ElementType name="PowerUpThresholdSchedule" content="textOnly"/>
 	<ElementType name="PowerUpGoldMultiplier" content="textOnly" dt:type="int"/>
+	<ElementType name="PowerUpThresholdIncrement" content="textOnly" dt:type="int"/>
+	<ElementType name="PowerUpCivic" content="textOnly"/>
+	<ElementType name="PowerUpPromotionCivicGate" content="textOnly"/>
+	<ElementType name="PowerUpPromotionPoolList" content="textOnly"/>
 	<ElementType name="PowerUpPromotionPriorityList" content="textOnly"/>
 	<ElementType name="FreeBuilding" content="textOnly"/>
 	<ElementType name="bTeamShare" content="textOnly" dt:type="boolean"/>
@@ -538,6 +542,10 @@
 		<element type="PowerUpUnitCombatList" minOccurs="0"/>
 		<element type="PowerUpThresholdSchedule" minOccurs="0"/>
 		<element type="PowerUpGoldMultiplier" minOccurs="0"/>
+		<element type="PowerUpThresholdIncrement" minOccurs="0"/>
+		<element type="PowerUpCivic" minOccurs="0"/>
+		<element type="PowerUpPromotionCivicGate" minOccurs="0"/>
+		<element type="PowerUpPromotionPoolList" minOccurs="0"/>
 		<element type="PowerUpPromotionPriorityList" minOccurs="0"/>
 		<element type="FreeBuilding"/>
 		<element type="FreePromotion"/>

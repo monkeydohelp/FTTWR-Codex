@@ -56,7 +56,7 @@
 		<Attribute Class="RegionTest">0</Attribute>
 		<ArtRef Name="art:crop">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/crops_w.nif::2x1</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_WILD_HERBS</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -69,7 +69,7 @@
 		</ArtRef>
 		<ArtRef Name="art:crop">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/crops_uw.nif::2x1</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_WILD_HERBS</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -82,7 +82,7 @@
 		</ArtRef>
 		<ArtRef Name="art:crop">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/crops_i_w.nif::2x1</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_WILD_HERBS</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -95,7 +95,7 @@
 		</ArtRef>
 		<ArtRef Name="art:crop">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/crops_i_uw.nif::2x1</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_WILD_HERBS</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -116,7 +116,7 @@
 		<Attribute Class="RegionTest">0</Attribute>
 		<ArtRef Name="art:crop">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/crops_w.nif::2x2</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_WILD_HERBS</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -129,7 +129,7 @@
 		</ArtRef>
 		<ArtRef Name="art:crop">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/crops_uw.nif::2x2</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_WILD_HERBS</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -142,7 +142,7 @@
 		</ArtRef>
 		<ArtRef Name="art:crop">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/crops_i_w.nif::2x2</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_WILD_HERBS</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -155,7 +155,7 @@
 		</ArtRef>
 		<ArtRef Name="art:crop">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/crops_i_uw.nif::2x2</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_WILD_HERBS</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -176,7 +176,7 @@
 		<Attribute Class="RegionTest">0</Attribute>
 		<ArtRef Name="art:crop">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/crops_w.nif::2x3</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_WILD_HERBS</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -191,7 +191,7 @@
 		</ArtRef>
 		<ArtRef Name="art:crop">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/crops_uw.nif::2x3</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_WILD_HERBS</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -205,7 +205,7 @@
 		</ArtRef>
 		<ArtRef Name="art:crop">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/crops_i_w.nif::2x3</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_WILD_HERBS</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -220,7 +220,7 @@
 		</ArtRef>
 		<ArtRef Name="art:crop">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/crops_i_uw.nif::2x3</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_WILD_HERBS</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -242,7 +242,7 @@
 		<Attribute Class="RegionTest">0</Attribute>
 		<ArtRef Name="art:crop">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/crops_w.nif::4x2</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_WILD_HERBS</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -255,7 +255,7 @@
 		</ArtRef>
 		<ArtRef Name="art:crop">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/crops_uw.nif::4x2</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_WILD_HERBS</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -268,7 +268,7 @@
 		</ArtRef>
 		<ArtRef Name="art:crop">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/crops_i_w.nif::4x2</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_WILD_HERBS</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -281,7 +281,7 @@
 		</ArtRef>
 		<ArtRef Name="art:crop">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/crops_i_uw.nif::4x2</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_WILD_HERBS</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -1672,47 +1672,27 @@
 		<Attribute Class="Scalar">bNotBFS:1</Attribute>
 		<ArtRef Name="art:IMPROVEMENT_FARM1">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/an_eu_farm02.nif</Attribute>
-			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Scale>0.5</Scale>
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM2">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/an_eu_farm03.nif</Attribute>
-			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 		</ArtRef>
-		<ArtRef Name="art:IMPROVEMENT_FARM1">
-			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/med_eu_farm02.nif</Attribute>
-			<Attribute Class="Era">ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
-			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
-			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
-			<Scale>0.5</Scale>
-		</ArtRef>
-		<ArtRef Name="art:IMPROVEMENT_FARM2">
-			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/med_eu_farm03.nif</Attribute>
-			<Attribute Class="Era">ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
-			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
-			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
-			<Scale>0.5</Scale>
-		</ArtRef>
-		
-		<ArtRef Name="art:IMPROVEMENT_FARM1">
+		<ArtRef Name="art:IMPROVEMENT_MODERN_FARM1">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/mod_eu_farm02.nif</Attribute>
-			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.5</Scale>
 		</ArtRef>
-		<ArtRef Name="art:IMPROVEMENT_FARM2">
+		<ArtRef Name="art:IMPROVEMENT_MODERN_FARM2">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/mod_eu_farm03.nif</Attribute>
-			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.5</Scale>
 		</ArtRef>
-		<ArtRef Name="art:IMPROVEMENT_FARM2">
+		<ArtRef Name="art:IMPROVEMENT_MODERN_FARM2">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/mod_eu_farm04.nif</Attribute>
-			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.5</Scale>
@@ -1723,9 +1703,8 @@
 		<Width>4</Width>
 		<Height>4</Height>
 		<Attribute Class="Scalar">bNotBFS:1</Attribute>
-		<!-- ancient and classical farms -->
+		<!-- Basic Farm uses early-era farm art -->
 		<ArtRef Name="goal:IMPROVEMENT_FARM">
-			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_CABBAGE,!BONUS_WILD_HERBS,!BONUS_CORN</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/an_eu_farm01.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
@@ -1738,7 +1717,6 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM">
-			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
 			<Attribute Class="Bonus">BONUS_CORN</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/an_eu_farm01.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
@@ -1751,7 +1729,6 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM">
-			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/an_eu_farm01.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Bonus">BONUS_CABBAGE,BONUS_WILD_HERBS</Attribute>
@@ -1761,15 +1738,13 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Rotate>-45</Rotate>
 		</ArtRef>
-		
-		<!-- medieval farms -->
-		<ArtRef Name="goal:IMPROVEMENT_FARM">
-			<Attribute Class="Era">ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+		<!-- Modern Farm uses vanilla industrial-era farm art -->
+		<ArtRef Name="goal:IMPROVEMENT_MODERN_FARM">
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_CABBAGE,!BONUS_WILD_HERBS,!BONUS_CORN</Attribute>
-			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/med_eu_farm01.nif</Attribute>
-			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/med_eu_farm01.kfm</Attribute>
-			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM1</Attribute>
-			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM2</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/mod_eu_farm01.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/mod_eu_farm01.kfm</Attribute>
+			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_MODERN_FARM1</Attribute>
+			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_MODERN_FARM2</Attribute>
 			<Attribute Class="Scalar">iCropAreaMultiplier:12</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -1778,13 +1753,12 @@
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.5</Scale>
 		</ArtRef>
-		<ArtRef Name="goal:IMPROVEMENT_FARM">
-			<Attribute Class="Era">ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+		<ArtRef Name="goal:IMPROVEMENT_MODERN_FARM">
 			<Attribute Class="Bonus">BONUS_CORN</Attribute>
-			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/med_eu_farm01.nif</Attribute>
-			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/med_eu_farm01.kfm</Attribute>
-			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM1</Attribute>
-			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM2</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/mod_eu_farm01.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/mod_eu_farm01.kfm</Attribute>
+			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_MODERN_FARM1</Attribute>
+			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_MODERN_FARM2</Attribute>
 			<Attribute Class="Scalar">iCropAreaMultiplier:10</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -1793,66 +1767,18 @@
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.5</Scale>
 		</ArtRef>
-		<ArtRef Name="goal:IMPROVEMENT_FARM">
-			<Attribute Class="Era">ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
-			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/med_eu_farm01.nif</Attribute>
-			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/med_eu_farm01.kfm</Attribute>
+		<ArtRef Name="goal:IMPROVEMENT_MODERN_FARM">
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/mod_eu_farm01.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/mod_eu_farm01.kfm</Attribute>
 			<Attribute Class="Bonus">BONUS_CABBAGE,BONUS_WILD_HERBS</Attribute>
-			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM1</Attribute>
-			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM2</Attribute>
+			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_MODERN_FARM1</Attribute>
+			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_MODERN_FARM2</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Rotate>-45</Rotate>
 			<Scale>0.5</Scale>
 		</ArtRef>
-		
-		<!-- industrial/modern/future farms -->
-		<ArtRef Name="goal:IMPROVEMENT_FARM">
-			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
-			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_CABBAGE,!BONUS_WILD_HERBS,!BONUS_CORN</Attribute>
-			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/mod_eu_farm01.nif</Attribute>
-			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/mod_eu_farm01.kfm</Attribute>
-			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM1</Attribute>
-			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:12</Attribute>
-			<Attribute Class="Scalar">bCutTrees:1</Attribute>
-			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
-			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
-			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
-			<Scale>0.5</Scale>
-		</ArtRef>
-		<ArtRef Name="goal:IMPROVEMENT_FARM">
-			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
-			<Attribute Class="Bonus">BONUS_CORN</Attribute>
-			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/mod_eu_farm01.nif</Attribute>
-			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/mod_eu_farm01.kfm</Attribute>
-			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM1</Attribute>
-			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:10</Attribute>
-			<Attribute Class="Scalar">bCutTrees:1</Attribute>
-			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
-			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
-			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
-			<Scale>0.5</Scale>
-		</ArtRef>
-		<ArtRef Name="goal:IMPROVEMENT_FARM">
-			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
-			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/mod_eu_farm01.nif</Attribute>
-			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/mod_eu_farm01.kfm</Attribute>
-			<Attribute Class="Bonus">BONUS_CABBAGE,BONUS_WILD_HERBS</Attribute>
-			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM1</Attribute>
-			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM2</Attribute>
-			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
-			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
-			<Rotate>-45</Rotate>
-			<Scale>0.5</Scale>
-		</ArtRef>
-
-		
 		<!--- corn crop -->
 		<ArtRef Name="goal:BONUS_CORN">
 			<Attribute Class="Bonus">BONUS_CORN</Attribute>
@@ -2079,7 +2005,7 @@
 	</LProduction>
 	<!-- Regular Non-rice farm:     Place a farm in the mix -->
 	<LProduction From="Node_4x4">
-		<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+		<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 		<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_CABBAGE,!BONUS_WILD_HERBS</Attribute>
 		<Attribute Class="Scalar">bNotBFS:1</Attribute>
 		<To Name="Farm_4x4" />
@@ -2095,28 +2021,28 @@
 	</LProduction>
 	<!-- SPECIAL Rice & wheat farm:			Place a farm in the top-right of the plot -->
 	<LProduction Name="4x4_Farm_Rice" From="Node_12x12">
-		<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+		<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 		<Attribute Class="Bonus">BONUS_CABBAGE,BONUS_WILD_HERBS</Attribute>
 		<To Name="Farm_4x4">
 			<Translate>3,3</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice2" From="Node_12x12">
-		<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+		<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 		<Attribute Class="Bonus">BONUS_CABBAGE,BONUS_WILD_HERBS</Attribute>
 		<To Name="Farm_4x4">
 			<Translate>-3,3</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice3" From="Node_12x12">
-		<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+		<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 		<Attribute Class="Bonus">BONUS_CABBAGE,BONUS_WILD_HERBS</Attribute>
 		<To Name="Farm_4x4">
 			<Translate>-3,-3</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice4" From="Node_12x12">
-		<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+		<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 		<Attribute Class="Bonus">BONUS_CABBAGE,BONUS_WILD_HERBS</Attribute>
 		<To Name="Farm_4x4">
 			<Translate>3,-3</Translate>
@@ -2221,7 +2147,7 @@
 	</LProduction>
 	<!-- 4x2 node ***************************** -->
 	<LProduction From="Node_4x2" Name="P4x2_A">
-		<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
+		<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_MODERN_FARM</Attribute>
 		<Attribute Class="RegionTest">0</Attribute>
 		<To Name="GLeaf_4x2" />
 		<To Name="BLeaf_4x2" />
@@ -2272,7 +2198,7 @@
 		<To Name="BLeaf_3x2" />
 	</LProduction>
 	<LProduction From="Node_3x2">
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM</Attribute>
+		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM,!IMPROVEMENT_MODERN_FARM</Attribute>
 		<Attribute Class="RegionTest">0</Attribute>
 		<To Name="Node_2x1">
 			<Translate>-1,0</Translate>
@@ -2284,7 +2210,7 @@
 	</LProduction>
 	<LProduction From="Node_3x2">
 		<Attribute Class="RegionTest">0</Attribute>
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM</Attribute>
+		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM,!IMPROVEMENT_MODERN_FARM</Attribute>
 		<To Name="Node_2x2">
 			<Translate>-0.5,0</Translate>
 		</To>
@@ -2548,7 +2474,7 @@
 	</LProduction>
 	<!-- input=PlotBuilder_Productions/Node_6x6_01.bmp -->
 	<LProduction From="Node_6x6">
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM</Attribute>
+		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM,!IMPROVEMENT_MODERN_FARM</Attribute>
 		<Attribute Class="Bonus">NO_BONUS,BONUS_ALL</Attribute>
 		<To Name="Node_3x2">
 			<Translate>-1.500000,-2.000000</Translate>
@@ -2577,7 +2503,7 @@
 	</LProduction>
 	<!-- input=PlotBuilder_Productions/Node_6x6_02.bmp -->
 	<LProduction From="Node_6x6">
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM</Attribute>
+		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM,!IMPROVEMENT_MODERN_FARM</Attribute>
 		<Attribute Class="Bonus">NO_BONUS,BONUS_ALL</Attribute>
 		<To Name="Node_3x2">
 			<Translate>-1.500000,-2.000000</Translate>
@@ -2609,7 +2535,7 @@
 	</LProduction>
 	<!-- input=PlotBuilder_Productions/Node_6x6_03.bmp -->
 	<LProduction From="Node_6x6">
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM</Attribute>
+		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM,!IMPROVEMENT_MODERN_FARM</Attribute>
 		<Attribute Class="Bonus">NO_BONUS,BONUS_ALL</Attribute>
 		<To Name="Node_3x2">
 			<Translate>-2.000000,-1.500000</Translate>
@@ -2641,7 +2567,7 @@
 	</LProduction>
 	<!-- input=PlotBuilder_Productions/Node_6x6_04.bmp -->
 	<LProduction From="Node_6x6">
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM</Attribute>
+		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM,!IMPROVEMENT_MODERN_FARM</Attribute>
 		<Attribute Class="Bonus">NO_BONUS,BONUS_ALL</Attribute>
 		<To Name="Node_2x2">
 			<Translate>-2.000000,-2.000000</Translate>
@@ -2665,7 +2591,7 @@
 	</LProduction>
 	<!-- input=PlotBuilder_Productions/Node_6x6_05.bmp -->
 	<LProduction From="Node_6x6">
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM</Attribute>
+		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM,!IMPROVEMENT_MODERN_FARM</Attribute>
 		<Attribute Class="Bonus">NO_BONUS,BONUS_ALL</Attribute>
 		<To Name="Node_4x2">
 			<Translate>-2.000000,-1.000000</Translate>

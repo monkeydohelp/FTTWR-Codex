@@ -5237,18 +5237,7 @@ class CvMainInterface:
 	def getFTTWRPowerUpReadyCombat(self, pCity, iBuilding):
 		if not pCity or iBuilding < 0 or iBuilding >= gc.getNumBuildingInfos():
 			return -1
-		if pCity.getNumBuilding(iBuilding) <= 0:
-			return -1
-		iProfessionalMilitary = gc.getInfoTypeForString(
-			"CIVIC_PROFESSIONAL_MILITARY")
-		if iProfessionalMilitary < 0:
-			return -1
-		if not gc.getPlayer(pCity.getOwner()).isCivic(iProfessionalMilitary):
-			return -1
-		pBuildingInfo = gc.getBuildingInfo(iBuilding)
-		iObsoleteTech = pBuildingInfo.getObsoleteTech()
-		if (iObsoleteTech >= 0 and
-				gc.getTeam(pCity.getTeam()).isHasTech(iObsoleteTech)):
+		if not pCity.isFTTWRPowerUpActive(iBuilding):
 			return -1
 		for iIndex in range(pCity.getFTTWRPowerUpUnitCombatCount(iBuilding)):
 			iCombat = pCity.getFTTWRPowerUpUnitCombat(iBuilding, iIndex)
@@ -5292,11 +5281,7 @@ class CvMainInterface:
 				pCity.getNumBuilding(iBuilding) <= 0):
 			self.hideBuildPopup(True)
 			return
-		iProfessionalMilitary = gc.getInfoTypeForString(
-			"CIVIC_PROFESSIONAL_MILITARY")
-		pOwner = gc.getPlayer(pCity.getOwner())
-		if (iProfessionalMilitary < 0 or
-				not pOwner.isCivic(iProfessionalMilitary)):
+		if not pCity.isFTTWRPowerUpActive(iBuilding):
 			self.hideBuildPopup(True)
 			return
 		iCombatCount = min(POWERUP_MAX_COMBATS,

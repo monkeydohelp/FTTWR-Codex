@@ -461,6 +461,10 @@
 					<bBuild>1</bBuild>
 				</Build>
 				<Build>
+					<BuildType>BUILD_GARDEN</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
 					<BuildType>BUILD_MODERN_FARM</BuildType>
 					<bBuild>1</bBuild>
 				</Build>
@@ -3264,6 +3268,10 @@
 					<bBuild>1</bBuild>
 				</Build>
 				<Build>
+					<BuildType>BUILD_GARDEN</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
 					<BuildType>BUILD_MINE</BuildType>
 					<bBuild>1</bBuild>
 				</Build>
@@ -3524,6 +3532,7 @@
 			<NotUnitAIs />
 						<Builds>
 				<Build><BuildType>BUILD_FARM</BuildType><bBuild>1</bBuild></Build>
+				<Build><BuildType>BUILD_GARDEN</BuildType><bBuild>1</bBuild></Build>
 				<Build><BuildType>BUILD_MINE</BuildType><bBuild>1</bBuild></Build>
 				<Build><BuildType>BUILD_LOG_CAMP</BuildType><bBuild>1</bBuild></Build>
 				<Build><BuildType>BUILD_QUARRY</BuildType><bBuild>1</bBuild></Build>
@@ -6740,6 +6749,10 @@
 				</Build>
 				<Build>
 					<BuildType>BUILD_FARM</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_GARDEN</BuildType>
 					<bBuild>1</bBuild>
 				</Build>
 				<Build>
@@ -25776,6 +25789,10 @@
 				</Build>
 				<Build>
 					<BuildType>BUILD_FARM</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
+					<BuildType>BUILD_GARDEN</BuildType>
 					<bBuild>1</bBuild>
 				</Build>
 				<Build>

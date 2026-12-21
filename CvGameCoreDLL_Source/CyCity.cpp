@@ -1939,6 +1939,12 @@ int CyCity::getFTTWRBonusOutput(int iOutputType)
 	return m_pCity ? m_pCity->getFTTWRBonusOutput(iOutputType) : -1;
 }
 
+bool CyCity::isFTTWRPowerUpActive(int /*BuildingTypes*/ eBuilding)
+{
+	return m_pCity && m_pCity->isFTTWRPowerUpActive(
+		(BuildingTypes)eBuilding);
+}
+
 int CyCity::getFTTWRPowerUpUnitCombatCount(int /*BuildingTypes*/ eBuilding)
 {
 	return m_pCity ? m_pCity->getFTTWRPowerUpUnitCombatCount(

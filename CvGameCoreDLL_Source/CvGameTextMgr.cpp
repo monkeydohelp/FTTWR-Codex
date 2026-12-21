@@ -148,7 +148,8 @@ void CvGameTextMgr::setDateStr(CvWString& szString, int iGameTurn, bool bSave,
 	case CALENDAR_SEASONS:
 	{
 		wchar const* szSeason = GC.getInfo((SeasonTypes)
-					(iGameTurn % GC.getNumSeasonInfos())).getDescription();
+					(getTurnSeasonProgressForGame(iGameTurn, eSpeed) %
+					GC.getNumSeasonInfos())).getDescription();
 		if (bSave)
 			szString = szYearBuffer + "-" + szSeason;
 		else szString = szSeason + CvString(", ") + szYearBuffer;
@@ -11706,7 +11707,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer,
 		if (NO_BUILDING != eFreeBuilding)
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_FREE_IN_CITY",
+			szBuffer.append(gDLL->getText("TXT_KEY_FTTWR_FREE_BUILDING_CITY_IF_MISSING",
 					GC.getInfo(eFreeBuilding).getTextKeyWide()));
 		}
 	}

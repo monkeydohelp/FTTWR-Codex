@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Alex Mantzaris (Firaxis Games) -->
 <Civ4CivicInfos xmlns="x-schema:CIV4GameInfoSchema.xml">
 	<!-- Sid Meier's Civilization 4 -->
@@ -1497,8 +1497,8 @@
 			<CivicOptionType>CIVICOPTION_ECONOMY</CivicOptionType>
 			<Type>CIVIC_BARTER</Type>
 			<Description>TXT_KEY_CIVIC_BARTER</Description>
-			<Civilopedia>TXT_KEY_CIVIC_DECENTRALIZATION_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_DECENTRALIZATION_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_CIVIC_BARTER_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_BARTER_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_BARTER_HELP</Help>
 			<Button>,Art/Interface/Buttons/Civics/Decentralization.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,4,1</Button>
 			<TechPrereq>NONE</TechPrereq>
@@ -1510,7 +1510,7 @@
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
 			<iStateReligionGreatPeopleRateModifier>0</iStateReligionGreatPeopleRateModifier>
 			<iDistanceMaintenanceModifier>0</iDistanceMaintenanceModifier>
-			<iNumCitiesMaintenanceModifier>0</iNumCitiesMaintenanceModifier>
+			<iNumCitiesMaintenanceModifier>25</iNumCitiesMaintenanceModifier>
 			<iCorporationMaintenanceModifier>0</iCorporationMaintenanceModifier>
 			<iExtraHealth>0</iExtraHealth>
 			<iFreeExperience>0</iFreeExperience>
@@ -1549,7 +1549,34 @@
 			<CommerceModifiers />
 			<CapitalCommerceModifiers />
 			<SpecialistExtraCommerces />
-			<Hurrys />
+			<SpecialistYieldChanges>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_SCAVENGER</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>2</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+			</SpecialistYieldChanges><SpecialistCommerceChanges>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>-2</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+			</SpecialistCommerceChanges><Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
 			<BuildingHappinessChanges />
@@ -1587,8 +1614,8 @@
 			<CivicOptionType>CIVICOPTION_ECONOMY</CivicOptionType>
 			<Type>CIVIC_BOTTLE_CAPS</Type>
 			<Description>TXT_KEY_CIVIC_BOTTLE_CAPS</Description>
-			<Civilopedia>TXT_KEY_CIVIC_MERCANTILISM_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_MERCANTILISM_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_CIVIC_BOTTLE_CAPS_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_BOTTLE_CAPS_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_BOTTLE_CAPS_HELP</Help>
 			<Button>,Art/Interface/Buttons/Civics/Mercantilism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,4,3</Button>
 			<TechPrereq>TECH_BARTERING</TechPrereq>
@@ -1639,7 +1666,16 @@
 			<CommerceModifiers />
 			<CapitalCommerceModifiers />
 			<SpecialistExtraCommerces />
-			<Hurrys />
+			<SpecialistYieldChanges>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_SCAVENGER</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>-1</iYieldChange>
+						<iYieldChange>-1</iYieldChange>
+						<iYieldChange>2</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+			</SpecialistYieldChanges><Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
 			<BuildingHappinessChanges />
@@ -1677,13 +1713,13 @@
 			<CivicOptionType>CIVICOPTION_ECONOMY</CivicOptionType>
 			<Type>CIVIC_STOCKS_AND_SHARES</Type>
 			<Description>TXT_KEY_CIVIC_STOCKS_AND_SHARES</Description>
-			<Civilopedia>TXT_KEY_CIVIC_FREE_MARKET_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_FREE_MARKET_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_CIVIC_STOCKS_AND_SHARES_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_STOCKS_AND_SHARES_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_STOCKS_AND_SHARES_HELP</Help>
 			<Button>,Art/Interface/Buttons/Civics/Free_Market.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,8,1</Button>
 			<TechPrereq>TECH_MINING_COMPANIES</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
-			<Upkeep>UPKEEP_HIGH</Upkeep>
+			<Upkeep>UPKEEP_MEDIUM</Upkeep>
 			<iAIWeight>0</iAIWeight>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
@@ -1691,7 +1727,7 @@
 			<iStateReligionGreatPeopleRateModifier>0</iStateReligionGreatPeopleRateModifier>
 			<iDistanceMaintenanceModifier>0</iDistanceMaintenanceModifier>
 			<iNumCitiesMaintenanceModifier>0</iNumCitiesMaintenanceModifier>
-			<iCorporationMaintenanceModifier>100</iCorporationMaintenanceModifier>
+			<iCorporationMaintenanceModifier>50</iCorporationMaintenanceModifier>
 			<iExtraHealth>0</iExtraHealth>
 			<iExtraHappiness>-10</iExtraHappiness>
 			<iFreeExperience>0</iFreeExperience>
@@ -1747,8 +1783,43 @@
 						<iYieldChange>5</iYieldChange>
 					</YieldChanges>
 				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>2</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_GREAT_ENGINEER</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>5</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
 			</SpecialistYieldChanges>
-			<Hurrys />
+			<SpecialistCommerceChanges>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>2</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_GREAT_SCIENTIST</SpecialistType>
+					<CommerceChanges>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>5</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+						<iCommerceChange>0</iCommerceChange>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+			</SpecialistCommerceChanges><Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
 			<BuildingHappinessChanges />
@@ -1756,27 +1827,27 @@
 			<FeatureHappinessChanges />
 			<ImprovementYieldChanges>
 				<ImprovementYieldChange>
-					<ImprovementType>IMPROVEMENT_GARDEN</ImprovementType>
-					<ImprovementYields>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-						<iYield>1</iYield>
-					</ImprovementYields>
-				</ImprovementYieldChange>
-				<ImprovementYieldChange>
-					<ImprovementType>IMPROVEMENT_FARMSTEAD</ImprovementType>
-					<ImprovementYields>
-						<iYield>-2</iYield>
-						<iYield>0</iYield>
-						<iYield>4</iYield>
-					</ImprovementYields>
-				</ImprovementYieldChange>
-				<ImprovementYieldChange>
 					<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
 					<ImprovementYields>
 						<iYield>0</iYield>
 						<iYield>0</iYield>
-						<iYield>2</iYield>
+						<iYield>5</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_QUARRY</ImprovementType>
+					<ImprovementYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>5</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType>
+					<ImprovementYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>5</iYield>
 					</ImprovementYields>
 				</ImprovementYieldChange>
 				<ImprovementYieldChange>
@@ -1784,7 +1855,23 @@
 					<ImprovementYields>
 						<iYield>0</iYield>
 						<iYield>0</iYield>
-						<iYield>2</iYield>
+						<iYield>5</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_LUMBERMILL</ImprovementType>
+					<ImprovementYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>5</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_WATERMILL</ImprovementType>
+					<ImprovementYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>5</iYield>
 					</ImprovementYields>
 				</ImprovementYieldChange>
 			</ImprovementYieldChanges>
@@ -1794,8 +1881,8 @@
 			<CivicOptionType>CIVICOPTION_ECONOMY</CivicOptionType>
 			<Type>CIVIC_MILITARY_CONTROL</Type>
 			<Description>TXT_KEY_CIVIC_MILITARY_CONTROL</Description>
-			<Civilopedia>TXT_KEY_CIVIC_STATE_PROPERTY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_STATE_PROPERTY_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_CIVIC_MILITARY_CONTROL_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_MILITARY_CONTROL_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_MILITARY_CONTROL_HELP</Help>
 			<Button>,Art/Interface/Buttons/Civics/State_Property.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,5,3</Button>
 			<TechPrereq>TECH_CONQUEST</TechPrereq>
@@ -1852,7 +1939,53 @@
 			<CommerceModifiers />
 			<CapitalCommerceModifiers />
 			<SpecialistExtraCommerces />
-			<Hurrys />
+			<SpecialistYieldChanges>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_PROTECTOR</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>2</iYieldChange>
+						<iYieldChange>-2</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_MILITARY_TRAINER</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>2</iYieldChange>
+						<iYieldChange>-2</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_GREAT_GENERAL</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>5</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_GREAT_PROTECTOR</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>5</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+			</SpecialistYieldChanges><SpecialistExperienceChanges>
+				<SpecialistExperienceChange>
+					<SpecialistType>SPECIALIST_MILITARY_TRAINER</SpecialistType>
+					<iSpecialistExperienceChange>1</iSpecialistExperienceChange>
+				</SpecialistExperienceChange>
+				<SpecialistExperienceChange>
+					<SpecialistType>SPECIALIST_GREAT_GENERAL</SpecialistType>
+					<iSpecialistExperienceChange>5</iSpecialistExperienceChange>
+				</SpecialistExperienceChange>
+				<SpecialistExperienceChange>
+					<SpecialistType>SPECIALIST_GREAT_PROTECTOR</SpecialistType>
+					<iSpecialistExperienceChange>5</iSpecialistExperienceChange>
+				</SpecialistExperienceChange>
+			</SpecialistExperienceChanges><Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
 			<BuildingHappinessChanges />
@@ -1865,8 +1998,8 @@
 			<CivicOptionType>CIVICOPTION_ECONOMY</CivicOptionType>
 			<Type>CIVIC_PRINTED_CURRENCY</Type>
 			<Description>TXT_KEY_CIVIC_PRINTED_CURRENCY</Description>
-			<Civilopedia>TXT_KEY_CIVIC_ENVIRONMENTALISM_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_ENVIRONMENTALISM_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_CIVIC_PRINTED_CURRENCY_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_CIVIC_PRINTED_CURRENCY_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_PRINTED_CURRENCY_HELP</Help>
 			<Button>,Art/Interface/Buttons/Civics/Environmentalism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,7,1</Button>
 			<TechPrereq>TECH_BOOK_PUBLISHING</TechPrereq>
@@ -1921,7 +2054,32 @@
 			<CommerceModifiers />
 			<CapitalCommerceModifiers />
 			<SpecialistExtraCommerces />
-			<Hurrys />
+			<SpecialistYieldChanges>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_CITIZEN</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_POLITICIAN</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_GREAT_POLITICIAN</SpecialistType>
+					<YieldChanges>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+						<iYieldChange>2</iYieldChange>
+					</YieldChanges>
+				</SpecialistYieldChange>
+			</SpecialistYieldChanges><Hurrys />
 			<SpecialBuildingNotRequireds />
 			<SpecialistValids />
 			<BuildingHappinessChanges />

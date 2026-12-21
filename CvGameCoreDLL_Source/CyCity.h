@@ -411,6 +411,7 @@ public:
 	int getFTTWRCapacitySourceCount(int iBonus);
 	int getFTTWRAvailableBonusCount(int /*BonusTypes*/ iBonus);
 	int getFTTWRBonusOutput(int iOutputType);
+	bool isFTTWRPowerUpActive(int /*BuildingTypes*/ eBuilding);
 	int getFTTWRPowerUpUnitCombatCount(int /*BuildingTypes*/ eBuilding);
 	int getFTTWRPowerUpUnitCombat(int /*BuildingTypes*/ eBuilding, int iIndex);
 	int getFTTWRPowerUpProgress(int /*BuildingTypes*/ eBuilding,

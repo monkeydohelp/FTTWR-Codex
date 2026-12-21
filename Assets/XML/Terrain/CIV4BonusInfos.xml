@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Alex Mantzaris (Firaxis Games) -->
 <!-- edited with XMLSpy v2005 rel. 3 U (http://www.altova.com) by Soren Johnson (Firaxis Games) -->
 <!-- Sid Meier's Civilization 4 -->
@@ -423,7 +423,7 @@
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
-			<YieldChanges/>
+			<YieldChanges />
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
@@ -450,9 +450,9 @@
 			<bFlatlands>0</bFlatlands>
 			<bNoRiverSide>0</bNoRiverSide>
 			<bNormalize>0</bNormalize>
-			<TerrainBooleans/>
-			<FeatureBooleans/>
-			<FeatureTerrainBooleans/>
+			<TerrainBooleans />
+			<FeatureBooleans />
+			<FeatureTerrainBooleans />
 		</BonusInfo>		<BonusInfo>
 			<Type>BONUS_RECRUITS_ADVANCED</Type>
 			<Description>TXT_KEY_BONUS_RECRUITS_ADVANCED</Description>
@@ -462,7 +462,7 @@
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
-			<YieldChanges/>
+			<YieldChanges />
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
@@ -489,9 +489,9 @@
 			<bFlatlands>0</bFlatlands>
 			<bNoRiverSide>0</bNoRiverSide>
 			<bNormalize>0</bNormalize>
-			<TerrainBooleans/>
-			<FeatureBooleans/>
-			<FeatureTerrainBooleans/>
+			<TerrainBooleans />
+			<FeatureBooleans />
+			<FeatureTerrainBooleans />
 		</BonusInfo>		<BonusInfo>
 			<Type>BONUS_RECRUITS_VETERAN</Type>
 			<Description>TXT_KEY_BONUS_RECRUITS_VETERAN</Description>
@@ -501,7 +501,7 @@
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
-			<YieldChanges/>
+			<YieldChanges />
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
@@ -528,9 +528,9 @@
 			<bFlatlands>0</bFlatlands>
 			<bNoRiverSide>0</bNoRiverSide>
 			<bNormalize>0</bNormalize>
-			<TerrainBooleans/>
-			<FeatureBooleans/>
-			<FeatureTerrainBooleans/>
+			<TerrainBooleans />
+			<FeatureBooleans />
+			<FeatureTerrainBooleans />
 		</BonusInfo>
 	<BonusInfo> <Type>BONUS_CABBAGE</Type>
 			<Description>TXT_KEY_BONUS_CABBAGE</Description>
@@ -1820,7 +1820,7 @@
 			<ArtDefineTag>ART_DEF_BONUS_COMBAT_DRUGS</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
-			<YieldChanges/>
+			<YieldChanges />
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
@@ -1855,7 +1855,7 @@
 			<ArtDefineTag>ART_DEF_BONUS_JET</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
-			<YieldChanges/>
+			<YieldChanges />
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
@@ -1890,7 +1890,7 @@
 			<ArtDefineTag>ART_DEF_BONUS_BOOKS</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
-			<YieldChanges/>
+			<YieldChanges />
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
@@ -1927,7 +1927,7 @@
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
-			<YieldChanges/>
+			<YieldChanges />
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
@@ -1954,9 +1954,9 @@
 			<bFlatlands>0</bFlatlands>
 			<bNoRiverSide>0</bNoRiverSide>
 			<bNormalize>0</bNormalize>
-			<TerrainBooleans/>
-			<FeatureBooleans/>
-			<FeatureTerrainBooleans/>
+			<TerrainBooleans />
+			<FeatureBooleans />
+			<FeatureTerrainBooleans />
 		</BonusInfo>
 		<BonusInfo>
 			<Type>BONUS_FAITH</Type>
@@ -1967,7 +1967,7 @@
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
-			<YieldChanges/>
+			<YieldChanges />
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
@@ -1994,9 +1994,9 @@
 			<bFlatlands>0</bFlatlands>
 			<bNoRiverSide>0</bNoRiverSide>
 			<bNormalize>0</bNormalize>
-			<TerrainBooleans/>
-			<FeatureBooleans/>
-			<FeatureTerrainBooleans/>
+			<TerrainBooleans />
+			<FeatureBooleans />
+			<FeatureTerrainBooleans />
 		</BonusInfo>
 		<BonusInfo>
 			<Type>BONUS_SENATOR</Type>
@@ -2007,7 +2007,7 @@
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
-			<YieldChanges/>
+			<YieldChanges />
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
@@ -2034,9 +2034,9 @@
 			<bFlatlands>0</bFlatlands>
 			<bNoRiverSide>0</bNoRiverSide>
 			<bNormalize>0</bNormalize>
-			<TerrainBooleans/>
-			<FeatureBooleans/>
-			<FeatureTerrainBooleans/>
+			<TerrainBooleans />
+			<FeatureBooleans />
+			<FeatureTerrainBooleans />
 		</BonusInfo>
 		<BonusInfo>
 			<Type>BONUS_SAFETY_STANDARDS</Type>
@@ -2047,7 +2047,7 @@
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
-			<YieldChanges/>
+			<YieldChanges />
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
@@ -2074,9 +2074,9 @@
 			<bFlatlands>0</bFlatlands>
 			<bNoRiverSide>0</bNoRiverSide>
 			<bNormalize>0</bNormalize>
-			<TerrainBooleans/>
-			<FeatureBooleans/>
-			<FeatureTerrainBooleans/>
+			<TerrainBooleans />
+			<FeatureBooleans />
+			<FeatureTerrainBooleans />
 		</BonusInfo>
 		<BonusInfo>
 			<Type>BONUS_EDUCATION</Type>
@@ -2087,7 +2087,7 @@
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
-			<YieldChanges/>
+			<YieldChanges />
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
@@ -2114,9 +2114,9 @@
 			<bFlatlands>0</bFlatlands>
 			<bNoRiverSide>0</bNoRiverSide>
 			<bNormalize>0</bNormalize>
-			<TerrainBooleans/>
-			<FeatureBooleans/>
-			<FeatureTerrainBooleans/>
+			<TerrainBooleans />
+			<FeatureBooleans />
+			<FeatureTerrainBooleans />
 		</BonusInfo>
 		<BonusInfo>
 			<Type>BONUS_MUNICIPAL_SUPPLY</Type>
@@ -2127,7 +2127,7 @@
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
-			<YieldChanges/>
+			<YieldChanges />
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
@@ -2154,9 +2154,9 @@
 			<bFlatlands>0</bFlatlands>
 			<bNoRiverSide>0</bNoRiverSide>
 			<bNormalize>0</bNormalize>
-			<TerrainBooleans/>
-			<FeatureBooleans/>
-			<FeatureTerrainBooleans/>
+			<TerrainBooleans />
+			<FeatureBooleans />
+			<FeatureTerrainBooleans />
 		</BonusInfo>
 		<BonusInfo>
 			<Type>BONUS_CHAMPION</Type>
@@ -2207,7 +2207,7 @@
 			<TechReveal>TECH_MEGA_COMBAT_ROBOT</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
-			<YieldChanges/>
+			<YieldChanges />
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
@@ -2234,9 +2234,9 @@
 			<bFlatlands>0</bFlatlands>
 			<bNoRiverSide>0</bNoRiverSide>
 			<bNormalize>0</bNormalize>
-			<TerrainBooleans/>
-			<FeatureBooleans/>
-			<FeatureTerrainBooleans/>
+			<TerrainBooleans />
+			<FeatureBooleans />
+			<FeatureTerrainBooleans />
 		</BonusInfo>
 		<BonusInfo>
 			<Type>BONUS_CITIZEN_POLICE</Type>
@@ -2247,7 +2247,7 @@
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
-			<YieldChanges/>
+			<YieldChanges />
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
@@ -2274,9 +2274,9 @@
 			<bFlatlands>0</bFlatlands>
 			<bNoRiverSide>0</bNoRiverSide>
 			<bNormalize>0</bNormalize>
-			<TerrainBooleans/>
-			<FeatureBooleans/>
-			<FeatureTerrainBooleans/>
+			<TerrainBooleans />
+			<FeatureBooleans />
+			<FeatureTerrainBooleans />
 		</BonusInfo>
 		<BonusInfo>
 			<Type>BONUS_BOUNTY_HUNTER</Type>
@@ -2287,7 +2287,7 @@
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
-			<YieldChanges/>
+			<YieldChanges />
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
@@ -2314,9 +2314,138 @@
 			<bFlatlands>0</bFlatlands>
 			<bNoRiverSide>0</bNoRiverSide>
 			<bNormalize>0</bNormalize>
-			<TerrainBooleans/>
-			<FeatureBooleans/>
-			<FeatureTerrainBooleans/>
+			<TerrainBooleans />
+			<FeatureBooleans />
+			<FeatureTerrainBooleans />
+		</BonusInfo>
+		<BonusInfo>
+			<Type>BONUS_BOTTLE_CAPS</Type>
+			<Description>TXT_KEY_BONUS_BOTTLE_CAPS</Description>
+			<Civilopedia>TXT_KEY_BONUS_BOTTLE_CAPS_PEDIA</Civilopedia>
+			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
+			<ArtDefineTag>ART_DEF_BONUS_GOLD</ArtDefineTag>
+			<TechReveal>TECH_LOCAL_BUSINESS</TechReveal>
+			<TechCityTrade>TECH_LOCAL_BUSINESS</TechCityTrade>
+			<YieldChanges>
+				<iYieldChange xmlns="">0</iYieldChange>
+				<iYieldChange xmlns="">0</iYieldChange>
+				<iYieldChange xmlns="">0</iYieldChange>
+			</YieldChanges>
+			<iAITradeModifier>0</iAITradeModifier>
+			<iAIObjective>0</iAIObjective>
+			<iHealth>0</iHealth>
+			<iHappiness>0</iHappiness>
+			<iPlacementOrder>0</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
+			<iMinAreaSize>0</iMinAreaSize>
+			<iMinLatitude>0</iMinLatitude>
+			<Rands>
+				<iRandApp1>25</iRandApp1>
+				<iRandApp2>25</iRandApp2>
+				<iRandApp3>0</iRandApp3>
+				<iRandApp4>0</iRandApp4>
+			</Rands>
+			<iPlayer>0</iPlayer>
+			<iTilesPer>0</iTilesPer>
+			<iMinLandPercent>0</iMinLandPercent>
+			<iUnique>0</iUnique>
+			<iGroupRange>0</iGroupRange>
+			<iGroupRand>0</iGroupRand>
+			<iPillageGoldModifier>50</iPillageGoldModifier>
+			<bArea>0</bArea>
+			<bHills>0</bHills>
+			<bFlatlands>0</bFlatlands>
+			<bNoRiverSide>0</bNoRiverSide>
+			<bNormalize>0</bNormalize>
+			<FeatureBooleans></FeatureBooleans>
+			<FeatureTerrainBooleans></FeatureTerrainBooleans>
+			<!-- Nuka-Cola (SUGAR) -->
+		</BonusInfo>
+		<BonusInfo>
+			<Type>BONUS_PRINTED_CURRENCY</Type>
+			<Description>TXT_KEY_BONUS_PRINTED_CURRENCY</Description>
+			<Civilopedia>TXT_KEY_BONUS_PRINTED_CURRENCY_PEDIA</Civilopedia>
+			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
+			<ArtDefineTag>ART_DEF_BONUS_GOLD</ArtDefineTag>
+			<TechReveal>TECH_PRINTED_CURRENCY</TechReveal>
+			<TechCityTrade>TECH_PRINTED_CURRENCY</TechCityTrade>
+			<YieldChanges>
+				<iYieldChange xmlns="">0</iYieldChange>
+				<iYieldChange xmlns="">0</iYieldChange>
+				<iYieldChange xmlns="">0</iYieldChange>
+			</YieldChanges>
+			<iAITradeModifier>0</iAITradeModifier>
+			<iAIObjective>0</iAIObjective>
+			<iHealth>0</iHealth>
+			<iHappiness>0</iHappiness>
+			<iPlacementOrder>0</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
+			<iMinAreaSize>0</iMinAreaSize>
+			<iMinLatitude>0</iMinLatitude>
+			<Rands>
+				<iRandApp1>25</iRandApp1>
+				<iRandApp2>25</iRandApp2>
+				<iRandApp3>0</iRandApp3>
+				<iRandApp4>0</iRandApp4>
+			</Rands>
+			<iPlayer>0</iPlayer>
+			<iTilesPer>0</iTilesPer>
+			<iMinLandPercent>0</iMinLandPercent>
+			<iUnique>0</iUnique>
+			<iGroupRange>0</iGroupRange>
+			<iGroupRand>0</iGroupRand>
+			<iPillageGoldModifier>50</iPillageGoldModifier>
+			<bArea>0</bArea>
+			<bHills>0</bHills>
+			<bFlatlands>0</bFlatlands>
+			<bNoRiverSide>0</bNoRiverSide>
+			<bNormalize>0</bNormalize>
+			<FeatureBooleans></FeatureBooleans>
+			<FeatureTerrainBooleans></FeatureTerrainBooleans>
+			<!-- Nuka-Cola (SUGAR) -->
+		</BonusInfo>
+		<BonusInfo>
+			<Type>BONUS_CURRENCY_TRUST</Type>
+			<Description>TXT_KEY_BONUS_CURRENCY_TRUST</Description>
+			<Civilopedia>TXT_KEY_BONUS_CURRENCY_TRUST_PEDIA</Civilopedia>
+			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
+			<ArtDefineTag>ART_DEF_BONUS_GOLD</ArtDefineTag>
+			<TechReveal>TECH_PRINTED_CURRENCY</TechReveal>
+			<TechCityTrade>TECH_PRINTED_CURRENCY</TechCityTrade>
+			<YieldChanges>
+				<iYieldChange xmlns="">0</iYieldChange>
+				<iYieldChange xmlns="">0</iYieldChange>
+				<iYieldChange xmlns="">0</iYieldChange>
+			</YieldChanges>
+			<iAITradeModifier>0</iAITradeModifier>
+			<iAIObjective>0</iAIObjective>
+			<iHealth>0</iHealth>
+			<iHappiness>0</iHappiness>
+			<iPlacementOrder>0</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
+			<iMinAreaSize>0</iMinAreaSize>
+			<iMinLatitude>0</iMinLatitude>
+			<Rands>
+				<iRandApp1>25</iRandApp1>
+				<iRandApp2>25</iRandApp2>
+				<iRandApp3>0</iRandApp3>
+				<iRandApp4>0</iRandApp4>
+			</Rands>
+			<iPlayer>0</iPlayer>
+			<iTilesPer>0</iTilesPer>
+			<iMinLandPercent>0</iMinLandPercent>
+			<iUnique>0</iUnique>
+			<iGroupRange>0</iGroupRange>
+			<iGroupRand>0</iGroupRand>
+			<iPillageGoldModifier>50</iPillageGoldModifier>
+			<bArea>0</bArea>
+			<bHills>0</bHills>
+			<bFlatlands>0</bFlatlands>
+			<bNoRiverSide>0</bNoRiverSide>
+			<bNormalize>0</bNormalize>
+			<FeatureBooleans></FeatureBooleans>
+			<FeatureTerrainBooleans></FeatureTerrainBooleans>
+			<!-- Nuka-Cola (SUGAR) -->
 		</BonusInfo>
 	</BonusInfos>
 

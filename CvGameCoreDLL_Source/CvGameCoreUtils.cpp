@@ -794,6 +794,46 @@ int getTurnYearForGame(int iGameTurn, int iStartYear, CalendarTypes eCalendar,
 }
 
 
+int getTurnSeasonProgressForGame(int iGameTurn, GameSpeedTypes eSpeed)
+{
+	CvGameSpeedInfo const& kSpeed = GC.getInfo(eSpeed);
+	int iSpeedEndTurn = 0;
+	for (int i = 0; i < kSpeed.getNumTurnIncrements(); i++)
+		iSpeedEndTurn += kSpeed.getGameTurnInfo(i).iNumGameTurnsPerIncrement;
+
+	int iStartTurn = 0;
+	int iEndTurn = iSpeedEndTurn;
+	if (GC.getGame().getGameSpeedType() == eSpeed)
+	{
+		iStartTurn = GC.getGame().getStartTurn();
+		int const iMaxTurns = GC.getGame().getMaxTurns();
+		if (iMaxTurns > 0)
+			iEndTurn = iStartTurn + iMaxTurns;
+		else if (GC.getGame().getEstimateEndTurn() > iStartTurn)
+			iEndTurn = GC.getGame().getEstimateEndTurn();
+	}
+	if (iEndTurn <= iStartTurn)
+	{
+		iStartTurn = 0;
+		iEndTurn = iSpeedEndTurn;
+	}
+
+	// Playable turns are zero-based; clamp the post-game date to the final
+	// playable turn so the ending screen also displays the endpoint.
+	int const iLastTurn = iEndTurn - 1;
+	int const iTurnSpan = iLastTurn - iStartTurn;
+	if (iTurnSpan <= 0)
+		return 0;
+	int const iElapsedTurn = std::max(0,
+			std::min(iGameTurn - iStartTurn, iTurnSpan));
+	int const iNumSeasons = std::max(1, GC.getNumSeasonInfos());
+	__int64 const iTotalSeasonTicks = (__int64)200 * iNumSeasons;
+	// Integer error diffusion gives each game speed an exact 200-year span.
+	return (int)(((__int64)iElapsedTurn * iTotalSeasonTicks + iTurnSpan / 2) /
+			iTurnSpan);
+}
+
+
 int getTurnMonthForGame(int iGameTurn, int iStartYear, CalendarTypes eCalendar,
 	GameSpeedTypes eSpeed)
 {
@@ -837,8 +877,8 @@ int getTurnMonthForGame(int iGameTurn, int iStartYear, CalendarTypes eCalendar,
 		break;
 
 	case CALENDAR_SEASONS:
-		iTurnMonth += (iGameTurn * GC.getNumMonthInfos()) /
-				std::max(1, GC.getNumSeasonInfos()); // advc: max
+		iTurnMonth += (getTurnSeasonProgressForGame(iGameTurn, eSpeed) *
+				GC.getNumMonthInfos()) / std::max(1, GC.getNumSeasonInfos());
 		break;
 
 	case CALENDAR_MONTHS:

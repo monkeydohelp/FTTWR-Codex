@@ -85,6 +85,9 @@ enum
 	// Promotion-priority lists are appended separately so building-info caches
 	// written before the AI configuration remain readable.
 	BUILDING_POWERUP_PRIORITY_SAVE_FLAG = 0x00800000,
+	// Power Up civic gates, threshold increment, and curated promotion pool are
+	// appended separately to preserve older building-info cache layouts.
+	BUILDING_POWERUP_CONFIG_SAVE_FLAG = 0x02000000,
 	// City-local specialist changes are appended only when this bit is present,
 	// keeping older building XML-cache records readable.
 	BUILDING_LOCAL_SPECIALIST_OUTPUT_INFO_SAVE_FLAG = 0x01000000,

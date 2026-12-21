@@ -1105,6 +1105,7 @@ public:
 	int getFTTWRBonusOutput(int iOutputType) const;
 	void resetFTTWRPowerUpTracks();
 	void refreshFTTWRPowerUpAIReady();
+	bool isFTTWRPowerUpActive(BuildingTypes eBuilding) const;
 	int getFTTWRPowerUpUnitCombatCount(BuildingTypes eBuilding) const;
 	UnitCombatTypes getFTTWRPowerUpUnitCombat(BuildingTypes eBuilding,
 		int iIndex) const;

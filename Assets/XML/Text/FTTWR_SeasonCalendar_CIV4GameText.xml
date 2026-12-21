@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<!-- Eight seasonal date labels for the FTTW-R calendar. -->
+	<TEXT>
+		<Tag>TXT_KEY_FTTWR_SEASON_EARLY_SPRING</Tag>
+		<English>Early Spring</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FTTWR_SEASON_LATE_SPRING</Tag>
+		<English>Late Spring</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FTTWR_SEASON_EARLY_SUMMER</Tag>
+		<English>Early Summer</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FTTWR_SEASON_LATE_SUMMER</Tag>
+		<English>Late Summer</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FTTWR_SEASON_EARLY_FALL</Tag>
+		<English>Early Fall</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FTTWR_SEASON_LATE_FALL</Tag>
+		<English>Late Fall</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FTTWR_SEASON_EARLY_WINTER</Tag>
+		<English>Early Winter</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FTTWR_SEASON_LATE_WINTER</Tag>
+		<English>Late Winter</English>
+	</TEXT>
+</Civ4GameText>
