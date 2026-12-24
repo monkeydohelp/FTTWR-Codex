@@ -1128,9 +1128,9 @@
   },
   "latest_unit_button_art_candidate": {
     "date": "2026-12-24",
-    "scope": "Add custom 64px and 128px unit buttons across faction styles, preserve existing Ghoul buttons while adding buttons for remaining Ghoul units, and match custom build popup button sizing to specialist icons. Approved Heavy Machine Gunner and Heavy Gatling Gunner concepts v1 are included; the set now contains 49 units and 98 DDS assets.",
-    "static_validation": "All 120 unit art mesh groups have Early, Middle, and Late art tags; art-tag references and 41 cloned button ArtDefine records resolve, including Heavy Machine Gunner and Heavy Gatling Gunner. Both approved units have matching 64px/128px DXT3 button assets; their unit art references resolve and ArtDefine Types are unique. The Ghoul style retains its approved button mappings.",
-    "runtime_verification": "The Heavy Machine Gunner and Heavy Gatling Gunner button sets have not been launched in game. Startup after the earlier LateArtDefineTag repair remains unverified."
+    "scope": "The integrated custom unit button set remains at 47 unit types and 94 DDS assets across faction styles, including the approved Ghoul additions and custom build popup sizing. Heavy Machine Gunner and Heavy Gatling Gunner remain concept-only; their concept previews are retained without runtime button art.",
+    "static_validation": "All 120 unit art mesh groups have Early, Middle, and Late art tags; references resolve. The 39 integrated cloned button ArtDefine records resolve, and the Ghoul style retains its approved button mappings. Concept-only Heavy Machine Gunner and Heavy Gatling Gunner UnitInfo tags use their original art definitions.",
+    "runtime_verification": "The concept-only units have no integrated button DDS or ArtDefine clones. Startup after the earlier LateArtDefineTag repair remains unverified."
   },
   "latest_stable_promotion_candidate": {
     "date": "2026-12-24",
