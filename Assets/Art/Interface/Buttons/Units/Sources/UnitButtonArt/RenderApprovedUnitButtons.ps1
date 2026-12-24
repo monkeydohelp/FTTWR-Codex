@@ -52,9 +52,10 @@ $concepts = @(
     @('UNIT_ADVANCED_POWER_ARMOR_WITH_GAUSS_MINIGUN','UNIT_ADVANCED_POWER_ARMOR_WITH_GAUSS_MINIGUN_Concept_v1.png'),
     @('UNIT_ADVANCED_POWER_ARMOR_WITH_PLASMA_RIFLE','UNIT_ADVANCED_POWER_ARMOR_WITH_PLASMA_RIFLE_Concept_v1.png'),
     @('UNIT_STEALTH_POWER_ARMOR','UNIT_STEALTH_POWER_ARMOR_Concept_v1.png'),
-    @('UNIT_HEAVY_MACHINE_GUNNER','UNIT_HEAVY_MACHINE_GUNNER_Concept_v1.png')
+    @('UNIT_HEAVY_MACHINE_GUNNER','UNIT_HEAVY_MACHINE_GUNNER_Concept_v1.png'),
+    @('UNIT_HEAVY_GATLING_GUNNER','UNIT_HEAVY_GATLING_GUNNER_Concept_v1.png')
 )
-if ($concepts.Count -ne 48) { throw "Expected 48 approved concepts, found $($concepts.Count)." }
+if ($concepts.Count -ne 49) { throw "Expected 49 approved concepts, found $($concepts.Count)." }
 foreach ($entry in $concepts) {
     $unit = $entry[0]
     $source = Join-Path $sourceRoot $entry[1]
