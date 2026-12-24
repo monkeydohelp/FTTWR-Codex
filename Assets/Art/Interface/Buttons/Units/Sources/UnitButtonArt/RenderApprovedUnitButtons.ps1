@@ -1,4 +1,4 @@
-param()
+﻿param()
 $ErrorActionPreference = 'Stop'
 $sourceRoot = 'C:\Users\johnn\Documents\ChatGPT\FTTW\UnitButtonArt\Concepts'
 $buttonRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\UnitButtonArt'))
@@ -51,18 +51,24 @@ $concepts = @(
     @('UNIT_ADVANCED_POWER_ARMOR_WITH_MINIGUN','UNIT_ADVANCED_POWER_ARMOR_WITH_MINIGUN_Concept_v1.png'),
     @('UNIT_ADVANCED_POWER_ARMOR_WITH_GAUSS_MINIGUN','UNIT_ADVANCED_POWER_ARMOR_WITH_GAUSS_MINIGUN_Concept_v1.png'),
     @('UNIT_ADVANCED_POWER_ARMOR_WITH_PLASMA_RIFLE','UNIT_ADVANCED_POWER_ARMOR_WITH_PLASMA_RIFLE_Concept_v1.png'),
-    @('UNIT_STEALTH_POWER_ARMOR','UNIT_STEALTH_POWER_ARMOR_Concept_v1.png')
+    @('UNIT_STEALTH_POWER_ARMOR','UNIT_STEALTH_POWER_ARMOR_Concept_v1.png'),
+    @('UNIT_HEAVY_MACHINE_GUNNER','UNIT_HEAVY_MACHINE_GUNNER_Concept_v1.png')
 )
-if ($concepts.Count -ne 47) { throw "Expected 47 approved Round 1 concepts, found $($concepts.Count)." }
+if ($concepts.Count -ne 48) { throw "Expected 48 approved concepts, found $($concepts.Count)." }
 foreach ($entry in $concepts) {
     $unit = $entry[0]
     $source = Join-Path $sourceRoot $entry[1]
     if (-not (Test-Path -LiteralPath $source -PathType Leaf)) { throw "Missing approved source: $source" }
+    $existingSizes = 0
     foreach ($size in @(64,128)) {
         $dds = Join-Path $buttonRoot ("{0}_{1}.dds" -f $unit,$size)
         $png = Join-Path $previewRoot ("{0}_{1}_preview.png" -f $unit,$size)
-        if ((Test-Path -LiteralPath $dds) -or (Test-Path -LiteralPath $png)) { throw "Refusing to overwrite existing button output for $unit at $size px." }
+        $hasDds = Test-Path -LiteralPath $dds -PathType Leaf
+        $hasPng = Test-Path -LiteralPath $png -PathType Leaf
+        if ($hasDds -ne $hasPng) { throw "Incomplete existing output for $unit at $size px." }
+        if ($hasDds) { $existingSizes++ }
     }
+    if ($existingSizes -notin @(0,2)) { throw "Existing outputs are incomplete for $unit." }
 }
 $cs = @"
 using System;
@@ -115,10 +121,10 @@ public static class UnitButtonDds {
             for(int y=0;y<4;y++) for(int x=0;x<4;x++){int p=(by+y)*stride+(bx+x)*4; pix[n]=new RGB(raw[p+2],raw[p+1],raw[p]); alpha[n]=raw[p+3]; n++;}
             ulong abits=0; for(int i=0;i<16;i++) abits |= (ulong)((alpha[i]*15+127)/255) << (4*i);
             for(int i=0;i<8;i++) output[outPos++]=(byte)(abits>>(8*i));
-            List<RGB> unique=new List<RGB>();
-            for(int i=0;i<16;i++){bool found=false;for(int j=0;j<unique.Count;j++)if(unique[j].R==pix[i].R&&unique[j].G==pix[i].G&&unique[j].B==pix[i].B){found=true;break;}if(!found)unique.Add(pix[i]);}
+            RGB[] unique=new RGB[16]; int uniqueCount=0;
+            for(int i=0;i<16;i++){bool found=false;for(int j=0;j<uniqueCount;j++)if(unique[j].R==pix[i].R&&unique[j].G==pix[i].G&&unique[j].B==pix[i].B){found=true;break;}if(!found)unique[uniqueCount++]=pix[i];}
             RGB hi=unique[0],lo=unique[0]; long best=-1;
-            for(int i=0;i<unique.Count;i++)for(int j=0;j<unique.Count;j++){long dr=unique[i].R-unique[j].R,dg=unique[i].G-unique[j].G,db=unique[i].B-unique[j].B;long d=dr*dr+dg*dg+db*db;if(d>best){best=d;hi=unique[i];lo=unique[j];}}
+            for(int i=0;i<uniqueCount;i++)for(int j=0;j<uniqueCount;j++){long dr=unique[i].R-unique[j].R,dg=unique[i].G-unique[j].G,db=unique[i].B-unique[j].B;long d=dr*dr+dg*dg+db*db;if(d>best){best=d;hi=unique[i];lo=unique[j];}}
             if(hi.R+hi.G+hi.B < lo.R+lo.G+lo.B){RGB t=hi;hi=lo;lo=t;}
             ushort c0=(ushort)RGB565(hi), c1=(ushort)RGB565(lo);
             if(c0<=c1){ushort t=c0;c0=c1;c1=t;RGB q=hi;hi=lo;lo=q;}
@@ -131,11 +137,18 @@ public static class UnitButtonDds {
     }
 }
 "@
-Add-Type -TypeDefinition $cs -ReferencedAssemblies System.Drawing
+$drawingAssembly = [System.Drawing.Bitmap].Assembly.Location
+$gdiAssembly = Join-Path (Split-Path $drawingAssembly -Parent) 'System.Private.Windows.GdiPlus.dll'
+$coreAssembly = Join-Path (Split-Path $drawingAssembly -Parent) 'System.Private.Windows.Core.dll'
+$drawingPrimitives = [System.Drawing.Color].Assembly.Location
+Add-Type -TypeDefinition $cs -ReferencedAssemblies @($drawingAssembly,$gdiAssembly,$coreAssembly,$drawingPrimitives)
 foreach ($entry in $concepts) {
     $unit = $entry[0]
     $source = Join-Path $sourceRoot $entry[1]
     foreach ($size in @(64,128)) {
+        $existingDds = Join-Path $buttonRoot ("{0}_{1}.dds" -f $unit,$size)
+        $existingPng = Join-Path $previewRoot ("{0}_{1}_preview.png" -f $unit,$size)
+        if ((Test-Path -LiteralPath $existingDds -PathType Leaf) -and (Test-Path -LiteralPath $existingPng -PathType Leaf)) { continue }
         $button = [UnitButtonDds]::MakeButton($source,$size)
         $png = Join-Path $previewRoot ("{0}_{1}_preview.png" -f $unit,$size)
         $dds = Join-Path $buttonRoot ("{0}_{1}.dds" -f $unit,$size)
@@ -144,4 +157,4 @@ foreach ($entry in $concepts) {
         $button.Dispose()
     }
 }
-Write-Output ("Rendered {0} approved units: 64px and 128px DXT3 DDS plus PNG previews." -f $concepts.Count)
+Write-Output ("Verified {0} approved unit button sets: 64px and 128px DXT3 DDS plus PNG previews." -f $concepts.Count)

@@ -8,6 +8,7 @@ $artPath = Join-Path $modRoot 'Assets\XML\Art\CIV4ArtDefines_Unit.xml'
 $stylePath = Join-Path $modRoot 'Assets\XML\Civilizations\CIV4UnitArtStyleTypeInfos.xml'
 
 $approvedUnits = @(
+    'UNIT_HEAVY_MACHINE_GUNNER',
     'UNIT_WORKER','UNIT_AID_WORKER','UNIT_SURVIVALISM_FORAGER','UNIT_SKAVENGER',
     'UNIT_SETTLER','UNIT_SPY','UNIT_ARMED_SURVIVOR','UNIT_CROSSBOW_ARMED_SURVIVOR',
     'UNIT_WORKBOAT','UNIT_ARTIST','UNIT_SCIENTIST','UNIT_SCOUT','UNIT_DEATHCLAW',
@@ -24,7 +25,7 @@ $approvedUnits = @(
     'UNIT_ADVANCED_POWER_ARMOR_WITH_GAUSS_MINIGUN',
     'UNIT_ADVANCED_POWER_ARMOR_WITH_PLASMA_RIFLE','UNIT_STEALTH_POWER_ARMOR'
 )
-if ($approvedUnits.Count -ne 47) { throw "Expected 47 approved units, found $($approvedUnits.Count)." }
+if ($approvedUnits.Count -ne 48) { throw "Expected 48 approved units, found $($approvedUnits.Count)." }
 
 function Get-DirectChild([System.Xml.XmlNode]$node, [string]$name) {
     foreach ($child in $node.ChildNodes) {
