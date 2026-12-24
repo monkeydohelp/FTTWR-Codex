@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_FTTWR_FREE_BUILDING_CITY_IF_MISSING</Tag>
+		<English>Provides one free %s1 in each city that does not already have one.</English>
+	</TEXT>
+</Civ4GameText>

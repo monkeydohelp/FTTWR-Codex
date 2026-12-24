@@ -1660,6 +1660,15 @@
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_SLAVER</DefaultUnit>
 		</UnitClassInfo>
+	<UnitClassInfo>
+			<Type>UNITCLASS_TEST_SUBJECT</Type>
+			<Description>TXT_KEY_UNIT_TEST_SUBJECT</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_TEST_SUBJECT</DefaultUnit>
+		</UnitClassInfo>
 	</UnitClassInfos>
 
 </Civ4UnitClassInfos>

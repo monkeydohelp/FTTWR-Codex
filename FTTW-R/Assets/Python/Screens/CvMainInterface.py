@@ -1648,7 +1648,7 @@ class CvMainInterface:
 				gRect("SpecialistFooter").yCenter()))
 		gSetSquare("SpecialistPopupToggle", "SpecialistFooter",
 				RectLayout.RIGHT, RectLayout.CENTER, BTNSZ(44))
-		gRect("SpecialistPopupToggle").move(-HSPACE(3), 0)
+		gRect("SpecialistPopupToggle").move(-HSPACE(3), VSPACE(8))
 		self.setImageButton("SpecialistPopupToggle",
 				"Art/Interface/Buttons/CityScreen/FTTWR_CitySpecialists.dds",
 				WidgetTypes.WIDGET_PYTHON,
@@ -1931,14 +1931,17 @@ class CvMainInterface:
 		lParent = gRect("BuildPopupScroll")
 		return (lPoint.x() - lParent.x(), lPoint.y() - lParent.y())
 
-	def _buildPopupSlotGeometry(self, iSlot, iGridTop = None):
+	def _buildPopupSlotGeometry(self, iSlot, iGridTop = None,
+			iIconSize = None, iCellHeight = None):
 		"""Return local geometry for one packed production entry."""
 		iColumns = max(1, getattr(self, "buildPopupColumns", 1))
 		iGridMargin = getattr(self, "buildPopupGridMargin", HSPACE(12))
 		iCellGap = getattr(self, "buildPopupCellGap", HSPACE(8))
 		iCellWidth = getattr(self, "buildPopupCellWidth", 0)
-		iCellHeight = getattr(self, "buildPopupCellHeight", 0)
-		iIconSize = getattr(self, "buildPopupIconSize", BTNSZ(48))
+		if iCellHeight is None:
+			iCellHeight = getattr(self, "buildPopupCellHeight", 0)
+		if iIconSize is None:
+			iIconSize = getattr(self, "buildPopupIconSize", BTNSZ(48))
 		iColumn = iSlot % iColumns
 		iRow = iSlot / iColumns
 		iCellX = iGridMargin + iColumn * (iCellWidth + iCellGap)
@@ -2083,11 +2086,17 @@ class CvMainInterface:
 		iIconSize = min(BTNSZ(64), iCellWidth - HSPACE(8),
 			iCellHeight - VSPACE(38))
 		iIconSize = max(BTNSZ(40), iIconSize)
+		iProductionCellHeight = VSPACE(168)
+		iProductionIconSize = min(BTNSZ(120), iCellWidth - HSPACE(6),
+			iProductionCellHeight - VSPACE(48))
+		iProductionIconSize = max(BTNSZ(32), iProductionIconSize)
 		self.buildPopupGridMargin = iGridMargin
 		self.buildPopupCellGap = iCellGap
 		self.buildPopupCellWidth = iCellWidth
 		self.buildPopupCellHeight = iCellHeight
 		self.buildPopupIconSize = iIconSize
+		self.buildPopupProductionCellHeight = iProductionCellHeight
+		self.buildPopupProductionIconSize = iProductionIconSize
 		self.buildPopupColumns = iColumns
 		self.buildPopupMaxSlots = iMaxSlots
 		for iSlot in range(iMaxSlots):
@@ -5237,18 +5246,7 @@ class CvMainInterface:
 	def getFTTWRPowerUpReadyCombat(self, pCity, iBuilding):
 		if not pCity or iBuilding < 0 or iBuilding >= gc.getNumBuildingInfos():
 			return -1
-		if pCity.getNumBuilding(iBuilding) <= 0:
-			return -1
-		iProfessionalMilitary = gc.getInfoTypeForString(
-			"CIVIC_PROFESSIONAL_MILITARY")
-		if iProfessionalMilitary < 0:
-			return -1
-		if not gc.getPlayer(pCity.getOwner()).isCivic(iProfessionalMilitary):
-			return -1
-		pBuildingInfo = gc.getBuildingInfo(iBuilding)
-		iObsoleteTech = pBuildingInfo.getObsoleteTech()
-		if (iObsoleteTech >= 0 and
-				gc.getTeam(pCity.getTeam()).isHasTech(iObsoleteTech)):
+		if not pCity.isFTTWRPowerUpActive(iBuilding):
 			return -1
 		for iIndex in range(pCity.getFTTWRPowerUpUnitCombatCount(iBuilding)):
 			iCombat = pCity.getFTTWRPowerUpUnitCombat(iBuilding, iIndex)
@@ -5292,11 +5290,7 @@ class CvMainInterface:
 				pCity.getNumBuilding(iBuilding) <= 0):
 			self.hideBuildPopup(True)
 			return
-		iProfessionalMilitary = gc.getInfoTypeForString(
-			"CIVIC_PROFESSIONAL_MILITARY")
-		pOwner = gc.getPlayer(pCity.getOwner())
-		if (iProfessionalMilitary < 0 or
-				not pOwner.isCivic(iProfessionalMilitary)):
+		if not pCity.isFTTWRPowerUpActive(iBuilding):
 			self.hideBuildPopup(True)
 			return
 		iCombatCount = min(POWERUP_MAX_COMBATS,
@@ -5477,7 +5471,8 @@ class CvMainInterface:
 		iCurrentY = VSPACE(6)
 		iGlobalSlot = 0
 		iColumns = max(1, getattr(self, "buildPopupColumns", 1))
-		iCellHeight = getattr(self, "buildPopupCellHeight", VSPACE(104))
+		iIconSize = getattr(self, "buildPopupProductionIconSize", BTNSZ(48))
+		iCellHeight = getattr(self, "buildPopupProductionCellHeight", VSPACE(168))
 		iCellGap = getattr(self, "buildPopupCellGap", HSPACE(8))
 		iHeaderHeight = VSPACE(24)
 		for iSection, (iSectionTab, szSectionLabel,
@@ -5499,7 +5494,10 @@ class CvMainInterface:
 				(iCellX, iCellY, iCellW, iCellH,
 					iIconX, iIconY, iIconW, iIconH,
 					iNameX, iNameY) = self._buildPopupSlotGeometry(
-						iLocalSlot, iGridTop)
+						iLocalSlot, iGridTop, iIconSize=iIconSize,
+						iCellHeight=iCellHeight)
+				if szButton.endswith("_64.dds"):
+					szButton = szButton[:-7] + "_128.dds"
 				screen.setImageButtonAt("BuildPopupIcon" + szSlot,
 					"BuildPopupScroll", szButton, iIconX, iIconY,
 					iIconW, iIconH, eWidgetType, iData1, -1)

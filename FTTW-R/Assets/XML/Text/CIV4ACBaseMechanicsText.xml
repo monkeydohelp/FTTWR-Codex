@@ -78,7 +78,7 @@
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_MISSION_SELL_SLAVE_HELP</Tag>
-        <English>Process carried captives at a friendly Slave Market. Ordinary captives become Slaves and pay the normal sale value. Captured Slaves remain Slaves. Captured Chain Gangs remain Chain Gangs and pay no Gold.</English>
+        <English>At a friendly Slave Market, process one carried captive per use. Ordinary captives become Slaves and pay the normal sale value. Captured Slaves remain Slaves. Captured Chain Gangs remain Chain Gangs and pay no Gold. Use the action again to process another captive.</English>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_MISSION_SENTENCE_CHAIN_GANG</Tag>
@@ -86,15 +86,15 @@
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_MISSION_SENTENCE_CHAIN_GANG_HELP</Tag>
-        <English>Process carried captives at a friendly Prison Work Camp. Ordinary captives become Chain Gangs, with no Gold payout. Captured Slaves remain Slaves, and captured Chain Gangs remain Chain Gangs.</English>
+        <English>At a friendly Prison Work Camp, process one carried captive per use. Ordinary captives become Chain Gangs with no Gold payout. Captured Slaves remain Slaves, and captured Chain Gangs remain Chain Gangs. Use the action again to process another captive.</English>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_ACBASE_SLAVERY_SOLD</Tag>
-        <English>Processed %d1 captive(s) at a Slave Market for +%d2[ICON_GOLD].</English>
+        <English>Processed one captive at a Slave Market. Gold received: +%d1[ICON_GOLD].</English>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_ACBASE_SLAVERY_SENTENCED</Tag>
-        <English>Sentenced %d1 captive(s) to Chain Gangs.</English>
+        <English>Processed one captive at a Prison Work Camp.</English>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_BUILDING_SLAVE_MARKET_EFFECT</Tag>

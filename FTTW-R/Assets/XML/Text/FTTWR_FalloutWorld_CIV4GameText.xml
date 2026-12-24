@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_ADVANCED_MUNITIONS</Tag>
@@ -162,7 +162,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_DEATHCLAW_DEN_PEDIA</Tag>
-		<English>A wilderness lair associated with Golden Gecko habitat. The Fallout data configures it to produce barbarian Deathclaws. Lair placement, unit spawns, and difficulty-based rates still require verification.</English>
+		<English>A wilderness lair associated with Golden Gecko habitat. The Fallout data configures it to produce barbarian Deathclaws. Lair unit spawning has not yet been confirmed, so map placement and difficulty-based rates remain to be checked.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_FARMSTEAD</Tag>
@@ -195,6 +195,18 @@
 		<German>Abbrechen</German>
 		<Italian>Annullamento</Italian>
 		<Spanish>Cancelar</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_PEDIA</Tag>
+		<English>A Farm produces food through organized cultivation.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_MODERN_FARM</Tag>
+		<English>Modern Farm</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_MFARM_PEDIA</Tag>
+		<English>Modern farming methods increase food production.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_GHOUL_FARM</Tag>
@@ -298,7 +310,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_RAD_BEAR_DEN_PEDIA</Tag>
-		<English>A wilderness lair associated with Gecko habitat. The Fallout data configures it to produce barbarian Mole Rats, despite the Rad Bear name; this mapping is preserved pending content review. Lair placement, unit spawns, and difficulty-based rates still require verification.</English>
+		<English>A wilderness lair associated with Gecko habitat. The Fallout data configures it to produce barbarian Mole Rats, despite the Rad Bear name; this mapping is preserved pending content review. Lair unit spawning has not yet been confirmed, so map placement and difficulty-based rates remain to be checked.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_RAD_SCORPION_DEN</Tag>
@@ -306,7 +318,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_RAD_SCORPION_DEN_PEDIA</Tag>
-		<English>A wilderness lair associated with Fire Gecko habitat. The Fallout data configures it to produce barbarian Rad Scorpions. Lair placement, unit spawns, and difficulty-based rates still require verification.</English>
+		<English>A wilderness lair associated with Fire Gecko habitat. The Fallout data configures it to produce barbarian Rad Scorpions. Lair unit spawning has not yet been confirmed, so map placement and difficulty-based rates remain to be checked.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_RAD_SPIDER_DEN</Tag>
@@ -314,7 +326,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_RAD_SPIDER_DEN_PEDIA</Tag>
-		<English>A wilderness lair associated with Iguana habitat. The Fallout data configures it to produce barbarian Giant Ants, despite the Rad Spider name; this mapping is preserved pending content review. Lair placement, unit spawns, and difficulty-based rates still require verification.</English>
+		<English>A wilderness lair associated with Iguana habitat. The Fallout data configures it to produce barbarian Giant Ants, despite the Rad Spider name; this mapping is preserved pending content review. Lair unit spawning has not yet been confirmed, so map placement and difficulty-based rates remain to be checked.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_SCAVENGER_BASE</Tag>
@@ -2315,7 +2327,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_JET_LAB_PEDIA</Tag>
-		<English>none</English>
+		<English>A Human Testing and Drugs facility that produces Jet. Requires a Workshop in the city. It provides +5 Research, −2 Health, 5 Scientist and 5 Doctor slots; connected Brahmin and Wild Herbs each add 2 Research, and each Enslaved Worker adds 2 Research.</English>
 		<French>Annuler</French>
 		<German>Abbrechen</German>
 		<Italian>Annullamento</Italian>
@@ -2323,7 +2335,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_JET_LAB_STRATEGY</Tag>
-		<English>None</English>
+		<English>Requires Drugs, Human Testing, and a local Workshop. Its Jet production makes it the initial supply source for Jet Kitchen buildings. It has no Brahmin construction prerequisite.</English>
 		<French>Annuler</French>
 		<German>Abbrechen</German>
 		<Italian>Annullamento</Italian>
@@ -7415,23 +7427,21 @@
 	<TEXT>
 		<!-- Barter -->
 		<Tag>TXT_KEY_CIVIC_BARTER_HELP</Tag>
-		<English>[ICON_BULLET] Low Yield Boosting, Basic Bonus Resource Boosts (food stuffs mostly), Low Commerce Production
-[ICON_BULLET][LINK=TRAIT_C41_BARTER]Barter[\LINK]</English>
-	</TEXT>
+		<English>Barter improves Scavenger output and adds 2 Production while reducing Merchant Gold by 2. Scavenging improvements gain Food and Production, and the civic adds 25% city-count maintenance. Swap Meets and Wasteland Canteens trade connected goods and food for local yields.</English>
+	<French>Barter improves Scavenger output and adds 2 Production while reducing Merchant Gold by 2. Scavenging improvements gain Food and Production, and the civic adds 25% city-count maintenance. Swap Meets and Wasteland Canteens trade connected goods and food for local yields.</French><German>Barter improves Scavenger output and adds 2 Production while reducing Merchant Gold by 2. Scavenging improvements gain Food and Production, and the civic adds 25% city-count maintenance. Swap Meets and Wasteland Canteens trade connected goods and food for local yields.</German><Italian>Barter improves Scavenger output and adds 2 Production while reducing Merchant Gold by 2. Scavenging improvements gain Food and Production, and the civic adds 25% city-count maintenance. Swap Meets and Wasteland Canteens trade connected goods and food for local yields.</Italian><Spanish>Barter improves Scavenger output and adds 2 Production while reducing Merchant Gold by 2. Scavenging improvements gain Food and Production, and the civic adds 25% city-count maintenance. Swap Meets and Wasteland Canteens trade connected goods and food for local yields.</Spanish><Russian>Barter improves Scavenger output and adds 2 Production while reducing Merchant Gold by 2. Scavenging improvements gain Food and Production, and the civic adds 25% city-count maintenance. Swap Meets and Wasteland Canteens trade connected goods and food for local yields.</Russian><Japanese>Barter improves Scavenger output and adds 2 Production while reducing Merchant Gold by 2. Scavenging improvements gain Food and Production, and the civic adds 25% city-count maintenance. Swap Meets and Wasteland Canteens trade connected goods and food for local yields.</Japanese><Korean>Barter improves Scavenger output and adds 2 Production while reducing Merchant Gold by 2. Scavenging improvements gain Food and Production, and the civic adds 25% city-count maintenance. Swap Meets and Wasteland Canteens trade connected goods and food for local yields.</Korean><Chinese>Barter improves Scavenger output and adds 2 Production while reducing Merchant Gold by 2. Scavenging improvements gain Food and Production, and the civic adds 25% city-count maintenance. Swap Meets and Wasteland Canteens trade connected goods and food for local yields.</Chinese></TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_BOTTLE_CAPS</Tag>
-		<English>Bottle  Caps</English>
-		<French>Bottle  Caps</French>
-		<German>Bottle  Caps</German>
-		<Italian>Bottle  Caps</Italian>
-		<Spanish>Bottle  Caps</Spanish>
+		<English>Bottle Caps</English>
+		<French>Bottle Caps</French>
+		<German>Bottle Caps</German>
+		<Italian>Bottle Caps</Italian>
+		<Spanish>Bottle Caps</Spanish>
 	</TEXT>
 	<TEXT>
 		<!-- Bottle Caps -->
 		<Tag>TXT_KEY_CIVIC_BOTTLE_CAPS_HELP</Tag>
-		<English>[ICON_BULLET]Improved Trade Routes, Improved Income from Scav. Improvements and Ruins, High return from Nuka Cola and PreWar booze.
-[ICON_BULLET][LINK=TRAIT_C42_BOTTLE_CAPS]Bottle Caps[\LINK]</English>
-	</TEXT>
+		<English>Bottle Caps shifts Scavenger output toward Commerce, retains one free specialist in each city, and improves Scavenger improvement Commerce. The Water Standard Exchange supplies caps to the trade network; Cap Exchange Counters convert connected caps into production.</English>
+	<French>Bottle Caps shifts Scavenger output toward Commerce, retains one free specialist in each city, and improves Scavenger improvement Commerce. The Water Standard Exchange supplies caps to the trade network; Cap Exchange Counters convert connected caps into production.</French><German>Bottle Caps shifts Scavenger output toward Commerce, retains one free specialist in each city, and improves Scavenger improvement Commerce. The Water Standard Exchange supplies caps to the trade network; Cap Exchange Counters convert connected caps into production.</German><Italian>Bottle Caps shifts Scavenger output toward Commerce, retains one free specialist in each city, and improves Scavenger improvement Commerce. The Water Standard Exchange supplies caps to the trade network; Cap Exchange Counters convert connected caps into production.</Italian><Spanish>Bottle Caps shifts Scavenger output toward Commerce, retains one free specialist in each city, and improves Scavenger improvement Commerce. The Water Standard Exchange supplies caps to the trade network; Cap Exchange Counters convert connected caps into production.</Spanish><Russian>Bottle Caps shifts Scavenger output toward Commerce, retains one free specialist in each city, and improves Scavenger improvement Commerce. The Water Standard Exchange supplies caps to the trade network; Cap Exchange Counters convert connected caps into production.</Russian><Japanese>Bottle Caps shifts Scavenger output toward Commerce, retains one free specialist in each city, and improves Scavenger improvement Commerce. The Water Standard Exchange supplies caps to the trade network; Cap Exchange Counters convert connected caps into production.</Japanese><Korean>Bottle Caps shifts Scavenger output toward Commerce, retains one free specialist in each city, and improves Scavenger improvement Commerce. The Water Standard Exchange supplies caps to the trade network; Cap Exchange Counters convert connected caps into production.</Korean><Chinese>Bottle Caps shifts Scavenger output toward Commerce, retains one free specialist in each city, and improves Scavenger improvement Commerce. The Water Standard Exchange supplies caps to the trade network; Cap Exchange Counters convert connected caps into production.</Chinese></TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_BUREAUCRACY_PEDIA</Tag>
 		<English>Banditry is a civic. Requires Guerilla Warfare.</English>
@@ -7535,8 +7545,7 @@
 	<TEXT>
 		<!-- Computer Simulation -->
 		<Tag>TXT_KEY_CIVIC_COMPUTER_SIMULATION_HELP</Tag>
-		<English>[ICON_BULLET]High Upkeep, Engineers produce Science, Special Buildings produce Science from Electricity Bonus Resource.(maybe)
-[ICON_BULLET][LINK=TRAIT_COMPUTER_SIMULATION_1]Computer Simulation[\LINK]</English>
+		<English>Requires Mass Religion; 3 turns of anarchy and High upkeep. Keeps the existing Great People, maintenance, improvement-upgrade, and population-unhealthiness modifiers, removes Worker Speed, and changes commerce by −15% Gold and +20% Research. Robot unit Production +20%. Robot specialists can use population capacity and add +10 Research and −8 Gold each. Great Scientists add 10 Research; Great Engineers add 10 Research and 2 Production.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_DECENTRALIZATION_PEDIA</Tag>
@@ -7784,8 +7793,7 @@
 	<TEXT>
 		<!-- Human Testing -->
 		<Tag>TXT_KEY_CIVIC_HUMAN_TESTING_HELP</Tag>
-		<English>[ICON_BULLET]Enslaved Workers and Ghouls each produce +5[ICON_RESEARCH], +2[ICON_HAPPY], and +2[ICON_HEALTHY]. Scientists and Doctors each produce +10[ICON_RESEARCH] and cause 2[ICON_UNHAPPY] and 2[ICON_UNHEALTHY]. Citizens produce [ICON_RESEARCH]/[ICON_UNHAPPY]/[ICON_UNHEALTHY].
-[ICON_BULLET][LINK=TRAIT_C52_HUMAN_TESTING]Human Testing[\LINK]</English>
+		<English>Requires Basic Medicine. Human Testing does not allow Slavery: activate Slavery or Penal Labour as well to process captive counts. Testing Facilities provide +4 Research, 5 Scientist and 5 Doctor slots, −2 Health and −2 Happiness, +2 Research per Scientist, and +2 Health per Doctor. Prepare Lab Rat consumes one captive count, grants 100 Research, and creates a Test Subject. Subject Cages generate one Test Subject per 10 worked turns while Human Testing is active.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_MERCANTILISM_PEDIA</Tag>
@@ -7818,9 +7826,8 @@
 	<TEXT>
 		<!-- Military Control -->
 		<Tag>TXT_KEY_CIVIC_MILITARY_CONTROL_HELP</Tag>
-		<English>[ICON_BULLET]High Upkeep, Military Production boosts, low happiness, Slow Improvement Growth, Boost to 'Strategic' Resource Benefits, reduced growth.
-[ICON_BULLET][LINK=TRAIT_C44_MILITARY_CONTROL]Military Control[\LINK]</English>
-	</TEXT>
+		<English>Military Control increases military production, free XP, unit support, and Great General points while reducing distance maintenance and war weariness. It adds a 20% Commerce-yield penalty, unhappiness and unhealth, and restricts foreign trade and corporations. Protectors and Military Trainers trade Commerce for Production; Trainers gain +1 XP, while settled Great Generals and Great Protectors gain +5 Production and +5 XP. Logistics Corp Offices train local land units through a curated promotion track.</English>
+	<French>Military Control increases military production, free XP, unit support, and Great General points while reducing distance maintenance and war weariness. It adds a 20% Commerce-yield penalty, unhappiness and unhealth, and restricts foreign trade and corporations. Protectors and Military Trainers trade Commerce for Production; Trainers gain +1 XP, while settled Great Generals and Great Protectors gain +5 Production and +5 XP. Logistics Corp Offices train local land units through a curated promotion track.</French><German>Military Control increases military production, free XP, unit support, and Great General points while reducing distance maintenance and war weariness. It adds a 20% Commerce-yield penalty, unhappiness and unhealth, and restricts foreign trade and corporations. Protectors and Military Trainers trade Commerce for Production; Trainers gain +1 XP, while settled Great Generals and Great Protectors gain +5 Production and +5 XP. Logistics Corp Offices train local land units through a curated promotion track.</German><Italian>Military Control increases military production, free XP, unit support, and Great General points while reducing distance maintenance and war weariness. It adds a 20% Commerce-yield penalty, unhappiness and unhealth, and restricts foreign trade and corporations. Protectors and Military Trainers trade Commerce for Production; Trainers gain +1 XP, while settled Great Generals and Great Protectors gain +5 Production and +5 XP. Logistics Corp Offices train local land units through a curated promotion track.</Italian><Spanish>Military Control increases military production, free XP, unit support, and Great General points while reducing distance maintenance and war weariness. It adds a 20% Commerce-yield penalty, unhappiness and unhealth, and restricts foreign trade and corporations. Protectors and Military Trainers trade Commerce for Production; Trainers gain +1 XP, while settled Great Generals and Great Protectors gain +5 Production and +5 XP. Logistics Corp Offices train local land units through a curated promotion track.</Spanish><Russian>Military Control increases military production, free XP, unit support, and Great General points while reducing distance maintenance and war weariness. It adds a 20% Commerce-yield penalty, unhappiness and unhealth, and restricts foreign trade and corporations. Protectors and Military Trainers trade Commerce for Production; Trainers gain +1 XP, while settled Great Generals and Great Protectors gain +5 Production and +5 XP. Logistics Corp Offices train local land units through a curated promotion track.</Russian><Japanese>Military Control increases military production, free XP, unit support, and Great General points while reducing distance maintenance and war weariness. It adds a 20% Commerce-yield penalty, unhappiness and unhealth, and restricts foreign trade and corporations. Protectors and Military Trainers trade Commerce for Production; Trainers gain +1 XP, while settled Great Generals and Great Protectors gain +5 Production and +5 XP. Logistics Corp Offices train local land units through a curated promotion track.</Japanese><Korean>Military Control increases military production, free XP, unit support, and Great General points while reducing distance maintenance and war weariness. It adds a 20% Commerce-yield penalty, unhappiness and unhealth, and restricts foreign trade and corporations. Protectors and Military Trainers trade Commerce for Production; Trainers gain +1 XP, while settled Great Generals and Great Protectors gain +5 Production and +5 XP. Logistics Corp Offices train local land units through a curated promotion track.</Korean><Chinese>Military Control increases military production, free XP, unit support, and Great General points while reducing distance maintenance and war weariness. It adds a 20% Commerce-yield penalty, unhappiness and unhealth, and restricts foreign trade and corporations. Protectors and Military Trainers trade Commerce for Production; Trainers gain +1 XP, while settled Great Generals and Great Protectors gain +5 Production and +5 XP. Logistics Corp Offices train local land units through a curated promotion track.</Chinese></TEXT>
 	<TEXT>
 		<!-- Military -->
 		<Tag>TXT_KEY_CIVIC_MILITARY_HELP</Tag>
@@ -7854,8 +7861,7 @@
 	<TEXT>
 		<!-- Military Science -->
 		<Tag>TXT_KEY_CIVIC_MILITARY_SCIENCE_HELP</Tag>
-		<English>[ICON_BULLET]Boost to Military [ICON_PRODUCTION], Strategic Resources produce [ICON_RESEARCH] (Special Buildings), Scientists produce [ICON_UNHAPPY] and less [ICON_RESEARCH].
-[ICON_BULLET][LINK=TRAIT_C54_MILITARY_SCIENCE]Military Science[\LINK]</English>
+		<English>Requires Conquest. Military units receive +50% Production, while general Production falls 25%, Gold commerce falls 50%, Research commerce falls 30%, and Security commerce rises 25%. Protectors and Military Trainers each add 2 Research. Removes the former free military, upkeep, conscription, border-experience, and military-food bonuses.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_NATIONHOOD_PEDIA</Tag>
@@ -7977,9 +7983,8 @@
 	<TEXT>
 		<!-- Printed Currency -->
 		<Tag>TXT_KEY_CIVIC_PRINTED_CURRENCY_HELP</Tag>
-		<English>[ICON_BULLET]Increased Tax(Coin) Commerce, Improved Merchants, (Professional Specialists: Increased Output, Negative Commerce, Unhappiness)
-[ICON_BULLET][LINK=TRAIT_PRINTED_CURREMCY_1]Printed Currency[\LINK]</English>
-	</TEXT>
+		<English>Printed Currency increases the Commerce yield by 20%, adds 10 Commerce to Towns, and adds 1 Commerce per Citizen or Politician and 2 per settled Great Politician. Unit and military support cost modifiers each rise by 100%. The Legitimate Currency Authority issues Printed Currency, and Circulation Bureaus produce Currency Trust.</English>
+	<French>Printed Currency increases the Commerce yield by 20%, adds 10 Commerce to Towns, and adds 1 Commerce per Citizen or Politician and 2 per settled Great Politician. Unit and military support cost modifiers each rise by 100%. The Legitimate Currency Authority issues Printed Currency, and Circulation Bureaus produce Currency Trust.</French><German>Printed Currency increases the Commerce yield by 20%, adds 10 Commerce to Towns, and adds 1 Commerce per Citizen or Politician and 2 per settled Great Politician. Unit and military support cost modifiers each rise by 100%. The Legitimate Currency Authority issues Printed Currency, and Circulation Bureaus produce Currency Trust.</German><Italian>Printed Currency increases the Commerce yield by 20%, adds 10 Commerce to Towns, and adds 1 Commerce per Citizen or Politician and 2 per settled Great Politician. Unit and military support cost modifiers each rise by 100%. The Legitimate Currency Authority issues Printed Currency, and Circulation Bureaus produce Currency Trust.</Italian><Spanish>Printed Currency increases the Commerce yield by 20%, adds 10 Commerce to Towns, and adds 1 Commerce per Citizen or Politician and 2 per settled Great Politician. Unit and military support cost modifiers each rise by 100%. The Legitimate Currency Authority issues Printed Currency, and Circulation Bureaus produce Currency Trust.</Spanish><Russian>Printed Currency increases the Commerce yield by 20%, adds 10 Commerce to Towns, and adds 1 Commerce per Citizen or Politician and 2 per settled Great Politician. Unit and military support cost modifiers each rise by 100%. The Legitimate Currency Authority issues Printed Currency, and Circulation Bureaus produce Currency Trust.</Russian><Japanese>Printed Currency increases the Commerce yield by 20%, adds 10 Commerce to Towns, and adds 1 Commerce per Citizen or Politician and 2 per settled Great Politician. Unit and military support cost modifiers each rise by 100%. The Legitimate Currency Authority issues Printed Currency, and Circulation Bureaus produce Currency Trust.</Japanese><Korean>Printed Currency increases the Commerce yield by 20%, adds 10 Commerce to Towns, and adds 1 Commerce per Citizen or Politician and 2 per settled Great Politician. Unit and military support cost modifiers each rise by 100%. The Legitimate Currency Authority issues Printed Currency, and Circulation Bureaus produce Currency Trust.</Korean><Chinese>Printed Currency increases the Commerce yield by 20%, adds 10 Commerce to Towns, and adds 1 Commerce per Citizen or Politician and 2 per settled Great Politician. Unit and military support cost modifiers each rise by 100%. The Legitimate Currency Authority issues Printed Currency, and Circulation Bureaus produce Currency Trust.</Chinese></TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PROFESSIONAL_MILITARY</Tag>
 		<English>Professional Military</English>
@@ -8087,8 +8092,7 @@
 	<TEXT>
 		<!-- Scavenging -->
 		<Tag>TXT_KEY_CIVIC_SCAVENGING_HELP</Tag>
-		<English>[ICON_BULLET] Scav. Improvement Boost, Scav. Specialist(New concept) produce Science, Negative GP production
-[ICON_BULLET][LINK=TRAIT_C51_SCAVENGING]Scavenging[\LINK]</English>
+		<English>Scavengers gain +4 Research. Merchants lose 2 Gold and gain 2 Research. Scavenger Camp, Scavenger Base, and Prospector Site improvements provide +3, +6, and +9 Commerce. Enables the Sifters Yard, Old World Curios, and Skavenger.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_SCIENTIFIC_STUDY</Tag>
@@ -8117,8 +8121,7 @@
 	<TEXT>
 		<!-- Scientific Study -->
 		<Tag>TXT_KEY_CIVIC_SCIENTIFIC_STUDY_HELP</Tag>
-		<English>[ICON_BULLET]Improved Scientist, Special buildings provide Science from Resources, High Upkeep, Scientists produce negative gold commerce, (Maybe Unlimited Scientists and Increased GP Production)
-[ICON_BULLET][LINK=TRAIT_C53_SCIENTIFIC_STUDY]Scientific Study[\LINK]</English>
+		<English>High upkeep. +30% Great People rate, +20% Research output, +30% number-of-cities maintenance, +25% corporation maintenance, +50% War Weariness, and 2 free specialists. Scientists add 10 Research and lose 2 Commerce Yield; Great Scientists add 20 Research. Engineers add 2 Production. Doctors add 4 Research and 2 Health.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_SERFDOM_PEDIA</Tag>
@@ -8167,9 +8170,8 @@
 	<TEXT>
 		<!-- Stocks and Shares -->
 		<Tag>TXT_KEY_CIVIC_STOCKS_AND_SHARES_HELP</Tag>
-		<English>[ICON_BULLET]High Upkeep, Better/Faster Improvements, Better Merchants(or possibly some kind of stock trading specialist), Possibly Short term/diminishing rewards.
-[ICON_BULLET][LINK=TRAIT_C43_STOCKS_AND_SHARES]Stocks and Shares[\LINK]</English>
-	</TEXT>
+		<English>Stocks and Shares adds two trade routes and 50% corporation maintenance, with a 10 happiness penalty. It improves Merchant, Scientist, and Engineer output and adds Commerce to mines, quarries, pastures, workshops, lumbermills, and watermills.</English>
+	<French>Stocks and Shares adds two trade routes and 50% corporation maintenance, with a 10 happiness penalty. It improves Merchant, Scientist, and Engineer output and adds Commerce to mines, quarries, pastures, workshops, lumbermills, and watermills.</French><German>Stocks and Shares adds two trade routes and 50% corporation maintenance, with a 10 happiness penalty. It improves Merchant, Scientist, and Engineer output and adds Commerce to mines, quarries, pastures, workshops, lumbermills, and watermills.</German><Italian>Stocks and Shares adds two trade routes and 50% corporation maintenance, with a 10 happiness penalty. It improves Merchant, Scientist, and Engineer output and adds Commerce to mines, quarries, pastures, workshops, lumbermills, and watermills.</Italian><Spanish>Stocks and Shares adds two trade routes and 50% corporation maintenance, with a 10 happiness penalty. It improves Merchant, Scientist, and Engineer output and adds Commerce to mines, quarries, pastures, workshops, lumbermills, and watermills.</Spanish><Russian>Stocks and Shares adds two trade routes and 50% corporation maintenance, with a 10 happiness penalty. It improves Merchant, Scientist, and Engineer output and adds Commerce to mines, quarries, pastures, workshops, lumbermills, and watermills.</Russian><Japanese>Stocks and Shares adds two trade routes and 50% corporation maintenance, with a 10 happiness penalty. It improves Merchant, Scientist, and Engineer output and adds Commerce to mines, quarries, pastures, workshops, lumbermills, and watermills.</Japanese><Korean>Stocks and Shares adds two trade routes and 50% corporation maintenance, with a 10 happiness penalty. It improves Merchant, Scientist, and Engineer output and adds Commerce to mines, quarries, pastures, workshops, lumbermills, and watermills.</Korean><Chinese>Stocks and Shares adds two trade routes and 50% corporation maintenance, with a 10 happiness penalty. It improves Merchant, Scientist, and Engineer output and adds Commerce to mines, quarries, pastures, workshops, lumbermills, and watermills.</Chinese></TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_STRENGTH</Tag>
 		<English>Strength</English>
@@ -14382,7 +14384,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SKAVENGER_PEDIA</Tag>
-		<English>Wombles of Wimbledon common are we!</English>
+		<English>A Scavenging specialist trained at a Sifters Yard. Use Forage on an owned, unimproved tile with Books, Pre-War Clothing, Pre-War Goods, Pre-War Tech, Building Materials, Munitions, Advanced Munitions, or Fusion Cells to add 100 Research. It is a civilian worker, not an operative.</English>
 		<French>Annuler</French>
 		<German>Abbrechen</German>
 		<Italian>Annullamento</Italian>
@@ -14390,7 +14392,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SKAVENGER_STRATEGY</Tag>
-		<English>Use it to Pillage stuff from your neighbours when no one is looking!</English>
+		<English>Train only while Scavenging is active. The Skavenger and AI search for the nearest eligible unimproved resource tile and gather Research once per turn.</English>
 		<French>Use it to Pillage stuff from your neighbours when no one is looking!</French>
 		<German>Use it to Pillage stuff from your neighbours when no one is looking!</German>
 		<Italian>Use it to Pillage stuff from your neighbours when no one is looking!</Italian>
@@ -15391,7 +15393,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WATCHFIRE_MUSTER_CAMP_STRATEGY</Tag>
-		<English>Adds 1 Recruit to this city&apos;s recruitment capacity while active.</English>
+		<English>Adds 1 Recruit to this city's recruitment capacity while active.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_VAULT_EMERGENCY_MUSTER_STATION</Tag>
@@ -15403,7 +15405,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_VAULT_EMERGENCY_MUSTER_STATION_STRATEGY</Tag>
-		<English>Adds 1 Recruit to this city&apos;s recruitment capacity while active.</English>
+		<English>Adds 1 Recruit to this city's recruitment capacity while active.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TOWN_MILITIA_HALL</Tag>
@@ -15415,7 +15417,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TOWN_MILITIA_HALL_STRATEGY</Tag>
-		<English>Adds 1 Recruit to this city&apos;s recruitment capacity while active.</English>
+		<English>Adds 1 Recruit to this city's recruitment capacity while active.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NATIONAL_GUARD_DEPOT</Tag>
@@ -15427,7 +15429,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NATIONAL_GUARD_DEPOT_STRATEGY</Tag>
-		<English>Adds 1 Recruit to this city&apos;s recruitment capacity while active.</English>
+		<English>Adds 1 Recruit to this city's recruitment capacity while active.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_UNIFIED_DEFENSE_COMMAND</Tag>
@@ -15439,7 +15441,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_UNIFIED_DEFENSE_COMMAND_STRATEGY</Tag>
-		<English>Adds 2 Recruits to this city&apos;s recruitment capacity while active.</English>
+		<English>Adds 2 Recruits to this city's recruitment capacity while active.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WAR_COUNCIL</Tag>
@@ -15499,7 +15501,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 <Tag>TXT_KEY_UNIT_VERTIBIRD_MEDEVAC_PEDIA</Tag>
-		<English>A fast airborne medical unit that heals units by 10 on its tile and adjacent tiles, retaining the Doctor&apos;s First Aid and Doctor abilities.</English>
+		<English>A fast airborne medical unit that heals units by 10 on its tile and adjacent tiles, retaining the Doctor's First Aid and Doctor abilities.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_VERTIBIRD_MEDEVAC_STRATEGY</Tag>
@@ -15535,7 +15537,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 <Tag>TXT_KEY_UNIT_TRADE_CARAVAN_PEDIA</Tag>
-		<English>A one-use trade unit sent to a foreign city. Its mission grants half a Great Merchant&apos;s Gold payout and consumes the caravan; the mission works only while Wealth is active.</English>
+		<English>A one-use trade unit sent to a foreign city. Its mission grants half a Great Merchant's Gold payout and consumes the caravan; the mission works only while Wealth is active.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TRADE_CARAVAN_STRATEGY</Tag>
@@ -15926,11 +15928,11 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 <Tag>TXT_KEY_UNIT_NOMAD_BANDIT_PEDIA</Tag>
-		<English>A 4-strength, 2-move Hidden Nationality Operative. Roaming Bandit lets it pillage improvements as it moves, and Raider&apos;s Instinct opens Banditry&apos;s pillage promotions. Trained at a Bandit Camp using one Recruit and one population.</English>
+		<English>A 4-strength, 2-move Hidden Nationality Operative. Roaming Bandit lets it pillage improvements as it moves, and Raider's Instinct opens Banditry's pillage promotions. Trained at a Bandit Camp using one Recruit and one population.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_NOMAD_BANDIT_STRATEGY</Tag>
-		<English>Use as a deniable improvement raider. It starts with Raider&apos;s Instinct and Roaming Bandit, and can earn the Banditry pillage promotions while Banditry is active.</English>
+		<English>Use as a deniable improvement raider. It starts with Raider's Instinct and Roaming Bandit, and can earn the Banditry pillage promotions while Banditry is active.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_RAIDER_LORD</Tag>
@@ -15938,11 +15940,11 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 <Tag>TXT_KEY_UNIT_RAIDER_LORD_PEDIA</Tag>
-		<English>A 16-strength gun unit trained under Banditry at a Bandit Camp. Raider&apos;s Cut increases Gold from combat victories; it can also earn Banditry pillage promotions. Requires Munitions and Elite Recruit capacity, which it consumes along with one population.</English>
+		<English>A 16-strength gun unit trained under Banditry at a Bandit Camp. Raider's Cut increases Gold from combat victories; it can also earn Banditry pillage promotions. Requires Munitions and Elite Recruit capacity, which it consumes along with one population.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_RAIDER_LORD_STRATEGY</Tag>
-		<English>Use as a conventional combat unit to seek favorable battles. Its Raider&apos;s Cut promotion increases combat-victory plunder.</English>
+		<English>Use as a conventional combat unit to seek favorable battles. Its Raider's Cut promotion increases combat-victory plunder.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BANDIT_CAMP</Tag>
@@ -15970,7 +15972,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_RAIDERS_INSTINCT</Tag>
-		<English>Raider&apos;s Instinct</English>
+		<English>Raider's Instinct</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_RAIDERS_INSTINCT_HELP</Tag>
@@ -15978,11 +15980,11 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_RAIDERS_CUT</Tag>
-		<English>Raider&apos;s Cut</English>
+		<English>Raider's Cut</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_RAIDERS_CUT_HELP</Tag>
-		<English>After each combat victory, this unit gains Gold based on the defeated unit&apos;s level and experience. The reward is increased by 50% and, if a leader is attached to the defeated unit, its level multiplies the reward again.</English>
+		<English>After each combat victory, this unit gains Gold based on the defeated unit's level and experience. The reward is increased by 50% and, if a leader is attached to the defeated unit, its level multiplies the reward again.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_STASH_HOUSE</Tag>
@@ -15990,11 +15992,11 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_STASH_HOUSE_PEDIA</Tag>
-		<English>Under Gang, supplies one Munitions, Jet, Recruit, and Moonshine resource in this city while the civic is active. Reduces this city&apos;s Gold commerce by 5%.</English>
+		<English>A Gang civic storehouse that grants Munitions, Recruits, Moonshine, and Veteran Recruits. It no longer grants Jet; connected Jet instead provides +5 Commerce.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_STASH_HOUSE_STRATEGY</Tag>
-		<English>Build under Gang to supply local Munitions, Jet, Recruit, and Moonshine resources.</English>
+		<English>Connect Jet to gain Commerce. Jet production is handled by the Human Testing Jet Lab.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SPEAKEASY</Tag>
@@ -16050,7 +16052,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_FORWARD_TRIAGE_I_HELP</Tag>
-		<English>Increases this MASH&apos;s healing aura radius by 1 tile.</English>
+		<English>Increases this MASH's healing aura radius by 1 tile.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_FORWARD_TRIAGE_II</Tag>
@@ -16058,7 +16060,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_FORWARD_TRIAGE_II_HELP</Tag>
-		<English>Increases this MASH&apos;s healing aura radius by 1 tile.</English>
+		<English>Increases this MASH's healing aura radius by 1 tile.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_COMBAT_SURGERY_I</Tag>
@@ -16090,7 +16092,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 <Tag>TXT_KEY_UNIT_MILITIA_COMMANDER_PEDIA</Tag>
-		<English>After a nearby friendly land combat unit&apos;s first qualifying combat each turn, the Commander can support it with +10% combat strength for the rest of the turn. It can support six units per turn within one tile, and gains +1 XP for each supported unit victory.</English>
+		<English>After a nearby friendly land combat unit's first qualifying combat each turn, the Commander can support it with +10% combat strength for the rest of the turn. It can support six units per turn within one tile, and gains +1 XP for each supported unit victory.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MILITIA_COMMANDER_STRATEGY</Tag>
@@ -16378,7 +16380,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_GANG_BUSTING_1_HELP</Tag>
-		<English>Adds +10 percentage points to the unit&apos;s Gangster purge chance.</English>
+		<English>Adds +10 percentage points to the unit's Gangster purge chance.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_GANG_BUSTING_2</Tag>
@@ -16386,7 +16388,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_GANG_BUSTING_2_HELP</Tag>
-		<English>Adds +10 percentage points to the unit&apos;s Gangster purge chance.</English>
+		<English>Adds +10 percentage points to the unit's Gangster purge chance.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_GANG_BUSTING_3</Tag>
@@ -16394,7 +16396,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_GANG_BUSTING_3_HELP</Tag>
-		<English>Adds +10 percentage points to the unit&apos;s Gangster purge chance.</English>
+		<English>Adds +10 percentage points to the unit's Gangster purge chance.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SPECIAL_FORCES_HELP</Tag>
@@ -16414,11 +16416,11 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TRADE_CARAVAN_HELP</Tag>
-		<English>Its one-use trade mission in a foreign city earns half a Great Merchant&apos;s Gold payout and consumes the Caravan. The mission works only while Wealth is active.</English>
+		<English>Its one-use trade mission in a foreign city earns half a Great Merchant's Gold payout and consumes the Caravan. The mission works only while Wealth is active.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CARAVAN_GUARD_COMPANY_HELP</Tag>
-		<English>Costs 7 Gold per turn even outside Wealth. While Wealth is active, receives the civic&apos;s +3 Gold per paid military unit.</English>
+		<English>Costs 7 Gold per turn even outside Wealth. While Wealth is active, receives the civic's +3 Gold per paid military unit.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CIVIL_ENGINEER_HELP</Tag>
@@ -16426,15 +16428,15 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SECRET_SERVICE_HELP</Tag>
-		<English>In a city with foreign Authority, remove the most hostile eligible faction&apos;s Authority. The unit spends its movement and is retained.</English>
+		<English>In a city with foreign Authority, remove the most hostile eligible faction's Authority. The unit spends its movement and is retained.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_NOMAD_BANDIT_HELP</Tag>
-		<English>Roaming Bandit lets this Hidden Nationality unit pillage improvements as it moves. Raider&apos;s Instinct unlocks Banditry&apos;s pillage promotions while Banditry is active.</English>
+		<English>Roaming Bandit lets this Hidden Nationality unit pillage improvements as it moves. Raider's Instinct unlocks Banditry's pillage promotions while Banditry is active.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_RAIDER_LORD_HELP</Tag>
-		<English>Raider&apos;s Cut awards extra Gold after combat victories. Raider&apos;s Instinct unlocks Banditry&apos;s pillage promotions while Banditry is active.</English>
+		<English>Raider's Cut awards extra Gold after combat victories. Raider's Instinct unlocks Banditry's pillage promotions while Banditry is active.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MASH_HELP</Tag>
@@ -16442,7 +16444,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MILITIA_COMMANDER_HELP</Tag>
-		<English>After a nearby friendly land combat unit&apos;s first qualifying combat each turn, grants +10% combat strength for the rest of the turn. Supports up to six units within one tile per turn; a supported unit victory grants the Commander +1 XP. Promotions can increase its range, strength, and capacity.</English>
+		<English>After a nearby friendly land combat unit's first qualifying combat each turn, grants +10% combat strength for the rest of the turn. Supports up to six units within one tile per turn; a supported unit victory grants the Commander +1 XP. Promotions can increase its range, strength, and capacity.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_DRILL_SERGEANT_HELP</Tag>
@@ -16577,7 +16579,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_FORAGE_HELP</Tag>
-		<English>Set this Forager to gather resources each turn. It provides 8 Food from eligible land food and animal resources, 5 Food from an adjacent owned and unimproved Crab tile, or 5 Production from scrap, junk, and building materials. It stops when the source tile is improved or Survivalism is inactive.</English>
+		<English>Use Forage to gather once per turn. Survivalism Foragers gain 8 Food from eligible food and animal resources, 5 Food from adjacent Crab, or 5 Production from salvage resources. A Skavenger gains 100 Research from supported unimproved resources. The source tile must remain unimproved and owned.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SURVIVALISM_HUNTER_KILL_REWARD</Tag>
@@ -16698,121 +16700,487 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_BOUNTY_HUNTER</Tag>
 		<English>Bounty Hunter Capacity</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
+		<French />
+		<German />
+		<Italian />
+		<Spanish />
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_BOUNTY_HUNTER_PEDIA</Tag>
 		<English>A connected resource that limits the number of active Bounty Hunters.</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
+		<French />
+		<German />
+		<Italian />
+		<Spanish />
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PRISON_WORK_CAMP</Tag>
 		<English>Prison Work Camp</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
+		<French />
+		<German />
+		<Italian />
+		<Spanish />
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PRISON_WORK_CAMP_PEDIA</Tag>
 		<English>A penal labor facility that processes captives into Chain Gangs and supports Bounty Hunters.</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
+		<French />
+		<German />
+		<Italian />
+		<Spanish />
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PRISON_WORK_CAMP_STRATEGY</Tag>
 		<English>Provides Bounty Hunter capacity and manual labor, at a local cost to Food, Commerce, Health, and Happiness.</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
+		<French />
+		<German />
+		<Italian />
+		<Spanish />
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BOUNTY_OFFICE</Tag>
 		<English>Bounty Office</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
+		<French />
+		<German />
+		<Italian />
+		<Spanish />
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BOUNTY_OFFICE_PEDIA</Tag>
 		<English>A local office for bounty hunters and penal administration.</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
+		<French />
+		<German />
+		<Italian />
+		<Spanish />
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BOUNTY_OFFICE_STRATEGY</Tag>
 		<English>Provides Bounty Hunter capacity, Protector slots, resource-based Production and Gold, and local training experience.</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
+		<French />
+		<German />
+		<Italian />
+		<Spanish />
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOUNTY_HUNTER</Tag>
 		<English>Bounty Hunter</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
+		<French />
+		<German />
+		<Italian />
+		<Spanish />
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOUNTY_HUNTER_PEDIA</Tag>
 		<English>A Security unit that captures people for penal processing.</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
+		<French />
+		<German />
+		<Italian />
+		<Spanish />
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOUNTY_HUNTER_STRATEGY</Tag>
 		<English>A Security unit trained under Penal System. Bounty Hunters can capture units and deliver their captives to a Prison Work Camp for sentencing into Chain Gangs.</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
+		<French />
+		<German />
+		<Italian />
+		<Spanish />
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOUNTY_HUNTER_HELP</Tag>
 		<English>Requires Penal System and one Bounty Hunter Capacity. Training consumes one population. Bounty Hunters trained in a city with a Bounty Office receive +5 Experience.</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
+		<French />
+		<German />
+		<Italian />
+		<Spanish />
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SLAVE_DISTRICT</Tag>
 		<English>Slave District</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
+		<French />
+		<German />
+		<Italian />
+		<Spanish />
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SLAVE_DISTRICT_PEDIA</Tag>
 		<English>A city district built around coerced labor. It expands the capacity for settled Enslaved Workers and provides work slots.</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
+		<French />
+		<German />
+		<Italian />
+		<Spanish />
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SLAVE_DISTRICT_STRATEGY</Tag>
 		<English>Requires a Slave Market in this city and active Slavery. Enslaved Workers provide +2 Production here, in addition to the Slavery civic bonus.</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
+		<French />
+		<German />
+		<Italian />
+		<Spanish />
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_BARTER_PEDIA</Tag>
+		<English>Barter is a low-upkeep economic civic with no technology prerequisite. It increases Food and Production from Scavenger Camps, Scavenger Bases, and Prospector Sites.</English>
+		<French>Barter is a low-upkeep economic civic with no technology prerequisite. It increases Food and Production from Scavenger Camps, Scavenger Bases, and Prospector Sites.</French>
+		<German>Barter is a low-upkeep economic civic with no technology prerequisite. It increases Food and Production from Scavenger Camps, Scavenger Bases, and Prospector Sites.</German>
+		<Italian>Barter is a low-upkeep economic civic with no technology prerequisite. It increases Food and Production from Scavenger Camps, Scavenger Bases, and Prospector Sites.</Italian>
+		<Spanish>Barter is a low-upkeep economic civic with no technology prerequisite. It increases Food and Production from Scavenger Camps, Scavenger Bases, and Prospector Sites.</Spanish>
+		<Russian>Barter is a low-upkeep economic civic with no technology prerequisite. It increases Food and Production from Scavenger Camps, Scavenger Bases, and Prospector Sites.</Russian>
+		<Japanese>Barter is a low-upkeep economic civic with no technology prerequisite. It increases Food and Production from Scavenger Camps, Scavenger Bases, and Prospector Sites.</Japanese>
+		<Korean>Barter is a low-upkeep economic civic with no technology prerequisite. It increases Food and Production from Scavenger Camps, Scavenger Bases, and Prospector Sites.</Korean>
+		<Chinese>Barter is a low-upkeep economic civic with no technology prerequisite. It increases Food and Production from Scavenger Camps, Scavenger Bases, and Prospector Sites.</Chinese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_BARTER_STRATEGY</Tag>
+		<English>Barter supports direct exchange and local provisioning. Scavenging improvements and Scavengers provide more Food and Production; Merchants trade some Gold for Production. A larger empire costs more to coordinate.</English>
+		<French>Barter supports direct exchange and local provisioning. Scavenging improvements and Scavengers provide more Food and Production; Merchants trade some Gold for Production. A larger empire costs more to coordinate.</French>
+		<German>Barter supports direct exchange and local provisioning. Scavenging improvements and Scavengers provide more Food and Production; Merchants trade some Gold for Production. A larger empire costs more to coordinate.</German>
+		<Italian>Barter supports direct exchange and local provisioning. Scavenging improvements and Scavengers provide more Food and Production; Merchants trade some Gold for Production. A larger empire costs more to coordinate.</Italian>
+		<Spanish>Barter supports direct exchange and local provisioning. Scavenging improvements and Scavengers provide more Food and Production; Merchants trade some Gold for Production. A larger empire costs more to coordinate.</Spanish>
+		<Russian>Barter supports direct exchange and local provisioning. Scavenging improvements and Scavengers provide more Food and Production; Merchants trade some Gold for Production. A larger empire costs more to coordinate.</Russian>
+		<Japanese>Barter supports direct exchange and local provisioning. Scavenging improvements and Scavengers provide more Food and Production; Merchants trade some Gold for Production. A larger empire costs more to coordinate.</Japanese>
+		<Korean>Barter supports direct exchange and local provisioning. Scavenging improvements and Scavengers provide more Food and Production; Merchants trade some Gold for Production. A larger empire costs more to coordinate.</Korean>
+		<Chinese>Barter supports direct exchange and local provisioning. Scavenging improvements and Scavengers provide more Food and Production; Merchants trade some Gold for Production. A larger empire costs more to coordinate.</Chinese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_BOTTLE_CAPS_PEDIA</Tag>
+		<English>Bottle Caps is a low-upkeep civic unlocked by Bartering. It grants one free specialist in each city and adds Commerce to Scavenger Camps, Scavenger Bases, and Prospector Sites.</English>
+		<French>Bottle Caps is a low-upkeep civic unlocked by Bartering. It grants one free specialist in each city and adds Commerce to Scavenger Camps, Scavenger Bases, and Prospector Sites.</French>
+		<German>Bottle Caps is a low-upkeep civic unlocked by Bartering. It grants one free specialist in each city and adds Commerce to Scavenger Camps, Scavenger Bases, and Prospector Sites.</German>
+		<Italian>Bottle Caps is a low-upkeep civic unlocked by Bartering. It grants one free specialist in each city and adds Commerce to Scavenger Camps, Scavenger Bases, and Prospector Sites.</Italian>
+		<Spanish>Bottle Caps is a low-upkeep civic unlocked by Bartering. It grants one free specialist in each city and adds Commerce to Scavenger Camps, Scavenger Bases, and Prospector Sites.</Spanish>
+		<Russian>Bottle Caps is a low-upkeep civic unlocked by Bartering. It grants one free specialist in each city and adds Commerce to Scavenger Camps, Scavenger Bases, and Prospector Sites.</Russian>
+		<Japanese>Bottle Caps is a low-upkeep civic unlocked by Bartering. It grants one free specialist in each city and adds Commerce to Scavenger Camps, Scavenger Bases, and Prospector Sites.</Japanese>
+		<Korean>Bottle Caps is a low-upkeep civic unlocked by Bartering. It grants one free specialist in each city and adds Commerce to Scavenger Camps, Scavenger Bases, and Prospector Sites.</Korean>
+		<Chinese>Bottle Caps is a low-upkeep civic unlocked by Bartering. It grants one free specialist in each city and adds Commerce to Scavenger Camps, Scavenger Bases, and Prospector Sites.</Chinese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_BOTTLE_CAPS_STRATEGY</Tag>
+		<English>Bottle Caps treats scavenged goods as local purchasing power. Build a Water Standard Exchange and Cap Exchange Counters to turn resource-backed caps into production.</English>
+		<French>Bottle Caps treats scavenged goods as local purchasing power. Build a Water Standard Exchange and Cap Exchange Counters to turn resource-backed caps into production.</French>
+		<German>Bottle Caps treats scavenged goods as local purchasing power. Build a Water Standard Exchange and Cap Exchange Counters to turn resource-backed caps into production.</German>
+		<Italian>Bottle Caps treats scavenged goods as local purchasing power. Build a Water Standard Exchange and Cap Exchange Counters to turn resource-backed caps into production.</Italian>
+		<Spanish>Bottle Caps treats scavenged goods as local purchasing power. Build a Water Standard Exchange and Cap Exchange Counters to turn resource-backed caps into production.</Spanish>
+		<Russian>Bottle Caps treats scavenged goods as local purchasing power. Build a Water Standard Exchange and Cap Exchange Counters to turn resource-backed caps into production.</Russian>
+		<Japanese>Bottle Caps treats scavenged goods as local purchasing power. Build a Water Standard Exchange and Cap Exchange Counters to turn resource-backed caps into production.</Japanese>
+		<Korean>Bottle Caps treats scavenged goods as local purchasing power. Build a Water Standard Exchange and Cap Exchange Counters to turn resource-backed caps into production.</Korean>
+		<Chinese>Bottle Caps treats scavenged goods as local purchasing power. Build a Water Standard Exchange and Cap Exchange Counters to turn resource-backed caps into production.</Chinese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_STOCKS_AND_SHARES_PEDIA</Tag>
+		<English>Stocks and Shares is a high-upkeep civic unlocked by Mining Companies. It adds two Trade Routes, increases corporation maintenance by 100%, and reduces Happiness by 10. It changes Merchant output by -2 Food, -2 Production, and +4 Commerce, and gives Great Merchants +5 Commerce. It also changes improvement output: Gardens gain +1 Commerce; Farmsteads lose 2 Food and gain 4 Commerce; Mines and Workshops each gain +2 Commerce.</English>
+		<French>Stocks and Shares is a high-upkeep civic unlocked by Mining Companies. It adds two Trade Routes, increases corporation maintenance by 100%, and reduces Happiness by 10. It changes Merchant output by -2 Food, -2 Production, and +4 Commerce, and gives Great Merchants +5 Commerce. It also changes improvement output: Gardens gain +1 Commerce; Farmsteads lose 2 Food and gain 4 Commerce; Mines and Workshops each gain +2 Commerce.</French>
+		<German>Stocks and Shares is a high-upkeep civic unlocked by Mining Companies. It adds two Trade Routes, increases corporation maintenance by 100%, and reduces Happiness by 10. It changes Merchant output by -2 Food, -2 Production, and +4 Commerce, and gives Great Merchants +5 Commerce. It also changes improvement output: Gardens gain +1 Commerce; Farmsteads lose 2 Food and gain 4 Commerce; Mines and Workshops each gain +2 Commerce.</German>
+		<Italian>Stocks and Shares is a high-upkeep civic unlocked by Mining Companies. It adds two Trade Routes, increases corporation maintenance by 100%, and reduces Happiness by 10. It changes Merchant output by -2 Food, -2 Production, and +4 Commerce, and gives Great Merchants +5 Commerce. It also changes improvement output: Gardens gain +1 Commerce; Farmsteads lose 2 Food and gain 4 Commerce; Mines and Workshops each gain +2 Commerce.</Italian>
+		<Spanish>Stocks and Shares is a high-upkeep civic unlocked by Mining Companies. It adds two Trade Routes, increases corporation maintenance by 100%, and reduces Happiness by 10. It changes Merchant output by -2 Food, -2 Production, and +4 Commerce, and gives Great Merchants +5 Commerce. It also changes improvement output: Gardens gain +1 Commerce; Farmsteads lose 2 Food and gain 4 Commerce; Mines and Workshops each gain +2 Commerce.</Spanish>
+		<Russian>Stocks and Shares is a high-upkeep civic unlocked by Mining Companies. It adds two Trade Routes, increases corporation maintenance by 100%, and reduces Happiness by 10. It changes Merchant output by -2 Food, -2 Production, and +4 Commerce, and gives Great Merchants +5 Commerce. It also changes improvement output: Gardens gain +1 Commerce; Farmsteads lose 2 Food and gain 4 Commerce; Mines and Workshops each gain +2 Commerce.</Russian>
+		<Japanese>Stocks and Shares is a high-upkeep civic unlocked by Mining Companies. It adds two Trade Routes, increases corporation maintenance by 100%, and reduces Happiness by 10. It changes Merchant output by -2 Food, -2 Production, and +4 Commerce, and gives Great Merchants +5 Commerce. It also changes improvement output: Gardens gain +1 Commerce; Farmsteads lose 2 Food and gain 4 Commerce; Mines and Workshops each gain +2 Commerce.</Japanese>
+		<Korean>Stocks and Shares is a high-upkeep civic unlocked by Mining Companies. It adds two Trade Routes, increases corporation maintenance by 100%, and reduces Happiness by 10. It changes Merchant output by -2 Food, -2 Production, and +4 Commerce, and gives Great Merchants +5 Commerce. It also changes improvement output: Gardens gain +1 Commerce; Farmsteads lose 2 Food and gain 4 Commerce; Mines and Workshops each gain +2 Commerce.</Korean>
+		<Chinese>Stocks and Shares is a high-upkeep civic unlocked by Mining Companies. It adds two Trade Routes, increases corporation maintenance by 100%, and reduces Happiness by 10. It changes Merchant output by -2 Food, -2 Production, and +4 Commerce, and gives Great Merchants +5 Commerce. It also changes improvement output: Gardens gain +1 Commerce; Farmsteads lose 2 Food and gain 4 Commerce; Mines and Workshops each gain +2 Commerce.</Chinese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_STOCKS_AND_SHARES_STRATEGY</Tag>
+		<English>Stocks and Shares rewards a broad resource and infrastructure portfolio. Minerals Holdings Companies and Wasteland Livestock Exchanges provide local specialist capacity and resource-backed Commerce.</English>
+		<French>Stocks and Shares rewards a broad resource and infrastructure portfolio. Minerals Holdings Companies and Wasteland Livestock Exchanges provide local specialist capacity and resource-backed Commerce.</French>
+		<German>Stocks and Shares rewards a broad resource and infrastructure portfolio. Minerals Holdings Companies and Wasteland Livestock Exchanges provide local specialist capacity and resource-backed Commerce.</German>
+		<Italian>Stocks and Shares rewards a broad resource and infrastructure portfolio. Minerals Holdings Companies and Wasteland Livestock Exchanges provide local specialist capacity and resource-backed Commerce.</Italian>
+		<Spanish>Stocks and Shares rewards a broad resource and infrastructure portfolio. Minerals Holdings Companies and Wasteland Livestock Exchanges provide local specialist capacity and resource-backed Commerce.</Spanish>
+		<Russian>Stocks and Shares rewards a broad resource and infrastructure portfolio. Minerals Holdings Companies and Wasteland Livestock Exchanges provide local specialist capacity and resource-backed Commerce.</Russian>
+		<Japanese>Stocks and Shares rewards a broad resource and infrastructure portfolio. Minerals Holdings Companies and Wasteland Livestock Exchanges provide local specialist capacity and resource-backed Commerce.</Japanese>
+		<Korean>Stocks and Shares rewards a broad resource and infrastructure portfolio. Minerals Holdings Companies and Wasteland Livestock Exchanges provide local specialist capacity and resource-backed Commerce.</Korean>
+		<Chinese>Stocks and Shares rewards a broad resource and infrastructure portfolio. Minerals Holdings Companies and Wasteland Livestock Exchanges provide local specialist capacity and resource-backed Commerce.</Chinese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MILITARY_CONTROL_PEDIA</Tag>
+		<English>Military Control is a low-upkeep civic unlocked by Conquest. It grants +50% military unit Production, +2 free Experience, and +50% Great General generation. It reduces distance maintenance by 100%, provides 10 base free military units plus 20% of population, enables military Food production, and allows a draft limit of 10. Its costs are -20 Happiness in cities, an additional -20 Happiness in the largest city, +50% population Unhealth, -20% Commerce yield, and -30% War Weariness. Foreign trade and corporations are disabled.</English>
+		<French>Military Control is a low-upkeep civic unlocked by Conquest. It grants +50% military unit Production, +2 free Experience, and +50% Great General generation. It reduces distance maintenance by 100%, provides 10 base free military units plus 20% of population, enables military Food production, and allows a draft limit of 10. Its costs are -20 Happiness in cities, an additional -20 Happiness in the largest city, +50% population Unhealth, -20% Commerce yield, and -30% War Weariness. Foreign trade and corporations are disabled.</French>
+		<German>Military Control is a low-upkeep civic unlocked by Conquest. It grants +50% military unit Production, +2 free Experience, and +50% Great General generation. It reduces distance maintenance by 100%, provides 10 base free military units plus 20% of population, enables military Food production, and allows a draft limit of 10. Its costs are -20 Happiness in cities, an additional -20 Happiness in the largest city, +50% population Unhealth, -20% Commerce yield, and -30% War Weariness. Foreign trade and corporations are disabled.</German>
+		<Italian>Military Control is a low-upkeep civic unlocked by Conquest. It grants +50% military unit Production, +2 free Experience, and +50% Great General generation. It reduces distance maintenance by 100%, provides 10 base free military units plus 20% of population, enables military Food production, and allows a draft limit of 10. Its costs are -20 Happiness in cities, an additional -20 Happiness in the largest city, +50% population Unhealth, -20% Commerce yield, and -30% War Weariness. Foreign trade and corporations are disabled.</Italian>
+		<Spanish>Military Control is a low-upkeep civic unlocked by Conquest. It grants +50% military unit Production, +2 free Experience, and +50% Great General generation. It reduces distance maintenance by 100%, provides 10 base free military units plus 20% of population, enables military Food production, and allows a draft limit of 10. Its costs are -20 Happiness in cities, an additional -20 Happiness in the largest city, +50% population Unhealth, -20% Commerce yield, and -30% War Weariness. Foreign trade and corporations are disabled.</Spanish>
+		<Russian>Military Control is a low-upkeep civic unlocked by Conquest. It grants +50% military unit Production, +2 free Experience, and +50% Great General generation. It reduces distance maintenance by 100%, provides 10 base free military units plus 20% of population, enables military Food production, and allows a draft limit of 10. Its costs are -20 Happiness in cities, an additional -20 Happiness in the largest city, +50% population Unhealth, -20% Commerce yield, and -30% War Weariness. Foreign trade and corporations are disabled.</Russian>
+		<Japanese>Military Control is a low-upkeep civic unlocked by Conquest. It grants +50% military unit Production, +2 free Experience, and +50% Great General generation. It reduces distance maintenance by 100%, provides 10 base free military units plus 20% of population, enables military Food production, and allows a draft limit of 10. Its costs are -20 Happiness in cities, an additional -20 Happiness in the largest city, +50% population Unhealth, -20% Commerce yield, and -30% War Weariness. Foreign trade and corporations are disabled.</Japanese>
+		<Korean>Military Control is a low-upkeep civic unlocked by Conquest. It grants +50% military unit Production, +2 free Experience, and +50% Great General generation. It reduces distance maintenance by 100%, provides 10 base free military units plus 20% of population, enables military Food production, and allows a draft limit of 10. Its costs are -20 Happiness in cities, an additional -20 Happiness in the largest city, +50% population Unhealth, -20% Commerce yield, and -30% War Weariness. Foreign trade and corporations are disabled.</Korean>
+		<Chinese>Military Control is a low-upkeep civic unlocked by Conquest. It grants +50% military unit Production, +2 free Experience, and +50% Great General generation. It reduces distance maintenance by 100%, provides 10 base free military units plus 20% of population, enables military Food production, and allows a draft limit of 10. Its costs are -20 Happiness in cities, an additional -20 Happiness in the largest city, +50% population Unhealth, -20% Commerce yield, and -30% War Weariness. Foreign trade and corporations are disabled.</Chinese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MILITARY_CONTROL_STRATEGY</Tag>
+		<English>Military Control directs economic and civic capacity toward the armed forces. Logistics Corp Offices develop locally trained land units; Supply Depots and the Strategic Reserve strengthen military infrastructure.</English>
+		<French>Military Control directs economic and civic capacity toward the armed forces. Logistics Corp Offices develop locally trained land units; Supply Depots and the Strategic Reserve strengthen military infrastructure.</French>
+		<German>Military Control directs economic and civic capacity toward the armed forces. Logistics Corp Offices develop locally trained land units; Supply Depots and the Strategic Reserve strengthen military infrastructure.</German>
+		<Italian>Military Control directs economic and civic capacity toward the armed forces. Logistics Corp Offices develop locally trained land units; Supply Depots and the Strategic Reserve strengthen military infrastructure.</Italian>
+		<Spanish>Military Control directs economic and civic capacity toward the armed forces. Logistics Corp Offices develop locally trained land units; Supply Depots and the Strategic Reserve strengthen military infrastructure.</Spanish>
+		<Russian>Military Control directs economic and civic capacity toward the armed forces. Logistics Corp Offices develop locally trained land units; Supply Depots and the Strategic Reserve strengthen military infrastructure.</Russian>
+		<Japanese>Military Control directs economic and civic capacity toward the armed forces. Logistics Corp Offices develop locally trained land units; Supply Depots and the Strategic Reserve strengthen military infrastructure.</Japanese>
+		<Korean>Military Control directs economic and civic capacity toward the armed forces. Logistics Corp Offices develop locally trained land units; Supply Depots and the Strategic Reserve strengthen military infrastructure.</Korean>
+		<Chinese>Military Control directs economic and civic capacity toward the armed forces. Logistics Corp Offices develop locally trained land units; Supply Depots and the Strategic Reserve strengthen military infrastructure.</Chinese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PRINTED_CURRENCY_PEDIA</Tag>
+		<English>Printed Currency is a high-upkeep civic unlocked by Book Publishing. It increases the Commerce yield by 20% and adds +10 Commerce to Towns. It also adds 1 Gold to unit and military-unit support costs.</English>
+		<French>Printed Currency is a high-upkeep civic unlocked by Book Publishing. It increases the Commerce yield by 20% and adds +10 Commerce to Towns. It also adds 1 Gold to unit and military-unit support costs.</French>
+		<German>Printed Currency is a high-upkeep civic unlocked by Book Publishing. It increases the Commerce yield by 20% and adds +10 Commerce to Towns. It also adds 1 Gold to unit and military-unit support costs.</German>
+		<Italian>Printed Currency is a high-upkeep civic unlocked by Book Publishing. It increases the Commerce yield by 20% and adds +10 Commerce to Towns. It also adds 1 Gold to unit and military-unit support costs.</Italian>
+		<Spanish>Printed Currency is a high-upkeep civic unlocked by Book Publishing. It increases the Commerce yield by 20% and adds +10 Commerce to Towns. It also adds 1 Gold to unit and military-unit support costs.</Spanish>
+		<Russian>Printed Currency is a high-upkeep civic unlocked by Book Publishing. It increases the Commerce yield by 20% and adds +10 Commerce to Towns. It also adds 1 Gold to unit and military-unit support costs.</Russian>
+		<Japanese>Printed Currency is a high-upkeep civic unlocked by Book Publishing. It increases the Commerce yield by 20% and adds +10 Commerce to Towns. It also adds 1 Gold to unit and military-unit support costs.</Japanese>
+		<Korean>Printed Currency is a high-upkeep civic unlocked by Book Publishing. It increases the Commerce yield by 20% and adds +10 Commerce to Towns. It also adds 1 Gold to unit and military-unit support costs.</Korean>
+		<Chinese>Printed Currency is a high-upkeep civic unlocked by Book Publishing. It increases the Commerce yield by 20% and adds +10 Commerce to Towns. It also adds 1 Gold to unit and military-unit support costs.</Chinese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PRINTED_CURRENCY_STRATEGY</Tag>
+		<English>Printed Currency expands Commerce while increasing upkeep and unit-support costs. The Legitimate Currency Authority and Circulation Bureaus establish a resource-backed currency network.</English>
+		<French>Printed Currency expands Commerce while increasing upkeep and unit-support costs. The Legitimate Currency Authority and Circulation Bureaus establish a resource-backed currency network.</French>
+		<German>Printed Currency expands Commerce while increasing upkeep and unit-support costs. The Legitimate Currency Authority and Circulation Bureaus establish a resource-backed currency network.</German>
+		<Italian>Printed Currency expands Commerce while increasing upkeep and unit-support costs. The Legitimate Currency Authority and Circulation Bureaus establish a resource-backed currency network.</Italian>
+		<Spanish>Printed Currency expands Commerce while increasing upkeep and unit-support costs. The Legitimate Currency Authority and Circulation Bureaus establish a resource-backed currency network.</Spanish>
+		<Russian>Printed Currency expands Commerce while increasing upkeep and unit-support costs. The Legitimate Currency Authority and Circulation Bureaus establish a resource-backed currency network.</Russian>
+		<Japanese>Printed Currency expands Commerce while increasing upkeep and unit-support costs. The Legitimate Currency Authority and Circulation Bureaus establish a resource-backed currency network.</Japanese>
+		<Korean>Printed Currency expands Commerce while increasing upkeep and unit-support costs. The Legitimate Currency Authority and Circulation Bureaus establish a resource-backed currency network.</Korean>
+		<Chinese>Printed Currency expands Commerce while increasing upkeep and unit-support costs. The Legitimate Currency Authority and Circulation Bureaus establish a resource-backed currency network.</Chinese>
+	</TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_WASTELAND_LIVESTOCK_EXCHANGE</Tag><English>Wasteland Livestock Exchange</English><French>Wasteland Livestock Exchange</French><German>Wasteland Livestock Exchange</German><Italian>Wasteland Livestock Exchange</Italian><Spanish>Wasteland Livestock Exchange</Spanish><Russian>Wasteland Livestock Exchange</Russian><Japanese>Wasteland Livestock Exchange</Japanese><Korean>Wasteland Livestock Exchange</Korean><Chinese>Wasteland Livestock Exchange</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_WASTELAND_LIVESTOCK_EXCHANGE_PEDIA</Tag><English>A market for livestock and pack animals.</English><French>A market for livestock and pack animals.</French><German>A market for livestock and pack animals.</German><Italian>A market for livestock and pack animals.</Italian><Spanish>A market for livestock and pack animals.</Spanish><Russian>A market for livestock and pack animals.</Russian><Japanese>A market for livestock and pack animals.</Japanese><Korean>A market for livestock and pack animals.</Korean><Chinese>A market for livestock and pack animals.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_WASTELAND_LIVESTOCK_EXCHANGE_STRATEGY</Tag><English>Provides 5 Merchant slots. Each connected Brahmin, Horse, or Big Horner adds 3 Commerce. Requires Stocks and Shares.</English><French>Provides 5 Merchant slots. Each connected Brahmin, Horse, or Big Horner adds 3 Commerce. Requires Stocks and Shares.</French><German>Provides 5 Merchant slots. Each connected Brahmin, Horse, or Big Horner adds 3 Commerce. Requires Stocks and Shares.</German><Italian>Provides 5 Merchant slots. Each connected Brahmin, Horse, or Big Horner adds 3 Commerce. Requires Stocks and Shares.</Italian><Spanish>Provides 5 Merchant slots. Each connected Brahmin, Horse, or Big Horner adds 3 Commerce. Requires Stocks and Shares.</Spanish><Russian>Provides 5 Merchant slots. Each connected Brahmin, Horse, or Big Horner adds 3 Commerce. Requires Stocks and Shares.</Russian><Japanese>Provides 5 Merchant slots. Each connected Brahmin, Horse, or Big Horner adds 3 Commerce. Requires Stocks and Shares.</Japanese><Korean>Provides 5 Merchant slots. Each connected Brahmin, Horse, or Big Horner adds 3 Commerce. Requires Stocks and Shares.</Korean><Chinese>Provides 5 Merchant slots. Each connected Brahmin, Horse, or Big Horner adds 3 Commerce. Requires Stocks and Shares.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_SUPPLY_DEPOT</Tag><English>Supply Depot</English><French>Supply Depot</French><German>Supply Depot</German><Italian>Supply Depot</Italian><Spanish>Supply Depot</Spanish><Russian>Supply Depot</Russian><Japanese>Supply Depot</Japanese><Korean>Supply Depot</Korean><Chinese>Supply Depot</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_SUPPLY_DEPOT_PEDIA</Tag><English>A regional storehouse that turns combat supplies into local production.</English><French>A regional storehouse that turns combat supplies into local production.</French><German>A regional storehouse that turns combat supplies into local production.</German><Italian>A regional storehouse that turns combat supplies into local production.</Italian><Spanish>A regional storehouse that turns combat supplies into local production.</Spanish><Russian>A regional storehouse that turns combat supplies into local production.</Russian><Japanese>A regional storehouse that turns combat supplies into local production.</Japanese><Korean>A regional storehouse that turns combat supplies into local production.</Korean><Chinese>A regional storehouse that turns combat supplies into local production.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_SUPPLY_DEPOT_STRATEGY</Tag><English>Provides 10 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Requires Military Control and Military Out Posts.</English><French>Provides 10 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Requires Military Control and Military Out Posts.</French><German>Provides 10 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Requires Military Control and Military Out Posts.</German><Italian>Provides 10 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Requires Military Control and Military Out Posts.</Italian><Spanish>Provides 10 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Requires Military Control and Military Out Posts.</Spanish><Russian>Provides 10 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Requires Military Control and Military Out Posts.</Russian><Japanese>Provides 10 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Requires Military Control and Military Out Posts.</Japanese><Korean>Provides 10 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Requires Military Control and Military Out Posts.</Korean><Chinese>Provides 10 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Requires Military Control and Military Out Posts.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_STRATEGIC_RESERVE</Tag><English>Strategic Reserve</English><French>Strategic Reserve</French><German>Strategic Reserve</German><Italian>Strategic Reserve</Italian><Spanish>Strategic Reserve</Spanish><Russian>Strategic Reserve</Russian><Japanese>Strategic Reserve</Japanese><Korean>Strategic Reserve</Korean><Chinese>Strategic Reserve</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_STRATEGIC_RESERVE_PEDIA</Tag><English>A national reserve that supplies each city with a Supply Depot.</English><French>A national reserve that supplies each city with a Supply Depot.</French><German>A national reserve that supplies each city with a Supply Depot.</German><Italian>A national reserve that supplies each city with a Supply Depot.</Italian><Spanish>A national reserve that supplies each city with a Supply Depot.</Spanish><Russian>A national reserve that supplies each city with a Supply Depot.</Russian><Japanese>A national reserve that supplies each city with a Supply Depot.</Japanese><Korean>A national reserve that supplies each city with a Supply Depot.</Korean><Chinese>A national reserve that supplies each city with a Supply Depot.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_STRATEGIC_RESERVE_STRATEGY</Tag><English>Grants a Supply Depot to every city that does not already have one. Requires four Supply Depots, Military Control, and Military Out Posts.</English><French>Grants a Supply Depot to every city that does not already have one. Requires four Supply Depots, Military Control, and Military Out Posts.</French><German>Grants a Supply Depot to every city that does not already have one. Requires four Supply Depots, Military Control, and Military Out Posts.</German><Italian>Grants a Supply Depot to every city that does not already have one. Requires four Supply Depots, Military Control, and Military Out Posts.</Italian><Spanish>Grants a Supply Depot to every city that does not already have one. Requires four Supply Depots, Military Control, and Military Out Posts.</Spanish><Russian>Grants a Supply Depot to every city that does not already have one. Requires four Supply Depots, Military Control, and Military Out Posts.</Russian><Japanese>Grants a Supply Depot to every city that does not already have one. Requires four Supply Depots, Military Control, and Military Out Posts.</Japanese><Korean>Grants a Supply Depot to every city that does not already have one. Requires four Supply Depots, Military Control, and Military Out Posts.</Korean><Chinese>Grants a Supply Depot to every city that does not already have one. Requires four Supply Depots, Military Control, and Military Out Posts.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_CIRCULATION_BUREAU</Tag><English>Circulation Bureau</English><French>Circulation Bureau</French><German>Circulation Bureau</German><Italian>Circulation Bureau</Italian><Spanish>Circulation Bureau</Spanish><Russian>Circulation Bureau</Russian><Japanese>Circulation Bureau</Japanese><Korean>Circulation Bureau</Korean><Chinese>Circulation Bureau</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_CIRCULATION_BUREAU_PEDIA</Tag><English>A local exchange that circulates currency through an Authority-backed trust network.</English><French>A local exchange that circulates currency through an Authority-backed trust network.</French><German>A local exchange that circulates currency through an Authority-backed trust network.</German><Italian>A local exchange that circulates currency through an Authority-backed trust network.</Italian><Spanish>A local exchange that circulates currency through an Authority-backed trust network.</Spanish><Russian>A local exchange that circulates currency through an Authority-backed trust network.</Russian><Japanese>A local exchange that circulates currency through an Authority-backed trust network.</Japanese><Korean>A local exchange that circulates currency through an Authority-backed trust network.</Korean><Chinese>A local exchange that circulates currency through an Authority-backed trust network.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_CIRCULATION_BUREAU_STRATEGY</Tag><English>Produces one Currency Trust while Printed Currency is active and adds 5 Commerce per connected Printed Currency. Requires an Authority in the city, Printed Currency technology, and the Printed Currency civic.</English><French>Produces one Currency Trust while Printed Currency is active and adds 5 Commerce per connected Printed Currency. Requires an Authority in the city, Printed Currency technology, and the Printed Currency civic.</French><German>Produces one Currency Trust while Printed Currency is active and adds 5 Commerce per connected Printed Currency. Requires an Authority in the city, Printed Currency technology, and the Printed Currency civic.</German><Italian>Produces one Currency Trust while Printed Currency is active and adds 5 Commerce per connected Printed Currency. Requires an Authority in the city, Printed Currency technology, and the Printed Currency civic.</Italian><Spanish>Produces one Currency Trust while Printed Currency is active and adds 5 Commerce per connected Printed Currency. Requires an Authority in the city, Printed Currency technology, and the Printed Currency civic.</Spanish><Russian>Produces one Currency Trust while Printed Currency is active and adds 5 Commerce per connected Printed Currency. Requires an Authority in the city, Printed Currency technology, and the Printed Currency civic.</Russian><Japanese>Produces one Currency Trust while Printed Currency is active and adds 5 Commerce per connected Printed Currency. Requires an Authority in the city, Printed Currency technology, and the Printed Currency civic.</Japanese><Korean>Produces one Currency Trust while Printed Currency is active and adds 5 Commerce per connected Printed Currency. Requires an Authority in the city, Printed Currency technology, and the Printed Currency civic.</Korean><Chinese>Produces one Currency Trust while Printed Currency is active and adds 5 Commerce per connected Printed Currency. Requires an Authority in the city, Printed Currency technology, and the Printed Currency civic.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_SWAP_MEET</Tag><English>Swap Meet</English><French>Swap Meet</French><German>Swap Meet</German><Italian>Swap Meet</Italian><Spanish>Swap Meet</Spanish><Russian>Swap Meet</Russian><Japanese>Swap Meet</Japanese><Korean>Swap Meet</Korean><Chinese>Swap Meet</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_SWAP_MEET_PEDIA</Tag><English>A local market for exchanging salvaged goods and food.</English><French>A local market for exchanging salvaged goods and food.</French><German>A local market for exchanging salvaged goods and food.</German><Italian>A local market for exchanging salvaged goods and food.</Italian><Spanish>A local market for exchanging salvaged goods and food.</Spanish><Russian>A local market for exchanging salvaged goods and food.</Russian><Japanese>A local market for exchanging salvaged goods and food.</Japanese><Korean>A local market for exchanging salvaged goods and food.</Korean><Chinese>A local market for exchanging salvaged goods and food.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_SWAP_MEET_STRATEGY</Tag><English>Provides 5 Merchant and 5 Scavenger slots. Connected scrap, junk, building materials, pre-war goods, and clothing add Production; connected food resources add Food. Requires Barter and Bartering.</English><French>Provides 5 Merchant and 5 Scavenger slots. Connected scrap, junk, building materials, pre-war goods, and clothing add Production; connected food resources add Food. Requires Barter and Bartering.</French><German>Provides 5 Merchant and 5 Scavenger slots. Connected scrap, junk, building materials, pre-war goods, and clothing add Production; connected food resources add Food. Requires Barter and Bartering.</German><Italian>Provides 5 Merchant and 5 Scavenger slots. Connected scrap, junk, building materials, pre-war goods, and clothing add Production; connected food resources add Food. Requires Barter and Bartering.</Italian><Spanish>Provides 5 Merchant and 5 Scavenger slots. Connected scrap, junk, building materials, pre-war goods, and clothing add Production; connected food resources add Food. Requires Barter and Bartering.</Spanish><Russian>Provides 5 Merchant and 5 Scavenger slots. Connected scrap, junk, building materials, pre-war goods, and clothing add Production; connected food resources add Food. Requires Barter and Bartering.</Russian><Japanese>Provides 5 Merchant and 5 Scavenger slots. Connected scrap, junk, building materials, pre-war goods, and clothing add Production; connected food resources add Food. Requires Barter and Bartering.</Japanese><Korean>Provides 5 Merchant and 5 Scavenger slots. Connected scrap, junk, building materials, pre-war goods, and clothing add Production; connected food resources add Food. Requires Barter and Bartering.</Korean><Chinese>Provides 5 Merchant and 5 Scavenger slots. Connected scrap, junk, building materials, pre-war goods, and clothing add Production; connected food resources add Food. Requires Barter and Bartering.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_CAP_EXCHANGE_COUNTER</Tag><English>Cap Exchange Counter</English><French>Cap Exchange Counter</French><German>Cap Exchange Counter</German><Italian>Cap Exchange Counter</Italian><Spanish>Cap Exchange Counter</Spanish><Russian>Cap Exchange Counter</Russian><Japanese>Cap Exchange Counter</Japanese><Korean>Cap Exchange Counter</Korean><Chinese>Cap Exchange Counter</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_CAP_EXCHANGE_COUNTER_PEDIA</Tag><English>A local counter that accepts trade-network Bottle Caps for production.</English><French>A local counter that accepts trade-network Bottle Caps for production.</French><German>A local counter that accepts trade-network Bottle Caps for production.</German><Italian>A local counter that accepts trade-network Bottle Caps for production.</Italian><Spanish>A local counter that accepts trade-network Bottle Caps for production.</Spanish><Russian>A local counter that accepts trade-network Bottle Caps for production.</Russian><Japanese>A local counter that accepts trade-network Bottle Caps for production.</Japanese><Korean>A local counter that accepts trade-network Bottle Caps for production.</Korean><Chinese>A local counter that accepts trade-network Bottle Caps for production.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_CAP_EXCHANGE_COUNTER_STRATEGY</Tag><English>Provides 5 Merchant and 5 Scavenger slots. Each connected Bottle Caps resource adds 5 Production. Requires Bottle Caps, Local Business, and connected Bottle Caps.</English><French>Provides 5 Merchant and 5 Scavenger slots. Each connected Bottle Caps resource adds 5 Production. Requires Bottle Caps, Local Business, and connected Bottle Caps.</French><German>Provides 5 Merchant and 5 Scavenger slots. Each connected Bottle Caps resource adds 5 Production. Requires Bottle Caps, Local Business, and connected Bottle Caps.</German><Italian>Provides 5 Merchant and 5 Scavenger slots. Each connected Bottle Caps resource adds 5 Production. Requires Bottle Caps, Local Business, and connected Bottle Caps.</Italian><Spanish>Provides 5 Merchant and 5 Scavenger slots. Each connected Bottle Caps resource adds 5 Production. Requires Bottle Caps, Local Business, and connected Bottle Caps.</Spanish><Russian>Provides 5 Merchant and 5 Scavenger slots. Each connected Bottle Caps resource adds 5 Production. Requires Bottle Caps, Local Business, and connected Bottle Caps.</Russian><Japanese>Provides 5 Merchant and 5 Scavenger slots. Each connected Bottle Caps resource adds 5 Production. Requires Bottle Caps, Local Business, and connected Bottle Caps.</Japanese><Korean>Provides 5 Merchant and 5 Scavenger slots. Each connected Bottle Caps resource adds 5 Production. Requires Bottle Caps, Local Business, and connected Bottle Caps.</Korean><Chinese>Provides 5 Merchant and 5 Scavenger slots. Each connected Bottle Caps resource adds 5 Production. Requires Bottle Caps, Local Business, and connected Bottle Caps.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_LEGITIMATE_CURRENCY_AUTHORITY</Tag><English>Legitimate Currency Authority</English><French>Legitimate Currency Authority</French><German>Legitimate Currency Authority</German><Italian>Legitimate Currency Authority</Italian><Spanish>Legitimate Currency Authority</Spanish><Russian>Legitimate Currency Authority</Russian><Japanese>Legitimate Currency Authority</Japanese><Korean>Legitimate Currency Authority</Korean><Chinese>Legitimate Currency Authority</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_LEGITIMATE_CURRENCY_AUTHORITY_PEDIA</Tag><English>The capital institution that issues Printed Currency and recognizes local Currency Trust.</English><French>The capital institution that issues Printed Currency and recognizes local Currency Trust.</French><German>The capital institution that issues Printed Currency and recognizes local Currency Trust.</German><Italian>The capital institution that issues Printed Currency and recognizes local Currency Trust.</Italian><Spanish>The capital institution that issues Printed Currency and recognizes local Currency Trust.</Spanish><Russian>The capital institution that issues Printed Currency and recognizes local Currency Trust.</Russian><Japanese>The capital institution that issues Printed Currency and recognizes local Currency Trust.</Japanese><Korean>The capital institution that issues Printed Currency and recognizes local Currency Trust.</Korean><Chinese>The capital institution that issues Printed Currency and recognizes local Currency Trust.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_LEGITIMATE_CURRENCY_AUTHORITY_STRATEGY</Tag><English>Supplies one Printed Currency resource to the trade network. Adds 2 Commerce per connected Currency Trust, 3 per Gold, 2 per Silver, and 1 per Nuka-Cola. Requires the National Capital, an Authority in the city, Printed Currency, and the Printed Currency civic.</English><French>Supplies one Printed Currency resource to the trade network. Adds 2 Commerce per connected Currency Trust, 3 per Gold, 2 per Silver, and 1 per Nuka-Cola. Requires the National Capital, an Authority in the city, Printed Currency, and the Printed Currency civic.</French><German>Supplies one Printed Currency resource to the trade network. Adds 2 Commerce per connected Currency Trust, 3 per Gold, 2 per Silver, and 1 per Nuka-Cola. Requires the National Capital, an Authority in the city, Printed Currency, and the Printed Currency civic.</German><Italian>Supplies one Printed Currency resource to the trade network. Adds 2 Commerce per connected Currency Trust, 3 per Gold, 2 per Silver, and 1 per Nuka-Cola. Requires the National Capital, an Authority in the city, Printed Currency, and the Printed Currency civic.</Italian><Spanish>Supplies one Printed Currency resource to the trade network. Adds 2 Commerce per connected Currency Trust, 3 per Gold, 2 per Silver, and 1 per Nuka-Cola. Requires the National Capital, an Authority in the city, Printed Currency, and the Printed Currency civic.</Spanish><Russian>Supplies one Printed Currency resource to the trade network. Adds 2 Commerce per connected Currency Trust, 3 per Gold, 2 per Silver, and 1 per Nuka-Cola. Requires the National Capital, an Authority in the city, Printed Currency, and the Printed Currency civic.</Russian><Japanese>Supplies one Printed Currency resource to the trade network. Adds 2 Commerce per connected Currency Trust, 3 per Gold, 2 per Silver, and 1 per Nuka-Cola. Requires the National Capital, an Authority in the city, Printed Currency, and the Printed Currency civic.</Japanese><Korean>Supplies one Printed Currency resource to the trade network. Adds 2 Commerce per connected Currency Trust, 3 per Gold, 2 per Silver, and 1 per Nuka-Cola. Requires the National Capital, an Authority in the city, Printed Currency, and the Printed Currency civic.</Korean><Chinese>Supplies one Printed Currency resource to the trade network. Adds 2 Commerce per connected Currency Trust, 3 per Gold, 2 per Silver, and 1 per Nuka-Cola. Requires the National Capital, an Authority in the city, Printed Currency, and the Printed Currency civic.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_BRAHMIN_BARONS_COMBINE</Tag><English>Brahmin Barons Combine</English><French>Brahmin Barons Combine</French><German>Brahmin Barons Combine</German><Italian>Brahmin Barons Combine</Italian><Spanish>Brahmin Barons Combine</Spanish><Russian>Brahmin Barons Combine</Russian><Japanese>Brahmin Barons Combine</Japanese><Korean>Brahmin Barons Combine</Korean><Chinese>Brahmin Barons Combine</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_BRAHMIN_BARONS_COMBINE_PEDIA</Tag><English>A national livestock combine that extends its local exchanges across the empire.</English><French>A national livestock combine that extends its local exchanges across the empire.</French><German>A national livestock combine that extends its local exchanges across the empire.</German><Italian>A national livestock combine that extends its local exchanges across the empire.</Italian><Spanish>A national livestock combine that extends its local exchanges across the empire.</Spanish><Russian>A national livestock combine that extends its local exchanges across the empire.</Russian><Japanese>A national livestock combine that extends its local exchanges across the empire.</Japanese><Korean>A national livestock combine that extends its local exchanges across the empire.</Korean><Chinese>A national livestock combine that extends its local exchanges across the empire.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_BRAHMIN_BARONS_COMBINE_STRATEGY</Tag><English>Grants a Wasteland Livestock Exchange to every city that does not already have one. Requires four Wasteland Livestock Exchanges, Mining Companies, and Stocks and Shares.</English><French>Grants a Wasteland Livestock Exchange to every city that does not already have one. Requires four Wasteland Livestock Exchanges, Mining Companies, and Stocks and Shares.</French><German>Grants a Wasteland Livestock Exchange to every city that does not already have one. Requires four Wasteland Livestock Exchanges, Mining Companies, and Stocks and Shares.</German><Italian>Grants a Wasteland Livestock Exchange to every city that does not already have one. Requires four Wasteland Livestock Exchanges, Mining Companies, and Stocks and Shares.</Italian><Spanish>Grants a Wasteland Livestock Exchange to every city that does not already have one. Requires four Wasteland Livestock Exchanges, Mining Companies, and Stocks and Shares.</Spanish><Russian>Grants a Wasteland Livestock Exchange to every city that does not already have one. Requires four Wasteland Livestock Exchanges, Mining Companies, and Stocks and Shares.</Russian><Japanese>Grants a Wasteland Livestock Exchange to every city that does not already have one. Requires four Wasteland Livestock Exchanges, Mining Companies, and Stocks and Shares.</Japanese><Korean>Grants a Wasteland Livestock Exchange to every city that does not already have one. Requires four Wasteland Livestock Exchanges, Mining Companies, and Stocks and Shares.</Korean><Chinese>Grants a Wasteland Livestock Exchange to every city that does not already have one. Requires four Wasteland Livestock Exchanges, Mining Companies, and Stocks and Shares.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_MINERALS_HOLDINGS_COMPANY</Tag><English>Minerals Holdings Company</English><French>Minerals Holdings Company</French><German>Minerals Holdings Company</German><Italian>Minerals Holdings Company</Italian><Spanish>Minerals Holdings Company</Spanish><Russian>Minerals Holdings Company</Russian><Japanese>Minerals Holdings Company</Japanese><Korean>Minerals Holdings Company</Korean><Chinese>Minerals Holdings Company</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_MINERALS_HOLDINGS_COMPANY_PEDIA</Tag><English>An investment office for the wasteland mineral portfolio.</English><French>An investment office for the wasteland mineral portfolio.</French><German>An investment office for the wasteland mineral portfolio.</German><Italian>An investment office for the wasteland mineral portfolio.</Italian><Spanish>An investment office for the wasteland mineral portfolio.</Spanish><Russian>An investment office for the wasteland mineral portfolio.</Russian><Japanese>An investment office for the wasteland mineral portfolio.</Japanese><Korean>An investment office for the wasteland mineral portfolio.</Korean><Chinese>An investment office for the wasteland mineral portfolio.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_MINERALS_HOLDINGS_COMPANY_STRATEGY</Tag><English>Provides 10 Engineer and 2 Merchant slots. Each connected Coal, Gold, Silver, or Uranium adds 2 Commerce. Requires Mining Companies and Stocks and Shares.</English><French>Provides 10 Engineer and 2 Merchant slots. Each connected Coal, Gold, Silver, or Uranium adds 2 Commerce. Requires Mining Companies and Stocks and Shares.</French><German>Provides 10 Engineer and 2 Merchant slots. Each connected Coal, Gold, Silver, or Uranium adds 2 Commerce. Requires Mining Companies and Stocks and Shares.</German><Italian>Provides 10 Engineer and 2 Merchant slots. Each connected Coal, Gold, Silver, or Uranium adds 2 Commerce. Requires Mining Companies and Stocks and Shares.</Italian><Spanish>Provides 10 Engineer and 2 Merchant slots. Each connected Coal, Gold, Silver, or Uranium adds 2 Commerce. Requires Mining Companies and Stocks and Shares.</Spanish><Russian>Provides 10 Engineer and 2 Merchant slots. Each connected Coal, Gold, Silver, or Uranium adds 2 Commerce. Requires Mining Companies and Stocks and Shares.</Russian><Japanese>Provides 10 Engineer and 2 Merchant slots. Each connected Coal, Gold, Silver, or Uranium adds 2 Commerce. Requires Mining Companies and Stocks and Shares.</Japanese><Korean>Provides 10 Engineer and 2 Merchant slots. Each connected Coal, Gold, Silver, or Uranium adds 2 Commerce. Requires Mining Companies and Stocks and Shares.</Korean><Chinese>Provides 10 Engineer and 2 Merchant slots. Each connected Coal, Gold, Silver, or Uranium adds 2 Commerce. Requires Mining Companies and Stocks and Shares.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_WASTELAND_CANTEEN</Tag><English>Wasteland Canteen</English><French>Wasteland Canteen</French><German>Wasteland Canteen</German><Italian>Wasteland Canteen</Italian><Spanish>Wasteland Canteen</Spanish><Russian>Wasteland Canteen</Russian><Japanese>Wasteland Canteen</Japanese><Korean>Wasteland Canteen</Korean><Chinese>Wasteland Canteen</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_WASTELAND_CANTEEN_PEDIA</Tag><English>A communal kitchen that turns gathered goods into meals and food into work.</English><French>A communal kitchen that turns gathered goods into meals and food into work.</French><German>A communal kitchen that turns gathered goods into meals and food into work.</German><Italian>A communal kitchen that turns gathered goods into meals and food into work.</Italian><Spanish>A communal kitchen that turns gathered goods into meals and food into work.</Spanish><Russian>A communal kitchen that turns gathered goods into meals and food into work.</Russian><Japanese>A communal kitchen that turns gathered goods into meals and food into work.</Japanese><Korean>A communal kitchen that turns gathered goods into meals and food into work.</Korean><Chinese>A communal kitchen that turns gathered goods into meals and food into work.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_WASTELAND_CANTEEN_STRATEGY</Tag><English>Provides 5 Cook slots. Connected salvage goods add Food; connected food resources add Production. Requires Barter and Edible Yum Yums.</English><French>Provides 5 Cook slots. Connected salvage goods add Food; connected food resources add Production. Requires Barter and Edible Yum Yums.</French><German>Provides 5 Cook slots. Connected salvage goods add Food; connected food resources add Production. Requires Barter and Edible Yum Yums.</German><Italian>Provides 5 Cook slots. Connected salvage goods add Food; connected food resources add Production. Requires Barter and Edible Yum Yums.</Italian><Spanish>Provides 5 Cook slots. Connected salvage goods add Food; connected food resources add Production. Requires Barter and Edible Yum Yums.</Spanish><Russian>Provides 5 Cook slots. Connected salvage goods add Food; connected food resources add Production. Requires Barter and Edible Yum Yums.</Russian><Japanese>Provides 5 Cook slots. Connected salvage goods add Food; connected food resources add Production. Requires Barter and Edible Yum Yums.</Japanese><Korean>Provides 5 Cook slots. Connected salvage goods add Food; connected food resources add Production. Requires Barter and Edible Yum Yums.</Korean><Chinese>Provides 5 Cook slots. Connected salvage goods add Food; connected food resources add Production. Requires Barter and Edible Yum Yums.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_LOGISTICS_CORP_OFFICE</Tag><English>Logistics Corp Office</English><French>Logistics Corp Office</French><German>Logistics Corp Office</German><Italian>Logistics Corp Office</Italian><Spanish>Logistics Corp Office</Spanish><Russian>Logistics Corp Office</Russian><Japanese>Logistics Corp Office</Japanese><Korean>Logistics Corp Office</Korean><Chinese>Logistics Corp Office</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_LOGISTICS_CORP_OFFICE_PEDIA</Tag><English>A local command and supply office that develops trained land units.</English><French>A local command and supply office that develops trained land units.</French><German>A local command and supply office that develops trained land units.</German><Italian>A local command and supply office that develops trained land units.</Italian><Spanish>A local command and supply office that develops trained land units.</Spanish><Russian>A local command and supply office that develops trained land units.</Russian><Japanese>A local command and supply office that develops trained land units.</Japanese><Korean>A local command and supply office that develops trained land units.</Korean><Chinese>A local command and supply office that develops trained land units.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_LOGISTICS_CORP_OFFICE_STRATEGY</Tag><English>Provides 5 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Each unit combat category has a local training track with six promotion thresholds at 5, 15, 30, 50, 80, and 120 units. At a reached threshold, choose a legal Supply Network or Forward Logistics promotion for 5 Gold per required unit. Purchased promotions apply to future units trained in this city. Requires Military Control and Military Out Posts.</English><French>Provides 5 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Each unit combat category has a local training track with six promotion thresholds at 5, 15, 30, 50, 80, and 120 units. At a reached threshold, choose a legal Supply Network or Forward Logistics promotion for 5 Gold per required unit. Purchased promotions apply to future units trained in this city. Requires Military Control and Military Out Posts.</French><German>Provides 5 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Each unit combat category has a local training track with six promotion thresholds at 5, 15, 30, 50, 80, and 120 units. At a reached threshold, choose a legal Supply Network or Forward Logistics promotion for 5 Gold per required unit. Purchased promotions apply to future units trained in this city. Requires Military Control and Military Out Posts.</German><Italian>Provides 5 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Each unit combat category has a local training track with six promotion thresholds at 5, 15, 30, 50, 80, and 120 units. At a reached threshold, choose a legal Supply Network or Forward Logistics promotion for 5 Gold per required unit. Purchased promotions apply to future units trained in this city. Requires Military Control and Military Out Posts.</Italian><Spanish>Provides 5 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Each unit combat category has a local training track with six promotion thresholds at 5, 15, 30, 50, 80, and 120 units. At a reached threshold, choose a legal Supply Network or Forward Logistics promotion for 5 Gold per required unit. Purchased promotions apply to future units trained in this city. Requires Military Control and Military Out Posts.</Spanish><Russian>Provides 5 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Each unit combat category has a local training track with six promotion thresholds at 5, 15, 30, 50, 80, and 120 units. At a reached threshold, choose a legal Supply Network or Forward Logistics promotion for 5 Gold per required unit. Purchased promotions apply to future units trained in this city. Requires Military Control and Military Out Posts.</Russian><Japanese>Provides 5 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Each unit combat category has a local training track with six promotion thresholds at 5, 15, 30, 50, 80, and 120 units. At a reached threshold, choose a legal Supply Network or Forward Logistics promotion for 5 Gold per required unit. Purchased promotions apply to future units trained in this city. Requires Military Control and Military Out Posts.</Japanese><Korean>Provides 5 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Each unit combat category has a local training track with six promotion thresholds at 5, 15, 30, 50, 80, and 120 units. At a reached threshold, choose a legal Supply Network or Forward Logistics promotion for 5 Gold per required unit. Purchased promotions apply to future units trained in this city. Requires Military Control and Military Out Posts.</Korean><Chinese>Provides 5 Military Trainer slots and 2 Production per connected Munitions, Advanced Munitions, Fusion Cells, and Combat Drugs. Each unit combat category has a local training track with six promotion thresholds at 5, 15, 30, 50, 80, and 120 units. At a reached threshold, choose a legal Supply Network or Forward Logistics promotion for 5 Gold per required unit. Purchased promotions apply to future units trained in this city. Requires Military Control and Military Out Posts.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_WATER_STANDARD_EXCHANGE</Tag><English>Water Standard Exchange</English><French>Water Standard Exchange</French><German>Water Standard Exchange</German><Italian>Water Standard Exchange</Italian><Spanish>Water Standard Exchange</Spanish><Russian>Water Standard Exchange</Russian><Japanese>Water Standard Exchange</Japanese><Korean>Water Standard Exchange</Korean><Chinese>Water Standard Exchange</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_WATER_STANDARD_EXCHANGE_PEDIA</Tag><English>A national exchange that issues water-backed Bottle Caps.</English><French>A national exchange that issues water-backed Bottle Caps.</French><German>A national exchange that issues water-backed Bottle Caps.</German><Italian>A national exchange that issues water-backed Bottle Caps.</Italian><Spanish>A national exchange that issues water-backed Bottle Caps.</Spanish><Russian>A national exchange that issues water-backed Bottle Caps.</Russian><Japanese>A national exchange that issues water-backed Bottle Caps.</Japanese><Korean>A national exchange that issues water-backed Bottle Caps.</Korean><Chinese>A national exchange that issues water-backed Bottle Caps.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BUILDING_WATER_STANDARD_EXCHANGE_STRATEGY</Tag><English>Supplies one Bottle Caps resource to the trade network, adds Commerce from connected Pre-War Goods, Nuka-Cola, and Pre-War Booze, and generates 5 Great Merchant points per turn. Requires Bottle Caps and Local Business.</English><French>Supplies one Bottle Caps resource to the trade network, adds Commerce from connected Pre-War Goods, Nuka-Cola, and Pre-War Booze, and generates 5 Great Merchant points per turn. Requires Bottle Caps and Local Business.</French><German>Supplies one Bottle Caps resource to the trade network, adds Commerce from connected Pre-War Goods, Nuka-Cola, and Pre-War Booze, and generates 5 Great Merchant points per turn. Requires Bottle Caps and Local Business.</German><Italian>Supplies one Bottle Caps resource to the trade network, adds Commerce from connected Pre-War Goods, Nuka-Cola, and Pre-War Booze, and generates 5 Great Merchant points per turn. Requires Bottle Caps and Local Business.</Italian><Spanish>Supplies one Bottle Caps resource to the trade network, adds Commerce from connected Pre-War Goods, Nuka-Cola, and Pre-War Booze, and generates 5 Great Merchant points per turn. Requires Bottle Caps and Local Business.</Spanish><Russian>Supplies one Bottle Caps resource to the trade network, adds Commerce from connected Pre-War Goods, Nuka-Cola, and Pre-War Booze, and generates 5 Great Merchant points per turn. Requires Bottle Caps and Local Business.</Russian><Japanese>Supplies one Bottle Caps resource to the trade network, adds Commerce from connected Pre-War Goods, Nuka-Cola, and Pre-War Booze, and generates 5 Great Merchant points per turn. Requires Bottle Caps and Local Business.</Japanese><Korean>Supplies one Bottle Caps resource to the trade network, adds Commerce from connected Pre-War Goods, Nuka-Cola, and Pre-War Booze, and generates 5 Great Merchant points per turn. Requires Bottle Caps and Local Business.</Korean><Chinese>Supplies one Bottle Caps resource to the trade network, adds Commerce from connected Pre-War Goods, Nuka-Cola, and Pre-War Booze, and generates 5 Great Merchant points per turn. Requires Bottle Caps and Local Business.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BONUS_BOTTLE_CAPS</Tag><English>Bottle Caps</English><French>Bottle Caps</French><German>Bottle Caps</German><Italian>Bottle Caps</Italian><Spanish>Bottle Caps</Spanish><Russian>Bottle Caps</Russian><Japanese>Bottle Caps</Japanese><Korean>Bottle Caps</Korean><Chinese>Bottle Caps</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BONUS_BOTTLE_CAPS_PEDIA</Tag><English>Manufactured caps issued by the Water Standard Exchange.</English><French>Manufactured caps issued by the Water Standard Exchange.</French><German>Manufactured caps issued by the Water Standard Exchange.</German><Italian>Manufactured caps issued by the Water Standard Exchange.</Italian><Spanish>Manufactured caps issued by the Water Standard Exchange.</Spanish><Russian>Manufactured caps issued by the Water Standard Exchange.</Russian><Japanese>Manufactured caps issued by the Water Standard Exchange.</Japanese><Korean>Manufactured caps issued by the Water Standard Exchange.</Korean><Chinese>Manufactured caps issued by the Water Standard Exchange.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BONUS_PRINTED_CURRENCY</Tag><English>Printed Currency</English><French>Printed Currency</French><German>Printed Currency</German><Italian>Printed Currency</Italian><Spanish>Printed Currency</Spanish><Russian>Printed Currency</Russian><Japanese>Printed Currency</Japanese><Korean>Printed Currency</Korean><Chinese>Printed Currency</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BONUS_PRINTED_CURRENCY_PEDIA</Tag><English>Nationally issued paper money from the Legitimate Currency Authority.</English><French>Nationally issued paper money from the Legitimate Currency Authority.</French><German>Nationally issued paper money from the Legitimate Currency Authority.</German><Italian>Nationally issued paper money from the Legitimate Currency Authority.</Italian><Spanish>Nationally issued paper money from the Legitimate Currency Authority.</Spanish><Russian>Nationally issued paper money from the Legitimate Currency Authority.</Russian><Japanese>Nationally issued paper money from the Legitimate Currency Authority.</Japanese><Korean>Nationally issued paper money from the Legitimate Currency Authority.</Korean><Chinese>Nationally issued paper money from the Legitimate Currency Authority.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BONUS_CURRENCY_TRUST</Tag><English>Currency Trust</English><French>Currency Trust</French><German>Currency Trust</German><Italian>Currency Trust</Italian><Spanish>Currency Trust</Spanish><Russian>Currency Trust</Russian><Japanese>Currency Trust</Japanese><Korean>Currency Trust</Korean><Chinese>Currency Trust</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_BONUS_CURRENCY_TRUST_PEDIA</Tag><English>A local Authority-backed unit of trust in the circulating currency.</English><French>A local Authority-backed unit of trust in the circulating currency.</French><German>A local Authority-backed unit of trust in the circulating currency.</German><Italian>A local Authority-backed unit of trust in the circulating currency.</Italian><Spanish>A local Authority-backed unit of trust in the circulating currency.</Spanish><Russian>A local Authority-backed unit of trust in the circulating currency.</Russian><Japanese>A local Authority-backed unit of trust in the circulating currency.</Japanese><Korean>A local Authority-backed unit of trust in the circulating currency.</Korean><Chinese>A local Authority-backed unit of trust in the circulating currency.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_PROMOTION_SUPPLY_NETWORK_III</Tag><English>Supply Network III</English><French>Supply Network III</French><German>Supply Network III</German><Italian>Supply Network III</Italian><Spanish>Supply Network III</Spanish><Russian>Supply Network III</Russian><Japanese>Supply Network III</Japanese><Korean>Supply Network III</Korean><Chinese>Supply Network III</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_PROMOTION_SUPPLY_NETWORK_III_PEDIA</Tag><English>Adds another 10 healing in neutral territory.</English><French>Adds another 10 healing in neutral territory.</French><German>Adds another 10 healing in neutral territory.</German><Italian>Adds another 10 healing in neutral territory.</Italian><Spanish>Adds another 10 healing in neutral territory.</Spanish><Russian>Adds another 10 healing in neutral territory.</Russian><Japanese>Adds another 10 healing in neutral territory.</Japanese><Korean>Adds another 10 healing in neutral territory.</Korean><Chinese>Adds another 10 healing in neutral territory.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_PROMOTION_SUPPLY_NETWORK_II</Tag><English>Supply Network II</English><French>Supply Network II</French><German>Supply Network II</German><Italian>Supply Network II</Italian><Spanish>Supply Network II</Spanish><Russian>Supply Network II</Russian><Japanese>Supply Network II</Japanese><Korean>Supply Network II</Korean><Chinese>Supply Network II</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_PROMOTION_SUPPLY_NETWORK_II_PEDIA</Tag><English>Adds another 10 healing in neutral territory.</English><French>Adds another 10 healing in neutral territory.</French><German>Adds another 10 healing in neutral territory.</German><Italian>Adds another 10 healing in neutral territory.</Italian><Spanish>Adds another 10 healing in neutral territory.</Spanish><Russian>Adds another 10 healing in neutral territory.</Russian><Japanese>Adds another 10 healing in neutral territory.</Japanese><Korean>Adds another 10 healing in neutral territory.</Korean><Chinese>Adds another 10 healing in neutral territory.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_PROMOTION_FORWARD_LOGISTICS_I</Tag><English>Forward Logistics I</English><French>Forward Logistics I</French><German>Forward Logistics I</German><Italian>Forward Logistics I</Italian><Spanish>Forward Logistics I</Spanish><Russian>Forward Logistics I</Russian><Japanese>Forward Logistics I</Japanese><Korean>Forward Logistics I</Korean><Chinese>Forward Logistics I</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_PROMOTION_FORWARD_LOGISTICS_I_PEDIA</Tag><English>Adds 10 healing in enemy territory.</English><French>Adds 10 healing in enemy territory.</French><German>Adds 10 healing in enemy territory.</German><Italian>Adds 10 healing in enemy territory.</Italian><Spanish>Adds 10 healing in enemy territory.</Spanish><Russian>Adds 10 healing in enemy territory.</Russian><Japanese>Adds 10 healing in enemy territory.</Japanese><Korean>Adds 10 healing in enemy territory.</Korean><Chinese>Adds 10 healing in enemy territory.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_PROMOTION_SUPPLY_NETWORK_I</Tag><English>Supply Network I</English><French>Supply Network I</French><German>Supply Network I</German><Italian>Supply Network I</Italian><Spanish>Supply Network I</Spanish><Russian>Supply Network I</Russian><Japanese>Supply Network I</Japanese><Korean>Supply Network I</Korean><Chinese>Supply Network I</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_PROMOTION_SUPPLY_NETWORK_I_PEDIA</Tag><English>Adds 10 healing in neutral territory.</English><French>Adds 10 healing in neutral territory.</French><German>Adds 10 healing in neutral territory.</German><Italian>Adds 10 healing in neutral territory.</Italian><Spanish>Adds 10 healing in neutral territory.</Spanish><Russian>Adds 10 healing in neutral territory.</Russian><Japanese>Adds 10 healing in neutral territory.</Japanese><Korean>Adds 10 healing in neutral territory.</Korean><Chinese>Adds 10 healing in neutral territory.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_PROMOTION_FORWARD_LOGISTICS_II</Tag><English>Forward Logistics II</English><French>Forward Logistics II</French><German>Forward Logistics II</German><Italian>Forward Logistics II</Italian><Spanish>Forward Logistics II</Spanish><Russian>Forward Logistics II</Russian><Japanese>Forward Logistics II</Japanese><Korean>Forward Logistics II</Korean><Chinese>Forward Logistics II</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_PROMOTION_FORWARD_LOGISTICS_II_PEDIA</Tag><English>Adds another 10 healing in enemy territory.</English><French>Adds another 10 healing in enemy territory.</French><German>Adds another 10 healing in enemy territory.</German><Italian>Adds another 10 healing in enemy territory.</Italian><Spanish>Adds another 10 healing in enemy territory.</Spanish><Russian>Adds another 10 healing in enemy territory.</Russian><Japanese>Adds another 10 healing in enemy territory.</Japanese><Korean>Adds another 10 healing in enemy territory.</Korean><Chinese>Adds another 10 healing in enemy territory.</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_PROMOTION_FORWARD_LOGISTICS_III</Tag><English>Forward Logistics III</English><French>Forward Logistics III</French><German>Forward Logistics III</German><Italian>Forward Logistics III</Italian><Spanish>Forward Logistics III</Spanish><Russian>Forward Logistics III</Russian><Japanese>Forward Logistics III</Japanese><Korean>Forward Logistics III</Korean><Chinese>Forward Logistics III</Chinese></TEXT>
+	<TEXT><Tag>TXT_KEY_PROMOTION_FORWARD_LOGISTICS_III_PEDIA</Tag><English>Adds another 10 healing in enemy territory.</English><French>Adds another 10 healing in enemy territory.</French><German>Adds another 10 healing in enemy territory.</German><Italian>Adds another 10 healing in enemy territory.</Italian><Spanish>Adds another 10 healing in enemy territory.</Spanish><Russian>Adds another 10 healing in enemy territory.</Russian><Japanese>Adds another 10 healing in enemy territory.</Japanese><Korean>Adds another 10 healing in enemy territory.</Korean><Chinese>Adds another 10 healing in enemy territory.</Chinese></TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SCAVENGING_PEDIA</Tag>
+		<English>Scavenging turns salvaged goods and field expeditions into research. Scavengers add 4 Research, while each Merchant trades 2 Gold for 2 Research. The civic improves Scavenger Camp, Scavenger Base, and Prospector Site Commerce.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SCAVENGING_STRATEGY</Tag>
+		<English>Use Sifters Yards and Old World Curios to specialize cities around salvage. Skavengers can gather 100 Research from an eligible unimproved resource tile each turn.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_HUMAN_TESTING_PEDIA</Tag>
+		<English>Human Testing is a high-upkeep research civic unlocked by Basic Medicine. It uses captive populations as research subjects without enabling Slavery itself. Slavery or Penal Labour must also be active to seed the pipeline. Test Subjects can join a city as Enslaved Workers or build Subject Cages, which continue producing subjects while Human Testing remains active.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_HUMAN_TESTING_STRATEGY</Tag>
+		<English>Build a Testing Facility, keep Human Testing and a labor civic active, and use Prepare Lab Rat in a city with captive counts. Cages pause when their tile is not worked and lose stored progress if Human Testing is turned off.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SCIENTIFIC_STUDY_PEDIA</Tag>
+		<English>Scientific Study organizes research through trained specialists and applied institutions. Its higher Great People and Research output comes with higher city and corporation maintenance and War Weariness.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SCIENTIFIC_STUDY_STRATEGY</Tag>
+		<English>Build a Wasteland Research Directorate for Scientist capacity or a Post-War Applications Institute for Engineering and connected-resource bonuses.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MILITARY_SCIENCE_PEDIA</Tag>
+		<English>Military Science redirects civilian resources into military research, training, and strategic readiness. It keeps its Great General bonuses and +50% military production while trading Gold and Research commerce for Security.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MILITARY_SCIENCE_STRATEGY</Tag>
+		<English>Use the After-Action Analysis Bureau to improve units trained with connected recruit and combat resources. The Ordnance Research Bureau converts strategic supplies into city Research.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_COMPUTER_SIMULATION_PEDIA</Tag>
+		<English>Computer Simulation uses predictive models and automated labor to reorganize production and commerce. Robot unit production bonuses stack with Robotic Armies. While this civic is active, Robot specialists can occupy the city's available population instead of requiring building slots.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_COMPUTER_SIMULATION_STRATEGY</Tag>
+		<English>Build Neural Simulators to make Homeless specialists productive and pursue the Radio-gated Behavioral Model. Pair with Robotic Armies for a combined +40% Robot unit production modifier.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SIFTERS_YARD</Tag>
+		<English>Sifters Yard</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SIFTERS_YARD_PEDIA</Tag>
+		<English>A Scavenging civic workshop that sorts salvage into useful research. It provides +2 Commerce and 2 Engineer, 2 Scientist, and 10 Scavenger slots. Connected Scrap Metal, Junk, Building Materials, and Pre-War Goods add 1, 1, 2, and 3 Commerce respectively.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SIFTERS_YARD_STRATEGY</Tag>
+		<English>Requires the Scavenging technology and civic. Build it in a city with salvage resources and Scavenger specialists.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_OLD_WORLD_CURIOS</Tag>
+		<English>Old World Curios</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_OLD_WORLD_CURIOS_PEDIA</Tag>
+		<English>A Scavenging civic collection of pre-war knowledge and technology. It provides +10 base Commerce and 3 Merchant, 3 Scientist, and 3 Scavenger slots. Connected Books add 2 Commerce, Pre-War Goods 2, Pre-War Tech 5, Fusion Cells 3, and Advanced Munitions 3.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_OLD_WORLD_CURIOS_STRATEGY</Tag>
+		<English>Requires Fiddling and the Scavenging civic. Connect rare technical goods to turn them into commerce.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TESTING_FACILITY</Tag>
+		<English>Testing Facility</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TESTING_FACILITY_PEDIA</Tag>
+		<English>A Human Testing institution with 5 Scientist and 5 Doctor slots. It provides +4 Research, −2 Health, and −2 Happiness. Scientists provide another +2 Research each and Doctors provide +2 Health each. In a city with active Human Testing and Slavery or Penal Labour, captive carriers can prepare one Lab Rat at a time.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TESTING_FACILITY_STRATEGY</Tag>
+		<English>Requires Human Testing, but no additional technology. Use Prepare Lab Rat in the city to convert one captive count into 100 Research and a Test Subject.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WASTELAND_RESEARCH_DIRECTORATE</Tag>
+		<English>Wasteland Research Directorate</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WASTELAND_RESEARCH_DIRECTORATE_PEDIA</Tag>
+		<English>A Scientific Study institution with 20 Scientist slots and +10% Research. Connected Books, Pre-War Tech, and Fusion Cells each add 5 Research.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WASTELAND_RESEARCH_DIRECTORATE_STRATEGY</Tag>
+		<English>Requires Book Gathering and Scientific Study. Favor it in cities connected to Books, Pre-War Tech, or Fusion Cells.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_POST_WAR_APPLICATIONS_INSTITUTE</Tag>
+		<English>Post-War Applications Institute</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_POST_WAR_APPLICATIONS_INSTITUTE_PEDIA</Tag>
+		<English>A Scientific Study institution with 15 Engineer and 5 Doctor slots, +10% Research, and +10% Production. Connected Building Materials add 5 Production; Pre-War Tech and Fusion Cells each add 5 Research.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_POST_WAR_APPLICATIONS_INSTITUTE_STRATEGY</Tag>
+		<English>Requires Radio and Scientific Study. Use it to combine applied engineering and technical-resource research.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AFTER_ACTION_ANALYSIS_BUREAU</Tag>
+		<English>After-Action Analysis Bureau</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AFTER_ACTION_ANALYSIS_BUREAU_PEDIA</Tag>
+		<English>A Military Science institution with 5 Military Trainer and 5 Protector slots. It adds 3 Great General points. Connected Elite Recruits provide +5 XP, Veteran Recruits +3 XP, Munitions and Advanced Munitions +2 XP, Fusion Cells +2 XP, and Pre-War Tech +10 XP to units trained in the city. Military Trainers add 1 Research and Protectors add 1 Security each.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AFTER_ACTION_ANALYSIS_BUREAU_STRATEGY</Tag>
+		<English>Requires Advanced Military Training and Military Science. Connect recruit and combat resources to improve locally trained units.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ORDNANCE_RESEARCH_BUREAU</Tag>
+		<English>Ordnance Research Bureau</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ORDNANCE_RESEARCH_BUREAU_PEDIA</Tag>
+		<English>A Military Science research office with +20% Research, 10 Scientist and 5 Military Trainer slots. Each connected Munitions, Advanced Munitions, Fusion Cells, Combat Drugs, or Pre-War Tech resource adds 10 Research. Military Trainers add 1 Research and 1 Security each.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ORDNANCE_RESEARCH_BUREAU_STRATEGY</Tag>
+		<English>Requires Military Science but no extra technology. Place it where strategic resources are connected.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NEURAL_SIMULATOR</Tag>
+		<English>Neural Simulator</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NEURAL_SIMULATOR_PEDIA</Tag>
+		<English>A Computer Simulation facility that adds 5 Research and 5 Gold for every Homeless specialist in the city, at the cost of 1 Happiness per Homeless specialist.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NEURAL_SIMULATOR_STRATEGY</Tag>
+		<English>Requires Mass Religion and Computer Simulation. It is available in each city and improves Homeless specialists locally.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BEHAVIORAL_MODEL</Tag>
+		<English>Behavioral Model</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BEHAVIORAL_MODEL_PEDIA</Tag>
+		<English>A Radio-era National Wonder for Computer Simulation that provides +10 Research and +4 Gold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BEHAVIORAL_MODEL_STRATEGY</Tag>
+		<English>Requires Radio and Computer Simulation. Only one may be built by each player.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEST_SUBJECT</Tag>
+		<English>Test Subject</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEST_SUBJECT_PEDIA</Tag>
+		<English>A person created by the Prepare Lab Rat action. Under active Human Testing, a Test Subject can join a city as an Enslaved Worker when Slavery or Penal Labour is active, or build one Subject Cages improvement. It cannot be sold as a slave.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEST_SUBJECT_STRATEGY</Tag>
+		<English>Use Join City to add an Enslaved Worker, or build Subject Cages on a safe, resource-free tile within a city's workable radius.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SUBJECT_CAGES</Tag>
+		<English>Build Subject Cages</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SUBJECT_CAGES_HELP</Tag>
+		<English>Creates Subject Cages. Requires Human Testing and a Test Subject. The Test Subject is consumed; the tile must be owned, within a city radius, and have no bonus resource.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SUBJECT_CAGES</Tag>
+		<English>Subject Cages</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SUBJECT_CAGES_PEDIA</Tag>
+		<English>A worked Subject Cages improvement creates one Test Subject every ten worked turns while Human Testing is active. Progress pauses when the tile is not worked and resets when Human Testing is disabled or the plot changes owner or improvement.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SUBJECT_CAGES_STRATEGY</Tag>
+		<English>Requires a resource-free tile in a city's workable radius. Keep the tile worked and Human Testing active to produce Test Subjects.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_SKAVENGER_HELP</Tag>
+		<English>Forage on this unimproved resource to add 100 Research. Supported resources are Books, Pre-War Clothing, Pre-War Goods, Pre-War Tech, Building Materials, Munitions, Advanced Munitions, and Fusion Cells. The Skavenger must remain on the owned tile while gathering.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_PREPARE_LAB_RAT</Tag>
+		<English>Prepare Lab Rat</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_PREPARE_LAB_RAT_HELP</Tag>
+		<English>In a city with an active Testing Facility, Human Testing, and Slavery or Penal Labour, consume one captive count, add 100 Research to the current technology, and create one Test Subject. No sale Gold is paid.</English>
 	</TEXT>
 </Civ4GameText>

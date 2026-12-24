@@ -12,51 +12,51 @@
 				<StyleUnit>
 					<UnitType>UNIT_CROSSBOW_ARMED_SURVIVOR</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_CROSSBOW_ARMED_SURVIVOR</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_CROSSBOW_ARMED_SURVIVOR</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_CROSSBOW_ARMED_SURVIVOR</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_CROSSBOW_ARMED_SURVIVOR_ASIAN_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_CROSSBOW_ARMED_SURVIVOR_ASIAN_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_CROSSBOW_ARMED_SURVIVOR_ASIAN_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_SCOUT</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SCOUT_ASIAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SCOUT_ASIAN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SCOUT_ASIAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SCOUT_ASIAN_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SCOUT_ASIAN_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SCOUT_ASIAN_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_SETTLER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_ELDER_ASIAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SETTLER_ELDER_ASIAN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_ELDER_ASIAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_ASIAN_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_ASIAN_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_ASIAN_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ASIAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ASIAN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ASIAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_ASIAN_2</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_ASIAN_2</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_ASIAN_2</MiddleArtDefineTag>
 					</UnitMeshGroup>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIAN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_ASIAN_3</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_ASIAN_3</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_ASIAN_3</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_ARMED_SURVIVOR</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_ARMED_SURVIVOR</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ARMED_SURVIVOR</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_ARMED_SURVIVOR</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ARMED_SURVIVOR_ASIAN_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ARMED_SURVIVOR_ASIAN_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ARMED_SURVIVOR_ASIAN_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_ASIAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WORKER_ASIAN_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WORKER_ASIAN_2</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WORKER_ASIAN_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 			</StyleUnits>
@@ -67,35 +67,35 @@
 				<StyleUnit>
 					<UnitType>UNIT_SCOUT</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SCOUT_EUROPEAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SCOUT_EUROPEAN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SCOUT_EUROPEAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SCOUT_EUROPEAN_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SCOUT_EUROPEAN_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SCOUT_EUROPEAN_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_SETTLER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_EUROPEAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SETTLER_EUROPEAN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_EUROPEAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_EUROPEAN_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_EUROPEAN_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_EUROPEAN_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_EUROPEAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_EUROPEAN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_EUROPEAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_EUROPEAN_2</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_EUROPEAN_2</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_EUROPEAN_2</MiddleArtDefineTag>
 					</UnitMeshGroup>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_EUROPEAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_EUROPEAN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_EUROPEAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_EUROPEAN_3</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_EUROPEAN_3</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_EUROPEAN_3</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_EUROPEAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_EUROPEAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WORKER_EUROPEAN_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WORKER_EUROPEAN_2</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WORKER_EUROPEAN_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 			</StyleUnits>
@@ -106,17 +106,17 @@
 				<StyleUnit>
 					<UnitType>UNIT_SCOUT</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SCOUT_GRECO_ROMAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SCOUT_GRECO_ROMAN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SCOUT_GRECO_ROMAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SCOUT_GRECO_ROMAN_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SCOUT_GRECO_ROMAN_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SCOUT_GRECO_ROMAN_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_ARMED_SURVIVOR</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_ARMED_SURVIVOR</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ARMED_SURVIVOR</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_ARMED_SURVIVOR</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ARMED_SURVIVOR_GRECO_ROMAN_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ARMED_SURVIVOR_GRECO_ROMAN_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ARMED_SURVIVOR_GRECO_ROMAN_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 			</StyleUnits>
@@ -520,6 +520,276 @@
 						<MiddleArtDefineTag>ART_DEF_UNIT_GHOUL_SETTLER_LEAD</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ADVANCED_POWER_ARMOR</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ADVANCED_POWER_ARMOR_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ADVANCED_POWER_ARMOR_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ADVANCED_POWER_ARMOR_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ADVANCED_POWER_ARMOR_WITH_GAUSS_MINIGUN</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ADVANCED_POWER_ARMOR_WITH_GAUSS_MINIGUN_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ADVANCED_POWER_ARMOR_WITH_GAUSS_MINIGUN_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ADVANCED_POWER_ARMOR_WITH_GAUSS_MINIGUN_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ADVANCED_POWER_ARMOR_WITH_MINIGUN</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ADVANCED_POWER_ARMOR_WITH_MINIGUN_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ADVANCED_POWER_ARMOR_WITH_MINIGUN_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ADVANCED_POWER_ARMOR_WITH_MINIGUN_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ADVANCED_POWER_ARMOR_WITH_PLASMA_RIFLE</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ADVANCED_POWER_ARMOR_WITH_PLASMA_RIFLE_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ADVANCED_POWER_ARMOR_WITH_PLASMA_RIFLE_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ADVANCED_POWER_ARMOR_WITH_PLASMA_RIFLE_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ADVANCED_POWER_ARMOR_WITH_POWER_WEAPON</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ADVANCED_POWER_ARMOR_WITH_POWER_WEAPON_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ADVANCED_POWER_ARMOR_WITH_POWER_WEAPON_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ADVANCED_POWER_ARMOR_WITH_POWER_WEAPON_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_AID_WORKER</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_AID_WORKER_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_AID_WORKER_2</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_AID_WORKER_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_APC_GUARD</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_GUARD_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_GUARD_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_GUARD_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_GUARD_2</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_GUARD_2</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_GUARD_2</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_GUARD_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_GUARD_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_GUARD_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_APC_MELEE</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_MELEE_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_MELEE_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_MELEE_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_MELEE_2</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_MELEE_2</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_MELEE_2</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_MELEE_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_MELEE_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_MELEE_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_APC_RANGED</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_RANGED_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_RANGED_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_RANGED_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_RANGED_2</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_RANGED_2</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_RANGED_2</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_RANGED_3</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_RANGED_3</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_APC_RANGED_3</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ARTIST</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ARTIST_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ARTIST_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_ARTIST_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_CHAIN_GANG</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_CHAIN_GANG_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_CHAIN_GANG_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_CHAIN_GANG_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_DEATHCLAW</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_DEATHCLAW_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_DEATHCLAW_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_DEATHCLAW_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_FIELD_COMMANDER</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_FIELD_COMMANDER_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_FIELD_COMMANDER_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_FIELD_COMMANDER_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_GIANT_ANT</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_GIANT_ANT_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_GIANT_ANT_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_GIANT_ANT_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MOLE_RAT</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_MOLE_RAT_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_MOLE_RAT_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_MOLE_RAT_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_RAD_SCORPION</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_RAD_SCORPION_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_RAD_SCORPION_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_RAD_SCORPION_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SCIENTIST</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_SCIENTIST_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_SCIENTIST_2</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_SCIENTIST_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_SLAVE_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_SLAVE_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_SLAVE_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SPY</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_SPY_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_SPY_2</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_SPY_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_STEALTH_POWER_ARMOR</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_STEALTH_POWER_ARMOR_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_STEALTH_POWER_ARMOR_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_STEALTH_POWER_ARMOR_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SURVIVALISM_FORAGER</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_SURVIVALISM_FORAGER_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_SURVIVALISM_FORAGER_2</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_SURVIVALISM_FORAGER_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_T51B_POWER_ARMOR</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_T51B_POWER_ARMOR_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_T51B_POWER_ARMOR_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_T51B_POWER_ARMOR_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_T51B_POWER_ARMOR_WITH_MINIGUN</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_T51B_POWER_ARMOR_WITH_MINIGUN_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_T51B_POWER_ARMOR_WITH_MINIGUN_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_T51B_POWER_ARMOR_WITH_MINIGUN_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_T51B_POWER_ARMOR_WITH_PLASMA_GUN</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_T51B_POWER_ARMOR_WITH_PLASMA_GUN_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_T51B_POWER_ARMOR_WITH_PLASMA_GUN_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_T51B_POWER_ARMOR_WITH_PLASMA_GUN_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_T51B_POWER_ARMOR_WITH_POWER_WEAPONS</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_T51B_POWER_ARMOR_WITH_POWER_WEAPONS_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_T51B_POWER_ARMOR_WITH_POWER_WEAPONS_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_T51B_POWER_ARMOR_WITH_POWER_WEAPONS_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_TACTICAL_NUKE</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_TACTICAL_NUKE_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_TACTICAL_NUKE_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_TACTICAL_NUKE_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_TANK</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_TANK_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_TANK_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_TANK_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_TOWN_MILITIA</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_TOWN_MILITIA_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_TOWN_MILITIA_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_TOWN_MILITIA_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_TOWN_MILITIA_REGIMENT</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_TOWN_MILITIA_REGIMENT_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_TOWN_MILITIA_REGIMENT_1</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_TOWN_MILITIA_REGIMENT_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_WORKBOAT</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_WORKBOAT_1</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_WORKBOAT_2</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_GHOUL_UNIT_WORKBOAT_1</MiddleArtDefineTag>
+						</UnitMeshGroup>
+				</StyleUnit>
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>
@@ -528,35 +798,35 @@
 				<StyleUnit>
 					<UnitType>UNIT_SETTLER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_SOUTH_AMERICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SETTLER_SOUTH_AMERICA</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_SOUTH_AMERICA</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SOUTH_AMERICA_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SOUTH_AMERICA_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SOUTH_AMERICA_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_SOUTH_AMERICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_SOUTH_AMERICA</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_SOUTH_AMERICA</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SOUTH_AMERICA_2</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SOUTH_AMERICA_2</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SOUTH_AMERICA_2</MiddleArtDefineTag>
 					</UnitMeshGroup>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_SOUTH_AMERICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_SOUTH_AMERICA</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_SOUTH_AMERICA</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SOUTH_AMERICA_3</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SOUTH_AMERICA_3</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SOUTH_AMERICA_3</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_ARMED_SURVIVOR</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_ARMED_SURVIVOR</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ARMED_SURVIVOR</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_ARMED_SURVIVOR</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ARMED_SURVIVOR_SOUTH_AMERICA_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ARMED_SURVIVOR_SOUTH_AMERICA_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ARMED_SURVIVOR_SOUTH_AMERICA_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_SOUTH_AMERICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_SOUTH_AMERICA</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WORKER_SOUTH_AMERICA_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WORKER_SOUTH_AMERICA_2</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WORKER_SOUTH_AMERICA_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 			</StyleUnits>
@@ -567,43 +837,43 @@
 				<StyleUnit>
 					<UnitType>UNIT_SETTLER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_VAULT_SETTLER_MALE</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_VAULT_SETTLER_MALE</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_VAULT_SETTLER_MALE</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_VAULT_1_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_VAULT_1_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_VAULT_1_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_VAULT_GECK</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_VAULT_GECK</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_VAULT_GECK</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_VAULT_2_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_VAULT_2_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_VAULT_2_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_VAULT_WARRIOR</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_VAULT_WARRIOR</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_VAULT_WARRIOR</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_VAULT_3_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_VAULT_3_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_VAULT_3_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_WORKER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_VAULT_WORKER</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_VAULT_WORKER</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_VAULT_WORKER</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WORKER_VAULT_1_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WORKER_VAULT_1_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WORKER_VAULT_1_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_SURVIVOR</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_VAULT_WARRIOR</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_VAULT_WARRIOR</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_VAULT_WARRIOR</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SURVIVOR_VAULT_1_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SURVIVOR_VAULT_1_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SURVIVOR_VAULT_1_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_ARMED_SURVIVOR</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_VAULT_SURVIVOR</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_VAULT_SURVIVOR</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_VAULT_SURVIVOR</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ARMED_SURVIVOR_VAULT_1_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ARMED_SURVIVOR_VAULT_1_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ARMED_SURVIVOR_VAULT_1_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -635,27 +905,27 @@
 				<StyleUnit>
 					<UnitType>UNIT_SETTLER</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SUPER_MUTANTS_UNARMED</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SUPER_MUTANTS_UNARMED</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SUPER_MUTANTS_UNARMED</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SUPER_MUTANTS_1_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SUPER_MUTANTS_1_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SUPER_MUTANTS_1_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SUPER_MUTANTS_FEV</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SUPER_MUTANTS_FEV</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SUPER_MUTANTS_FEV</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SUPER_MUTANTS_2_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SUPER_MUTANTS_2_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SUPER_MUTANTS_2_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SLAVE</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SLAVE</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SUPER_MUTANTS_3_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SUPER_MUTANTS_3_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_SUPER_MUTANTS_3_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_EXECUTIVE_GUN_RUNNERS</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SUPER_MUTANTS_CEO_1</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SUPER_MUTANTS_CEO_1</LateArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SUPER_MUTANTS_CEO_1</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_GUN_RUNNERS_SUPER_MUTANTS_1_1</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_GUN_RUNNERS_SUPER_MUTANTS_1_1</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_GUN_RUNNERS_SUPER_MUTANTS_1_1</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>

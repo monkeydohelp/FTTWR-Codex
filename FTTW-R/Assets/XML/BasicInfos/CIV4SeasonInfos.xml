@@ -7,20 +7,36 @@
 <Civ4SeasonInfos xmlns="x-schema:CIV4BasicInfoSchema.xml">
 	<SeasonInfos>
 		<SeasonInfo>
-			<Type>SEASON_WINTER</Type>
-			<Description>TXT_KEY_SEASON_WINTER</Description>
+			<Type>SEASON_EARLY_SPRING</Type>
+			<Description>TXT_KEY_FTTWR_SEASON_EARLY_SPRING</Description>
 		</SeasonInfo>
 		<SeasonInfo>
-			<Type>SEASON_SPRING</Type>
-			<Description>TXT_KEY_SEASON_SPRING</Description>
+			<Type>SEASON_LATE_SPRING</Type>
+			<Description>TXT_KEY_FTTWR_SEASON_LATE_SPRING</Description>
 		</SeasonInfo>
 		<SeasonInfo>
-			<Type>SEASON_SUMMER</Type>
-			<Description>TXT_KEY_SEASON_SUMMER</Description>
+			<Type>SEASON_EARLY_SUMMER</Type>
+			<Description>TXT_KEY_FTTWR_SEASON_EARLY_SUMMER</Description>
 		</SeasonInfo>
 		<SeasonInfo>
-			<Type>SEASON_FALL</Type>
-			<Description>TXT_KEY_SEASON_FALL</Description>
+			<Type>SEASON_LATE_SUMMER</Type>
+			<Description>TXT_KEY_FTTWR_SEASON_LATE_SUMMER</Description>
+		</SeasonInfo>
+		<SeasonInfo>
+			<Type>SEASON_EARLY_FALL</Type>
+			<Description>TXT_KEY_FTTWR_SEASON_EARLY_FALL</Description>
+		</SeasonInfo>
+		<SeasonInfo>
+			<Type>SEASON_LATE_FALL</Type>
+			<Description>TXT_KEY_FTTWR_SEASON_LATE_FALL</Description>
+		</SeasonInfo>
+		<SeasonInfo>
+			<Type>SEASON_EARLY_WINTER</Type>
+			<Description>TXT_KEY_FTTWR_SEASON_EARLY_WINTER</Description>
+		</SeasonInfo>
+		<SeasonInfo>
+			<Type>SEASON_LATE_WINTER</Type>
+			<Description>TXT_KEY_FTTWR_SEASON_LATE_WINTER</Description>
 		</SeasonInfo>
 	</SeasonInfos>
 </Civ4SeasonInfos>

@@ -188,8 +188,8 @@
 		<ImprovementInfo>
 			<Type>IMPROVEMENT_FARM</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FARM</Description>
-			<Civilopedia>TXT_KEY_IMPROVEMENT_MFARM_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_GARDEN</ArtDefineTag>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_FARM_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARM</ArtDefineTag>
 			<PrereqNatureYields>
 				<iYield>1</iYield>
 				<iYield>0</iYield>
@@ -197,6 +197,80 @@
 			</PrereqNatureYields>
 			<YieldChanges>
 				<iYieldChange>10</iYieldChange>
+				<iYieldChange>0</iYieldChange>
+				<iYieldChange>0</iYieldChange>
+			</YieldChanges>
+			<IrrigatedYieldChange>
+				<iYield>5</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+			</IrrigatedYieldChange>
+			<bActsAsCity>0</bActsAsCity>
+			<bHillsMakesValid>0</bHillsMakesValid>
+			<bFreshWaterMakesValid>1</bFreshWaterMakesValid>
+			<bRiverSideMakesValid>0</bRiverSideMakesValid>
+			<bNoFreshWater>0</bNoFreshWater>
+			<bRequiresFlatlands>1</bRequiresFlatlands>
+			<bRequiresRiverSide>0</bRequiresRiverSide>
+			<bRequiresIrrigation>1</bRequiresIrrigation>
+			<bCarriesIrrigation>1</bCarriesIrrigation>
+			<bRequiresFeature>0</bRequiresFeature>
+			<bWater>0</bWater>
+			<bGoody>0</bGoody>
+			<bPermanent>0</bPermanent>
+			<bUseLSystem>1</bUseLSystem>
+			<iAdvancedStartCost>30</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iTilesPerGoody>0</iTilesPerGoody>
+			<iGoodyRange>0</iGoodyRange>
+			<iFeatureGrowth>0</iFeatureGrowth>
+			<iUpgradeTime>100</iUpgradeTime>
+			<iAirBombDefense>5</iAirBombDefense>
+			<iDefenseModifier>0</iDefenseModifier>
+			<iHappiness>0</iHappiness>
+			<iPillageGold>800</iPillageGold>
+			<PillageCommerces>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>20</iCommerce>
+			</PillageCommerces>
+			<PillageYields>
+				<iYield>100</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				</PillageYields>
+			<bOutsideBorders>0</bOutsideBorders>
+			<TerrainMakesValids>
+				<TerrainMakesValid>
+					<TerrainType>TERRAIN_FERTILE_WASTELAND</TerrainType>
+					<bMakesValid>1</bMakesValid>
+				</TerrainMakesValid>
+				<TerrainMakesValid>
+					<TerrainType>TERRAIN_PARADISE</TerrainType>
+					<bMakesValid>1</bMakesValid>
+				</TerrainMakesValid>
+			</TerrainMakesValids>
+			<FeatureMakesValids/>
+			<ImprovementPillage>IMPROVEMENT_GARDEN</ImprovementPillage>
+			<ImprovementUpgrade>IMPROVEMENT_MODERN_FARM</ImprovementUpgrade>
+			<UpgradeTech>TECH_CROP_ROTATION</UpgradeTech>
+			<TechYieldChanges/>
+			<RouteYieldChanges/>
+			<bGraphicalOnly>0</bGraphicalOnly>
+		</ImprovementInfo>
+		<ImprovementInfo>
+			<Type>IMPROVEMENT_MODERN_FARM</Type>
+			<Description>TXT_KEY_IMPROVEMENT_MODERN_FARM</Description>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_MFARM_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_MODERN_FARM</ArtDefineTag>
+			<PrereqNatureYields>
+				<iYield>1</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+			</PrereqNatureYields>
+			<YieldChanges>
+				<iYieldChange>15</iYieldChange>
 				<iYieldChange>0</iYieldChange>
 				<iYieldChange>0</iYieldChange>
 			</YieldChanges>
@@ -239,7 +313,7 @@
 				<iYield>100</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
-				</PillageYields>
+			</PillageYields>
 			<bOutsideBorders>0</bOutsideBorders>
 			<TerrainMakesValids>
 				<TerrainMakesValid>
@@ -252,7 +326,7 @@
 				</TerrainMakesValid>
 			</TerrainMakesValids>
 			<FeatureMakesValids/>
-			<ImprovementPillage>IMPROVEMENT_GARDEN</ImprovementPillage>
+			<ImprovementPillage>IMPROVEMENT_FARM</ImprovementPillage>
 			<ImprovementUpgrade>NONE</ImprovementUpgrade>
 			<TechYieldChanges>
 				<TechYieldChange>
@@ -1089,7 +1163,7 @@
 			<FeatureMakesValids/>
 			<ImprovementPillage>NONE</ImprovementPillage>
 			<ImprovementUpgrade>IMPROVEMENT_FARM</ImprovementUpgrade>
-			<UpgradeTech>TECH_CROP_ROTATION</UpgradeTech>
+			<UpgradeTech>TECH_HOUSING</UpgradeTech>
 			<TechYieldChanges>
 				<TechYieldChange>
 					<PrereqTech>TECH_CROP_ROTATION</PrereqTech>
@@ -1671,6 +1745,11 @@
 			<Description>TXT_KEY_IMPROVEMENT_FARMSTEAD</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_FARMSTEAD_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARMSTEAD</ArtDefineTag>
+			<IrrigatedYieldChange>
+				<iYield>5</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+			</IrrigatedYieldChange>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -3308,5 +3387,51 @@
 			<ImprovementUpgrade>NONE</ImprovementUpgrade>
 		<!-- Seabridge NESW -->
 			</ImprovementInfo>
+	<ImprovementInfo>
+			<Type>IMPROVEMENT_SUBJECT_CAGES</Type>
+			<Description>TXT_KEY_IMPROVEMENT_SUBJECT_CAGES</Description>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_SUBJECT_CAGES_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_CAMP</ArtDefineTag>
+			<bActsAsCity>0</bActsAsCity>
+			<bHillsMakesValid>0</bHillsMakesValid>
+			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
+			<bRiverSideMakesValid>0</bRiverSideMakesValid>
+			<bNoFreshWater>0</bNoFreshWater>
+			<bRequiresFlatlands>0</bRequiresFlatlands>
+			<bRequiresRiverSide>0</bRequiresRiverSide>
+			<bRequiresIrrigation>0</bRequiresIrrigation>
+			<bCarriesIrrigation>0</bCarriesIrrigation>
+			<bRequiresFeature>0</bRequiresFeature>
+			<bWater>0</bWater>
+			<bGoody>0</bGoody>
+			<bPermanent>0</bPermanent>
+			<iAdvancedStartCost>0</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iTilesPerGoody>0</iTilesPerGoody>
+			<iGoodyRange>0</iGoodyRange>
+			<iFeatureGrowth>0</iFeatureGrowth>
+			<iUpgradeTime>0</iUpgradeTime>
+			<iAirBombDefense>0</iAirBombDefense>
+			<iDefenseModifier>0</iDefenseModifier>
+			<iHappiness>0</iHappiness>
+			<iPillageGold>0</iPillageGold>
+			<iPillageMapProb>0</iPillageMapProb>
+			<iPillageMapRange>0</iPillageMapRange>
+			<PillageCommerces>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+			</PillageCommerces>
+			<PillageYields><iYield>0</iYield><iYield>0</iYield><iYield>0</iYield></PillageYields>
+			<bOutsideBorders>0</bOutsideBorders>
+			<TerrainMakesValids/>
+			<FeatureMakesValids/>
+			<ImprovementPillage/>
+			<ImprovementUpgrade/>
+			<TechYieldChanges/>
+			<RouteYieldChanges/><iMinRange>1</iMinRange>
+			<bGraphicalOnly>0</bGraphicalOnly>
+		</ImprovementInfo>
 	</ImprovementInfos>
 </Civ4ImprovementInfos>

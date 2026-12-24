@@ -3,25 +3,26 @@
   "lane": "FTTW-R",
   "folder": "FTTW-R",
   "status": "STABLE_SNAPSHOT",
-  "version": "2026-12-18",
+  "version": "2026-12-24",
   "source": {
     "lane": "FTTW-R Test",
     "repository": "monkeydohelp/FTTWR-Codex",
     "branch": "main",
-    "base_commit": "86c28c02ac30a4d1ffc28d5ce43731fd50ef9c01",
-    "source_commit": "3f44a294c620453209a5d6fca1dcc41cfebae8a5",
-    "candidate_snapshot_commit": "115d44d9e47e7a10b08389f9733ca636505008f3",
+    "base_commit": "1bce9f96aa14b149d1a05fecd997243d60362005",
+    "source_commit": "4f575d94688eabf560a5fa44dccfb50f27672fcc",
+    "candidate_snapshot_commit": "4f575d94688eabf560a5fa44dccfb50f27672fcc",
+    "test_checkout_base_commit": "d31111a85de2ef8abe50b2d16007ff353f030296",
     "worktree_snapshot_includes_uncommitted_test_changes": false
   },
   "dll": {
     "path": "Assets/CvGameCoreDLL.dll",
-    "sha256": "22BEA634304B5A6A6F3CC53E81475149F59BBEABF03F2BC2B224631C3E9C71A2",
-    "size_bytes": 9039872
+    "sha256": "0E19E58159971E64E43C32294F06E49385F4BA92F3603818F2A4D5995B38809D",
+    "size_bytes": 9048064
   },
   "map_script": {
     "path": "PrivateMaps/FTTWR_USA.py",
-    "sha256": "0BF0D9B142B8831ED2CC6611B6C042A8226FB62B62B34D7457B0BAC5474385CE",
-    "runtime_verification": "Spacing correction is static-reviewed; a fresh generated map and pairwise spacing check are pending."
+    "sha256": "A8632C52177F4EF773DD585DC3AD3894CFEB71D1B33E1A71CE29D66131A11217",
+    "runtime_verification": "Fresh map generation and Vault/resource spacing audit are pending."
   },
   "contents": [
     "Art",
@@ -42,25 +43,36 @@
     "DevKit",
     ".git",
     "Assets/**/Sources",
+    "Assets/**/AtlasBackups",
+    "Assets/Art/Interface/Buttons/Corporations/Concepts",
+    "PrivateMaps/DevKitHarness.py",
+    "source PNGs ending _Source.png",
     "CvGameCoreDLL.pdb",
     "build intermediates",
     "temporary audit files",
     "backups"
   ],
   "package": {
-    "file_count": 2517,
-    "runtime_payload_bytes": 412757098.0,
-    "source_art_files_excluded": 194
+    "file_count": 2497,
+    "runtime_file_count": 2495,
+    "runtime_payload_bytes": 263374991,
+    "source_art_files_excluded": 427,
+    "devkit_files_excluded": 1,
+    "unreferenced_test_assets_excluded": 1
   },
   "validation": {
-    "dll_build": "VC7.1 Assert build completed 2026-12-16, compiling 170 translation units and linking 1,277 named exports; the packaged DLL hash matches FTTW-R Test.",
-    "xml": "All 229 packaged Assets/XML files parse; Test-lane receiving-schema checks passed for changed data XML before stable identity conversion.",
-    "identity": "INI, theme resource path, Python modName/displayName, and player-facing lair descriptions were converted to stable identity and statically checked.",
-    "vault_spacing": "The four-plot Chebyshev minimum and final Vault-feature audit are statically reviewed; no fresh post-correction map has been generated.",
-    "stable_runtime": "The installed Stable copy has not been launched after this promotion."
+    "dll_build": "VC7.1 Assert build completed 2026-12-22, compiling 170 translation units; packaged PE32 x86 DLL hash matches the Test candidate.",
+    "xml": "231 packaged Assets/XML files parse as well-formed XML. Eight changed Research data XML files passed receiving Civ4 XDR schema checks in the implementation report.",
+    "unit_art": "Static check passed: 120 unit art-style mesh groups each contain Early, Middle, and Late tags; all three tags resolve in CIV4ArtDefines_Unit.xml.",
+    "identity": "INI, theme resource path, Python modName/displayName, and player-facing lair descriptions use stable identity.",
+    "worker_mission_assert": "Test run reached game end without the revised worker-mission assertion recurring.",
+    "test_startup": "Pending human confirmation after the LateArtDefineTag repair.",
+    "stable_runtime": "Not yet launched from this promoted package.",
+    "gameplay": "Research and Economy civic gameplay and save/reload checks remain pending human runtime validation.",
+    "map": "Fresh map generation, resource placement, and Vault spacing remain pending."
   },
   "promotion": {
-    "date": "2026-12-18",
+    "date": "2026-12-24",
     "source_lane": "FTTW-R Test",
     "prepromotion_backup_created": true,
     "backup_retained_until_verification": true
