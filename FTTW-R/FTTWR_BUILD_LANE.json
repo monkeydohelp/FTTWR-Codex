@@ -9,8 +9,8 @@
     "repository": "monkeydohelp/FTTWR-Codex",
     "branch": "main",
     "base_commit": "1bce9f96aa14b149d1a05fecd997243d60362005",
-    "source_commit": "918ef3fd9a2ccdc0615d36e3c9bd1dea8ba121bd",
-    "candidate_snapshot_commit": "918ef3fd9a2ccdc0615d36e3c9bd1dea8ba121bd",
+    "source_commit": "77961b22f02091b454c52dc916a6ce50c7d9fda0",
+    "candidate_snapshot_commit": "77961b22f02091b454c52dc916a6ce50c7d9fda0",
     "test_checkout_base_commit": "d31111a85de2ef8abe50b2d16007ff353f030296",
     "worktree_snapshot_includes_uncommitted_test_changes": false
   },
@@ -53,9 +53,9 @@
     "backups"
   ],
   "package": {
-    "file_count": 2501,
-    "runtime_file_count": 2499,
-    "runtime_payload_bytes": 263416463,
+    "file_count": 2497,
+    "runtime_file_count": 2495,
+    "runtime_payload_bytes": 263374991,
     "source_art_files_excluded": 427,
     "devkit_files_excluded": 1,
     "unreferenced_test_assets_excluded": 1
@@ -63,11 +63,11 @@
   "validation": {
     "dll_build": "VC7.1 Assert build completed 2026-12-22, compiling 170 translation units; packaged PE32 x86 DLL hash matches the Test candidate.",
     "xml": "231 packaged Assets/XML files parse as well-formed XML. Eight changed Research data XML files passed receiving Civ4 XDR schema checks in the implementation report.",
-    "unit_art": "Static check passed: 120 unit art-style mesh groups each contain Early, Middle, and Late tags; all tags resolve. The package contains 41 cloned button ArtDefine records; Heavy Machine Gunner and Heavy Gatling Gunner each have matching 64px/128px DXT3 button assets with unique ArtDefine references.",
+    "unit_art": "Static check passed: 120 unit art-style mesh groups each contain Early, Middle, and Late tags; all tags resolve. The package contains the 39 integrated cloned button ArtDefine records; Heavy Machine Gunner and Heavy Gatling Gunner remain concept-only and use their original art tags.",
     "identity": "INI, theme resource path, Python modName/displayName, and player-facing lair descriptions use stable identity.",
     "worker_mission_assert": "Test run reached game end without the revised worker-mission assertion recurring.",
     "test_startup": "Pending human confirmation after the LateArtDefineTag repair.",
-    "stable_runtime": "Not yet launched from this follow-up package.",
+    "stable_runtime": "Not yet launched from this corrected package.",
     "gameplay": "Research and Economy civic gameplay and save/reload checks remain pending human runtime validation.",
     "map": "Fresh map generation, resource placement, and Vault spacing remain pending."
   },
