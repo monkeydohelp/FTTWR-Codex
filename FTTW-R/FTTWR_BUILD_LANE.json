@@ -9,8 +9,8 @@
     "repository": "monkeydohelp/FTTWR-Codex",
     "branch": "main",
     "base_commit": "1bce9f96aa14b149d1a05fecd997243d60362005",
-    "source_commit": "4f575d94688eabf560a5fa44dccfb50f27672fcc",
-    "candidate_snapshot_commit": "4f575d94688eabf560a5fa44dccfb50f27672fcc",
+    "source_commit": "28d3dadd9434aa866c6e9a77772c063bf2898d08",
+    "candidate_snapshot_commit": "28d3dadd9434aa866c6e9a77772c063bf2898d08",
     "test_checkout_base_commit": "d31111a85de2ef8abe50b2d16007ff353f030296",
     "worktree_snapshot_includes_uncommitted_test_changes": false
   },
@@ -53,9 +53,9 @@
     "backups"
   ],
   "package": {
-    "file_count": 2497,
-    "runtime_file_count": 2495,
-    "runtime_payload_bytes": 263374991,
+    "file_count": 2499,
+    "runtime_file_count": 2497,
+    "runtime_payload_bytes": 263395727,
     "source_art_files_excluded": 427,
     "devkit_files_excluded": 1,
     "unreferenced_test_assets_excluded": 1
@@ -63,11 +63,11 @@
   "validation": {
     "dll_build": "VC7.1 Assert build completed 2026-12-22, compiling 170 translation units; packaged PE32 x86 DLL hash matches the Test candidate.",
     "xml": "231 packaged Assets/XML files parse as well-formed XML. Eight changed Research data XML files passed receiving Civ4 XDR schema checks in the implementation report.",
-    "unit_art": "Static check passed: 120 unit art-style mesh groups each contain Early, Middle, and Late tags; all three tags resolve in CIV4ArtDefines_Unit.xml.",
+    "unit_art": "Static check passed: 120 unit art-style mesh groups each contain Early, Middle, and Late tags; all tags resolve. The promoted package also contains 40 cloned button ArtDefine records, including the approved Heavy Machine Gunner 64px/128px DXT3 button pair.",
     "identity": "INI, theme resource path, Python modName/displayName, and player-facing lair descriptions use stable identity.",
     "worker_mission_assert": "Test run reached game end without the revised worker-mission assertion recurring.",
     "test_startup": "Pending human confirmation after the LateArtDefineTag repair.",
-    "stable_runtime": "Not yet launched from this promoted package.",
+    "stable_runtime": "Not yet launched from this follow-up package.",
     "gameplay": "Research and Economy civic gameplay and save/reload checks remain pending human runtime validation.",
     "map": "Fresh map generation, resource placement, and Vault spacing remain pending."
   },
