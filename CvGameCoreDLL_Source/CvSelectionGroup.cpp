@@ -895,6 +895,7 @@ void CvSelectionGroup::startMission()
 		case MISSION_GANG_INFILTRATE:
 		case MISSION_PURGE_GANGSTER:
 		case MISSION_FORAGE:
+		case MISSION_PREPARE_LAB_RAT:
 		case MISSION_SENTENCE_CHAIN_GANG:
 		case MISSION_GOLDEN_AGE:
 			break;
@@ -1172,6 +1173,10 @@ void CvSelectionGroup::startMission()
 				break;
 			case MISSION_FORAGE:
 				if (pUnit->forage())
+					bAction = true;
+				break;
+			case MISSION_PREPARE_LAB_RAT:
+				if (pUnit->prepareLabRat())
 					bAction = true;
 				break;
 			case MISSION_GREAT_WORK:
@@ -1551,6 +1556,7 @@ bool CvSelectionGroup::continueMission_bulk(int iSteps)
 		case MISSION_GANG_INFILTRATE:
 		case MISSION_PURGE_GANGSTER:
 		case MISSION_FORAGE:
+		case MISSION_PREPARE_LAB_RAT:
 		case MISSION_GOLDEN_AGE:
 		case MISSION_LEAD:
 		case MISSION_ESPIONAGE:
@@ -1649,6 +1655,7 @@ bool CvSelectionGroup::continueMission_bulk(int iSteps)
 		case MISSION_GANG_INFILTRATE:
 		case MISSION_PURGE_GANGSTER:
 		case MISSION_FORAGE:
+		case MISSION_PREPARE_LAB_RAT:
 		case MISSION_GOLDEN_AGE:
 		case MISSION_LEAD:
 		case MISSION_ESPIONAGE:
@@ -3726,6 +3733,14 @@ bool CvSelectionGroup::canDoMission(MissionTypes eMission, int iData1, int iData
 
 		case MISSION_FORAGE:
 			if (pUnit->canForage(pUnit->plot()) &&
+				(!bCheckMoves || pUnit->canMove()))
+			{
+				return true;
+			}
+			break;
+
+		case MISSION_PREPARE_LAB_RAT:
+			if (pUnit->canPrepareLabRat(pUnit->plot()) &&
 				(!bCheckMoves || pUnit->canMove()))
 			{
 				return true;

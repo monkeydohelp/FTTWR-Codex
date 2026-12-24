@@ -1016,6 +1016,7 @@ void getMissionTypeString(CvWString& szString, MissionTypes eMissionType)
 	case MISSION_GANG_INFILTRATE: szString = L"MISSION_GANG_INFILTRATE"; break;
 	case MISSION_PURGE_GANGSTER: szString = L"MISSION_PURGE_GANGSTER"; break;
 	case MISSION_FORAGE: szString = L"MISSION_FORAGE"; break;
+	case MISSION_PREPARE_LAB_RAT: szString = L"MISSION_PREPARE_LAB_RAT"; break;
 
 	default: szString = CvWString::format(L"UNKOWN_MISSION(%d)", eMissionType); break;
 	}

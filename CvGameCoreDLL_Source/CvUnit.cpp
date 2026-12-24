@@ -5785,14 +5785,82 @@ bool CvUnit::captureUnitAsSlave(CvUnit* pLoser, CvPlot const* pPlot)
 }
 
 
+enum ArchidCarriedCaptiveType
+{
+	ARCHID_CARRIED_CAPTIVE_NONE = -1,
+	ARCHID_CARRIED_CAPTIVE_UNPROCESSED,
+	ARCHID_CARRIED_CAPTIVE_SLAVE,
+	ARCHID_CARRIED_CAPTIVE_CHAIN_GANG
+};
+
+static ArchidCarriedCaptiveType getNextArchidCarriedCaptive(
+	CvUnit const& kCarrier, SpecialistTypes& eSpecialist)
+{
+	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
+	{
+		SpecialistTypes const eLoopSpecialist = (SpecialistTypes)i;
+		if (kCarrier.getSlaveCount(eLoopSpecialist) > 0)
+		{
+			eSpecialist = eLoopSpecialist;
+			return ARCHID_CARRIED_CAPTIVE_UNPROCESSED;
+		}
+	}
+	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
+	{
+		SpecialistTypes const eLoopSpecialist = (SpecialistTypes)i;
+		if (kCarrier.getCarriedSlaveUnitCount(eLoopSpecialist) > 0)
+		{
+			eSpecialist = eLoopSpecialist;
+			return ARCHID_CARRIED_CAPTIVE_SLAVE;
+		}
+	}
+	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
+	{
+		SpecialistTypes const eLoopSpecialist = (SpecialistTypes)i;
+		if (kCarrier.getCarriedChainGangCount(eLoopSpecialist) > 0)
+		{
+			eSpecialist = eLoopSpecialist;
+			return ARCHID_CARRIED_CAPTIVE_CHAIN_GANG;
+		}
+	}
+	eSpecialist = NO_SPECIALIST;
+	return ARCHID_CARRIED_CAPTIVE_NONE;
+}
+
+static void consumeArchidCarriedCaptive(CvUnit& kCarrier,
+	ArchidCarriedCaptiveType eCaptiveType, SpecialistTypes eSpecialist)
+{
+	switch (eCaptiveType)
+	{
+	case ARCHID_CARRIED_CAPTIVE_UNPROCESSED:
+		kCarrier.changeSlaveCount(eSpecialist, -1);
+		break;
+	case ARCHID_CARRIED_CAPTIVE_SLAVE:
+		kCarrier.changeCarriedSlaveUnitCount(eSpecialist, -1);
+		break;
+	case ARCHID_CARRIED_CAPTIVE_CHAIN_GANG:
+		kCarrier.changeCarriedChainGangCount(eSpecialist, -1);
+		break;
+	default:
+		FAssert(false);
+	}
+}
+
+
 int CvUnit::getSlaveSaleValue() const
 {
+	SpecialistTypes eSpecialist = NO_SPECIALIST;
+	ArchidCarriedCaptiveType const eCaptiveType =
+		getNextArchidCarriedCaptive(*this, eSpecialist);
+	if (eCaptiveType == ARCHID_CARRIED_CAPTIVE_NONE ||
+		eCaptiveType == ARCHID_CARRIED_CAPTIVE_CHAIN_GANG)
+	{
+		return 0;
+	}
 	int iValue = GC.getDefineINT("SLAVERY_SLAVE_SALE_VALUE");
 	if (iValue <= 0)
 		iValue = 100;
-	int const iSaleableCaptives = getSlaveCountTotal() -
-		getCarriedChainGangCount();
-	return std::max(0, iSaleableCaptives) * iValue;
+	return iValue;
 }
 
 bool CvUnit::canSellSlave(CvPlot const* pPlot) const
@@ -5818,78 +5886,33 @@ bool CvUnit::sellSlaves()
 	CvCity* pCity = pPlot->getPlotCity();
 	if (pCity == NULL)
 		return false;
-	int iCaptives = getSlaveCountTotal();
-	if (iCaptives <= 0)
+	SpecialistTypes eSpecialist = NO_SPECIALIST;
+	ArchidCarriedCaptiveType const eCaptiveType =
+		getNextArchidCarriedCaptive(*this, eSpecialist);
+	if (eCaptiveType == ARCHID_CARRIED_CAPTIVE_NONE)
 		return false;
 	UnitTypes const eSlave = (UnitTypes)GC.getInfoTypeForString("UNIT_SLAVE", true);
 	UnitTypes const eChainGang = (UnitTypes)
 		GC.getInfoTypeForString("UNIT_CHAIN_GANG", true);
 	if (eSlave == NO_UNIT || eChainGang == NO_UNIT)
 		return false;
-	int iProcessed = 0;
-	int iPaidCaptives = 0;
-	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
-	{
-		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
-		int const iNumCaptives = getSlaveCount(eSpecialist);
-		for (int j = 0; j < iNumCaptives; ++j)
-		{
-			CvUnit* pLaborer = GET_PLAYER(pCity->getOwner()).initUnit(
-				eSlave, pCity->getX(), pCity->getY(), UNITAI_WORKER);
-			if (pLaborer == NULL)
-				break;
-			pLaborer->setSlaveSpecialistType(eSpecialist);
-			pLaborer->finishMoves();
-			changeSlaveCount(eSpecialist, -1);
-			++iProcessed;
-			++iPaidCaptives;
-		}
-	}
-	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
-	{
-		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
-		int const iCount = getCarriedSlaveUnitCount(eSpecialist);
-		for (int j = 0; j < iCount; ++j)
-		{
-			CvUnit* pSlave = GET_PLAYER(pCity->getOwner()).initUnit(
-				eSlave, pCity->getX(), pCity->getY(), UNITAI_WORKER);
-			if (pSlave == NULL)
-				break;
-			pSlave->setSlaveSpecialistType(eSpecialist);
-			pSlave->finishMoves();
-			changeCarriedSlaveUnitCount(eSpecialist, -1);
-			++iProcessed;
-			++iPaidCaptives;
-		}
-	}
-	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
-	{
-		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
-		int const iCount = getCarriedChainGangCount(eSpecialist);
-		for (int j = 0; j < iCount; ++j)
-		{
-			CvUnit* pChainGang = GET_PLAYER(pCity->getOwner()).initUnit(
-				eChainGang, pCity->getX(), pCity->getY(), UNITAI_WORKER);
-			if (pChainGang == NULL)
-				break;
-			pChainGang->setSlaveSpecialistType(eSpecialist);
-			pChainGang->finishMoves();
-			changeCarriedChainGangCount(eSpecialist, -1);
-			++iProcessed;
-		}
-	}
-	if (iProcessed <= 0)
+	UnitTypes const eOutputUnit =
+		(eCaptiveType == ARCHID_CARRIED_CAPTIVE_CHAIN_GANG ? eChainGang : eSlave);
+	CvUnit* pProcessed = GET_PLAYER(pCity->getOwner()).initUnit(
+		eOutputUnit, pCity->getX(), pCity->getY(), UNITAI_WORKER);
+	if (pProcessed == NULL)
 		return false;
-	int iGoldPerCaptive = GC.getDefineINT("SLAVERY_SLAVE_SALE_VALUE");
-	if (iGoldPerCaptive <= 0)
-		iGoldPerCaptive = 100;
-	int const iGold = iPaidCaptives * iGoldPerCaptive;
-	GET_PLAYER(getOwner()).changeGold(iGold);
+	pProcessed->setSlaveSpecialistType(eSpecialist);
+	pProcessed->finishMoves();
+	int const iGold = getSlaveSaleValue();
+	consumeArchidCarriedCaptive(*this, eCaptiveType, eSpecialist);
+	if (iGold > 0)
+		GET_PLAYER(getOwner()).changeGold(iGold);
 	if (pPlot->isActiveVisible(false))
 		NotifyEntity(MISSION_SELL_SLAVE);
 	finishMoves();
 	CvWString szBuffer = gDLL->getText("TXT_KEY_ACBASE_SLAVERY_SOLD",
-		iProcessed, iGold);
+		iGold);
 	gDLL->UI().addMessage(getOwner(), true, -1, szBuffer, "AS2D_PILLAGE",
 		MESSAGE_TYPE_INFO, getButton(), GC.getColorType("GREEN"),
 		pPlot->getX(), pPlot->getY());
@@ -5921,62 +5944,25 @@ bool CvUnit::sentenceChainGangs()
 		GC.getInfoTypeForString("UNIT_SLAVE", true);
 	if (pCity == NULL || eChainGang == NO_UNIT || eSlave == NO_UNIT)
 		return false;
-	int iProcessed = 0;
-	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
-	{
-		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
-		int const iCaptives = getSlaveCount(eSpecialist);
-		for (int j = 0; j < iCaptives; ++j)
-		{
-			CvUnit* pChainGang = GET_PLAYER(pCity->getOwner()).initUnit(
-				eChainGang, pCity->getX(), pCity->getY(), UNITAI_WORKER);
-			if (pChainGang == NULL)
-				break;
-			pChainGang->setSlaveSpecialistType(eSpecialist);
-			pChainGang->finishMoves();
-			changeSlaveCount(eSpecialist, -1);
-			++iProcessed;
-		}
-	}
-	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
-	{
-		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
-		int const iCount = getCarriedSlaveUnitCount(eSpecialist);
-		for (int j = 0; j < iCount; ++j)
-		{
-			CvUnit* pSlave = GET_PLAYER(pCity->getOwner()).initUnit(
-				eSlave, pCity->getX(), pCity->getY(), UNITAI_WORKER);
-			if (pSlave == NULL)
-				break;
-			pSlave->setSlaveSpecialistType(eSpecialist);
-			pSlave->finishMoves();
-			changeCarriedSlaveUnitCount(eSpecialist, -1);
-			++iProcessed;
-		}
-	}
-	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
-	{
-		SpecialistTypes const eSpecialist = (SpecialistTypes)i;
-		int const iCount = getCarriedChainGangCount(eSpecialist);
-		for (int j = 0; j < iCount; ++j)
-		{
-			CvUnit* pChainGang = GET_PLAYER(pCity->getOwner()).initUnit(
-				eChainGang, pCity->getX(), pCity->getY(), UNITAI_WORKER);
-			if (pChainGang == NULL)
-				break;
-			pChainGang->setSlaveSpecialistType(eSpecialist);
-			pChainGang->finishMoves();
-			changeCarriedChainGangCount(eSpecialist, -1);
-			++iProcessed;
-		}
-	}
-	if (iProcessed <= 0)
+	SpecialistTypes eSpecialist = NO_SPECIALIST;
+	ArchidCarriedCaptiveType const eCaptiveType =
+		getNextArchidCarriedCaptive(*this, eSpecialist);
+	if (eCaptiveType == ARCHID_CARRIED_CAPTIVE_NONE)
 		return false;
+	UnitTypes const eOutputUnit =
+		(eCaptiveType == ARCHID_CARRIED_CAPTIVE_SLAVE ? eSlave : eChainGang);
+	CvUnit* pProcessed = GET_PLAYER(pCity->getOwner()).initUnit(
+		eOutputUnit, pCity->getX(), pCity->getY(), UNITAI_WORKER);
+	if (pProcessed == NULL)
+		return false;
+	pProcessed->setSlaveSpecialistType(eSpecialist);
+	pProcessed->finishMoves();
+	consumeArchidCarriedCaptive(*this, eCaptiveType, eSpecialist);
 	if (plot()->isActiveVisible(false))
 		NotifyEntity(MISSION_SENTENCE_CHAIN_GANG);
 	finishMoves();
 	CvWString szBuffer = gDLL->getText(
-		"TXT_KEY_ACBASE_SLAVERY_SENTENCED", iProcessed);
+		"TXT_KEY_ACBASE_SLAVERY_SENTENCED");
 	gDLL->UI().addMessage(getOwner(), true, -1, szBuffer, "AS2D_PILLAGE",
 		MESSAGE_TYPE_INFO, getButton(), GC.getColorType("GREEN"),
 		plot()->getX(), plot()->getY());
@@ -6179,7 +6165,17 @@ bool CvUnit::isForager() const
 {
 	static UnitTypes const eForager = (UnitTypes)GC.getInfoTypeForString(
 			"UNIT_SURVIVALISM_FORAGER", true);
-	return eForager != NO_UNIT && getUnitType() == eForager;
+	static UnitTypes const eSkavenger = (UnitTypes)GC.getInfoTypeForString(
+			"UNIT_SKAVENGER", true);
+	return ((eForager != NO_UNIT && getUnitType() == eForager) ||
+		(eSkavenger != NO_UNIT && getUnitType() == eSkavenger));
+}
+
+static bool isSkavengerResearcher(CvUnit const& kUnit)
+{
+	static UnitTypes const eSkavenger = (UnitTypes)GC.getInfoTypeForString(
+			"UNIT_SKAVENGER", true);
+	return (eSkavenger != NO_UNIT && kUnit.getUnitType() == eSkavenger);
 }
 
 static bool isForageFoodBonus(BonusTypes eBonus)
@@ -6218,6 +6214,26 @@ static bool isForageProductionBonus(BonusTypes eBonus)
 	return false;
 }
 
+static bool isSkavengerResearchBonus(BonusTypes eBonus)
+{
+	static BonusTypes const aeResearchBonuses[] = {
+		(BonusTypes)GC.getInfoTypeForString("BONUS_BOOKS", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_PRE_WAR_CLOTHING", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_PRE_WAR_GOODS", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_PRE_WAR_TECH", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_BUILDING_MATERIALS", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_MUNITIONS", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_ADVANCED_MUNITIONS", true),
+		(BonusTypes)GC.getInfoTypeForString("BONUS_FUSION_CELLS", true)
+	};
+	for (size_t i = 0; i < ARRAYSIZE(aeResearchBonuses); ++i)
+	{
+		if (aeResearchBonuses[i] != NO_BONUS && eBonus == aeResearchBonuses[i])
+			return true;
+	}
+	return false;
+}
+
 // Land Foragers work land resources underfoot, but can gather Crab from an
 // unimproved, owned sea tile on an adjacent shoreline plot.
 static CvPlot* getForageSourcePlot(CvUnit const& kForager,
@@ -6228,12 +6244,17 @@ static CvPlot* getForageSourcePlot(CvUnit const& kForager,
 	{
 		return NULL;
 	}
-	if (pUnitPlot->getImprovementType() == NO_IMPROVEMENT)
+	if (pUnitPlot->getImprovementType() != NO_IMPROVEMENT)
+		return NULL;
+	BonusTypes const eBonus = pUnitPlot->getBonusType(kForager.getTeam());
+	if (isSkavengerResearcher(kForager))
 	{
-		BonusTypes const eBonus = pUnitPlot->getBonusType(kForager.getTeam());
-		if (isForageFoodBonus(eBonus) || isForageProductionBonus(eBonus))
+		if (isSkavengerResearchBonus(eBonus))
 			return const_cast<CvPlot*>(pUnitPlot);
+		return NULL;
 	}
+	if (isForageFoodBonus(eBonus) || isForageProductionBonus(eBonus))
+		return const_cast<CvPlot*>(pUnitPlot);
 	static BonusTypes const eCrab = (BonusTypes)
 			GC.getInfoTypeForString("BONUS_CRAB", true);
 	if (eCrab == NO_BONUS)
@@ -6255,6 +6276,8 @@ static CvPlot* getForageSourcePlot(CvUnit const& kForager,
 
 int CvUnit::getForageFood() const
 {
+	if (isSkavengerResearcher(*this))
+		return 0;
 	CvPlot* pSourcePlot = getForageSourcePlot(*this, plot());
 	if (pSourcePlot == NULL)
 		return 0;
@@ -6268,6 +6291,8 @@ int CvUnit::getForageFood() const
 
 int CvUnit::getForageProduction() const
 {
+	if (isSkavengerResearcher(*this))
+		return 0;
 	CvPlot* pSourcePlot = getForageSourcePlot(*this, plot());
 	if (pSourcePlot == NULL)
 		return 0;
@@ -6321,6 +6346,12 @@ bool CvUnit::canForage(CvPlot const* pPlot) const
 	{
 		return false;
 	}
+	if (isSkavengerResearcher(*this))
+	{
+		TechTypes const eTech = GET_PLAYER(getOwner()).getCurrentResearch();
+		if (eTech == NO_TECH || !GET_PLAYER(getOwner()).canResearch(eTech, true))
+			return false;
+	}
 	if (!pSourcePlot->isWater())
 	{
 		FOR_EACH_UNIT_IN(pOther, *pSourcePlot)
@@ -6366,6 +6397,13 @@ void CvUnit::doForage()
 {
 	if (!canForage(plot()))
 		return;
+	if (isSkavengerResearcher(*this))
+	{
+		TechTypes const eTech = GET_PLAYER(getOwner()).getCurrentResearch();
+		if (eTech != NO_TECH)
+			GET_TEAM(getTeam()).changeResearchProgress(eTech, 100, getOwner());
+		return;
+	}
 	CvCity* pCity = GC.getMap().findCity(getX(), getY(), getOwner(), NO_TEAM,
 			true, false);
 	if (pCity == NULL)
@@ -6376,6 +6414,78 @@ void CvUnit::doForage()
 		pCity->changeFood(iFood);
 	if (iProduction > 0)
 		pCity->changeProduction(iProduction);
+}
+
+bool CvUnit::canPrepareLabRat(CvPlot const* pPlot) const
+{
+	if (getOwner() == NO_PLAYER || isDead() || isDelayedDeath() ||
+		!isCivicPrereqMet() || pPlot == NULL)
+	{
+		return false;
+	}
+	static CivicTypes const eHumanTesting = (CivicTypes)
+			GC.getInfoTypeForString("CIVIC_HUMAN_TESTING", true);
+	static BuildingTypes const eTestingFacility = (BuildingTypes)
+			GC.getInfoTypeForString("BUILDING_TESTING_FACILITY", true);
+	static UnitTypes const eTestSubject = (UnitTypes)
+			GC.getInfoTypeForString("UNIT_TEST_SUBJECT", true);
+	if (eHumanTesting == NO_CIVIC || eTestingFacility == NO_BUILDING ||
+		eTestSubject == NO_UNIT)
+	{
+		return false;
+	}
+	CvPlayer const& kOwner = GET_PLAYER(getOwner());
+	if (!kOwner.isCivic(eHumanTesting) || !kOwner.isAllowsSlavery())
+		return false;
+	CvCity* pCity = pPlot->getPlotCity();
+	if (pCity == NULL || pCity->getOwner() != getOwner() ||
+		pCity->getNumActiveBuilding(eTestingFacility) <= 0)
+	{
+		return false;
+	}
+	TechTypes const eTech = kOwner.getCurrentResearch();
+	if (eTech == NO_TECH || !kOwner.canResearch(eTech, true))
+		return false;
+	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
+	{
+		if (getSlaveCount((SpecialistTypes)i) > 0)
+			return true;
+	}
+	return false;
+}
+
+bool CvUnit::prepareLabRat()
+{
+	if (!canPrepareLabRat(plot()) || !canMove())
+		return false;
+	SpecialistTypes eCaptive = NO_SPECIALIST;
+	for (int i = 0; i < GC.getNumSpecialistInfos(); ++i)
+	{
+		if (getSlaveCount((SpecialistTypes)i) > 0)
+		{
+			eCaptive = (SpecialistTypes)i;
+			break;
+		}
+	}
+	if (eCaptive == NO_SPECIALIST)
+		return false;
+	static UnitTypes const eTestSubject = (UnitTypes)
+			GC.getInfoTypeForString("UNIT_TEST_SUBJECT", true);
+	if (eTestSubject == NO_UNIT)
+		return false;
+	CvUnit* pSubject = GET_PLAYER(getOwner()).initUnit(eTestSubject,
+			getX(), getY(), NO_UNITAI);
+	if (pSubject == NULL)
+		return false;
+	// Consume the raw captive only after the new unit was successfully created.
+	changeSlaveCount(eCaptive, -1);
+	TechTypes const eTech = GET_PLAYER(getOwner()).getCurrentResearch();
+	if (eTech != NO_TECH)
+		GET_TEAM(getTeam()).changeResearchProgress(eTech, 100, getOwner());
+	if (plot()->isActiveVisible(false))
+		NotifyEntity(MISSION_PREPARE_LAB_RAT);
+	finishMoves();
+	return true;
 }
 
 static bool isDeniableBanditRaider(CvUnit const& kUnit)
@@ -7789,11 +7899,19 @@ bool CvUnit::canJoin(const CvPlot* pPlot, SpecialistTypes eSpecialist) const
 		return false;
 	if (eSpecialist == NO_SPECIALIST || pPlot == NULL)
 		return false;
+	static UnitTypes const eTestSubject = (UnitTypes)
+			GC.getInfoTypeForString("UNIT_TEST_SUBJECT", true);
+	static SpecialistTypes const eEnslavedWorker = (SpecialistTypes)
+			GC.getInfoTypeForString("SPECIALIST_ENSLAVED_WORKER", true);
+	static CivicTypes const eHumanTesting = (CivicTypes)
+			GC.getInfoTypeForString("CIVIC_HUMAN_TESTING", true);
 	bool const bSlaveJoin = isSlave() && getSlaveSpecialistType() == eSpecialist;
+	bool const bTestSubjectJoin = (eTestSubject != NO_UNIT &&
+		getUnitType() == eTestSubject && eSpecialist == eEnslavedWorker);
 	bool const bPopulationJoin =
 		m_pUnitInfo->getJoinCityPopulationChange() > 0 &&
 		m_pUnitInfo->getJoinCityPopulationSpecialist() == eSpecialist;
-	if (!bPopulationJoin && !bSlaveJoin &&
+	if (!bPopulationJoin && !bSlaveJoin && !bTestSubjectJoin &&
 		!m_pUnitInfo->getGreatPeoples(eSpecialist))
 		return false;
 	CvCity* pCity = pPlot->getPlotCity();
@@ -7803,6 +7921,13 @@ bool CvUnit::canJoin(const CvPlot* pPlot, SpecialistTypes eSpecialist) const
 		return false;
 	if (pCity->getTeam() != getTeam())
 		return false;
+	if (bTestSubjectJoin && (eHumanTesting == NO_CIVIC ||
+		!GET_PLAYER(getOwner()).isCivic(eHumanTesting) ||
+		!GET_PLAYER(getOwner()).isAllowsSlavery() ||
+		!pCity->canSettleSlave()))
+	{
+		return false;
+	}
 	// The configured limit is exclusive. Recheck it here, including when the
 	// queued MISSION_JOIN executes, so stacks cannot push a city past the cap.
 	if (bPopulationJoin && m_pUnitInfo->getJoinCityPopulationLimit() > 0 &&
@@ -7830,6 +7955,12 @@ bool CvUnit::join(SpecialistTypes eSpecialist)
 		if (bPopulationJoin)
 			pCity->changePopulation(
 				m_pUnitInfo->getJoinCityPopulationChange());
+		else if (getUnitType() == (UnitTypes)
+				GC.getInfoTypeForString("UNIT_TEST_SUBJECT", true))
+		{
+			pCity->changeFreeSpecialistCount(eSpecialist, 1);
+			pCity->changeSettledSlaveCount(eSpecialist, 1);
+		}
 		else
 		{
 			pCity->changeFreeSpecialistCount(eSpecialist, 1);
@@ -9531,6 +9662,7 @@ BuildTypes CvUnit::getBuildType() const
 		case MISSION_GANG_INFILTRATE:
 		case MISSION_PURGE_GANGSTER:
 		case MISSION_FORAGE:
+		case MISSION_PREPARE_LAB_RAT:
 		case MISSION_GOLDEN_AGE:
 		case MISSION_LEAD:
 		case MISSION_ESPIONAGE:

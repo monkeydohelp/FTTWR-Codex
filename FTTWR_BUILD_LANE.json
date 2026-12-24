@@ -9,7 +9,7 @@
   "mechanics_contract_parent": "outputs/FTTWR_ACBASE_MECHANICS_CONTRACT_20260822.md",
   "dll": {
     "path": "Assets/CvGameCoreDLL.dll",
-    "sha256": "1B92326B4FB1CBC1B7079E971B79D14785C0DC76420028CD9C3D63F43452FD2B"
+    "sha256": "0E19E58159971E64E43C32294F06E49385F4BA92F3603818F2A4D5995B38809D"
   },
   "latest_ai_performance_instrumentation_build": {
     "date": "2026-11-01",
@@ -1097,5 +1097,45 @@
     "restricted_compiler_failure_log": "DevKit/Reports/20261220-economy-civics-vc71-assert-01-build.log",
     "build_report": "DevKit/Reports/20261220-economy-civics-build.md",
     "runtime_verification": "User reports the game launched successfully after deployment, confirming startup smoke only. No gameplay mechanics, AI, grants, Power Up purchases, civic switching, save/reload, or balance behavior has been verified yet. Stable FTTW-R was not changed."
+  },
+  "latest_captive_batch_processing_build": {
+    "date": "2026-12-21",
+    "scope": "Change Slave Market and Prison Work Camp processing so each action click processes exactly one carried captive count.",
+    "implementation": "Added shared deterministic captive selection across unprocessed captives, carried Slaves, and carried Chain Gangs. Each action creates one matching output unit and consumes exactly one count only after unit creation succeeds. Slave Market pays the normal sale value for unprocessed captives and carried Slaves; carried Chain Gangs retain their type and pay no Gold. Prison Work Camp converts unprocessed captives to Chain Gangs while preserving carried Slave and Chain Gang types. Both action help entries now state one captive per use and that the action can be repeated.",
+    "integration_review": "Built from the latest FTTW-R Test source after a shared city-assignment DLL update. The city-assignment change in CvCityAI.cpp is separate from the captive-processing change in CvUnit.cpp; the full current-source build includes both.",
+    "static_validation": "Clean VC7.1 Assert build compiled the PCH and all 170 translation units and linked successfully. Captive-processing Text XML parsed. No in-game gameplay test was run.",
+    "build_configuration": "VC++ Toolkit 2003 / VC7.1 Assert, Windows SDK 7.0A, Boost 1.32, Python 2.4, /Zd, FASSERT_ENABLE, /WX, /W4, full-source PCH rebuild and 170 translation units. The build used the installed local-toolchain route after restricted compiler launches failed before compilation.",
+    "compiled_translation_units": 170,
+    "machine": "PE32 x86",
+    "candidate_dll_sha256": "CD4F3706F3E4ACCD2BA904DEAAE9706CD7BF60D805E68632E08E835DB92E5328",
+    "runtime_dll_sha256": "CD4F3706F3E4ACCD2BA904DEAAE9706CD7BF60D805E68632E08E835DB92E5328",
+    "pdb_sha256": "72A43976063DA3CD4FEED8D329A90B2B6641DBE234455F552A36AA92BD88E3B3",
+    "predeploy_backup": "DevKit/Backups/20261221-captive-batch-predeploy-01",
+    "build_log": "DevKit/Reports/20261221-captive-batch-vc71-assert-current-source-build.log",
+    "build_report": "DevKit/Reports/20261221-captive-batch-processing-build.md",
+    "runtime_verification": "No gameplay or startup test was run. Stable FTTW-R was not changed."
+  }
+,
+"latest_cityai_worker_mission_assert_fix_build": {
+    "date": "2026-12-22",
+    "scope": "Remove a blocking assertion when AI_updateBestBuild clears a stale or changed-head build mission targeting the updated plot.",
+    "implementation": "Kept the mission plot and MISSIONAI_BUILD checks, then clears the mission queue without requiring the current selection-group head AI type to remain a worker role.",
+    "static_validation": "VC7.1 Assert build compiled 170 translation units and linked PE32 x86 DLL (9,048,064 bytes). The installed DLL hash matches the candidate.",
+    "candidate_dll_sha256": "0E19E58159971E64E43C32294F06E49385F4BA92F3603818F2A4D5995B38809D",
+    "candidate_pdb_sha256": "EF751889F3CA1C83F87F12F691FBDBA831BD491486C30A11FA5E406EEE16BAEE",
+    "build_report": "DevKit/Reports/20261222-cityai-worker-mission-assert-fix.md",
+    "runtime_verification": "The user reports the game reached game end without this assertion recurring. The subsequent art-style XML startup repair is a separate change and has not yet had a post-repair launch confirmation."
+  },
+  "latest_unit_button_art_candidate": {
+    "date": "2026-12-24",
+    "scope": "Add custom 64px and 128px unit buttons across faction styles, preserve existing Ghoul buttons while adding buttons for remaining Ghoul units, and match custom build popup button sizing to specialist icons.",
+    "static_validation": "All 120 unit art mesh groups have Early, Middle, and Late art tags; art-tag references and 39 cloned button ArtDefine records resolve. The Ghoul style retains its approved button mappings.",
+    "runtime_verification": "A launch before the last XML repair asserted on missing LateArtDefineTag. Missing Early/Middle/Late fields were repaired with existing fallback art values; post-repair startup remains unverified."
+  },
+  "latest_stable_promotion_candidate": {
+    "date": "2026-12-24",
+    "candidate_base_commit": "d31111a85de2ef8abe50b2d16007ff353f030296",
+    "runtime_dll_sha256": "0E19E58159971E64E43C32294F06E49385F4BA92F3603818F2A4D5995B38809D",
+    "promotion_status": "Frozen Test candidate; XML parse and art-reference checks pass, the DLL build is recorded, and post-repair Test startup plus Stable launch remain pending."
   }
 }

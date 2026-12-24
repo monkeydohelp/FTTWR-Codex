@@ -76,7 +76,10 @@ bool CvUnitAI::AI_update()
 		return false;
 	static UnitTypes const eForager = (UnitTypes)GC.getInfoTypeForString(
 			"UNIT_SURVIVALISM_FORAGER", true);
-	if (eForager != NO_UNIT && getUnitType() == eForager)
+	static UnitTypes const eSkavenger = (UnitTypes)GC.getInfoTypeForString(
+			"UNIT_SKAVENGER", true);
+	if ((eForager != NO_UNIT && getUnitType() == eForager) ||
+		(eSkavenger != NO_UNIT && getUnitType() == eSkavenger))
 	{
 		if (isCivicPrereqMet())
 		{

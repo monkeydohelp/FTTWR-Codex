@@ -13,11 +13,8 @@ function Get-Sha256Hex([string]$Path) {
 $modRoot = 'C:\Program Files (x86)\Steam\steamapps\common\Sid Meier''s Civilization IV Beyond the Sword\Beyond the Sword\Mods\FTTW-R Test'
 $sourceRoot = Join-Path $modRoot 'CvGameCoreDLL_Source'
 $proj = Join-Path $sourceRoot 'Project'
-$out = Join-Path $env:TEMP 'FTTWR-CitizenPolice-20261216-vc71-assert02'
-$deps = $env:FTTWR_BUILD_DEPS
-if ([string]::IsNullOrWhiteSpace($deps)) {
-    throw 'Set FTTWR_BUILD_DEPS to the dependency root containing Boost-1.32.0 and Python24.'
-}
+$out = 'C:\Users\johnn\AppData\Local\Temp\FTTWR-CitizenPolice-20261216-vc71-assert02'
+$deps = 'C:\Users\johnn\Documents\ChatGPT\FTTW\work\p1q'
 $cl = 'C:\Program Files (x86)\Civ4SDK\Microsoft Visual C++ Toolkit 2003\bin\cl.exe'
 $link = 'C:\Program Files (x86)\Civ4SDK\Microsoft Visual C++ Toolkit 2003\bin\link.exe'
 $rc = 'C:\Program Files (x86)\Microsoft SDKs\Windows\v7.0A\bin\rc.exe'

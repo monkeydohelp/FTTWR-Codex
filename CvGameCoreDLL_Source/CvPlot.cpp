@@ -540,6 +540,9 @@ void CvPlot::doImprovement()
     static ImprovementTypes eRefugeeCamp = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_REFUGEE_CAMP", true);
     static CivicTypes eRefuge = (CivicTypes)GC.getInfoTypeForString("CIVIC_REFUGE", true);
     static UnitTypes eImmigrant = (UnitTypes)GC.getInfoTypeForString("UNIT_IMMIGRANT", true);
+    static ImprovementTypes eSubjectCages = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_SUBJECT_CAGES", true);
+    static CivicTypes eHumanTesting = (CivicTypes)GC.getInfoTypeForString("CIVIC_HUMAN_TESTING", true);
+    static UnitTypes eTestSubject = (UnitTypes)GC.getInfoTypeForString("UNIT_TEST_SUBJECT", true);
     CvCity* pWorkingCity = getWorkingCity();
     if (eRefugeeCamp != NO_IMPROVEMENT && getImprovementType() == eRefugeeCamp &&
         isBeingWorked() && pWorkingCity != NULL &&
@@ -551,6 +554,19 @@ void CvPlot::doImprovement()
         {
             m_iRefugeeCampProgress = 0;
             kOwner.initUnit(eImmigrant, getX(), getY(), NO_UNITAI);
+        }
+    }
+    if (eSubjectCages != NO_IMPROVEMENT && getImprovementType() == eSubjectCages &&
+        isBeingWorked() && getBonusType() == NO_BONUS && pWorkingCity != NULL &&
+        pWorkingCity->getOwner() == getOwner() && eHumanTesting != NO_CIVIC &&
+        kOwner.isCivic(eHumanTesting) && eTestSubject != NO_UNIT)
+    {
+        if (m_iRefugeeCampProgress < 10)
+            m_iRefugeeCampProgress++;
+        if (m_iRefugeeCampProgress >= 10)
+        {
+            if (kOwner.initUnit(eTestSubject, getX(), getY(), NO_UNITAI) != NULL)
+                m_iRefugeeCampProgress = 0;
         }
     }
 
@@ -2547,6 +2563,7 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 			getRevealedTeam(eTeam, false)); // </advc.181>
 	ImprovementTypes const eImprovement = GC.getInfo(eBuild).getImprovement();
     static BuildTypes eBuildRefugeeCamp = (BuildTypes)GC.getInfoTypeForString("BUILD_REFUGEE_CAMP", true);
+    static BuildTypes eBuildSubjectCages = (BuildTypes)GC.getInfoTypeForString("BUILD_SUBJECT_CAGES", true);
     if (eBuild == eBuildRefugeeCamp)
     {
         static CivicTypes eRefuge = (CivicTypes)GC.getInfoTypeForString("CIVIC_REFUGE", true);
@@ -2556,6 +2573,16 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
             getOwner() != ePlayer ||
             getBonusType() != NO_BONUS || pWorkingCity == NULL ||
             pWorkingCity->getOwner() != ePlayer)
+            return false;
+    }
+    if (eBuild == eBuildSubjectCages)
+    {
+        static CivicTypes eHumanTesting = (CivicTypes)GC.getInfoTypeForString("CIVIC_HUMAN_TESTING", true);
+        CvCity* pWorkingCity = getWorkingCity();
+        if (eHumanTesting == NO_CIVIC || ePlayer == NO_PLAYER ||
+            !GET_PLAYER(ePlayer).isCivic(eHumanTesting) || isCity() ||
+            getOwner() != ePlayer || getBonusType() != NO_BONUS ||
+            pWorkingCity == NULL || pWorkingCity->getOwner() != ePlayer)
             return false;
     }
 	if (eImprovement != NO_IMPROVEMENT)
@@ -4556,7 +4583,9 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 		return;
 	PlayerTypes eOldOwner = getOwner(); // advc.ctr
     static ImprovementTypes eRefugeeCamp = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_REFUGEE_CAMP", true);
-    if (eRefugeeCamp != NO_IMPROVEMENT && getImprovementType() == eRefugeeCamp)
+    static ImprovementTypes eSubjectCages = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_SUBJECT_CAGES", true);
+    if ((eRefugeeCamp != NO_IMPROVEMENT && getImprovementType() == eRefugeeCamp) ||
+        (eSubjectCages != NO_IMPROVEMENT && getImprovementType() == eSubjectCages))
         m_iRefugeeCampProgress = 0; // capture starts a fresh camp cycle
 	GC.getGame().addReplayMessage(*this, REPLAY_MESSAGE_PLOT_OWNER_CHANGE, eNewValue);
 
@@ -5234,8 +5263,11 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue,
 	if (getImprovementType() == eNewValue)
         return;
     static ImprovementTypes eRefugeeCamp = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_REFUGEE_CAMP", true);
-    if (eRefugeeCamp != NO_IMPROVEMENT &&
-        (eOldImprovement == eRefugeeCamp || eNewValue == eRefugeeCamp))
+    static ImprovementTypes eSubjectCages = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_SUBJECT_CAGES", true);
+    if ((eRefugeeCamp != NO_IMPROVEMENT &&
+        (eOldImprovement == eRefugeeCamp || eNewValue == eRefugeeCamp)) ||
+        (eSubjectCages != NO_IMPROVEMENT &&
+        (eOldImprovement == eSubjectCages || eNewValue == eSubjectCages)))
         m_iRefugeeCampProgress = 0;
 	// <advc.183>
 	bool const bActedAsCity = (eOldImprovement != NO_IMPROVEMENT &&

@@ -9749,7 +9749,9 @@ int CvCity::getResurrectionRobotCapacity() const
 	int const iRobotSpecialist = GC.getInfoTypeForString("SPECIALIST_ROBOT", true);
 	if (iRobotSpecialist == NO_SPECIALIST)
 		return 0;
-	return std::max(0, getMaxSpecialistCount((SpecialistTypes)iRobotSpecialist));
+	// The civic exposes population-based Robot slots to citizen assignment. Keep
+	// the production queue's capacity tied to real building-provided slots.
+	return std::max(0, m_aiMaxSpecialistCount.get((SpecialistTypes)iRobotSpecialist));
 }
 
 int CvCity::getResurrectionRobotActive() const
@@ -10700,6 +10702,22 @@ void CvCity::setGreatPeopleUnitProgress(UnitTypes eUnit, int iNewValue)
 void CvCity::changeGreatPeopleUnitProgress(UnitTypes eUnit, int iChange)
 {
 	setGreatPeopleUnitProgress(eUnit, getGreatPeopleUnitProgress(eUnit) + iChange);
+}
+
+
+int CvCity::getMaxSpecialistCount(SpecialistTypes eSpecialist) const
+{
+	static SpecialistTypes const eRobot = (SpecialistTypes)
+			GC.getInfoTypeForString("SPECIALIST_ROBOT", true);
+	static CivicTypes const eComputerSimulation = (CivicTypes)
+			GC.getInfoTypeForString("CIVIC_COMPUTER_SIMULATION", true);
+	if (eSpecialist == eRobot && eRobot != NO_SPECIALIST &&
+		eComputerSimulation != NO_CIVIC &&
+		GET_PLAYER(getOwner()).isCivic(eComputerSimulation))
+	{
+		return std::max(0, getPopulation());
+	}
+	return m_aiMaxSpecialistCount.get(eSpecialist);
 }
 
 

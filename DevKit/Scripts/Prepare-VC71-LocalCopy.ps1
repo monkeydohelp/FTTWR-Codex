@@ -1,6 +1,6 @@
 param(
 	[string]$SourceBin = 'C:\Program Files (x86)\Civ4SDK\Microsoft Visual C++ Toolkit 2003\bin',
-	[string]$Destination = (Join-Path $env:TEMP 'FTTWR-VC71-Rebased-20261215-01')
+	[string]$Destination = 'C:\Users\johnn\AppData\Local\Temp\FTTWR-VC71-Rebased-20261215-01'
 )
 
 $ErrorActionPreference = 'Stop'

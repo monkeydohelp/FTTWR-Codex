@@ -2981,6 +2981,20 @@ void CvDLLWidgetData::parseActionHelp_Mission(CvActionInfo const& kAction,
 		}
 		break;
 	}
+	case MISSION_PREPARE_LAB_RAT:
+	{
+		for (CLLNode<IDInfo> const* pNode = gDLL->UI().headSelectionListNode();
+			pNode != NULL; pNode = gDLL->UI().nextSelectionListNode(pNode))
+		{
+			CvUnit const& kSelectedUnit = *::getUnit(pNode->m_data);
+			if (!kSelectedUnit.canPrepareLabRat(kSelectedUnit.plot()))
+				continue;
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_MISSION_PREPARE_LAB_RAT_HELP"));
+			break;
+		}
+		break;
+	}
 	case MISSION_GOLDEN_AGE:
 	{
 		int iUnitConsume = kUnitOwner.unitsRequiredForGoldenAge();

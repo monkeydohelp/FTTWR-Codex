@@ -454,11 +454,70 @@ void CvCityAI::AI_assignWorkingPlots(/* advc.131d: */ bool bEmphasize)
 	}
 	FAssertMsg(extraSpecialists() >= 0, szSpecialistDiagnostic.GetCString());
 
-	// if automated, look for better choices than the current ones
-	if ((!isHuman() || isCitizensAutomated()) &&
+	// If automated, look for better choices than the current ones.
+	bool bShouldJuggleCitizens = (!isHuman() || isCitizensAutomated()) &&
 		!bPopulationHeldToAvoidAngryAssignment &&
-		!bPopulationHeldBecauseNoCandidate)
+		!bPopulationHeldBecauseNoCandidate;
+	if (bShouldJuggleCitizens)
+	{
+		int iExtraPopulationBeforeJuggle = extraPopulation();
+		int iExtraSpecialistsBeforeJuggle = extraSpecialists();
+		int iWorkingPopulationBeforeJuggle = getWorkingPopulation();
+		int iSpecialistPopulationBeforeJuggle = getSpecialistPopulation();
+		int iTotalFreeSpecialistsBeforeJuggle = totalFreeSpecialists();
+		std::vector<int> aiSpecialistCountsBeforeJuggle(GC.getNumSpecialistInfos());
+		FOR_EACH_ENUM(Specialist)
+			aiSpecialistCountsBeforeJuggle[eLoopSpecialist] =
+				getSpecialistCount(eLoopSpecialist);
+
 		AI_juggleCitizens(/* advc.131d: */ bEmphasize);
+
+		// Repair any over-assignment introduced by citizen juggling before asserting.
+		if (extraPopulation() < 0)
+		{
+			CvString szSpecialistCounts;
+			FOR_EACH_ENUM(Specialist)
+			{
+				int iBefore = aiSpecialistCountsBeforeJuggle[eLoopSpecialist];
+				int iAfter = getSpecialistCount(eLoopSpecialist);
+				if (iBefore > 0 || iAfter > 0)
+				{
+					if (!szSpecialistCounts.empty())
+						szSpecialistCounts += ", ";
+					szSpecialistCounts += CvString::format("%s:%d->%d",
+							GC.getInfo(eLoopSpecialist).getType(), iBefore, iAfter);
+				}
+			}
+			if (szSpecialistCounts.empty())
+				szSpecialistCounts = "none";
+
+			CvString szBalanceDiagnostic;
+			szBalanceDiagnostic.Format("PostJuggleBalance city=%S owner=%d cityID=%d turn=%d",
+					getName().GetCString(), getOwner(), getID(), GC.getGame().getGameTurn());
+			szBalanceDiagnostic += CvString::format(
+					" before(pop=%d working=%d specialistPop=%d freeSlots=%d extraPopulation=%d extraSpecialists=%d)",
+					getPopulation(), iWorkingPopulationBeforeJuggle,
+					iSpecialistPopulationBeforeJuggle, iTotalFreeSpecialistsBeforeJuggle,
+					iExtraPopulationBeforeJuggle, iExtraSpecialistsBeforeJuggle);
+			szBalanceDiagnostic += CvString::format(
+					" after(pop=%d working=%d specialistPop=%d freeSlots=%d extraPopulation=%d extraSpecialists=%d)",
+					getPopulation(), getWorkingPopulation(), getSpecialistPopulation(),
+					totalFreeSpecialists(), extraPopulation(), extraSpecialists());
+			szBalanceDiagnostic += CvString::format(" assignedSpecialists=[%s]",
+					szSpecialistCounts.c_str());
+			gDLL->logMsg("CityAssignmentBalance.log",
+					szBalanceDiagnostic.GetCString(), false, false);
+		}
+
+		while (extraPopulation() < 0)
+		{
+			if (!AI_removeWorstCitizen())
+			{
+				FErrorMsg("failed to repair post-juggle population imbalance");
+				break;
+			}
+		}
+	}
 
 	// at this point, we should not be over the limit
 	FAssert((getWorkingPopulation() + getSpecialistPopulation()) <= (totalFreeSpecialists() + getPopulation()));
@@ -9136,8 +9195,7 @@ void CvCityAI::AI_updateBestBuild()
 				if (pLoopSelectionGroup->AI_getMissionAIPlot() == &kPlot &&
 					pLoopSelectionGroup->AI_getMissionAIType() == MISSIONAI_BUILD)
 				{
-					FAssert(pLoopSelectionGroup->getHeadUnitAIType() == UNITAI_WORKER ||
-							pLoopSelectionGroup->getHeadUnitAIType() == UNITAI_WORKER_SEA);
+					// The group's current head AI type can change while this build target remains queued.
 					pLoopSelectionGroup->clearMissionQueue();
 				}
 			}

@@ -3380,5 +3380,113 @@
 			<DefaultBuilding>BUILDING_CIRCULATION_BUREAU</DefaultBuilding>
 			<VictoryThresholds />
 		</BuildingClassInfo>
+	<BuildingClassInfo>
+			<Type>BUILDINGCLASS_SIFTERS_YARD</Type>
+			<Description>TXT_KEY_BUILDING_SIFTERS_YARD</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_SIFTERS_YARD</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+	<BuildingClassInfo>
+			<Type>BUILDINGCLASS_OLD_WORLD_CURIOS</Type>
+			<Description>TXT_KEY_BUILDING_OLD_WORLD_CURIOS</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_OLD_WORLD_CURIOS</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+	<BuildingClassInfo>
+			<Type>BUILDINGCLASS_TESTING_FACILITY</Type>
+			<Description>TXT_KEY_BUILDING_TESTING_FACILITY</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_TESTING_FACILITY</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+	<BuildingClassInfo>
+			<Type>BUILDINGCLASS_WASTELAND_RESEARCH_DIRECTORATE</Type>
+			<Description>TXT_KEY_BUILDING_WASTELAND_RESEARCH_DIRECTORATE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_WASTELAND_RESEARCH_DIRECTORATE</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+	<BuildingClassInfo>
+			<Type>BUILDINGCLASS_POST_WAR_APPLICATIONS_INSTITUTE</Type>
+			<Description>TXT_KEY_BUILDING_POST_WAR_APPLICATIONS_INSTITUTE</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_POST_WAR_APPLICATIONS_INSTITUTE</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+	<BuildingClassInfo>
+			<Type>BUILDINGCLASS_AFTER_ACTION_ANALYSIS_BUREAU</Type>
+			<Description>TXT_KEY_BUILDING_AFTER_ACTION_ANALYSIS_BUREAU</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_AFTER_ACTION_ANALYSIS_BUREAU</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+	<BuildingClassInfo>
+			<Type>BUILDINGCLASS_ORDNANCE_RESEARCH_BUREAU</Type>
+			<Description>TXT_KEY_BUILDING_ORDNANCE_RESEARCH_BUREAU</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_ORDNANCE_RESEARCH_BUREAU</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+	<BuildingClassInfo>
+			<Type>BUILDINGCLASS_NEURAL_SIMULATOR</Type>
+			<Description>TXT_KEY_BUILDING_NEURAL_SIMULATOR</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_NEURAL_SIMULATOR</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
+	<BuildingClassInfo>
+			<Type>BUILDINGCLASS_BEHAVIORAL_MODEL</Type>
+			<Description>TXT_KEY_BUILDING_BEHAVIORAL_MODEL</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_BEHAVIORAL_MODEL</DefaultBuilding>
+			<VictoryThresholds />
+		</BuildingClassInfo>
 	</BuildingClassInfos>
 </Civ4BuildingClassInfos>

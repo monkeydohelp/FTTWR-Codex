@@ -1,7 +1,7 @@
 # FTTW-R Leadership Civics: Phase 0/1 Feasibility
 
 Date: 2026-10-24; candidate: `FTTW-R Test` on C:
-Design authority: `FTTWR_LEADERSHIP_CIVICS_IMPLEMENTATION_HANDOFF_2026-10-24.md` and `FTTWR_CIVIC_DOCTRINE_REVAMP_PLAN_2026-10-14.md`
+Design authority: `C:\Users\johnn\Documents\ChatGPT\FTTW\FTTWR_LEADERSHIP_CIVICS_IMPLEMENTATION_HANDOFF_2026-10-24.md` and `FTTWR_CIVIC_DOCTRINE_REVAMP_PLAN_2026-10-14.md`
 
 ## Scope and preservation
 

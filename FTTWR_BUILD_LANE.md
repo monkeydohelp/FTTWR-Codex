@@ -122,3 +122,15 @@ FTTW-R Test now contains the approved Barter, Bottle Caps, Stocks and Shares, Mi
 Five owning XDR checks and the changed Text XML parse passed. The reference audit passed and the XML generator is idempotent. A clean VC7.1 Assert build compiled 170 translation units and linked PE32 x86. The deployed DLL SHA-256 is 1B92326B4FB1CBC1B7079E971B79D14785C0DC76420028CD9C3D63F43452FD2B; PDB SHA-256 is 8749584452FEF464C000B1EAB8408B1DF0A52AD40D98969AD7848DBE27C602D2. Build report: DevKit/Reports/20261220-economy-civics-build.md; predeployment backup: DevKit/Backups/20261220-economy-civics-predeploy-01.
 
 The restricted compiler launch initially hit Windows Illegal System DLL Relocation before compiling. The documented local-toolchain route succeeded. The user reports a successful game launch after deployment, confirming startup smoke only. AI behavior, resource flow, grants, Power Up, civic switching, save/reload, UI, and balance remain pending in-game checks. Stable FTTW-R was not changed.
+
+## Captive processing one at a time — 2026-12-21
+
+Slave Market and Prison Work Camp actions now process one carried captive per click. Each successful action creates the matching output unit and consumes exactly one captive count. Sale payout is per captive; carried Chain Gangs pay no Gold. The full current-source build also includes the separately changed city-assignment fix from `CvCityAI.cpp`. It compiled all 170 translation units and linked successfully. The installed Test DLL/PDB SHA-256 values are `CD4F3706F3E4ACCD2BA904DEAAE9706CD7BF60D805E68632E08E835DB92E5328` and `72A43976063DA3CD4FEED8D329A90B2B6641DBE234455F552A36AA92BD88E3B3`. The previous Test pair is backed up at `DevKit/Backups/20261221-captive-batch-predeploy-01`. Text XML parsing and diff whitespace checks passed; no game startup or gameplay test was run. Stable FTTW-R was not changed. Full details: `DevKit/Reports/20261221-captive-batch-processing-build.md`.
+
+## Worker mission assertion and button-art candidate — 2026-12-24
+
+The latest Test DLL is the 2026-12-22 worker-mission assertion fix. Its VC7.1 Assert build compiled all 170 translation units; DLL SHA-256 is `0E19E58159971E64E43C32294F06E49385F4BA92F3603818F2A4D5995B38809D`. The user reports the game reached the end without recurrence of that assertion.
+
+The current Test XML adds the new unit button art and repairs missing `EarlyArtDefineTag`, `MiddleArtDefineTag`, and `LateArtDefineTag` nodes. Static validation confirms 120 unit-art mesh groups have all three fields and that each art tag resolves. The launch assertion screenshot preceded this repair; startup after the repair is still pending.
+
+The Test candidate includes the five Research civics, existing Economy and Recruitment work, seasonal calendar, current unit-button art, and associated DLL/XML/Python changes. Research-civic gameplay and the newly repaired unit-art startup still need the documented human-runtime checks. Stable has not been replaced in this preparation step.

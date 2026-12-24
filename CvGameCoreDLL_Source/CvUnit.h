@@ -263,6 +263,8 @@ public:
 	bool forage();
 	void doForage();
 	bool isForager() const;
+	bool canPrepareLabRat(CvPlot const* pPlot) const;
+	bool prepareLabRat();
 	int getForageFood() const;
 	int getForageProduction() const;
 	int getSurvivalismHunterFoodReward(int iBaseReward) const;

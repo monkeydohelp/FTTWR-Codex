@@ -617,7 +617,6 @@
 			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
 			<bCapital>0</bCapital>
 			<bGovernmentCenter>0</bGovernmentCenter>
-			<bSlaveMarket>1</bSlaveMarket>
 			<bPrereqNoVault>1</bPrereqNoVault>
 			<bGoldenAge>0</bGoldenAge>
 			<bAllowsNukes>0</bAllowsNukes>
@@ -1003,7 +1002,6 @@
 			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
 			<bCapital>0</bCapital>
 			<bGovernmentCenter>0</bGovernmentCenter>
-			<bSlaveMarket>1</bSlaveMarket>
 			<bPrereqNoVault>1</bPrereqNoVault>
 			<bGoldenAge>0</bGoldenAge>
 			<bAllowsNukes>0</bAllowsNukes>
@@ -40743,11 +40741,14 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<PrereqTech>TECH_GAMBLING</PrereqTech>
+			<PrereqTech>TECH_DRUGS</PrereqTech>
 			<TechTypes />
-			<PrereqVicinityBonuses>
-				<VicinityBonus>BONUS_BRAHMIN</VicinityBonus>
-			</PrereqVicinityBonuses>
+			<PrereqAndCivics>
+
+				<Civic>CIVIC_HUMAN_TESTING</Civic>
+
+			</PrereqAndCivics>
+			<PrereqVicinityBonuses />
 			<Bonus>NONE</Bonus>
 			<PrereqBonuses />
 			<ProductionTraits />
@@ -40808,6 +40809,7 @@
 			<iAirlift>0</iAirlift>
 			<iAirModifier>0</iAirModifier>
 			<iAirUnitCapacity>0</iAirUnitCapacity>
+			<ResourceCapacityOutputs>BONUS_BRAHMIN:COMMERCE_RESEARCH:2;BONUS_WILD_HERBS:COMMERCE_RESEARCH:2</ResourceCapacityOutputs>
 			<iNukeModifier>0</iNukeModifier>
 			<iNukeExplosionRand>0</iNukeExplosionRand>
 			<iFreeSpecialist>0</iFreeSpecialist>
@@ -40818,7 +40820,7 @@
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
 			<iHealRateChange>0</iHealRateChange>
-			<iHealth>0</iHealth>
+			<iHealth>-2</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
 			<iHappiness>0</iHappiness>
@@ -40847,7 +40849,13 @@
 			<RiverPlotYieldChanges />
 			<GlobalSeaPlotYieldChanges />
 			<YieldChanges />
-			<CommerceChanges />
+			<CommerceChanges>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>5</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceChanges>
 			<ObsoleteSafeCommerceChanges />
 			<CommerceChangeDoubleTimes />
 			<CommerceModifiers />
@@ -40859,11 +40867,11 @@
 			<SpecialistCounts>
 				<SpecialistCount>
 					<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
-					<iSpecialistCount>1</iSpecialistCount>
+					<iSpecialistCount>5</iSpecialistCount>
 				</SpecialistCount>
 				<SpecialistCount>
-					<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
-					<iSpecialistCount>1</iSpecialistCount>
+					<SpecialistType>SPECIALIST_DOCTOR</SpecialistType>
+					<iSpecialistCount>5</iSpecialistCount>
 				</SpecialistCount>
 			</SpecialistCounts>
 			<FreeSpecialistCounts />
@@ -40894,6 +40902,19 @@
 				</BuildingClassNeeded>
 			</BuildingClassNeededs>
 			<SpecialistYieldChanges />
+			<LocalSpecialistCommerceChanges>
+				<LocalSpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_ENSLAVED_WORKER</SpecialistType>
+					<CommerceChanges>
+						<iCommerce>0</iCommerce>
+						<iCommerce>2</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+					</CommerceChanges>
+				</LocalSpecialistCommerceChange>
+			</LocalSpecialistCommerceChanges>
+			<LocalSpecialistHealthChanges />
+			<LocalSpecialistHappinessChanges />
 			<BonusYieldModifiers />
 			<ImprovementFreeSpecialists />
 			<Flavors>
@@ -45546,7 +45567,7 @@
 			<PowerBonus>NONE</PowerBonus>
 			<FreeBonus>NONE</FreeBonus>
 			<iNumFreeBonuses>0</iNumFreeBonuses>
-			<FreeBonusGrants>BONUS_MUNITIONS:1;BONUS_JET:1;BONUS_RECRUITS:1;BONUS_MOONSHINE:1;BONUS_RECRUITS_VETERAN:1</FreeBonusGrants>
+			<FreeBonusGrants>BONUS_MUNITIONS:1;BONUS_RECRUITS:1;BONUS_MOONSHINE:1;BONUS_RECRUITS_VETERAN:1</FreeBonusGrants>
 			<FreeBonusGrantCivic>CIVIC_GANG</FreeBonusGrantCivic>
 			<FreeBuilding></FreeBuilding>
 			<FreePromotion></FreePromotion>
@@ -45601,7 +45622,7 @@
 			<iAirlift>0</iAirlift>
 			<iAirModifier>0</iAirModifier>
 			<iAirUnitCapacity>0</iAirUnitCapacity>
-			<ResourceCapacityOutputs></ResourceCapacityOutputs>
+			<ResourceCapacityOutputs>BONUS_JET:YIELD_COMMERCE:5</ResourceCapacityOutputs>
 			<iNukeModifier>0</iNukeModifier>
 			<iNukeExplosionRand>0</iNukeExplosionRand>
 			<iFreeSpecialist>0</iFreeSpecialist>
@@ -50001,6 +50022,1968 @@
 			<!-- advc.020: was 10 Gold, but also helpful for Growth -->
 			<Flavors></Flavors>
 			<HotKey />
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+		</BuildingInfo>
+	<BuildingInfo>
+			<BuildingClass>BUILDINGCLASS_SIFTERS_YARD</BuildingClass>
+			<Type>BUILDING_SIFTERS_YARD</Type>
+			<SpecialBuildingType>NONE</SpecialBuildingType>
+			<Description>TXT_KEY_BUILDING_SIFTERS_YARD</Description>
+			<Civilopedia>TXT_KEY_BUILDING_SIFTERS_YARD_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_SIFTERS_YARD_STRATEGY</Strategy>
+			<Advisor>ADVISOR_SCIENCE</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<MovieDefineTag></MovieDefineTag>
+			<HolyCity></HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<bStateReligion>0</bStateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<FoundsCorporation>NONE</FoundsCorporation>
+			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
+			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
+			<VictoryPrereq>NONE</VictoryPrereq>
+			<FreeStartEra>NONE</FreeStartEra>
+			<MaxStartEra>NONE</MaxStartEra>
+			<ObsoleteTech>NONE</ObsoleteTech>
+			<PrereqTech>TECH_SCAVENGING</PrereqTech>
+			<TechTypes />
+			<PrereqAndCivics>
+
+				<Civic>CIVIC_SCAVENGING</Civic>
+
+			</PrereqAndCivics>
+			<PrereqOrCivics />
+			<PrereqVicinityBonuses />
+			<Bonus>NONE</Bonus>
+			<PrereqBonuses />
+			<ProductionTraits />
+			<HappinessTraits />
+			<NoBonus>NONE</NoBonus>
+			<PowerBonus>NONE</PowerBonus>
+			<FreeBonus>NONE</FreeBonus>
+			<iNumFreeBonuses>0</iNumFreeBonuses>
+			<FreeBonusGrants />
+			<FreeBuilding></FreeBuilding>
+			<FreePromotion></FreePromotion>
+			<CivicOption>NONE</CivicOption>
+			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
+			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
+			<iHurryAngerModifier>0</iHurryAngerModifier>
+			<bBorderObstacle>0</bBorderObstacle>
+			<bTeamShare>0</bTeamShare>
+			<bWater>0</bWater>
+			<bRiver>0</bRiver>
+			<bPower>0</bPower>
+			<bDirtyPower>0</bDirtyPower>
+			<bAreaCleanPower>0</bAreaCleanPower>
+			<DiploVoteType>NONE</DiploVoteType>
+			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
+			<bCapital>0</bCapital>
+			<bGovernmentCenter>0</bGovernmentCenter>
+			<bPrereqNoVault>0</bPrereqNoVault>
+			<bGoldenAge>0</bGoldenAge>
+			<bAllowsNukes>0</bAllowsNukes>
+			<bMapCentering>0</bMapCentering>
+			<bNoUnhappiness>0</bNoUnhappiness>
+			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
+			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
+			<bNeverCapture>0</bNeverCapture>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bCenterInCity>0</bCenterInCity>
+			<iAIWeight>0</iAIWeight>
+			<iCost>500</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>-1</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>10</iMinAreaSize>
+			<iConquestProb>66</iConquestProb>
+			<iCitiesPrereq>0</iCitiesPrereq>
+			<iTeamsPrereq>0</iTeamsPrereq>
+			<iLevelPrereq>0</iLevelPrereq>
+			<iMinLatitude>0</iMinLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
+			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
+			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
+			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
+			<iGlobalGreatPeopleRateModifier>0</iGlobalGreatPeopleRateModifier>
+			<iAnarchyModifier>0</iAnarchyModifier>
+			<iGoldenAgeModifier>0</iGoldenAgeModifier>
+			<iGlobalHurryModifier>0</iGlobalHurryModifier>
+			<iExperience>1</iExperience>
+			<iGlobalExperience>0</iGlobalExperience>
+			<iFoodKept>0</iFoodKept>
+			<iAirlift>0</iAirlift>
+			<iAirModifier>0</iAirModifier>
+			<iAirUnitCapacity>0</iAirUnitCapacity>
+			<ResourceCapacityOutputs>BONUS_SCRAP_METAL:YIELD_COMMERCE:1;BONUS_JUNK:YIELD_COMMERCE:1;BONUS_BUILDING_MATERIALS:YIELD_COMMERCE:2;BONUS_PRE_WAR_GOODS:YIELD_COMMERCE:3</ResourceCapacityOutputs>
+			<iNukeModifier>0</iNukeModifier>
+			<iNukeExplosionRand>0</iNukeExplosionRand>
+			<iFreeSpecialist>0</iFreeSpecialist>
+			<iAreaFreeSpecialist>0</iAreaFreeSpecialist>
+			<iGlobalFreeSpecialist>0</iGlobalFreeSpecialist>
+			<iMaintenanceModifier>0</iMaintenanceModifier>
+			<iWarWearinessModifier>0</iWarWearinessModifier>
+			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
+			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
+			<iHealRateChange>0</iHealRateChange>
+			<iHealth>0</iHealth>
+			<iAreaHealth>0</iAreaHealth>
+			<iGlobalHealth>0</iGlobalHealth>
+			<iHappiness>0</iHappiness>
+			<iAreaHappiness>0</iAreaHappiness>
+			<iGlobalHappiness>0</iGlobalHappiness>
+			<iStateReligionHappiness>0</iStateReligionHappiness>
+			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
+			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
+			<iSpaceProductionModifier>0</iSpaceProductionModifier>
+			<iGlobalSpaceProductionModifier>0</iGlobalSpaceProductionModifier>
+			<iTradeRoutes>0</iTradeRoutes>
+			<iCoastalTradeRoutes>0</iCoastalTradeRoutes>
+			<iAreaTradeRoutes>0</iAreaTradeRoutes>
+			<iTradeRouteModifier>0</iTradeRouteModifier>
+			<iForeignTradeRouteModifier>0</iForeignTradeRouteModifier>
+			<iGlobalPopulationChange>0</iGlobalPopulationChange>
+			<iFreeTechs>0</iFreeTechs>
+			<iDefense>0</iDefense>
+			<iBombardDefense>0</iBombardDefense>
+			<iAllCityDefense>0</iAllCityDefense>
+			<iEspionageDefense>0</iEspionageDefense>
+			<iAsset>4</iAsset>
+			<iPower>0</iPower>
+			<fVisibilityPriority>1.0</fVisibilityPriority>
+			<SeaPlotYieldChanges />
+			<RiverPlotYieldChanges />
+			<GlobalSeaPlotYieldChanges />
+			<YieldChanges>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>2</iYield>
+
+			</YieldChanges>
+			<YieldModifiers>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+
+			</YieldModifiers>
+			<CommerceChanges>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceChanges>
+			<ObsoleteSafeCommerceChanges />
+			<CommerceChangeDoubleTimes />
+			<CommerceModifiers>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceModifiers>
+			<GlobalCommerceModifiers />
+			<SpecialistExtraCommerces />
+			<StateReligionCommerces />
+			<CommerceHappinesses />
+			<ReligionChanges />
+			<SpecialistCounts>
+				<SpecialistCount>
+					<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
+					<iSpecialistCount>2</iSpecialistCount>
+				</SpecialistCount>
+				<SpecialistCount>
+					<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+					<iSpecialistCount>2</iSpecialistCount>
+				</SpecialistCount>
+				<SpecialistCount>
+					<SpecialistType>SPECIALIST_SCAVENGER</SpecialistType>
+					<iSpecialistCount>10</iSpecialistCount>
+				</SpecialistCount>
+			</SpecialistCounts>
+			<FreeSpecialistCounts />
+			<CommerceFlexibles />
+			<CommerceChangeOriginalOwners />
+			<ConstructSound>AS2D_BUILD_BANK</ConstructSound>
+			<BonusHealthChanges />
+			<BonusHappinessChanges />
+			<BonusProductionModifiers />
+			<UnitCombatFreeExperiences />
+			<DomainFreeExperiences />
+			<DomainProductionModifiers />
+			<BuildingHappinessChanges />
+			<PrereqBuildingClasses />
+			<BuildingClassNeededs />
+			<SpecialistYieldChanges />
+			<SpecialistYieldModifiers />
+			<SpecialistCommerceChanges />
+			<LocalSpecialistCommerceChanges />
+			<LocalSpecialistHealthChanges />
+			<LocalSpecialistHappinessChanges />
+			<BonusYieldModifiers />
+			<ImprovementFreeSpecialists />
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_SCIENCE</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+			<HotKey></HotKey>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+		</BuildingInfo>
+	<BuildingInfo>
+			<BuildingClass>BUILDINGCLASS_OLD_WORLD_CURIOS</BuildingClass>
+			<Type>BUILDING_OLD_WORLD_CURIOS</Type>
+			<SpecialBuildingType>NONE</SpecialBuildingType>
+			<Description>TXT_KEY_BUILDING_OLD_WORLD_CURIOS</Description>
+			<Civilopedia>TXT_KEY_BUILDING_OLD_WORLD_CURIOS_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_OLD_WORLD_CURIOS_STRATEGY</Strategy>
+			<Advisor>ADVISOR_SCIENCE</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<MovieDefineTag></MovieDefineTag>
+			<HolyCity></HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<bStateReligion>0</bStateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<FoundsCorporation>NONE</FoundsCorporation>
+			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
+			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
+			<VictoryPrereq>NONE</VictoryPrereq>
+			<FreeStartEra>NONE</FreeStartEra>
+			<MaxStartEra>NONE</MaxStartEra>
+			<ObsoleteTech>NONE</ObsoleteTech>
+			<PrereqTech>TECH_FIDDLING</PrereqTech>
+			<TechTypes />
+			<PrereqAndCivics>
+
+				<Civic>CIVIC_SCAVENGING</Civic>
+
+			</PrereqAndCivics>
+			<PrereqOrCivics />
+			<PrereqVicinityBonuses />
+			<Bonus>NONE</Bonus>
+			<PrereqBonuses />
+			<ProductionTraits />
+			<HappinessTraits />
+			<NoBonus>NONE</NoBonus>
+			<PowerBonus>NONE</PowerBonus>
+			<FreeBonus>NONE</FreeBonus>
+			<iNumFreeBonuses>0</iNumFreeBonuses>
+			<FreeBonusGrants />
+			<FreeBuilding></FreeBuilding>
+			<FreePromotion></FreePromotion>
+			<CivicOption>NONE</CivicOption>
+			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
+			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
+			<iHurryAngerModifier>0</iHurryAngerModifier>
+			<bBorderObstacle>0</bBorderObstacle>
+			<bTeamShare>0</bTeamShare>
+			<bWater>0</bWater>
+			<bRiver>0</bRiver>
+			<bPower>0</bPower>
+			<bDirtyPower>0</bDirtyPower>
+			<bAreaCleanPower>0</bAreaCleanPower>
+			<DiploVoteType>NONE</DiploVoteType>
+			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
+			<bCapital>0</bCapital>
+			<bGovernmentCenter>0</bGovernmentCenter>
+			<bPrereqNoVault>0</bPrereqNoVault>
+			<bGoldenAge>0</bGoldenAge>
+			<bAllowsNukes>0</bAllowsNukes>
+			<bMapCentering>0</bMapCentering>
+			<bNoUnhappiness>0</bNoUnhappiness>
+			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
+			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
+			<bNeverCapture>0</bNeverCapture>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bCenterInCity>0</bCenterInCity>
+			<iAIWeight>0</iAIWeight>
+			<iCost>700</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>-1</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>10</iMinAreaSize>
+			<iConquestProb>66</iConquestProb>
+			<iCitiesPrereq>0</iCitiesPrereq>
+			<iTeamsPrereq>0</iTeamsPrereq>
+			<iLevelPrereq>0</iLevelPrereq>
+			<iMinLatitude>0</iMinLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
+			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
+			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
+			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
+			<iGlobalGreatPeopleRateModifier>0</iGlobalGreatPeopleRateModifier>
+			<iAnarchyModifier>0</iAnarchyModifier>
+			<iGoldenAgeModifier>0</iGoldenAgeModifier>
+			<iGlobalHurryModifier>0</iGlobalHurryModifier>
+			<iExperience>1</iExperience>
+			<iGlobalExperience>0</iGlobalExperience>
+			<iFoodKept>0</iFoodKept>
+			<iAirlift>0</iAirlift>
+			<iAirModifier>0</iAirModifier>
+			<iAirUnitCapacity>0</iAirUnitCapacity>
+			<ResourceCapacityOutputs>BONUS_BOOKS:YIELD_COMMERCE:2;BONUS_PRE_WAR_GOODS:YIELD_COMMERCE:2;BONUS_PRE_WAR_TECH:YIELD_COMMERCE:5;BONUS_FUSION_CELLS:YIELD_COMMERCE:3;BONUS_ADVANCED_MUNITIONS:YIELD_COMMERCE:3</ResourceCapacityOutputs>
+			<iNukeModifier>0</iNukeModifier>
+			<iNukeExplosionRand>0</iNukeExplosionRand>
+			<iFreeSpecialist>0</iFreeSpecialist>
+			<iAreaFreeSpecialist>0</iAreaFreeSpecialist>
+			<iGlobalFreeSpecialist>0</iGlobalFreeSpecialist>
+			<iMaintenanceModifier>0</iMaintenanceModifier>
+			<iWarWearinessModifier>0</iWarWearinessModifier>
+			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
+			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
+			<iHealRateChange>0</iHealRateChange>
+			<iHealth>0</iHealth>
+			<iAreaHealth>0</iAreaHealth>
+			<iGlobalHealth>0</iGlobalHealth>
+			<iHappiness>0</iHappiness>
+			<iAreaHappiness>0</iAreaHappiness>
+			<iGlobalHappiness>0</iGlobalHappiness>
+			<iStateReligionHappiness>0</iStateReligionHappiness>
+			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
+			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
+			<iSpaceProductionModifier>0</iSpaceProductionModifier>
+			<iGlobalSpaceProductionModifier>0</iGlobalSpaceProductionModifier>
+			<iTradeRoutes>0</iTradeRoutes>
+			<iCoastalTradeRoutes>0</iCoastalTradeRoutes>
+			<iAreaTradeRoutes>0</iAreaTradeRoutes>
+			<iTradeRouteModifier>0</iTradeRouteModifier>
+			<iForeignTradeRouteModifier>0</iForeignTradeRouteModifier>
+			<iGlobalPopulationChange>0</iGlobalPopulationChange>
+			<iFreeTechs>0</iFreeTechs>
+			<iDefense>0</iDefense>
+			<iBombardDefense>0</iBombardDefense>
+			<iAllCityDefense>0</iAllCityDefense>
+			<iEspionageDefense>0</iEspionageDefense>
+			<iAsset>4</iAsset>
+			<iPower>0</iPower>
+			<fVisibilityPriority>1.0</fVisibilityPriority>
+			<SeaPlotYieldChanges />
+			<RiverPlotYieldChanges />
+			<GlobalSeaPlotYieldChanges />
+			<YieldChanges>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>10</iYield>
+
+			</YieldChanges>
+			<YieldModifiers>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+
+			</YieldModifiers>
+			<CommerceChanges>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceChanges>
+			<ObsoleteSafeCommerceChanges />
+			<CommerceChangeDoubleTimes />
+			<CommerceModifiers>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceModifiers>
+			<GlobalCommerceModifiers />
+			<SpecialistExtraCommerces />
+			<StateReligionCommerces />
+			<CommerceHappinesses />
+			<ReligionChanges />
+			<SpecialistCounts>
+				<SpecialistCount>
+					<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
+					<iSpecialistCount>3</iSpecialistCount>
+				</SpecialistCount>
+				<SpecialistCount>
+					<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+					<iSpecialistCount>3</iSpecialistCount>
+				</SpecialistCount>
+				<SpecialistCount>
+					<SpecialistType>SPECIALIST_SCAVENGER</SpecialistType>
+					<iSpecialistCount>3</iSpecialistCount>
+				</SpecialistCount>
+			</SpecialistCounts>
+			<FreeSpecialistCounts />
+			<CommerceFlexibles />
+			<CommerceChangeOriginalOwners />
+			<ConstructSound>AS2D_BUILD_BANK</ConstructSound>
+			<BonusHealthChanges />
+			<BonusHappinessChanges />
+			<BonusProductionModifiers />
+			<UnitCombatFreeExperiences />
+			<DomainFreeExperiences />
+			<DomainProductionModifiers />
+			<BuildingHappinessChanges />
+			<PrereqBuildingClasses />
+			<BuildingClassNeededs />
+			<SpecialistYieldChanges />
+			<SpecialistYieldModifiers />
+			<SpecialistCommerceChanges />
+			<LocalSpecialistCommerceChanges />
+			<LocalSpecialistHealthChanges />
+			<LocalSpecialistHappinessChanges />
+			<BonusYieldModifiers />
+			<ImprovementFreeSpecialists />
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_SCIENCE</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+			<HotKey></HotKey>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+		</BuildingInfo>
+	<BuildingInfo>
+			<BuildingClass>BUILDINGCLASS_TESTING_FACILITY</BuildingClass>
+			<Type>BUILDING_TESTING_FACILITY</Type>
+			<SpecialBuildingType>NONE</SpecialBuildingType>
+			<Description>TXT_KEY_BUILDING_TESTING_FACILITY</Description>
+			<Civilopedia>TXT_KEY_BUILDING_TESTING_FACILITY_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_TESTING_FACILITY_STRATEGY</Strategy>
+			<Advisor>ADVISOR_SCIENCE</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<MovieDefineTag></MovieDefineTag>
+			<HolyCity></HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<bStateReligion>0</bStateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<FoundsCorporation>NONE</FoundsCorporation>
+			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
+			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
+			<VictoryPrereq>NONE</VictoryPrereq>
+			<FreeStartEra>NONE</FreeStartEra>
+			<MaxStartEra>NONE</MaxStartEra>
+			<ObsoleteTech>NONE</ObsoleteTech>
+			<PrereqTech>NONE</PrereqTech>
+			<TechTypes />
+			<PrereqAndCivics>
+
+				<Civic>CIVIC_HUMAN_TESTING</Civic>
+
+			</PrereqAndCivics>
+			<PrereqOrCivics />
+			<PrereqVicinityBonuses />
+			<Bonus>NONE</Bonus>
+			<PrereqBonuses />
+			<ProductionTraits />
+			<HappinessTraits />
+			<NoBonus>NONE</NoBonus>
+			<PowerBonus>NONE</PowerBonus>
+			<FreeBonus>NONE</FreeBonus>
+			<iNumFreeBonuses>0</iNumFreeBonuses>
+			<FreeBonusGrants />
+			<FreeBuilding></FreeBuilding>
+			<FreePromotion></FreePromotion>
+			<CivicOption>NONE</CivicOption>
+			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
+			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
+			<iHurryAngerModifier>0</iHurryAngerModifier>
+			<bBorderObstacle>0</bBorderObstacle>
+			<bTeamShare>0</bTeamShare>
+			<bWater>0</bWater>
+			<bRiver>0</bRiver>
+			<bPower>0</bPower>
+			<bDirtyPower>0</bDirtyPower>
+			<bAreaCleanPower>0</bAreaCleanPower>
+			<DiploVoteType>NONE</DiploVoteType>
+			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
+			<bCapital>0</bCapital>
+			<bGovernmentCenter>0</bGovernmentCenter>
+			<bPrereqNoVault>0</bPrereqNoVault>
+			<bGoldenAge>0</bGoldenAge>
+			<bAllowsNukes>0</bAllowsNukes>
+			<bMapCentering>0</bMapCentering>
+			<bNoUnhappiness>0</bNoUnhappiness>
+			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
+			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
+			<bNeverCapture>0</bNeverCapture>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bCenterInCity>0</bCenterInCity>
+			<iAIWeight>0</iAIWeight>
+			<iCost>10000</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>-1</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>10</iMinAreaSize>
+			<iConquestProb>66</iConquestProb>
+			<iCitiesPrereq>0</iCitiesPrereq>
+			<iTeamsPrereq>0</iTeamsPrereq>
+			<iLevelPrereq>0</iLevelPrereq>
+			<iMinLatitude>0</iMinLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
+			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
+			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
+			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
+			<iGlobalGreatPeopleRateModifier>0</iGlobalGreatPeopleRateModifier>
+			<iAnarchyModifier>0</iAnarchyModifier>
+			<iGoldenAgeModifier>0</iGoldenAgeModifier>
+			<iGlobalHurryModifier>0</iGlobalHurryModifier>
+			<iExperience>1</iExperience>
+			<iGlobalExperience>0</iGlobalExperience>
+			<iFoodKept>0</iFoodKept>
+			<iAirlift>0</iAirlift>
+			<iAirModifier>0</iAirModifier>
+			<iAirUnitCapacity>0</iAirUnitCapacity>
+			<ResourceCapacityOutputs />
+			<iNukeModifier>0</iNukeModifier>
+			<iNukeExplosionRand>0</iNukeExplosionRand>
+			<iFreeSpecialist>0</iFreeSpecialist>
+			<iAreaFreeSpecialist>0</iAreaFreeSpecialist>
+			<iGlobalFreeSpecialist>0</iGlobalFreeSpecialist>
+			<iMaintenanceModifier>0</iMaintenanceModifier>
+			<iWarWearinessModifier>0</iWarWearinessModifier>
+			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
+			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
+			<iHealRateChange>0</iHealRateChange>
+			<iHealth>-2</iHealth>
+			<iAreaHealth>0</iAreaHealth>
+			<iGlobalHealth>0</iGlobalHealth>
+			<iHappiness>-2</iHappiness>
+			<iAreaHappiness>0</iAreaHappiness>
+			<iGlobalHappiness>0</iGlobalHappiness>
+			<iStateReligionHappiness>0</iStateReligionHappiness>
+			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
+			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
+			<iSpaceProductionModifier>0</iSpaceProductionModifier>
+			<iGlobalSpaceProductionModifier>0</iGlobalSpaceProductionModifier>
+			<iTradeRoutes>0</iTradeRoutes>
+			<iCoastalTradeRoutes>0</iCoastalTradeRoutes>
+			<iAreaTradeRoutes>0</iAreaTradeRoutes>
+			<iTradeRouteModifier>0</iTradeRouteModifier>
+			<iForeignTradeRouteModifier>0</iForeignTradeRouteModifier>
+			<iGlobalPopulationChange>0</iGlobalPopulationChange>
+			<iFreeTechs>0</iFreeTechs>
+			<iDefense>0</iDefense>
+			<iBombardDefense>0</iBombardDefense>
+			<iAllCityDefense>0</iAllCityDefense>
+			<iEspionageDefense>0</iEspionageDefense>
+			<iAsset>4</iAsset>
+			<iPower>0</iPower>
+			<fVisibilityPriority>1.0</fVisibilityPriority>
+			<SeaPlotYieldChanges />
+			<RiverPlotYieldChanges />
+			<GlobalSeaPlotYieldChanges />
+			<YieldChanges>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+
+			</YieldChanges>
+			<YieldModifiers>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+
+			</YieldModifiers>
+			<CommerceChanges>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>4</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceChanges>
+			<ObsoleteSafeCommerceChanges />
+			<CommerceChangeDoubleTimes />
+			<CommerceModifiers>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceModifiers>
+			<GlobalCommerceModifiers />
+			<SpecialistExtraCommerces />
+			<StateReligionCommerces />
+			<CommerceHappinesses />
+			<ReligionChanges />
+			<SpecialistCounts>
+				<SpecialistCount>
+					<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+					<iSpecialistCount>5</iSpecialistCount>
+				</SpecialistCount>
+				<SpecialistCount>
+					<SpecialistType>SPECIALIST_DOCTOR</SpecialistType>
+					<iSpecialistCount>5</iSpecialistCount>
+				</SpecialistCount>
+			</SpecialistCounts>
+			<FreeSpecialistCounts />
+			<CommerceFlexibles />
+			<CommerceChangeOriginalOwners />
+			<ConstructSound>AS2D_BUILD_BANK</ConstructSound>
+			<BonusHealthChanges />
+			<BonusHappinessChanges />
+			<BonusProductionModifiers />
+			<UnitCombatFreeExperiences />
+			<DomainFreeExperiences />
+			<DomainProductionModifiers />
+			<BuildingHappinessChanges />
+			<PrereqBuildingClasses />
+			<BuildingClassNeededs />
+			<SpecialistYieldChanges />
+			<SpecialistYieldModifiers />
+			<SpecialistCommerceChanges />
+			<LocalSpecialistCommerceChanges>
+				<LocalSpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+					<CommerceChanges>
+						<iCommerce>0</iCommerce>
+						<iCommerce>2</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+					</CommerceChanges>
+				</LocalSpecialistCommerceChange>
+			</LocalSpecialistCommerceChanges>
+			<LocalSpecialistHealthChanges>
+				<LocalSpecialistHealthChange>
+					<SpecialistType>SPECIALIST_DOCTOR</SpecialistType>
+					<iLocalSpecialistHealthChange>2</iLocalSpecialistHealthChange>
+				</LocalSpecialistHealthChange>
+			</LocalSpecialistHealthChanges>
+			<LocalSpecialistHappinessChanges />
+			<BonusYieldModifiers />
+			<ImprovementFreeSpecialists />
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_SCIENCE</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+			<HotKey></HotKey>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+		</BuildingInfo>
+	<BuildingInfo>
+			<BuildingClass>BUILDINGCLASS_WASTELAND_RESEARCH_DIRECTORATE</BuildingClass>
+			<Type>BUILDING_WASTELAND_RESEARCH_DIRECTORATE</Type>
+			<SpecialBuildingType>NONE</SpecialBuildingType>
+			<Description>TXT_KEY_BUILDING_WASTELAND_RESEARCH_DIRECTORATE</Description>
+			<Civilopedia>TXT_KEY_BUILDING_WASTELAND_RESEARCH_DIRECTORATE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_WASTELAND_RESEARCH_DIRECTORATE_STRATEGY</Strategy>
+			<Advisor>ADVISOR_SCIENCE</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<MovieDefineTag></MovieDefineTag>
+			<HolyCity></HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<bStateReligion>0</bStateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<FoundsCorporation>NONE</FoundsCorporation>
+			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
+			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
+			<VictoryPrereq>NONE</VictoryPrereq>
+			<FreeStartEra>NONE</FreeStartEra>
+			<MaxStartEra>NONE</MaxStartEra>
+			<ObsoleteTech>NONE</ObsoleteTech>
+			<PrereqTech>TECH_BOOK_GATHERING</PrereqTech>
+			<TechTypes />
+			<PrereqAndCivics>
+
+				<Civic>CIVIC_SCIENTIFIC_STUDY</Civic>
+
+			</PrereqAndCivics>
+			<PrereqOrCivics />
+			<PrereqVicinityBonuses />
+			<Bonus>NONE</Bonus>
+			<PrereqBonuses />
+			<ProductionTraits />
+			<HappinessTraits />
+			<NoBonus>NONE</NoBonus>
+			<PowerBonus>NONE</PowerBonus>
+			<FreeBonus>NONE</FreeBonus>
+			<iNumFreeBonuses>0</iNumFreeBonuses>
+			<FreeBonusGrants />
+			<FreeBuilding></FreeBuilding>
+			<FreePromotion></FreePromotion>
+			<CivicOption>NONE</CivicOption>
+			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
+			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
+			<iHurryAngerModifier>0</iHurryAngerModifier>
+			<bBorderObstacle>0</bBorderObstacle>
+			<bTeamShare>0</bTeamShare>
+			<bWater>0</bWater>
+			<bRiver>0</bRiver>
+			<bPower>0</bPower>
+			<bDirtyPower>0</bDirtyPower>
+			<bAreaCleanPower>0</bAreaCleanPower>
+			<DiploVoteType>NONE</DiploVoteType>
+			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
+			<bCapital>0</bCapital>
+			<bGovernmentCenter>0</bGovernmentCenter>
+			<bPrereqNoVault>0</bPrereqNoVault>
+			<bGoldenAge>0</bGoldenAge>
+			<bAllowsNukes>0</bAllowsNukes>
+			<bMapCentering>0</bMapCentering>
+			<bNoUnhappiness>0</bNoUnhappiness>
+			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
+			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
+			<bNeverCapture>0</bNeverCapture>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bCenterInCity>0</bCenterInCity>
+			<iAIWeight>0</iAIWeight>
+			<iCost>4000</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>-1</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>10</iMinAreaSize>
+			<iConquestProb>66</iConquestProb>
+			<iCitiesPrereq>0</iCitiesPrereq>
+			<iTeamsPrereq>0</iTeamsPrereq>
+			<iLevelPrereq>0</iLevelPrereq>
+			<iMinLatitude>0</iMinLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
+			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
+			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
+			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
+			<iGlobalGreatPeopleRateModifier>0</iGlobalGreatPeopleRateModifier>
+			<iAnarchyModifier>0</iAnarchyModifier>
+			<iGoldenAgeModifier>0</iGoldenAgeModifier>
+			<iGlobalHurryModifier>0</iGlobalHurryModifier>
+			<iExperience>1</iExperience>
+			<iGlobalExperience>0</iGlobalExperience>
+			<iFoodKept>0</iFoodKept>
+			<iAirlift>0</iAirlift>
+			<iAirModifier>0</iAirModifier>
+			<iAirUnitCapacity>0</iAirUnitCapacity>
+			<ResourceCapacityOutputs>BONUS_BOOKS:COMMERCE_RESEARCH:5;BONUS_PRE_WAR_TECH:COMMERCE_RESEARCH:5;BONUS_FUSION_CELLS:COMMERCE_RESEARCH:5</ResourceCapacityOutputs>
+			<iNukeModifier>0</iNukeModifier>
+			<iNukeExplosionRand>0</iNukeExplosionRand>
+			<iFreeSpecialist>0</iFreeSpecialist>
+			<iAreaFreeSpecialist>0</iAreaFreeSpecialist>
+			<iGlobalFreeSpecialist>0</iGlobalFreeSpecialist>
+			<iMaintenanceModifier>0</iMaintenanceModifier>
+			<iWarWearinessModifier>0</iWarWearinessModifier>
+			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
+			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
+			<iHealRateChange>0</iHealRateChange>
+			<iHealth>0</iHealth>
+			<iAreaHealth>0</iAreaHealth>
+			<iGlobalHealth>0</iGlobalHealth>
+			<iHappiness>0</iHappiness>
+			<iAreaHappiness>0</iAreaHappiness>
+			<iGlobalHappiness>0</iGlobalHappiness>
+			<iStateReligionHappiness>0</iStateReligionHappiness>
+			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
+			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
+			<iSpaceProductionModifier>0</iSpaceProductionModifier>
+			<iGlobalSpaceProductionModifier>0</iGlobalSpaceProductionModifier>
+			<iTradeRoutes>0</iTradeRoutes>
+			<iCoastalTradeRoutes>0</iCoastalTradeRoutes>
+			<iAreaTradeRoutes>0</iAreaTradeRoutes>
+			<iTradeRouteModifier>0</iTradeRouteModifier>
+			<iForeignTradeRouteModifier>0</iForeignTradeRouteModifier>
+			<iGlobalPopulationChange>0</iGlobalPopulationChange>
+			<iFreeTechs>0</iFreeTechs>
+			<iDefense>0</iDefense>
+			<iBombardDefense>0</iBombardDefense>
+			<iAllCityDefense>0</iAllCityDefense>
+			<iEspionageDefense>0</iEspionageDefense>
+			<iAsset>4</iAsset>
+			<iPower>0</iPower>
+			<fVisibilityPriority>1.0</fVisibilityPriority>
+			<SeaPlotYieldChanges />
+			<RiverPlotYieldChanges />
+			<GlobalSeaPlotYieldChanges />
+			<YieldChanges>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+
+			</YieldChanges>
+			<YieldModifiers>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+
+			</YieldModifiers>
+			<CommerceChanges>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceChanges>
+			<ObsoleteSafeCommerceChanges />
+			<CommerceChangeDoubleTimes />
+			<CommerceModifiers>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>10</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceModifiers>
+			<GlobalCommerceModifiers />
+			<SpecialistExtraCommerces />
+			<StateReligionCommerces />
+			<CommerceHappinesses />
+			<ReligionChanges />
+			<SpecialistCounts>
+				<SpecialistCount>
+					<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+					<iSpecialistCount>20</iSpecialistCount>
+				</SpecialistCount>
+			</SpecialistCounts>
+			<FreeSpecialistCounts />
+			<CommerceFlexibles />
+			<CommerceChangeOriginalOwners />
+			<ConstructSound>AS2D_BUILD_BANK</ConstructSound>
+			<BonusHealthChanges />
+			<BonusHappinessChanges />
+			<BonusProductionModifiers />
+			<UnitCombatFreeExperiences />
+			<DomainFreeExperiences />
+			<DomainProductionModifiers />
+			<BuildingHappinessChanges />
+			<PrereqBuildingClasses />
+			<BuildingClassNeededs />
+			<SpecialistYieldChanges />
+			<SpecialistYieldModifiers />
+			<SpecialistCommerceChanges />
+			<LocalSpecialistCommerceChanges />
+			<LocalSpecialistHealthChanges />
+			<LocalSpecialistHappinessChanges />
+			<BonusYieldModifiers />
+			<ImprovementFreeSpecialists />
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_SCIENCE</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+			<HotKey></HotKey>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+		</BuildingInfo>
+	<BuildingInfo>
+			<BuildingClass>BUILDINGCLASS_POST_WAR_APPLICATIONS_INSTITUTE</BuildingClass>
+			<Type>BUILDING_POST_WAR_APPLICATIONS_INSTITUTE</Type>
+			<SpecialBuildingType>NONE</SpecialBuildingType>
+			<Description>TXT_KEY_BUILDING_POST_WAR_APPLICATIONS_INSTITUTE</Description>
+			<Civilopedia>TXT_KEY_BUILDING_POST_WAR_APPLICATIONS_INSTITUTE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_POST_WAR_APPLICATIONS_INSTITUTE_STRATEGY</Strategy>
+			<Advisor>ADVISOR_SCIENCE</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<MovieDefineTag></MovieDefineTag>
+			<HolyCity></HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<bStateReligion>0</bStateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<FoundsCorporation>NONE</FoundsCorporation>
+			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
+			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
+			<VictoryPrereq>NONE</VictoryPrereq>
+			<FreeStartEra>NONE</FreeStartEra>
+			<MaxStartEra>NONE</MaxStartEra>
+			<ObsoleteTech>NONE</ObsoleteTech>
+			<PrereqTech>TECH_RADIO</PrereqTech>
+			<TechTypes />
+			<PrereqAndCivics>
+
+				<Civic>CIVIC_SCIENTIFIC_STUDY</Civic>
+
+			</PrereqAndCivics>
+			<PrereqOrCivics />
+			<PrereqVicinityBonuses />
+			<Bonus>NONE</Bonus>
+			<PrereqBonuses />
+			<ProductionTraits />
+			<HappinessTraits />
+			<NoBonus>NONE</NoBonus>
+			<PowerBonus>NONE</PowerBonus>
+			<FreeBonus>NONE</FreeBonus>
+			<iNumFreeBonuses>0</iNumFreeBonuses>
+			<FreeBonusGrants />
+			<FreeBuilding></FreeBuilding>
+			<FreePromotion></FreePromotion>
+			<CivicOption>NONE</CivicOption>
+			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
+			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
+			<iHurryAngerModifier>0</iHurryAngerModifier>
+			<bBorderObstacle>0</bBorderObstacle>
+			<bTeamShare>0</bTeamShare>
+			<bWater>0</bWater>
+			<bRiver>0</bRiver>
+			<bPower>0</bPower>
+			<bDirtyPower>0</bDirtyPower>
+			<bAreaCleanPower>0</bAreaCleanPower>
+			<DiploVoteType>NONE</DiploVoteType>
+			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
+			<bCapital>0</bCapital>
+			<bGovernmentCenter>0</bGovernmentCenter>
+			<bPrereqNoVault>0</bPrereqNoVault>
+			<bGoldenAge>0</bGoldenAge>
+			<bAllowsNukes>0</bAllowsNukes>
+			<bMapCentering>0</bMapCentering>
+			<bNoUnhappiness>0</bNoUnhappiness>
+			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
+			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
+			<bNeverCapture>0</bNeverCapture>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bCenterInCity>0</bCenterInCity>
+			<iAIWeight>0</iAIWeight>
+			<iCost>5000</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>-1</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>10</iMinAreaSize>
+			<iConquestProb>66</iConquestProb>
+			<iCitiesPrereq>0</iCitiesPrereq>
+			<iTeamsPrereq>0</iTeamsPrereq>
+			<iLevelPrereq>0</iLevelPrereq>
+			<iMinLatitude>0</iMinLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
+			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
+			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
+			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
+			<iGlobalGreatPeopleRateModifier>0</iGlobalGreatPeopleRateModifier>
+			<iAnarchyModifier>0</iAnarchyModifier>
+			<iGoldenAgeModifier>0</iGoldenAgeModifier>
+			<iGlobalHurryModifier>0</iGlobalHurryModifier>
+			<iExperience>1</iExperience>
+			<iGlobalExperience>0</iGlobalExperience>
+			<iFoodKept>0</iFoodKept>
+			<iAirlift>0</iAirlift>
+			<iAirModifier>0</iAirModifier>
+			<iAirUnitCapacity>0</iAirUnitCapacity>
+			<ResourceCapacityOutputs>BONUS_BUILDING_MATERIALS:YIELD_PRODUCTION:5;BONUS_PRE_WAR_TECH:COMMERCE_RESEARCH:5;BONUS_FUSION_CELLS:COMMERCE_RESEARCH:5</ResourceCapacityOutputs>
+			<iNukeModifier>0</iNukeModifier>
+			<iNukeExplosionRand>0</iNukeExplosionRand>
+			<iFreeSpecialist>0</iFreeSpecialist>
+			<iAreaFreeSpecialist>0</iAreaFreeSpecialist>
+			<iGlobalFreeSpecialist>0</iGlobalFreeSpecialist>
+			<iMaintenanceModifier>0</iMaintenanceModifier>
+			<iWarWearinessModifier>0</iWarWearinessModifier>
+			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
+			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
+			<iHealRateChange>0</iHealRateChange>
+			<iHealth>0</iHealth>
+			<iAreaHealth>0</iAreaHealth>
+			<iGlobalHealth>0</iGlobalHealth>
+			<iHappiness>0</iHappiness>
+			<iAreaHappiness>0</iAreaHappiness>
+			<iGlobalHappiness>0</iGlobalHappiness>
+			<iStateReligionHappiness>0</iStateReligionHappiness>
+			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
+			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
+			<iSpaceProductionModifier>0</iSpaceProductionModifier>
+			<iGlobalSpaceProductionModifier>0</iGlobalSpaceProductionModifier>
+			<iTradeRoutes>0</iTradeRoutes>
+			<iCoastalTradeRoutes>0</iCoastalTradeRoutes>
+			<iAreaTradeRoutes>0</iAreaTradeRoutes>
+			<iTradeRouteModifier>0</iTradeRouteModifier>
+			<iForeignTradeRouteModifier>0</iForeignTradeRouteModifier>
+			<iGlobalPopulationChange>0</iGlobalPopulationChange>
+			<iFreeTechs>0</iFreeTechs>
+			<iDefense>0</iDefense>
+			<iBombardDefense>0</iBombardDefense>
+			<iAllCityDefense>0</iAllCityDefense>
+			<iEspionageDefense>0</iEspionageDefense>
+			<iAsset>4</iAsset>
+			<iPower>0</iPower>
+			<fVisibilityPriority>1.0</fVisibilityPriority>
+			<SeaPlotYieldChanges />
+			<RiverPlotYieldChanges />
+			<GlobalSeaPlotYieldChanges />
+			<YieldChanges>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+
+			</YieldChanges>
+			<YieldModifiers>
+
+				<iYield>0</iYield>
+				<iYield>10</iYield>
+				<iYield>0</iYield>
+
+			</YieldModifiers>
+			<CommerceChanges>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceChanges>
+			<ObsoleteSafeCommerceChanges />
+			<CommerceChangeDoubleTimes />
+			<CommerceModifiers>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>10</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceModifiers>
+			<GlobalCommerceModifiers />
+			<SpecialistExtraCommerces />
+			<StateReligionCommerces />
+			<CommerceHappinesses />
+			<ReligionChanges />
+			<SpecialistCounts>
+				<SpecialistCount>
+					<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
+					<iSpecialistCount>15</iSpecialistCount>
+				</SpecialistCount>
+				<SpecialistCount>
+					<SpecialistType>SPECIALIST_DOCTOR</SpecialistType>
+					<iSpecialistCount>5</iSpecialistCount>
+				</SpecialistCount>
+			</SpecialistCounts>
+			<FreeSpecialistCounts />
+			<CommerceFlexibles />
+			<CommerceChangeOriginalOwners />
+			<ConstructSound>AS2D_BUILD_BANK</ConstructSound>
+			<BonusHealthChanges />
+			<BonusHappinessChanges />
+			<BonusProductionModifiers />
+			<UnitCombatFreeExperiences />
+			<DomainFreeExperiences />
+			<DomainProductionModifiers />
+			<BuildingHappinessChanges />
+			<PrereqBuildingClasses />
+			<BuildingClassNeededs />
+			<SpecialistYieldChanges />
+			<SpecialistYieldModifiers />
+			<SpecialistCommerceChanges />
+			<LocalSpecialistCommerceChanges />
+			<LocalSpecialistHealthChanges />
+			<LocalSpecialistHappinessChanges />
+			<BonusYieldModifiers />
+			<ImprovementFreeSpecialists />
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_SCIENCE</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+			<HotKey></HotKey>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+		</BuildingInfo>
+	<BuildingInfo>
+			<BuildingClass>BUILDINGCLASS_AFTER_ACTION_ANALYSIS_BUREAU</BuildingClass>
+			<Type>BUILDING_AFTER_ACTION_ANALYSIS_BUREAU</Type>
+			<SpecialBuildingType>NONE</SpecialBuildingType>
+			<Description>TXT_KEY_BUILDING_AFTER_ACTION_ANALYSIS_BUREAU</Description>
+			<Civilopedia>TXT_KEY_BUILDING_AFTER_ACTION_ANALYSIS_BUREAU_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_AFTER_ACTION_ANALYSIS_BUREAU_STRATEGY</Strategy>
+			<Advisor>ADVISOR_SCIENCE</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<MovieDefineTag></MovieDefineTag>
+			<HolyCity></HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<bStateReligion>0</bStateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<FoundsCorporation>NONE</FoundsCorporation>
+			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
+			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
+			<VictoryPrereq>NONE</VictoryPrereq>
+			<FreeStartEra>NONE</FreeStartEra>
+			<MaxStartEra>NONE</MaxStartEra>
+			<ObsoleteTech>NONE</ObsoleteTech>
+			<PrereqTech>TECH_ADV_MILITARY_TRAINING</PrereqTech>
+			<TechTypes />
+			<PrereqAndCivics>
+
+				<Civic>CIVIC_MILITARY_SCIENCE</Civic>
+
+			</PrereqAndCivics>
+			<PrereqOrCivics />
+			<PrereqVicinityBonuses />
+			<Bonus>NONE</Bonus>
+			<PrereqBonuses />
+			<ProductionTraits />
+			<HappinessTraits />
+			<NoBonus>NONE</NoBonus>
+			<PowerBonus>NONE</PowerBonus>
+			<FreeBonus>NONE</FreeBonus>
+			<iNumFreeBonuses>0</iNumFreeBonuses>
+			<FreeBonusGrants />
+			<FreeBuilding></FreeBuilding>
+			<FreePromotion></FreePromotion>
+			<CivicOption>NONE</CivicOption>
+			<GreatPeopleUnitClass>UNITCLASS_GREAT_GENERAL</GreatPeopleUnitClass>
+			<iGreatPeopleRateChange>3</iGreatPeopleRateChange>
+			<iHurryAngerModifier>0</iHurryAngerModifier>
+			<bBorderObstacle>0</bBorderObstacle>
+			<bTeamShare>0</bTeamShare>
+			<bWater>0</bWater>
+			<bRiver>0</bRiver>
+			<bPower>0</bPower>
+			<bDirtyPower>0</bDirtyPower>
+			<bAreaCleanPower>0</bAreaCleanPower>
+			<DiploVoteType>NONE</DiploVoteType>
+			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
+			<bCapital>0</bCapital>
+			<bGovernmentCenter>0</bGovernmentCenter>
+			<bPrereqNoVault>0</bPrereqNoVault>
+			<bGoldenAge>0</bGoldenAge>
+			<bAllowsNukes>0</bAllowsNukes>
+			<bMapCentering>0</bMapCentering>
+			<bNoUnhappiness>0</bNoUnhappiness>
+			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
+			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
+			<bNeverCapture>0</bNeverCapture>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bCenterInCity>0</bCenterInCity>
+			<iAIWeight>0</iAIWeight>
+			<iCost>5000</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>-1</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>10</iMinAreaSize>
+			<iConquestProb>66</iConquestProb>
+			<iCitiesPrereq>0</iCitiesPrereq>
+			<iTeamsPrereq>0</iTeamsPrereq>
+			<iLevelPrereq>0</iLevelPrereq>
+			<iMinLatitude>0</iMinLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
+			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
+			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
+			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
+			<iGlobalGreatPeopleRateModifier>0</iGlobalGreatPeopleRateModifier>
+			<iAnarchyModifier>0</iAnarchyModifier>
+			<iGoldenAgeModifier>0</iGoldenAgeModifier>
+			<iGlobalHurryModifier>0</iGlobalHurryModifier>
+			<iExperience>1</iExperience>
+			<iGlobalExperience>0</iGlobalExperience>
+			<iFoodKept>0</iFoodKept>
+			<iAirlift>0</iAirlift>
+			<iAirModifier>0</iAirModifier>
+			<iAirUnitCapacity>0</iAirUnitCapacity>
+			<ResourceCapacityOutputs>BONUS_RECRUITS_ADVANCED:UNIT_EXPERIENCE:5;BONUS_RECRUITS_VETERAN:UNIT_EXPERIENCE:3;BONUS_MUNITIONS:UNIT_EXPERIENCE:2;BONUS_ADVANCED_MUNITIONS:UNIT_EXPERIENCE:2;BONUS_FUSION_CELLS:UNIT_EXPERIENCE:2;BONUS_PRE_WAR_TECH:UNIT_EXPERIENCE:10</ResourceCapacityOutputs>
+			<iNukeModifier>0</iNukeModifier>
+			<iNukeExplosionRand>0</iNukeExplosionRand>
+			<iFreeSpecialist>0</iFreeSpecialist>
+			<iAreaFreeSpecialist>0</iAreaFreeSpecialist>
+			<iGlobalFreeSpecialist>0</iGlobalFreeSpecialist>
+			<iMaintenanceModifier>0</iMaintenanceModifier>
+			<iWarWearinessModifier>0</iWarWearinessModifier>
+			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
+			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
+			<iHealRateChange>0</iHealRateChange>
+			<iHealth>0</iHealth>
+			<iAreaHealth>0</iAreaHealth>
+			<iGlobalHealth>0</iGlobalHealth>
+			<iHappiness>0</iHappiness>
+			<iAreaHappiness>0</iAreaHappiness>
+			<iGlobalHappiness>0</iGlobalHappiness>
+			<iStateReligionHappiness>0</iStateReligionHappiness>
+			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
+			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
+			<iSpaceProductionModifier>0</iSpaceProductionModifier>
+			<iGlobalSpaceProductionModifier>0</iGlobalSpaceProductionModifier>
+			<iTradeRoutes>0</iTradeRoutes>
+			<iCoastalTradeRoutes>0</iCoastalTradeRoutes>
+			<iAreaTradeRoutes>0</iAreaTradeRoutes>
+			<iTradeRouteModifier>0</iTradeRouteModifier>
+			<iForeignTradeRouteModifier>0</iForeignTradeRouteModifier>
+			<iGlobalPopulationChange>0</iGlobalPopulationChange>
+			<iFreeTechs>0</iFreeTechs>
+			<iDefense>0</iDefense>
+			<iBombardDefense>0</iBombardDefense>
+			<iAllCityDefense>0</iAllCityDefense>
+			<iEspionageDefense>0</iEspionageDefense>
+			<iAsset>4</iAsset>
+			<iPower>0</iPower>
+			<fVisibilityPriority>1.0</fVisibilityPriority>
+			<SeaPlotYieldChanges />
+			<RiverPlotYieldChanges />
+			<GlobalSeaPlotYieldChanges />
+			<YieldChanges>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+
+			</YieldChanges>
+			<YieldModifiers>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+
+			</YieldModifiers>
+			<CommerceChanges>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceChanges>
+			<ObsoleteSafeCommerceChanges />
+			<CommerceChangeDoubleTimes />
+			<CommerceModifiers>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceModifiers>
+			<GlobalCommerceModifiers />
+			<SpecialistExtraCommerces />
+			<StateReligionCommerces />
+			<CommerceHappinesses />
+			<ReligionChanges />
+			<SpecialistCounts>
+				<SpecialistCount>
+					<SpecialistType>SPECIALIST_MILITARY_TRAINER</SpecialistType>
+					<iSpecialistCount>5</iSpecialistCount>
+				</SpecialistCount>
+				<SpecialistCount>
+					<SpecialistType>SPECIALIST_PROTECTOR</SpecialistType>
+					<iSpecialistCount>5</iSpecialistCount>
+				</SpecialistCount>
+			</SpecialistCounts>
+			<FreeSpecialistCounts />
+			<CommerceFlexibles />
+			<CommerceChangeOriginalOwners />
+			<ConstructSound>AS2D_BUILD_BANK</ConstructSound>
+			<BonusHealthChanges />
+			<BonusHappinessChanges />
+			<BonusProductionModifiers />
+			<UnitCombatFreeExperiences />
+			<DomainFreeExperiences />
+			<DomainProductionModifiers />
+			<BuildingHappinessChanges />
+			<PrereqBuildingClasses />
+			<BuildingClassNeededs />
+			<SpecialistYieldChanges />
+			<SpecialistYieldModifiers />
+			<SpecialistCommerceChanges />
+			<LocalSpecialistCommerceChanges>
+				<LocalSpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_MILITARY_TRAINER</SpecialistType>
+					<CommerceChanges>
+						<iCommerce>0</iCommerce>
+						<iCommerce>1</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+					</CommerceChanges>
+				</LocalSpecialistCommerceChange>
+				<LocalSpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_PROTECTOR</SpecialistType>
+					<CommerceChanges>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>1</iCommerce>
+						<iCommerce>0</iCommerce>
+					</CommerceChanges>
+				</LocalSpecialistCommerceChange>
+			</LocalSpecialistCommerceChanges>
+			<LocalSpecialistHealthChanges />
+			<LocalSpecialistHappinessChanges />
+			<BonusYieldModifiers />
+			<ImprovementFreeSpecialists />
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_SCIENCE</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+			<HotKey></HotKey>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+		</BuildingInfo>
+	<BuildingInfo>
+			<BuildingClass>BUILDINGCLASS_ORDNANCE_RESEARCH_BUREAU</BuildingClass>
+			<Type>BUILDING_ORDNANCE_RESEARCH_BUREAU</Type>
+			<SpecialBuildingType>NONE</SpecialBuildingType>
+			<Description>TXT_KEY_BUILDING_ORDNANCE_RESEARCH_BUREAU</Description>
+			<Civilopedia>TXT_KEY_BUILDING_ORDNANCE_RESEARCH_BUREAU_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_ORDNANCE_RESEARCH_BUREAU_STRATEGY</Strategy>
+			<Advisor>ADVISOR_SCIENCE</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<MovieDefineTag></MovieDefineTag>
+			<HolyCity></HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<bStateReligion>0</bStateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<FoundsCorporation>NONE</FoundsCorporation>
+			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
+			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
+			<VictoryPrereq>NONE</VictoryPrereq>
+			<FreeStartEra>NONE</FreeStartEra>
+			<MaxStartEra>NONE</MaxStartEra>
+			<ObsoleteTech>NONE</ObsoleteTech>
+			<PrereqTech>NONE</PrereqTech>
+			<TechTypes />
+			<PrereqAndCivics>
+
+				<Civic>CIVIC_MILITARY_SCIENCE</Civic>
+
+			</PrereqAndCivics>
+			<PrereqOrCivics />
+			<PrereqVicinityBonuses />
+			<Bonus>NONE</Bonus>
+			<PrereqBonuses />
+			<ProductionTraits />
+			<HappinessTraits />
+			<NoBonus>NONE</NoBonus>
+			<PowerBonus>NONE</PowerBonus>
+			<FreeBonus>NONE</FreeBonus>
+			<iNumFreeBonuses>0</iNumFreeBonuses>
+			<FreeBonusGrants />
+			<FreeBuilding></FreeBuilding>
+			<FreePromotion></FreePromotion>
+			<CivicOption>NONE</CivicOption>
+			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
+			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
+			<iHurryAngerModifier>0</iHurryAngerModifier>
+			<bBorderObstacle>0</bBorderObstacle>
+			<bTeamShare>0</bTeamShare>
+			<bWater>0</bWater>
+			<bRiver>0</bRiver>
+			<bPower>0</bPower>
+			<bDirtyPower>0</bDirtyPower>
+			<bAreaCleanPower>0</bAreaCleanPower>
+			<DiploVoteType>NONE</DiploVoteType>
+			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
+			<bCapital>0</bCapital>
+			<bGovernmentCenter>0</bGovernmentCenter>
+			<bPrereqNoVault>0</bPrereqNoVault>
+			<bGoldenAge>0</bGoldenAge>
+			<bAllowsNukes>0</bAllowsNukes>
+			<bMapCentering>0</bMapCentering>
+			<bNoUnhappiness>0</bNoUnhappiness>
+			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
+			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
+			<bNeverCapture>0</bNeverCapture>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bCenterInCity>0</bCenterInCity>
+			<iAIWeight>0</iAIWeight>
+			<iCost>4000</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>-1</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>10</iMinAreaSize>
+			<iConquestProb>66</iConquestProb>
+			<iCitiesPrereq>0</iCitiesPrereq>
+			<iTeamsPrereq>0</iTeamsPrereq>
+			<iLevelPrereq>0</iLevelPrereq>
+			<iMinLatitude>0</iMinLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
+			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
+			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
+			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
+			<iGlobalGreatPeopleRateModifier>0</iGlobalGreatPeopleRateModifier>
+			<iAnarchyModifier>0</iAnarchyModifier>
+			<iGoldenAgeModifier>0</iGoldenAgeModifier>
+			<iGlobalHurryModifier>0</iGlobalHurryModifier>
+			<iExperience>1</iExperience>
+			<iGlobalExperience>0</iGlobalExperience>
+			<iFoodKept>0</iFoodKept>
+			<iAirlift>0</iAirlift>
+			<iAirModifier>0</iAirModifier>
+			<iAirUnitCapacity>0</iAirUnitCapacity>
+			<ResourceCapacityOutputs>BONUS_MUNITIONS:COMMERCE_RESEARCH:10;BONUS_ADVANCED_MUNITIONS:COMMERCE_RESEARCH:10;BONUS_FUSION_CELLS:COMMERCE_RESEARCH:10;BONUS_COMBAT_DRUGS:COMMERCE_RESEARCH:10;BONUS_PRE_WAR_TECH:COMMERCE_RESEARCH:10</ResourceCapacityOutputs>
+			<iNukeModifier>0</iNukeModifier>
+			<iNukeExplosionRand>0</iNukeExplosionRand>
+			<iFreeSpecialist>0</iFreeSpecialist>
+			<iAreaFreeSpecialist>0</iAreaFreeSpecialist>
+			<iGlobalFreeSpecialist>0</iGlobalFreeSpecialist>
+			<iMaintenanceModifier>0</iMaintenanceModifier>
+			<iWarWearinessModifier>0</iWarWearinessModifier>
+			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
+			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
+			<iHealRateChange>0</iHealRateChange>
+			<iHealth>0</iHealth>
+			<iAreaHealth>0</iAreaHealth>
+			<iGlobalHealth>0</iGlobalHealth>
+			<iHappiness>0</iHappiness>
+			<iAreaHappiness>0</iAreaHappiness>
+			<iGlobalHappiness>0</iGlobalHappiness>
+			<iStateReligionHappiness>0</iStateReligionHappiness>
+			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
+			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
+			<iSpaceProductionModifier>0</iSpaceProductionModifier>
+			<iGlobalSpaceProductionModifier>0</iGlobalSpaceProductionModifier>
+			<iTradeRoutes>0</iTradeRoutes>
+			<iCoastalTradeRoutes>0</iCoastalTradeRoutes>
+			<iAreaTradeRoutes>0</iAreaTradeRoutes>
+			<iTradeRouteModifier>0</iTradeRouteModifier>
+			<iForeignTradeRouteModifier>0</iForeignTradeRouteModifier>
+			<iGlobalPopulationChange>0</iGlobalPopulationChange>
+			<iFreeTechs>0</iFreeTechs>
+			<iDefense>0</iDefense>
+			<iBombardDefense>0</iBombardDefense>
+			<iAllCityDefense>0</iAllCityDefense>
+			<iEspionageDefense>0</iEspionageDefense>
+			<iAsset>4</iAsset>
+			<iPower>0</iPower>
+			<fVisibilityPriority>1.0</fVisibilityPriority>
+			<SeaPlotYieldChanges />
+			<RiverPlotYieldChanges />
+			<GlobalSeaPlotYieldChanges />
+			<YieldChanges>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+
+			</YieldChanges>
+			<YieldModifiers>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+
+			</YieldModifiers>
+			<CommerceChanges>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceChanges>
+			<ObsoleteSafeCommerceChanges />
+			<CommerceChangeDoubleTimes />
+			<CommerceModifiers>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>20</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceModifiers>
+			<GlobalCommerceModifiers />
+			<SpecialistExtraCommerces />
+			<StateReligionCommerces />
+			<CommerceHappinesses />
+			<ReligionChanges />
+			<SpecialistCounts>
+				<SpecialistCount>
+					<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+					<iSpecialistCount>10</iSpecialistCount>
+				</SpecialistCount>
+				<SpecialistCount>
+					<SpecialistType>SPECIALIST_MILITARY_TRAINER</SpecialistType>
+					<iSpecialistCount>5</iSpecialistCount>
+				</SpecialistCount>
+			</SpecialistCounts>
+			<FreeSpecialistCounts />
+			<CommerceFlexibles />
+			<CommerceChangeOriginalOwners />
+			<ConstructSound>AS2D_BUILD_BANK</ConstructSound>
+			<BonusHealthChanges />
+			<BonusHappinessChanges />
+			<BonusProductionModifiers />
+			<UnitCombatFreeExperiences />
+			<DomainFreeExperiences />
+			<DomainProductionModifiers />
+			<BuildingHappinessChanges />
+			<PrereqBuildingClasses />
+			<BuildingClassNeededs />
+			<SpecialistYieldChanges />
+			<SpecialistYieldModifiers />
+			<SpecialistCommerceChanges />
+			<LocalSpecialistCommerceChanges>
+				<LocalSpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_MILITARY_TRAINER</SpecialistType>
+					<CommerceChanges>
+						<iCommerce>0</iCommerce>
+						<iCommerce>1</iCommerce>
+						<iCommerce>1</iCommerce>
+						<iCommerce>0</iCommerce>
+					</CommerceChanges>
+				</LocalSpecialistCommerceChange>
+			</LocalSpecialistCommerceChanges>
+			<LocalSpecialistHealthChanges />
+			<LocalSpecialistHappinessChanges />
+			<BonusYieldModifiers />
+			<ImprovementFreeSpecialists />
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_SCIENCE</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+			<HotKey></HotKey>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+		</BuildingInfo>
+	<BuildingInfo>
+			<BuildingClass>BUILDINGCLASS_NEURAL_SIMULATOR</BuildingClass>
+			<Type>BUILDING_NEURAL_SIMULATOR</Type>
+			<SpecialBuildingType>NONE</SpecialBuildingType>
+			<Description>TXT_KEY_BUILDING_NEURAL_SIMULATOR</Description>
+			<Civilopedia>TXT_KEY_BUILDING_NEURAL_SIMULATOR_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_NEURAL_SIMULATOR_STRATEGY</Strategy>
+			<Advisor>ADVISOR_SCIENCE</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<MovieDefineTag></MovieDefineTag>
+			<HolyCity></HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<bStateReligion>0</bStateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<FoundsCorporation>NONE</FoundsCorporation>
+			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
+			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
+			<VictoryPrereq>NONE</VictoryPrereq>
+			<FreeStartEra>NONE</FreeStartEra>
+			<MaxStartEra>NONE</MaxStartEra>
+			<ObsoleteTech>NONE</ObsoleteTech>
+			<PrereqTech>TECH_MASS_RELIGION</PrereqTech>
+			<TechTypes />
+			<PrereqAndCivics>
+
+				<Civic>CIVIC_COMPUTER_SIMULATION</Civic>
+
+			</PrereqAndCivics>
+			<PrereqOrCivics />
+			<PrereqVicinityBonuses />
+			<Bonus>NONE</Bonus>
+			<PrereqBonuses />
+			<ProductionTraits />
+			<HappinessTraits />
+			<NoBonus>NONE</NoBonus>
+			<PowerBonus>NONE</PowerBonus>
+			<FreeBonus>NONE</FreeBonus>
+			<iNumFreeBonuses>0</iNumFreeBonuses>
+			<FreeBonusGrants />
+			<FreeBuilding></FreeBuilding>
+			<FreePromotion></FreePromotion>
+			<CivicOption>NONE</CivicOption>
+			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
+			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
+			<iHurryAngerModifier>0</iHurryAngerModifier>
+			<bBorderObstacle>0</bBorderObstacle>
+			<bTeamShare>0</bTeamShare>
+			<bWater>0</bWater>
+			<bRiver>0</bRiver>
+			<bPower>0</bPower>
+			<bDirtyPower>0</bDirtyPower>
+			<bAreaCleanPower>0</bAreaCleanPower>
+			<DiploVoteType>NONE</DiploVoteType>
+			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
+			<bCapital>0</bCapital>
+			<bGovernmentCenter>0</bGovernmentCenter>
+			<bPrereqNoVault>0</bPrereqNoVault>
+			<bGoldenAge>0</bGoldenAge>
+			<bAllowsNukes>0</bAllowsNukes>
+			<bMapCentering>0</bMapCentering>
+			<bNoUnhappiness>0</bNoUnhappiness>
+			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
+			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
+			<bNeverCapture>0</bNeverCapture>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bCenterInCity>0</bCenterInCity>
+			<iAIWeight>0</iAIWeight>
+			<iCost>5000</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>-1</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>10</iMinAreaSize>
+			<iConquestProb>66</iConquestProb>
+			<iCitiesPrereq>0</iCitiesPrereq>
+			<iTeamsPrereq>0</iTeamsPrereq>
+			<iLevelPrereq>0</iLevelPrereq>
+			<iMinLatitude>0</iMinLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
+			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
+			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
+			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
+			<iGlobalGreatPeopleRateModifier>0</iGlobalGreatPeopleRateModifier>
+			<iAnarchyModifier>0</iAnarchyModifier>
+			<iGoldenAgeModifier>0</iGoldenAgeModifier>
+			<iGlobalHurryModifier>0</iGlobalHurryModifier>
+			<iExperience>1</iExperience>
+			<iGlobalExperience>0</iGlobalExperience>
+			<iFoodKept>0</iFoodKept>
+			<iAirlift>0</iAirlift>
+			<iAirModifier>0</iAirModifier>
+			<iAirUnitCapacity>0</iAirUnitCapacity>
+			<ResourceCapacityOutputs />
+			<iNukeModifier>0</iNukeModifier>
+			<iNukeExplosionRand>0</iNukeExplosionRand>
+			<iFreeSpecialist>0</iFreeSpecialist>
+			<iAreaFreeSpecialist>0</iAreaFreeSpecialist>
+			<iGlobalFreeSpecialist>0</iGlobalFreeSpecialist>
+			<iMaintenanceModifier>0</iMaintenanceModifier>
+			<iWarWearinessModifier>0</iWarWearinessModifier>
+			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
+			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
+			<iHealRateChange>0</iHealRateChange>
+			<iHealth>0</iHealth>
+			<iAreaHealth>0</iAreaHealth>
+			<iGlobalHealth>0</iGlobalHealth>
+			<iHappiness>0</iHappiness>
+			<iAreaHappiness>0</iAreaHappiness>
+			<iGlobalHappiness>0</iGlobalHappiness>
+			<iStateReligionHappiness>0</iStateReligionHappiness>
+			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
+			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
+			<iSpaceProductionModifier>0</iSpaceProductionModifier>
+			<iGlobalSpaceProductionModifier>0</iGlobalSpaceProductionModifier>
+			<iTradeRoutes>0</iTradeRoutes>
+			<iCoastalTradeRoutes>0</iCoastalTradeRoutes>
+			<iAreaTradeRoutes>0</iAreaTradeRoutes>
+			<iTradeRouteModifier>0</iTradeRouteModifier>
+			<iForeignTradeRouteModifier>0</iForeignTradeRouteModifier>
+			<iGlobalPopulationChange>0</iGlobalPopulationChange>
+			<iFreeTechs>0</iFreeTechs>
+			<iDefense>0</iDefense>
+			<iBombardDefense>0</iBombardDefense>
+			<iAllCityDefense>0</iAllCityDefense>
+			<iEspionageDefense>0</iEspionageDefense>
+			<iAsset>4</iAsset>
+			<iPower>0</iPower>
+			<fVisibilityPriority>1.0</fVisibilityPriority>
+			<SeaPlotYieldChanges />
+			<RiverPlotYieldChanges />
+			<GlobalSeaPlotYieldChanges />
+			<YieldChanges>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+
+			</YieldChanges>
+			<YieldModifiers>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+
+			</YieldModifiers>
+			<CommerceChanges>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceChanges>
+			<ObsoleteSafeCommerceChanges />
+			<CommerceChangeDoubleTimes />
+			<CommerceModifiers>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceModifiers>
+			<GlobalCommerceModifiers />
+			<SpecialistExtraCommerces />
+			<StateReligionCommerces />
+			<CommerceHappinesses />
+			<ReligionChanges />
+			<SpecialistCounts />
+			<FreeSpecialistCounts />
+			<CommerceFlexibles />
+			<CommerceChangeOriginalOwners />
+			<ConstructSound>AS2D_BUILD_BANK</ConstructSound>
+			<BonusHealthChanges />
+			<BonusHappinessChanges />
+			<BonusProductionModifiers />
+			<UnitCombatFreeExperiences />
+			<DomainFreeExperiences />
+			<DomainProductionModifiers />
+			<BuildingHappinessChanges />
+			<PrereqBuildingClasses />
+			<BuildingClassNeededs />
+			<SpecialistYieldChanges />
+			<SpecialistYieldModifiers />
+			<SpecialistCommerceChanges />
+			<LocalSpecialistCommerceChanges>
+				<LocalSpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_HOMELESS</SpecialistType>
+					<CommerceChanges>
+						<iCommerce>5</iCommerce>
+						<iCommerce>5</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+					</CommerceChanges>
+				</LocalSpecialistCommerceChange>
+			</LocalSpecialistCommerceChanges>
+			<LocalSpecialistHealthChanges />
+			<LocalSpecialistHappinessChanges>
+				<LocalSpecialistHappinessChange>
+					<SpecialistType>SPECIALIST_HOMELESS</SpecialistType>
+					<iLocalSpecialistHappinessChange>-1</iLocalSpecialistHappinessChange>
+				</LocalSpecialistHappinessChange>
+			</LocalSpecialistHappinessChanges>
+			<BonusYieldModifiers />
+			<ImprovementFreeSpecialists />
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_SCIENCE</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+			<HotKey></HotKey>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+		</BuildingInfo>
+	<BuildingInfo>
+			<BuildingClass>BUILDINGCLASS_BEHAVIORAL_MODEL</BuildingClass>
+			<Type>BUILDING_BEHAVIORAL_MODEL</Type>
+			<SpecialBuildingType>NONE</SpecialBuildingType>
+			<Description>TXT_KEY_BUILDING_BEHAVIORAL_MODEL</Description>
+			<Civilopedia>TXT_KEY_BUILDING_BEHAVIORAL_MODEL_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_BEHAVIORAL_MODEL_STRATEGY</Strategy>
+			<Advisor>ADVISOR_SCIENCE</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<MovieDefineTag></MovieDefineTag>
+			<HolyCity></HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<bStateReligion>0</bStateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<FoundsCorporation>NONE</FoundsCorporation>
+			<GlobalReligionCommerce>NONE</GlobalReligionCommerce>
+			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
+			<VictoryPrereq>NONE</VictoryPrereq>
+			<FreeStartEra>NONE</FreeStartEra>
+			<MaxStartEra>NONE</MaxStartEra>
+			<ObsoleteTech>NONE</ObsoleteTech>
+			<PrereqTech>TECH_RADIO</PrereqTech>
+			<TechTypes />
+			<PrereqAndCivics>
+
+				<Civic>CIVIC_COMPUTER_SIMULATION</Civic>
+
+			</PrereqAndCivics>
+			<PrereqOrCivics />
+			<PrereqVicinityBonuses />
+			<Bonus>NONE</Bonus>
+			<PrereqBonuses />
+			<ProductionTraits />
+			<HappinessTraits />
+			<NoBonus>NONE</NoBonus>
+			<PowerBonus>NONE</PowerBonus>
+			<FreeBonus>NONE</FreeBonus>
+			<iNumFreeBonuses>0</iNumFreeBonuses>
+			<FreeBonusGrants />
+			<FreeBuilding></FreeBuilding>
+			<FreePromotion></FreePromotion>
+			<CivicOption>NONE</CivicOption>
+			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
+			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
+			<iHurryAngerModifier>0</iHurryAngerModifier>
+			<bBorderObstacle>0</bBorderObstacle>
+			<bTeamShare>0</bTeamShare>
+			<bWater>0</bWater>
+			<bRiver>0</bRiver>
+			<bPower>0</bPower>
+			<bDirtyPower>0</bDirtyPower>
+			<bAreaCleanPower>0</bAreaCleanPower>
+			<DiploVoteType>NONE</DiploVoteType>
+			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
+			<bCapital>0</bCapital>
+			<bGovernmentCenter>0</bGovernmentCenter>
+			<bPrereqNoVault>0</bPrereqNoVault>
+			<bGoldenAge>0</bGoldenAge>
+			<bAllowsNukes>0</bAllowsNukes>
+			<bMapCentering>0</bMapCentering>
+			<bNoUnhappiness>0</bNoUnhappiness>
+			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
+			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
+			<bNeverCapture>0</bNeverCapture>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bCenterInCity>0</bCenterInCity>
+			<iAIWeight>0</iAIWeight>
+			<iCost>10000</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>-1</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>10</iMinAreaSize>
+			<iConquestProb>66</iConquestProb>
+			<iCitiesPrereq>0</iCitiesPrereq>
+			<iTeamsPrereq>0</iTeamsPrereq>
+			<iLevelPrereq>0</iLevelPrereq>
+			<iMinLatitude>0</iMinLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
+			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
+			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
+			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
+			<iGlobalGreatPeopleRateModifier>0</iGlobalGreatPeopleRateModifier>
+			<iAnarchyModifier>0</iAnarchyModifier>
+			<iGoldenAgeModifier>0</iGoldenAgeModifier>
+			<iGlobalHurryModifier>0</iGlobalHurryModifier>
+			<iExperience>1</iExperience>
+			<iGlobalExperience>0</iGlobalExperience>
+			<iFoodKept>0</iFoodKept>
+			<iAirlift>0</iAirlift>
+			<iAirModifier>0</iAirModifier>
+			<iAirUnitCapacity>0</iAirUnitCapacity>
+			<ResourceCapacityOutputs />
+			<iNukeModifier>0</iNukeModifier>
+			<iNukeExplosionRand>0</iNukeExplosionRand>
+			<iFreeSpecialist>0</iFreeSpecialist>
+			<iAreaFreeSpecialist>0</iAreaFreeSpecialist>
+			<iGlobalFreeSpecialist>0</iGlobalFreeSpecialist>
+			<iMaintenanceModifier>0</iMaintenanceModifier>
+			<iWarWearinessModifier>0</iWarWearinessModifier>
+			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
+			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
+			<iHealRateChange>0</iHealRateChange>
+			<iHealth>0</iHealth>
+			<iAreaHealth>0</iAreaHealth>
+			<iGlobalHealth>0</iGlobalHealth>
+			<iHappiness>0</iHappiness>
+			<iAreaHappiness>0</iAreaHappiness>
+			<iGlobalHappiness>0</iGlobalHappiness>
+			<iStateReligionHappiness>0</iStateReligionHappiness>
+			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
+			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
+			<iSpaceProductionModifier>0</iSpaceProductionModifier>
+			<iGlobalSpaceProductionModifier>0</iGlobalSpaceProductionModifier>
+			<iTradeRoutes>0</iTradeRoutes>
+			<iCoastalTradeRoutes>0</iCoastalTradeRoutes>
+			<iAreaTradeRoutes>0</iAreaTradeRoutes>
+			<iTradeRouteModifier>0</iTradeRouteModifier>
+			<iForeignTradeRouteModifier>0</iForeignTradeRouteModifier>
+			<iGlobalPopulationChange>0</iGlobalPopulationChange>
+			<iFreeTechs>0</iFreeTechs>
+			<iDefense>0</iDefense>
+			<iBombardDefense>0</iBombardDefense>
+			<iAllCityDefense>0</iAllCityDefense>
+			<iEspionageDefense>0</iEspionageDefense>
+			<iAsset>4</iAsset>
+			<iPower>0</iPower>
+			<fVisibilityPriority>1.0</fVisibilityPriority>
+			<SeaPlotYieldChanges />
+			<RiverPlotYieldChanges />
+			<GlobalSeaPlotYieldChanges />
+			<YieldChanges>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+
+			</YieldChanges>
+			<YieldModifiers>
+
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+
+			</YieldModifiers>
+			<CommerceChanges>
+
+				<iCommerce>4</iCommerce>
+				<iCommerce>10</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceChanges>
+			<ObsoleteSafeCommerceChanges />
+			<CommerceChangeDoubleTimes />
+			<CommerceModifiers>
+
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
+			</CommerceModifiers>
+			<GlobalCommerceModifiers />
+			<SpecialistExtraCommerces />
+			<StateReligionCommerces />
+			<CommerceHappinesses />
+			<ReligionChanges />
+			<SpecialistCounts />
+			<FreeSpecialistCounts />
+			<CommerceFlexibles />
+			<CommerceChangeOriginalOwners />
+			<ConstructSound>AS2D_BUILD_BANK</ConstructSound>
+			<BonusHealthChanges />
+			<BonusHappinessChanges />
+			<BonusProductionModifiers />
+			<UnitCombatFreeExperiences />
+			<DomainFreeExperiences />
+			<DomainProductionModifiers />
+			<BuildingHappinessChanges />
+			<PrereqBuildingClasses />
+			<BuildingClassNeededs />
+			<SpecialistYieldChanges />
+			<SpecialistYieldModifiers />
+			<SpecialistCommerceChanges />
+			<LocalSpecialistCommerceChanges />
+			<LocalSpecialistHealthChanges />
+			<LocalSpecialistHappinessChanges />
+			<BonusYieldModifiers />
+			<ImprovementFreeSpecialists />
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_SCIENCE</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+			<HotKey></HotKey>
 			<bAltDown>0</bAltDown>
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>

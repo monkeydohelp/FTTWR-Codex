@@ -5,7 +5,7 @@ Lane: FTTW-R Test
 
 ## Dataset finding
 
-The closed-game CSV `the game's Logs folder (AIPerf_20261101_103619_209.csv)` contains 1,167 AI-player-turn rows across logged game turns 250-356. On logged game turn 350, all 11 AI players used 213.736 seconds of wall time and 211.703 seconds of CPU time. The close wall/CPU match indicates that this turn was spent computing, not waiting on the game window or another process.
+The closed-game CSV `C:\Users\johnn\Documents\My Games\beyond the sword\Logs\AIPerf_20261101_103619_209.csv` contains 1,167 AI-player-turn rows across logged game turns 250-356. On logged game turn 350, all 11 AI players used 213.736 seconds of wall time and 211.703 seconds of CPU time. The close wall/CPU match indicates that this turn was spent computing, not waiting on the game window or another process.
 
 Selection-group AI updates accounted for 150.214 seconds across 3,549 calls. Found-value calculation took 1.044 seconds, the nested resource-capacity cache timer took 0.704 seconds, and Professional Military Power Up AI had zero calls. The previous city-site/cache optimization is therefore no longer the dominant cost on this turn, and the Power Up routine was not active.
 

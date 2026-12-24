@@ -21,6 +21,6 @@ The assert remains enabled. Immediately before it, the DLL now logs a line only 
 
 Run **FTTW-R Test** and load `AutoSave_AD-2156-July-Week 1.CivBeyondSwordSave`. Advance toward turn 314, week 3. If the assert recurs, close the game and send:
 
-`the game's Logs folder (ProductionOverflowAssert.log)`
+`C:\Users\johnn\Documents\My Games\beyond the sword\Logs\ProductionOverflowAssert.log`
 
 The game has not yet been tested with this trace build. The earlier found-city clamp remains included.

@@ -5,7 +5,7 @@ Lane: FTTW-R Test
 
 ## Crash evidence
 
-The dump saved at a local Civ4BeyondSword.exe dump shows an access violation reading address 0x00000004 during AI first-city founding. The call chain enters CvPlot::isSamePlotGroup from CvPlot::isConnectedTo, then proceeds through capital assignment and trade-route recalculation during CvCity::init.
+The dump saved at C:/Users/johnn/AppData/Local/Temp/Civ4BeyondSword.exe.dmp shows an access violation reading address 0x00000004 during AI first-city founding. The call chain enters CvPlot::isSamePlotGroup from CvPlot::isConnectedTo, then proceeds through capital assignment and trade-route recalculation during CvCity::init.
 
 The deployed DLL mixed CvPlot.obj compiled against an older CvCity layout with newer objects. In the current CvCity.h, m_pArea is at offset +0x3E0 and m_pPlot at +0x3E4. The stale CvPlot.obj read +0x3E0 as the city plot pointer, passing the area object into plot-group comparison. The bad pointer's first data value is 4, matching the faulting read. This was a stale-object build failure; no gameplay source patch was needed.
 

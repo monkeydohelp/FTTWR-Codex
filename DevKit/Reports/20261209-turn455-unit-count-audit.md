@@ -135,5 +135,5 @@ Operatives and Security are present (17 and 23). The mix also includes advanced 
 The 708 count comprises 699 non-barbarian AI units and 9 barbarian units. The human player is additional and is not counted by this logger.
 
 Sources:
-- Auto-save: the turn-455 auto-save (local path withheld)
-- Unit-mix CSV: the game's Logs folder (AIUnitMix_20261209_062109_696.csv)
+- Auto-save: C:\Users\johnn\Documents\My Games\Beyond the Sword\Saves\single\auto\AutoSave_AD-2159-July-Week 1.CivBeyondSwordSave
+- Unit-mix CSV: C:\Users\johnn\Documents\My Games\beyond the sword\Logs\AIUnitMix_20261209_062109_696.csv

@@ -15,7 +15,7 @@ The building, bonus, unit, and promotion reuse existing game art for the courtho
 
 The edited BuildingInfo, BuildingClassInfo, BonusInfo, UnitInfo, UnitClassInfo, and PromotionInfo files passed their receiving XDR schemas. The changed Fallout text file parses successfully. The full VC7.1 Assert build compiled 170 translation units including the precompiled-header translation unit, with /Zd, /DEBUG, /WX, /W4, and FASSERT_ENABLE. It linked a PE32 x86 DLL with 1,277 named exports, matching the previous installed Test DLL's export count.
 
-A source-list attempt through NMAKE failed before compilation with NMAKE U1045. A separate compiler launch inside the restricted process sandbox also failed before compilation. The established VC7.1 full-source build completed successfully when run outside that restriction. The isolated candidate output is %TEMP%\FTTWR-CitizenPolice-20261216-vc71-assert02.
+A source-list attempt through NMAKE failed before compilation with NMAKE U1045. A separate compiler launch inside the restricted process sandbox also failed before compilation. The established VC7.1 full-source build completed successfully when run outside that restriction. The isolated candidate output is C:\Users\johnn\AppData\Local\Temp\FTTWR-CitizenPolice-20261216-vc71-assert02.
 
 Candidate and installed DLL SHA-256: `7ED0B55242379CF934F5CDDE0783B8F2DBC1C064193C48646C2A5485272ED350`  
 Candidate and installed PDB SHA-256: `40572A4BD626873EF6BA5A20B7EC464DF4881A9DB43E63393EE4492004615642`  

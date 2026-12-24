@@ -178,7 +178,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_DEATHCLAW</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_DEATHCLAW_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_ANIMAL</FormationType>
@@ -351,15 +351,15 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_DEFAULT_2</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SETTLER_DEFAULT_3</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -669,8 +669,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WORKER_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WORKER_DEFAULT_2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -846,8 +846,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_AID_WORKER_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_AID_WORKER_DEFAULT_2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -1021,8 +1021,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SPY</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SPY_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SPY_DEFAULT_2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -1213,7 +1213,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>8</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ARMED_SURVIVOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ARMED_SURVIVOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -1409,7 +1409,7 @@
 				<iRangedWaveSize>3</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_CROSSBOW_ARMED_SURVIVOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_CROSSBOW_ARMED_SURVIVOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -1594,8 +1594,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WORKBOAT_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WORKBOAT_DEFAULT_2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_MACHINE</FormationType>
@@ -2031,8 +2031,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SHERIFF</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SHERIFF</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ARTIST_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ARTIST_DEFAULT_1</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -2264,8 +2264,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SCIENTIST_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SCIENTIST_DEFAULT_2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -3150,15 +3150,15 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SLAVER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SLAVER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SLAVER_DEFAULT_2</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_SLAVER</FormationType>
@@ -3446,7 +3446,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SLAVE_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -3653,7 +3653,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_CHAIN_GANG_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -3832,7 +3832,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SCOUT</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SCOUT_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -4239,9 +4239,9 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</MiddleArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_FIELD_COMMANDER_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_FIELD_COMMANDER_DEFAULT_1</LateArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_FIELD_COMMANDER_DEFAULT_1</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -4432,7 +4432,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>8</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WATCH_1</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TOWN_MILITIA_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -4641,7 +4641,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_TOWN_GUARD</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TOWN_GUARD_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -4831,7 +4831,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>8</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WATCH_1</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TOWN_MILITIA_REGIMENT_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -5032,7 +5032,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_TOWN_GUARD_METAL_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TOWN_GUARD_METAL_ARMOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -5238,7 +5238,7 @@
 				<iRangedWaveSize>3</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_CITY_GUARD</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_CITY_GUARD_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -5457,7 +5457,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_TOWN_GUARD_COMBAT_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TOWN_GUARD_COMBAT_ARMOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -5656,7 +5656,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_TOWN_GUARD_METAL_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TOWN_GUARD_REGIMENT_METAL_ARMOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -5859,15 +5859,15 @@
 				<iRangedWaveSize>3</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_CITY_GUARD</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_APC_GUARD_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_APC_GUARD</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_APC_GUARD_DEFAULT_2</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_CITY_GUARD</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_APC_GUARD_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -6080,7 +6080,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_TOWN_GUARD_COMBAT_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TOWN_GUARD_REGIMENT_COMBAT_ARMOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -6275,7 +6275,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_MOLE_RAT</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_MOLE_RAT_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_ANIMAL</FormationType>
@@ -6465,7 +6465,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_RAD_SCORPION</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_RAD_SCORPION_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_ANIMAL</FormationType>
@@ -6650,7 +6650,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_GIANT_ANT</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_GIANT_ANT_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_ANIMAL</FormationType>
@@ -7173,7 +7173,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SURVIVOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SURVIVOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -7350,7 +7350,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WANDERER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_WANDERER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -7519,8 +7519,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_CEO_1</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CEO_1</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_GUN_RUNNERS_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_GUN_RUNNERS_DEFAULT_1</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -10412,7 +10412,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_TANK</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TANK_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_MACHINE</FormationType>
@@ -10583,7 +10583,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_TACTICAL_NUKE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TACTICAL_NUKE_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_MACHINE</FormationType>
@@ -10934,7 +10934,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_IMMIGRANT</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_IMMIGRANT_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -10951,30 +10951,30 @@
 			<Class>UNITCLASS_SKAV</Class>
 			<Type>UNIT_SKAVENGER</Type>
 			<UniqueNames />
-			<Special>SPECIALUNIT_PEOPLE</Special>
-			<Capture></Capture>
-			<Combat>UNITCOMBAT_SLAVER</Combat>
+			<Special>NONE</Special>
+			<Capture>UNITCLASS_WORKER</Capture>
+			<Combat>UNITCOMBAT_WORKER</Combat>
 			<Domain>DOMAIN_LAND</Domain>
-			<CategoryType>UNITCATEGORY_OPERATIVE</CategoryType>
-			<DefaultUnitAI>UNITAI_PILLAGE</DefaultUnitAI>
+			<CategoryType>UNITCATEGORY_CIVILIAN</CategoryType>
+			<DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI>
 			<Invisible></Invisible>
 			<SeeInvisible></SeeInvisible>
 			<Description>TXT_KEY_UNIT_SKAVENGER</Description>
 			<Civilopedia>TXT_KEY_UNIT_SKAVENGER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_SKAVENGER_STRATEGY</Strategy>
-			<Advisor>ADVISOR_MILITARY</Advisor>
+			<Advisor>ADVISOR_SCIENCE</Advisor>
 			<bAnimal>0</bAnimal>
-			<bPrereqNoVault>1</bPrereqNoVault>
-			<bFood>0</bFood>
+			<bPrereqNoVault>0</bPrereqNoVault>
+			<bFood>1</bFood>
 			<bNoBadGoodies>0</bNoBadGoodies>
-			<bOnlyDefensive>1</bOnlyDefensive>
-			<bNoCapture>1</bNoCapture>
+			<bOnlyDefensive>0</bOnlyDefensive>
+			<bNoCapture>0</bNoCapture>
 			<bQuickCombat>0</bQuickCombat>
-			<bRivalTerritory>1</bRivalTerritory>
+			<bRivalTerritory>0</bRivalTerritory>
 			<bMilitaryHappiness>0</bMilitaryHappiness>
-			<bMilitarySupport>1</bMilitarySupport>
-			<bMilitaryProduction>1</bMilitaryProduction>
-			<bPillage>1</bPillage>
+			<bMilitarySupport>0</bMilitarySupport>
+			<bMilitaryProduction>0</bMilitaryProduction>
+			<bPillage>0</bPillage>
 			<bSpy>0</bSpy>
 			<bSabotage>0</bSabotage>
 			<bDestroy>0</bDestroy>
@@ -10985,7 +10985,7 @@
 			<bGoldenAge>0</bGoldenAge>
 			<bInvisible>0</bInvisible>
 			<bFirstStrikeImmune>0</bFirstStrikeImmune>
-			<bNoDefensiveBonus>1</bNoDefensiveBonus>
+			<bNoDefensiveBonus>0</bNoDefensiveBonus>
 			<bIgnoreBuildingDefense>0</bIgnoreBuildingDefense>
 			<bCanMoveImpassable>0</bCanMoveImpassable>
 			<bCanMoveAllTerrain>0</bCanMoveAllTerrain>
@@ -10996,47 +10996,23 @@
 			<bPrereqReligion>0</bPrereqReligion>
 			<bMechanized>0</bMechanized>
 			<bSuicide>0</bSuicide>
-			<bHiddenNationality>1</bHiddenNationality>
-			<bAlwaysHostile>1</bAlwaysHostile>
-			<UnitClassUpgrades>
-				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_THIEF</UnitClassUpgradeType>
-					<bUnitClassUpgrade>1</bUnitClassUpgrade>
-				</UnitClassUpgrade>
-			</UnitClassUpgrades>
+			<bHiddenNationality>0</bHiddenNationality>
+			<bAlwaysHostile>0</bAlwaysHostile>
+			<UnitClassUpgrades />
 			<UnitClassTargets />
 			<UnitCombatTargets />
 			<UnitClassDefenders />
 			<UnitCombatDefenders />
 			<FlankingStrikes />
 			<UnitAIs>
+
 				<UnitAI>
-					<UnitAIType>UNITAI_PILLAGE</UnitAIType>
+					<UnitAIType>UNITAI_WORKER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
+
 			</UnitAIs>
-			<NotUnitAIs>
-				<UnitAI>
-					<UnitAIType>UNITAI_CITY_DEFENSE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_CITY_SPECIAL</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-			</NotUnitAIs>
+			<NotUnitAIs />
 			<Builds />
 			<ReligionSpreads />
 			<CorporationSpreads />
@@ -11047,21 +11023,27 @@
 			<StateReligion>NONE</StateReligion>
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
-			<PrereqBuilding>NONE</PrereqBuilding>
-			<PrereqTech>TECH_IMPROVISED_WEAPONS</PrereqTech>
+			<PrereqBuilding>BUILDING_SIFTERS_YARD</PrereqBuilding>
+			<PrereqTech>NONE</PrereqTech>
 			<TechTypes />
-			<iPrereqPopulation>6</iPrereqPopulation>
+			<PrereqAndCivics>
+
+				<Civic>CIVIC_SCAVENGING</Civic>
+
+			</PrereqAndCivics>
+			<PrereqOrCivics />
+			<iPrereqPopulation>1</iPrereqPopulation>
 			<BonusType>NONE</BonusType>
 			<PrereqBonuses />
 			<ProductionTraits />
 			<Flavors />
 			<iAIWeight>0</iAIWeight>
-			<iCost>50</iCost>
+			<iCost>100</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMinAreaSize>0</iMinAreaSize>
-			<iMoves>2</iMoves>
+			<iMoves>1</iMoves>
 			<bNoRevealMap>0</bNoRevealMap>
 			<iAirRange>0</iAirRange>
 			<iAirUnitCap>0</iAirUnitCap>
@@ -11080,8 +11062,8 @@
 			<FeatureImpassables />
 			<TerrainPassableTechs />
 			<FeaturePassableTechs />
-			<iCombat>3</iCombat>
-			<iCombatLimit>100</iCombatLimit>
+			<iCombat>0</iCombat>
+			<iCombatLimit>0</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
@@ -11116,11 +11098,11 @@
 			<SpecialCargo></SpecialCargo>
 			<DomainCargo></DomainCargo>
 			<iCargo>0</iCargo>
-			<iConscription>1</iConscription>
-			<iCultureGarrison>3</iCultureGarrison>
+			<iConscription>0</iConscription>
+			<iCultureGarrison>0</iCultureGarrison>
 			<iExtraCost>0</iExtraCost>
 			<iAsset>2</iAsset>
-			<iPower>4</iPower>
+			<iPower>0</iPower>
 			<PopulationCapacityCost>1</PopulationCapacityCost>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
@@ -11130,7 +11112,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SKAVENGER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_SLAVER</FormationType>
@@ -13532,7 +13514,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_T51B_POWER_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_T51B_POWER_ARMOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -14127,7 +14109,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_T51B_POWER_ARMOR_WITH_PLASMA_GUN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_T51B_POWER_ARMOR_WITH_PLASMA_GUN_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -17253,7 +17235,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_T51B_POWER_ARMOR_WITH_POWER_WEAPONS</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_T51B_POWER_ARMOR_WITH_POWER_WEAPONS_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -17450,7 +17432,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_T51B_POWER_ARMOR_WITH_MINIGUN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_T51B_POWER_ARMOR_WITH_MINIGUN_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -18626,7 +18608,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ADVANCED_POWER_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ADVANCED_POWER_ARMOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -19025,15 +19007,15 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SOLDIER_REGIMENT_COMBAT_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_APC_RANGED_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_APC_RANGED</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_APC_RANGED_DEFAULT_2</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SOLDIER_COMBAT_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_APC_RANGED_DEFAULT_3</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -19230,15 +19212,15 @@
 				<iRangedWaveSize>3</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ELITE_BATTLER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_APC_MELEE_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_APC_MELEE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_APC_MELEE_DEFAULT_2</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ELITE_BATTLER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_APC_MELEE_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -21167,7 +21149,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_STEALTH_POWER_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_STEALTH_POWER_ARMOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -22409,7 +22391,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ADVANCED_POWER_ARMOR_WITH_POWER_WEAPON</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ADVANCED_POWER_ARMOR_WITH_POWER_WEAPON_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -22619,7 +22601,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ADVANCED_POWER_ARMOR_WITH_MINIGUN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ADVANCED_POWER_ARMOR_WITH_MINIGUN_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -22824,7 +22806,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ADVANCED_POWER_ARMOR_WITH_GAUSS_MINIGUN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ADVANCED_POWER_ARMOR_WITH_GAUSS_MINIGUN_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -23034,7 +23016,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ADVANCED_POWER_ARMOR_WITH_PLASMA_RIFLE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ADVANCED_POWER_ARMOR_WITH_PLASMA_RIFLE_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -32189,7 +32171,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_DOCTOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_COMBAT_MEDIC_TRUCK</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -35031,9 +35013,9 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SOLDIER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SOLDIER</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SOLDIER</MiddleArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_DRILL_SERGEANT</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_DRILL_SERGEANT</LateArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_DRILL_SERGEANT</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -35987,8 +35969,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SURVIVALISM_FORAGER_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SURVIVALISM_FORAGER_DEFAULT_2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -36418,6 +36400,195 @@
 						
 						
 			</UnitInfo>
+	<UnitInfo>
+			<Class>UNITCLASS_TEST_SUBJECT</Class>
+			<Type>UNIT_TEST_SUBJECT</Type>
+			<UniqueNames />
+			<Special>NONE</Special>
+			<Capture>UNITCLASS_AID_WORKER</Capture>
+			<Combat>UNITCOMBAT_WORKER</Combat>
+			<Domain>DOMAIN_LAND</Domain>
+			<CategoryType>UNITCATEGORY_CIVILIAN</CategoryType>
+			<DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI>
+			<Invisible>NONE</Invisible>
+			<SeeInvisible>NONE</SeeInvisible>
+			<Description>TXT_KEY_UNIT_TEST_SUBJECT</Description>
+			<Civilopedia>TXT_KEY_UNIT_TEST_SUBJECT_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_TEST_SUBJECT_STRATEGY</Strategy>
+			<Advisor>ADVISOR_SCIENCE</Advisor>
+			<bAnimal>0</bAnimal>
+			<bSlave>0</bSlave>
+			<bPrereqNoVault>0</bPrereqNoVault>
+			<bFood>1</bFood>
+			<bNoBadGoodies>0</bNoBadGoodies>
+			<bOnlyDefensive>0</bOnlyDefensive>
+			<bNoCapture>1</bNoCapture>
+			<bQuickCombat>0</bQuickCombat>
+			<bRivalTerritory>0</bRivalTerritory>
+			<bMilitaryHappiness>0</bMilitaryHappiness>
+			<bMilitarySupport>0</bMilitarySupport>
+			<bMilitaryProduction>0</bMilitaryProduction>
+			<bPillage>0</bPillage>
+			<bSpy>0</bSpy>
+			<bSabotage>0</bSabotage>
+			<bDestroy>0</bDestroy>
+			<bStealPlans>0</bStealPlans>
+			<bInvestigate>0</bInvestigate>
+			<bCounterSpy>0</bCounterSpy>
+			<bFound>0</bFound>
+			<bGoldenAge>0</bGoldenAge>
+			<bInvisible>0</bInvisible>
+			<bFirstStrikeImmune>0</bFirstStrikeImmune>
+			<bNoDefensiveBonus>0</bNoDefensiveBonus>
+			<bIgnoreBuildingDefense>0</bIgnoreBuildingDefense>
+			<bCanMoveImpassable>0</bCanMoveImpassable>
+			<bCanMoveAllTerrain>0</bCanMoveAllTerrain>
+			<bFlatMovementCost>0</bFlatMovementCost>
+			<bIgnoreTerrainCost>0</bIgnoreTerrainCost>
+			<bNukeImmune>0</bNukeImmune>
+			<bPrereqBonuses>0</bPrereqBonuses>
+			<bPrereqReligion>0</bPrereqReligion>
+			<bMechanized>0</bMechanized>
+			<bSuicide>0</bSuicide>
+			<bHiddenNationality>0</bHiddenNationality>
+			<bAlwaysHostile>0</bAlwaysHostile>
+			<UnitClassUpgrades />
+			<UnitClassTargets />
+			<UnitCombatTargets />
+			<UnitClassDefenders />
+			<UnitCombatDefenders />
+			<FlankingStrikes />
+			<UnitAIs>
+				<UnitAI>
+					<UnitAIType>UNITAI_WORKER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+			</UnitAIs>
+			<NotUnitAIs />
+			<Builds>
+
+				<Build>
+					<BuildType>BUILD_SUBJECT_CAGES</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+
+			</Builds>
+			<ReligionSpreads />
+			<CorporationSpreads />
+			<GreatPeoples />
+			<Buildings />
+			<HolyCity>NONE</HolyCity>
+			<ReligionType>NONE</ReligionType>
+			<StateReligion>NONE</StateReligion>
+			<PrereqReligion>NONE</PrereqReligion>
+			<PrereqCorporation>NONE</PrereqCorporation>
+			<PrereqBuilding>NONE</PrereqBuilding>
+			<PrereqTech>NONE</PrereqTech>
+			<TechTypes />
+			<PrereqAndCivics>
+
+				<Civic>CIVIC_HUMAN_TESTING</Civic>
+
+			</PrereqAndCivics>
+			<PrereqOrCivics />
+			<BonusType>NONE</BonusType>
+			<PrereqBonuses />
+			<ProductionTraits>
+				<ProductionTrait>
+					<ProductionTraitType>TRAIT_EXPANSIVE</ProductionTraitType>
+					<iProductionTrait>25</iProductionTrait>
+				</ProductionTrait>
+			</ProductionTraits>
+			<Flavors />
+			<iAIWeight>0</iAIWeight>
+			<iCost>0</iCost>
+			<iHurryCostModifier>0</iHurryCostModifier>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMinAreaSize>-1</iMinAreaSize>
+			<iMoves>2</iMoves>
+			<bNoRevealMap>0</bNoRevealMap>
+			<iAirRange>0</iAirRange>
+			<iAirUnitCap>0</iAirUnitCap>
+			<iDropRange>0</iDropRange>
+			<iNukeRange>-1</iNukeRange>
+			<iWorkRate>100</iWorkRate>
+			<iBaseDiscover>0</iBaseDiscover>
+			<iDiscoverMultiplier>0</iDiscoverMultiplier>
+			<iBaseHurry>0</iBaseHurry>
+			<iHurryMultiplier>0</iHurryMultiplier>
+			<iBaseTrade>0</iBaseTrade>
+			<iTradeMultiplier>0</iTradeMultiplier>
+			<iGreatWorkCulture>0</iGreatWorkCulture>
+			<iEspionagePoints>0</iEspionagePoints>
+			<TerrainImpassables />
+			<FeatureImpassables />
+			<TerrainPassableTechs />
+			<FeaturePassableTechs />
+			<iCombat>0</iCombat>
+			<iCombatLimit>100</iCombatLimit>
+			<iAirCombat>0</iAirCombat>
+			<iAirCombatLimit>0</iAirCombatLimit>
+			<iXPValueAttack>0</iXPValueAttack>
+			<iXPValueDefense>0</iXPValueDefense>
+			<iFirstStrikes>0</iFirstStrikes>
+			<iChanceFirstStrikes>0</iChanceFirstStrikes>
+			<iInterceptionProbability>0</iInterceptionProbability>
+			<iEvasionProbability>0</iEvasionProbability>
+			<iWithdrawalProb>0</iWithdrawalProb>
+			<iCollateralDamage>0</iCollateralDamage>
+			<iCollateralDamageLimit>0</iCollateralDamageLimit>
+			<iCollateralDamageMaxUnits>0</iCollateralDamageMaxUnits>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>0</iCityDefense>
+			<iAnimalCombat>0</iAnimalCombat>
+			<iHillsAttack>0</iHillsAttack>
+			<iHillsDefense>0</iHillsDefense>
+			<TerrainNatives />
+			<FeatureNatives />
+			<TerrainAttacks />
+			<TerrainDefenses />
+			<FeatureAttacks />
+			<FeatureDefenses />
+			<UnitClassAttackMods />
+			<UnitClassDefenseMods />
+			<UnitCombatMods />
+			<UnitCombatCollateralImmunes />
+			<DomainMods />
+			<BonusProductionModifiers />
+			<iBombRate>0</iBombRate>
+			<iBombardRate>0</iBombardRate>
+			<SpecialCargo>NONE</SpecialCargo>
+			<DomainCargo>NONE</DomainCargo>
+			<iCargo>0</iCargo>
+			<iConscription>0</iConscription>
+			<iCultureGarrison>0</iCultureGarrison>
+			<iExtraCost>0</iExtraCost>
+			<iAsset>0</iAsset>
+			<iPower>0</iPower>
+			<PopulationCapacityCost>0</PopulationCapacityCost>
+			<UnitMeshGroups>
+				<iGroupSize>2</iGroupSize>
+				<fMaxSpeed>1.75</fMaxSpeed>
+				<fPadTime>1</fPadTime>
+				<iMeleeWaveSize>2</iMeleeWaveSize>
+				<iRangedWaveSize>0</iRangedWaveSize>
+				<UnitMeshGroup>
+					<iRequired>2</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
+				</UnitMeshGroup>
+			</UnitMeshGroups>
+			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
+			<HotKey />
+			<bAltDown>0</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<FreePromotions />
+			<LeaderPromotion>NONE</LeaderPromotion>
+			<iLeaderExperience>0</iLeaderExperience>
+		</UnitInfo>
 	</UnitInfos>
 
 

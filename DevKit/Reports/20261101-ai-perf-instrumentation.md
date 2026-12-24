@@ -85,7 +85,7 @@ The candidate and deployed DLL/PDB hashes match.
 ## Runtime capture and diagnosis
 
 The instrumented game successfully wrote
-`the game's Logs folder (AIPerf_20261101_084544_562.csv)`.
+`C:\Users\johnn\Documents\My Games\beyond the sword\Logs\AIPerf_20261101_084544_562.csv`.
 The autoplay run reached displayed turn 251; the CSV contains 241 game-turn
 groups and 2,649 AI-player rows, covering internal game turns 10 through 250.
 The game remained open after autoplay, so no replacement DLL was deployed during

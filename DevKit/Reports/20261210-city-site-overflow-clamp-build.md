@@ -16,7 +16,7 @@ The instrumented run reproduced the assert at the found-city score conversion. T
 - Candidate is x86 PE32; its 1,277 exported symbols exactly match the installed diagnostic DLL.
 - DLL SHA256: `33DD46EFD6F66A355D0EB62A1EC98D21F229177FAA4C78C48450A375D25C038C`.
 - PDB SHA256: `E71DA6AB47FD0C731B2EB3DE67807D92EE64E9CA3C67BE18A039B302DD3436B2`.
-- Candidate output: `%TEMP%\FTTWR-CitySiteOverflowClamp-20261210-vc71-retry02`.
+- Candidate output: `C:\Users\johnn\AppData\Local\Temp\FTTWR-CitySiteOverflowClamp-20261210-vc71-retry02`.
 - The deployed DLL/PDB hashes match the candidate. The previous diagnostic DLL/PDB are backed up at `DevKit/Backups/20261210-city-site-overflow-clamp-predeploy-01`.
 - Build log: `DevKit/Reports/20261210-city-site-overflow-clamp-vc71-retry02-build.log`.
 

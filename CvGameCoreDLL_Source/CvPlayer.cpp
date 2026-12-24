@@ -11076,6 +11076,16 @@ void CvPlayer::setCivics(CivicOptionTypes eCivicOption, CivicTypes eNewValue)
 		GC.getInfoTypeForString("CIVIC_REFUGE", true);
 	bool const bRefugeeCampCivicChanged = (eOldCivic == eRefuge ||
 		eNewValue == eRefuge);
+	static CivicTypes const eHumanTesting = (CivicTypes)
+		GC.getInfoTypeForString("CIVIC_HUMAN_TESTING", true);
+	static ImprovementTypes const eSubjectCages = (ImprovementTypes)
+		GC.getInfoTypeForString("IMPROVEMENT_SUBJECT_CAGES", true);
+	static CivicTypes const eComputerSimulation = (CivicTypes)
+		GC.getInfoTypeForString("CIVIC_COMPUTER_SIMULATION", true);
+	bool const bSubjectCagesDisabled = (eOldCivic == eHumanTesting &&
+		eNewValue != eHumanTesting);
+	bool const bComputerSimulationChanged = (eOldCivic == eComputerSimulation ||
+		eNewValue == eComputerSimulation);
 	bool const bWasStateReligion = isStateReligion(); // advc.106
 
 	bool const bReprocessCivicBuildingEffects = GC.getGame().isFinalInitialized();
@@ -11173,6 +11183,29 @@ void CvPlayer::setCivics(CivicOptionTypes eCivicOption, CivicTypes eNewValue)
 			pCity->updateYield();
 			pCity->updateCommerce();
 			pCity->AI_setAssignWorkDirty(true);
+		}
+	}
+	if (bSubjectCagesDisabled && eSubjectCages != NO_IMPROVEMENT)
+	{
+		for (int iPlot = 0; iPlot < GC.getMap().numPlots(); ++iPlot)
+		{
+			CvPlot& kPlot = GC.getMap().getPlotByIndex(iPlot);
+			if (kPlot.getOwner() == getID() &&
+				kPlot.getImprovementType() == eSubjectCages)
+			{
+				kPlot.setRefugeeCampProgress(0);
+			}
+		}
+	}
+	if (bComputerSimulationChanged)
+	{
+		int iCityIter = -1;
+		for (CvCity* pCity = firstCity(&iCityIter); pCity != NULL;
+			pCity = nextCity(&iCityIter))
+		{
+			pCity->AI_setAssignWorkDirty(true);
+			pCity->updateYield();
+			pCity->updateCommerce();
 		}
 	}
 	if (bReprocessCivicBuildingEffects)

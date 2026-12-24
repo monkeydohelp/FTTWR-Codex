@@ -2327,7 +2327,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_JET_LAB_PEDIA</Tag>
-		<English>none</English>
+		<English>A Human Testing and Drugs facility that produces Jet. Requires a Workshop in the city. It provides +5 Research, −2 Health, 5 Scientist and 5 Doctor slots; connected Brahmin and Wild Herbs each add 2 Research, and each Enslaved Worker adds 2 Research.</English>
 		<French>Annuler</French>
 		<German>Abbrechen</German>
 		<Italian>Annullamento</Italian>
@@ -2335,7 +2335,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_JET_LAB_STRATEGY</Tag>
-		<English>None</English>
+		<English>Requires Drugs, Human Testing, and a local Workshop. Its Jet production makes it the initial supply source for Jet Kitchen buildings. It has no Brahmin construction prerequisite.</English>
 		<French>Annuler</French>
 		<German>Abbrechen</German>
 		<Italian>Annullamento</Italian>
@@ -7545,8 +7545,7 @@
 	<TEXT>
 		<!-- Computer Simulation -->
 		<Tag>TXT_KEY_CIVIC_COMPUTER_SIMULATION_HELP</Tag>
-		<English>[ICON_BULLET]High Upkeep, Engineers produce Science, Special Buildings produce Science from Electricity Bonus Resource.(maybe)
-[ICON_BULLET][LINK=TRAIT_COMPUTER_SIMULATION_1]Computer Simulation[\LINK]</English>
+		<English>Requires Mass Religion; 3 turns of anarchy and High upkeep. Keeps the existing Great People, maintenance, improvement-upgrade, and population-unhealthiness modifiers, removes Worker Speed, and changes commerce by −15% Gold and +20% Research. Robot unit Production +20%. Robot specialists can use population capacity and add +10 Research and −8 Gold each. Great Scientists add 10 Research; Great Engineers add 10 Research and 2 Production.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_DECENTRALIZATION_PEDIA</Tag>
@@ -7794,8 +7793,7 @@
 	<TEXT>
 		<!-- Human Testing -->
 		<Tag>TXT_KEY_CIVIC_HUMAN_TESTING_HELP</Tag>
-		<English>[ICON_BULLET]Enslaved Workers and Ghouls each produce +5[ICON_RESEARCH], +2[ICON_HAPPY], and +2[ICON_HEALTHY]. Scientists and Doctors each produce +10[ICON_RESEARCH] and cause 2[ICON_UNHAPPY] and 2[ICON_UNHEALTHY]. Citizens produce [ICON_RESEARCH]/[ICON_UNHAPPY]/[ICON_UNHEALTHY].
-[ICON_BULLET][LINK=TRAIT_C52_HUMAN_TESTING]Human Testing[\LINK]</English>
+		<English>Requires Basic Medicine. Human Testing does not allow Slavery: activate Slavery or Penal Labour as well to process captive counts. Testing Facilities provide +4 Research, 5 Scientist and 5 Doctor slots, −2 Health and −2 Happiness, +2 Research per Scientist, and +2 Health per Doctor. Prepare Lab Rat consumes one captive count, grants 100 Research, and creates a Test Subject. Subject Cages generate one Test Subject per 10 worked turns while Human Testing is active.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_MERCANTILISM_PEDIA</Tag>
@@ -7863,8 +7861,7 @@
 	<TEXT>
 		<!-- Military Science -->
 		<Tag>TXT_KEY_CIVIC_MILITARY_SCIENCE_HELP</Tag>
-		<English>[ICON_BULLET]Boost to Military [ICON_PRODUCTION], Strategic Resources produce [ICON_RESEARCH] (Special Buildings), Scientists produce [ICON_UNHAPPY] and less [ICON_RESEARCH].
-[ICON_BULLET][LINK=TRAIT_C54_MILITARY_SCIENCE]Military Science[\LINK]</English>
+		<English>Requires Conquest. Military units receive +50% Production, while general Production falls 25%, Gold commerce falls 50%, Research commerce falls 30%, and Security commerce rises 25%. Protectors and Military Trainers each add 2 Research. Removes the former free military, upkeep, conscription, border-experience, and military-food bonuses.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_NATIONHOOD_PEDIA</Tag>
@@ -8095,8 +8092,7 @@
 	<TEXT>
 		<!-- Scavenging -->
 		<Tag>TXT_KEY_CIVIC_SCAVENGING_HELP</Tag>
-		<English>[ICON_BULLET] Scav. Improvement Boost, Scav. Specialist(New concept) produce Science, Negative GP production
-[ICON_BULLET][LINK=TRAIT_C51_SCAVENGING]Scavenging[\LINK]</English>
+		<English>Scavengers gain +4 Research. Merchants lose 2 Gold and gain 2 Research. Scavenger Camp, Scavenger Base, and Prospector Site improvements provide +3, +6, and +9 Commerce. Enables the Sifters Yard, Old World Curios, and Skavenger.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_SCIENTIFIC_STUDY</Tag>
@@ -8125,8 +8121,7 @@
 	<TEXT>
 		<!-- Scientific Study -->
 		<Tag>TXT_KEY_CIVIC_SCIENTIFIC_STUDY_HELP</Tag>
-		<English>[ICON_BULLET]Improved Scientist, Special buildings provide Science from Resources, High Upkeep, Scientists produce negative gold commerce, (Maybe Unlimited Scientists and Increased GP Production)
-[ICON_BULLET][LINK=TRAIT_C53_SCIENTIFIC_STUDY]Scientific Study[\LINK]</English>
+		<English>High upkeep. +30% Great People rate, +20% Research output, +30% number-of-cities maintenance, +25% corporation maintenance, +50% War Weariness, and 2 free specialists. Scientists add 10 Research and lose 2 Commerce Yield; Great Scientists add 20 Research. Engineers add 2 Production. Doctors add 4 Research and 2 Health.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_SERFDOM_PEDIA</Tag>
@@ -14389,7 +14384,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SKAVENGER_PEDIA</Tag>
-		<English>Wombles of Wimbledon common are we!</English>
+		<English>A Scavenging specialist trained at a Sifters Yard. Use Forage on an owned, unimproved tile with Books, Pre-War Clothing, Pre-War Goods, Pre-War Tech, Building Materials, Munitions, Advanced Munitions, or Fusion Cells to add 100 Research. It is a civilian worker, not an operative.</English>
 		<French>Annuler</French>
 		<German>Abbrechen</German>
 		<Italian>Annullamento</Italian>
@@ -14397,7 +14392,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SKAVENGER_STRATEGY</Tag>
-		<English>Use it to Pillage stuff from your neighbours when no one is looking!</English>
+		<English>Train only while Scavenging is active. The Skavenger and AI search for the nearest eligible unimproved resource tile and gather Research once per turn.</English>
 		<French>Use it to Pillage stuff from your neighbours when no one is looking!</French>
 		<German>Use it to Pillage stuff from your neighbours when no one is looking!</German>
 		<Italian>Use it to Pillage stuff from your neighbours when no one is looking!</Italian>
@@ -15997,11 +15992,11 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_STASH_HOUSE_PEDIA</Tag>
-		<English>Under Gang, supplies one Munitions, Jet, Recruit, and Moonshine resource in this city while the civic is active. Reduces this city's Gold commerce by 5%.</English>
+		<English>A Gang civic storehouse that grants Munitions, Recruits, Moonshine, and Veteran Recruits. It no longer grants Jet; connected Jet instead provides +5 Commerce.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_STASH_HOUSE_STRATEGY</Tag>
-		<English>Build under Gang to supply local Munitions, Jet, Recruit, and Moonshine resources.</English>
+		<English>Connect Jet to gain Commerce. Jet production is handled by the Human Testing Jet Lab.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SPEAKEASY</Tag>
@@ -16584,7 +16579,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_FORAGE_HELP</Tag>
-		<English>Set this Forager to gather resources each turn. It provides 8 Food from eligible land food and animal resources, 5 Food from an adjacent owned and unimproved Crab tile, or 5 Production from scrap, junk, and building materials. It stops when the source tile is improved or Survivalism is inactive.</English>
+		<English>Use Forage to gather once per turn. Survivalism Foragers gain 8 Food from eligible food and animal resources, 5 Food from adjacent Crab, or 5 Production from salvage resources. A Skavenger gains 100 Research from supported unimproved resources. The source tile must remain unimproved and owned.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SURVIVALISM_HUNTER_KILL_REWARD</Tag>
@@ -16996,4 +16991,196 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	<TEXT><Tag>TXT_KEY_PROMOTION_FORWARD_LOGISTICS_II_PEDIA</Tag><English>Adds another 10 healing in enemy territory.</English><French>Adds another 10 healing in enemy territory.</French><German>Adds another 10 healing in enemy territory.</German><Italian>Adds another 10 healing in enemy territory.</Italian><Spanish>Adds another 10 healing in enemy territory.</Spanish><Russian>Adds another 10 healing in enemy territory.</Russian><Japanese>Adds another 10 healing in enemy territory.</Japanese><Korean>Adds another 10 healing in enemy territory.</Korean><Chinese>Adds another 10 healing in enemy territory.</Chinese></TEXT>
 	<TEXT><Tag>TXT_KEY_PROMOTION_FORWARD_LOGISTICS_III</Tag><English>Forward Logistics III</English><French>Forward Logistics III</French><German>Forward Logistics III</German><Italian>Forward Logistics III</Italian><Spanish>Forward Logistics III</Spanish><Russian>Forward Logistics III</Russian><Japanese>Forward Logistics III</Japanese><Korean>Forward Logistics III</Korean><Chinese>Forward Logistics III</Chinese></TEXT>
 	<TEXT><Tag>TXT_KEY_PROMOTION_FORWARD_LOGISTICS_III_PEDIA</Tag><English>Adds another 10 healing in enemy territory.</English><French>Adds another 10 healing in enemy territory.</French><German>Adds another 10 healing in enemy territory.</German><Italian>Adds another 10 healing in enemy territory.</Italian><Spanish>Adds another 10 healing in enemy territory.</Spanish><Russian>Adds another 10 healing in enemy territory.</Russian><Japanese>Adds another 10 healing in enemy territory.</Japanese><Korean>Adds another 10 healing in enemy territory.</Korean><Chinese>Adds another 10 healing in enemy territory.</Chinese></TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SCAVENGING_PEDIA</Tag>
+		<English>Scavenging turns salvaged goods and field expeditions into research. Scavengers add 4 Research, while each Merchant trades 2 Gold for 2 Research. The civic improves Scavenger Camp, Scavenger Base, and Prospector Site Commerce.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SCAVENGING_STRATEGY</Tag>
+		<English>Use Sifters Yards and Old World Curios to specialize cities around salvage. Skavengers can gather 100 Research from an eligible unimproved resource tile each turn.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_HUMAN_TESTING_PEDIA</Tag>
+		<English>Human Testing is a high-upkeep research civic unlocked by Basic Medicine. It uses captive populations as research subjects without enabling Slavery itself. Slavery or Penal Labour must also be active to seed the pipeline. Test Subjects can join a city as Enslaved Workers or build Subject Cages, which continue producing subjects while Human Testing remains active.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_HUMAN_TESTING_STRATEGY</Tag>
+		<English>Build a Testing Facility, keep Human Testing and a labor civic active, and use Prepare Lab Rat in a city with captive counts. Cages pause when their tile is not worked and lose stored progress if Human Testing is turned off.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SCIENTIFIC_STUDY_PEDIA</Tag>
+		<English>Scientific Study organizes research through trained specialists and applied institutions. Its higher Great People and Research output comes with higher city and corporation maintenance and War Weariness.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SCIENTIFIC_STUDY_STRATEGY</Tag>
+		<English>Build a Wasteland Research Directorate for Scientist capacity or a Post-War Applications Institute for Engineering and connected-resource bonuses.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MILITARY_SCIENCE_PEDIA</Tag>
+		<English>Military Science redirects civilian resources into military research, training, and strategic readiness. It keeps its Great General bonuses and +50% military production while trading Gold and Research commerce for Security.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MILITARY_SCIENCE_STRATEGY</Tag>
+		<English>Use the After-Action Analysis Bureau to improve units trained with connected recruit and combat resources. The Ordnance Research Bureau converts strategic supplies into city Research.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_COMPUTER_SIMULATION_PEDIA</Tag>
+		<English>Computer Simulation uses predictive models and automated labor to reorganize production and commerce. Robot unit production bonuses stack with Robotic Armies. While this civic is active, Robot specialists can occupy the city's available population instead of requiring building slots.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_COMPUTER_SIMULATION_STRATEGY</Tag>
+		<English>Build Neural Simulators to make Homeless specialists productive and pursue the Radio-gated Behavioral Model. Pair with Robotic Armies for a combined +40% Robot unit production modifier.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SIFTERS_YARD</Tag>
+		<English>Sifters Yard</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SIFTERS_YARD_PEDIA</Tag>
+		<English>A Scavenging civic workshop that sorts salvage into useful research. It provides +2 Commerce and 2 Engineer, 2 Scientist, and 10 Scavenger slots. Connected Scrap Metal, Junk, Building Materials, and Pre-War Goods add 1, 1, 2, and 3 Commerce respectively.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SIFTERS_YARD_STRATEGY</Tag>
+		<English>Requires the Scavenging technology and civic. Build it in a city with salvage resources and Scavenger specialists.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_OLD_WORLD_CURIOS</Tag>
+		<English>Old World Curios</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_OLD_WORLD_CURIOS_PEDIA</Tag>
+		<English>A Scavenging civic collection of pre-war knowledge and technology. It provides +10 base Commerce and 3 Merchant, 3 Scientist, and 3 Scavenger slots. Connected Books add 2 Commerce, Pre-War Goods 2, Pre-War Tech 5, Fusion Cells 3, and Advanced Munitions 3.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_OLD_WORLD_CURIOS_STRATEGY</Tag>
+		<English>Requires Fiddling and the Scavenging civic. Connect rare technical goods to turn them into commerce.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TESTING_FACILITY</Tag>
+		<English>Testing Facility</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TESTING_FACILITY_PEDIA</Tag>
+		<English>A Human Testing institution with 5 Scientist and 5 Doctor slots. It provides +4 Research, −2 Health, and −2 Happiness. Scientists provide another +2 Research each and Doctors provide +2 Health each. In a city with active Human Testing and Slavery or Penal Labour, captive carriers can prepare one Lab Rat at a time.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TESTING_FACILITY_STRATEGY</Tag>
+		<English>Requires Human Testing, but no additional technology. Use Prepare Lab Rat in the city to convert one captive count into 100 Research and a Test Subject.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WASTELAND_RESEARCH_DIRECTORATE</Tag>
+		<English>Wasteland Research Directorate</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WASTELAND_RESEARCH_DIRECTORATE_PEDIA</Tag>
+		<English>A Scientific Study institution with 20 Scientist slots and +10% Research. Connected Books, Pre-War Tech, and Fusion Cells each add 5 Research.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WASTELAND_RESEARCH_DIRECTORATE_STRATEGY</Tag>
+		<English>Requires Book Gathering and Scientific Study. Favor it in cities connected to Books, Pre-War Tech, or Fusion Cells.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_POST_WAR_APPLICATIONS_INSTITUTE</Tag>
+		<English>Post-War Applications Institute</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_POST_WAR_APPLICATIONS_INSTITUTE_PEDIA</Tag>
+		<English>A Scientific Study institution with 15 Engineer and 5 Doctor slots, +10% Research, and +10% Production. Connected Building Materials add 5 Production; Pre-War Tech and Fusion Cells each add 5 Research.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_POST_WAR_APPLICATIONS_INSTITUTE_STRATEGY</Tag>
+		<English>Requires Radio and Scientific Study. Use it to combine applied engineering and technical-resource research.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AFTER_ACTION_ANALYSIS_BUREAU</Tag>
+		<English>After-Action Analysis Bureau</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AFTER_ACTION_ANALYSIS_BUREAU_PEDIA</Tag>
+		<English>A Military Science institution with 5 Military Trainer and 5 Protector slots. It adds 3 Great General points. Connected Elite Recruits provide +5 XP, Veteran Recruits +3 XP, Munitions and Advanced Munitions +2 XP, Fusion Cells +2 XP, and Pre-War Tech +10 XP to units trained in the city. Military Trainers add 1 Research and Protectors add 1 Security each.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AFTER_ACTION_ANALYSIS_BUREAU_STRATEGY</Tag>
+		<English>Requires Advanced Military Training and Military Science. Connect recruit and combat resources to improve locally trained units.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ORDNANCE_RESEARCH_BUREAU</Tag>
+		<English>Ordnance Research Bureau</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ORDNANCE_RESEARCH_BUREAU_PEDIA</Tag>
+		<English>A Military Science research office with +20% Research, 10 Scientist and 5 Military Trainer slots. Each connected Munitions, Advanced Munitions, Fusion Cells, Combat Drugs, or Pre-War Tech resource adds 10 Research. Military Trainers add 1 Research and 1 Security each.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ORDNANCE_RESEARCH_BUREAU_STRATEGY</Tag>
+		<English>Requires Military Science but no extra technology. Place it where strategic resources are connected.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NEURAL_SIMULATOR</Tag>
+		<English>Neural Simulator</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NEURAL_SIMULATOR_PEDIA</Tag>
+		<English>A Computer Simulation facility that adds 5 Research and 5 Gold for every Homeless specialist in the city, at the cost of 1 Happiness per Homeless specialist.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NEURAL_SIMULATOR_STRATEGY</Tag>
+		<English>Requires Mass Religion and Computer Simulation. It is available in each city and improves Homeless specialists locally.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BEHAVIORAL_MODEL</Tag>
+		<English>Behavioral Model</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BEHAVIORAL_MODEL_PEDIA</Tag>
+		<English>A Radio-era National Wonder for Computer Simulation that provides +10 Research and +4 Gold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BEHAVIORAL_MODEL_STRATEGY</Tag>
+		<English>Requires Radio and Computer Simulation. Only one may be built by each player.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEST_SUBJECT</Tag>
+		<English>Test Subject</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEST_SUBJECT_PEDIA</Tag>
+		<English>A person created by the Prepare Lab Rat action. Under active Human Testing, a Test Subject can join a city as an Enslaved Worker when Slavery or Penal Labour is active, or build one Subject Cages improvement. It cannot be sold as a slave.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEST_SUBJECT_STRATEGY</Tag>
+		<English>Use Join City to add an Enslaved Worker, or build Subject Cages on a safe, resource-free tile within a city's workable radius.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SUBJECT_CAGES</Tag>
+		<English>Build Subject Cages</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SUBJECT_CAGES_HELP</Tag>
+		<English>Creates Subject Cages. Requires Human Testing and a Test Subject. The Test Subject is consumed; the tile must be owned, within a city radius, and have no bonus resource.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SUBJECT_CAGES</Tag>
+		<English>Subject Cages</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SUBJECT_CAGES_PEDIA</Tag>
+		<English>A worked Subject Cages improvement creates one Test Subject every ten worked turns while Human Testing is active. Progress pauses when the tile is not worked and resets when Human Testing is disabled or the plot changes owner or improvement.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SUBJECT_CAGES_STRATEGY</Tag>
+		<English>Requires a resource-free tile in a city's workable radius. Keep the tile worked and Human Testing active to produce Test Subjects.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_SKAVENGER_HELP</Tag>
+		<English>Forage on this unimproved resource to add 100 Research. Supported resources are Books, Pre-War Clothing, Pre-War Goods, Pre-War Tech, Building Materials, Munitions, Advanced Munitions, and Fusion Cells. The Skavenger must remain on the owned tile while gathering.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_PREPARE_LAB_RAT</Tag>
+		<English>Prepare Lab Rat</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_PREPARE_LAB_RAT_HELP</Tag>
+		<English>In a city with an active Testing Facility, Human Testing, and Slavery or Penal Labour, consume one captive count, add 100 Research to the current technology, and create one Test Subject. No sale Gold is paid.</English>
+	</TEXT>
 </Civ4GameText>

@@ -1210,10 +1210,7 @@ public:
 	void changeSpecialistCount(SpecialistTypes eSpecialist, int iChange);
 	void alterSpecialistCount(SpecialistTypes eSpecialist, int iChange);										// Exposed to Python
 
-	int getMaxSpecialistCount(SpecialistTypes eSpecialist) const												// Exposed to Python
-	{
-		return m_aiMaxSpecialistCount.get(eSpecialist);
-	}
+	int getMaxSpecialistCount(SpecialistTypes eSpecialist) const;											// Exposed to Python
 	bool isSpecialistValid(SpecialistTypes eSpecialist, int iExtra = 0) const;									// Exposed to Python
 	void changeMaxSpecialistCount(SpecialistTypes eSpecialist, int iChange);
 

@@ -943,6 +943,7 @@ ENUM_START(Mission, MISSION)
 	MISSION_PURGE_GANGSTER,
 	MISSION_FORAGE,
 	MISSION_SENTENCE_CHAIN_GANG,
+	MISSION_PREPARE_LAB_RAT,
 	// Any additions need to be reflected in Civ4MissionInfos.xml
 ENUM_END(Mission, MISSION)
 

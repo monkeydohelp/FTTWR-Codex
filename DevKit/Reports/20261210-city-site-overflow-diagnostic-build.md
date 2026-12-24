@@ -25,6 +25,6 @@ The game process was absent during the final deployment check. The deployed bina
 
 Run the **FTTW-R Test** mod and load `AutoSave_AD-2157-November-Week 1.CivBeyondSwordSave` from the single-player autosaves. Advance through the next two weekly turns toward the same late-game point. If the assert recurs, the diagnostic line should already have been written to:
 
-`the game's Logs folder (CitySiteOverflow.log)`
+`C:\Users\johnn\Documents\My Games\beyond the sword\Logs\CitySiteOverflow.log`
 
 After closing the game, send that log. Its resource and capacity fields will tell us whether those scoring terms account for the overflow; the assert remains available to catch other contributors too.
