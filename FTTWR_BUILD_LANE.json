@@ -1136,6 +1136,6 @@
     "date": "2026-12-27",
     "candidate_base_commit": "77961b22f02091b454c52dc916a6ce50c7d9fda0",
     "runtime_dll_sha256": "0E19E58159971E64E43C32294F06E49385F4BA92F3603818F2A4D5995B38809D",
-    "promotion_status": "Current Test unit-button XML and runtime DDS set is prepared for Stable. Static XML, DDS format, icon-reference, and concept-exclusion checks pass. Stable game startup remains pending."
+    "promotion_status": "Stable branch and installed Stable package now contain this candidate. GitHub main and stable were updated; the corrected Stable package still needs a human launch check."
   }
 }
