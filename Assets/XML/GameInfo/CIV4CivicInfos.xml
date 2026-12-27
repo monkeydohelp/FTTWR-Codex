@@ -2458,7 +2458,7 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>20</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceModifiers>
 			<CapitalCommerceModifiers />
 			<SpecialistExtraCommerces />
@@ -2588,7 +2588,7 @@
 				<iYield>0</iYield>
 				<iYield>-25</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldModifiers>
 			<CapitalYieldModifiers />
 			<TradeYieldModifiers />
@@ -2597,7 +2597,7 @@
 				<iCommerce>-50</iCommerce>
 				<iCommerce>-30</iCommerce>
 				<iCommerce>25</iCommerce>
-
+			
 			</CommerceModifiers>
 			<CapitalCommerceModifiers />
 			<SpecialistExtraCommerces />
@@ -2705,7 +2705,7 @@
 				<iCommerce>-15</iCommerce>
 				<iCommerce>20</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceModifiers>
 			<CapitalCommerceModifiers />
 			<UnitRaceProductionModifiers>
@@ -2714,7 +2714,7 @@
 					<RaceType>RACE_ROBOT</RaceType>
 					<iProductionModifier>20</iProductionModifier>
 				</UnitRaceProductionModifier>
-
+			
 			</UnitRaceProductionModifiers>
 			<SpecialistExtraCommerces />
 			<SpecialistYieldChanges>

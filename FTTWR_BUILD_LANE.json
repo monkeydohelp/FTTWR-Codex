@@ -1114,9 +1114,8 @@
     "build_log": "DevKit/Reports/20261221-captive-batch-vc71-assert-current-source-build.log",
     "build_report": "DevKit/Reports/20261221-captive-batch-processing-build.md",
     "runtime_verification": "No gameplay or startup test was run. Stable FTTW-R was not changed."
-  }
-,
-"latest_cityai_worker_mission_assert_fix_build": {
+  },
+  "latest_cityai_worker_mission_assert_fix_build": {
     "date": "2026-12-22",
     "scope": "Remove a blocking assertion when AI_updateBestBuild clears a stale or changed-head build mission targeting the updated plot.",
     "implementation": "Kept the mission plot and MISSIONAI_BUILD checks, then clears the mission queue without requiring the current selection-group head AI type to remain a worker role.",
@@ -1127,15 +1126,16 @@
     "runtime_verification": "The user reports the game reached game end without this assertion recurring. The subsequent art-style XML startup repair is a separate change and has not yet had a post-repair launch confirmation."
   },
   "latest_unit_button_art_candidate": {
-    "date": "2026-12-24",
-    "scope": "The integrated custom unit button set remains at 47 unit types and 94 DDS assets across faction styles, including the approved Ghoul additions and custom build popup sizing. Heavy Machine Gunner and Heavy Gatling Gunner remain concept-only; their concept previews are retained without runtime button art.",
-    "static_validation": "All 120 unit art mesh groups have Early, Middle, and Late art tags; references resolve. The 39 integrated cloned button ArtDefine records resolve, and the Ghoul style retains its approved button mappings. Concept-only Heavy Machine Gunner and Heavy Gatling Gunner UnitInfo tags use their original art definitions.",
-    "runtime_verification": "The concept-only units have no integrated button DDS or ArtDefine clones. Startup after the earlier LateArtDefineTag repair remains unverified."
+    "date": "2026-12-27",
+    "scope": "Promote the complete current Test unit-button set across faction art styles and the custom build popup. Keep Heavy Machine Gunner and Heavy Gatling Gunner concepts out of runtime art.",
+    "static_validation": "231 Assets/XML files parse. 677 unique UnitArtInfo Type values have no duplicates; 181 custom UnitButtonArt paths resolve; 362 DDS files form 181 64px/128px pairs and validate as DXT3. All UnitInfo and unit-art-style references resolve. The two Heavy concept units use their original art definitions.",
+    "runtime_verification": "The game was not launched after this sync. Startup and in-game icon rendering remain pending human validation.",
+    "predeploy_backup": "DevKit/Backups/20261227-unit-button-promotion-predeploy-01"
   },
   "latest_stable_promotion_candidate": {
-    "date": "2026-12-24",
-    "candidate_base_commit": "d31111a85de2ef8abe50b2d16007ff353f030296",
+    "date": "2026-12-27",
+    "candidate_base_commit": "77961b22f02091b454c52dc916a6ce50c7d9fda0",
     "runtime_dll_sha256": "0E19E58159971E64E43C32294F06E49385F4BA92F3603818F2A4D5995B38809D",
-    "promotion_status": "Frozen Test candidate; XML parse and art-reference checks pass, the DLL build is recorded, and post-repair Test startup plus Stable launch remain pending."
+    "promotion_status": "Current Test unit-button XML and runtime DDS set is prepared for Stable. Static XML, DDS format, icon-reference, and concept-exclusion checks pass. Stable game startup remains pending."
   }
 }
