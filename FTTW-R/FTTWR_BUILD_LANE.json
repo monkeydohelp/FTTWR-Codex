@@ -9,8 +9,8 @@
     "repository": "monkeydohelp/FTTWR-Codex",
     "branch": "main",
     "base_commit": "1bce9f96aa14b149d1a05fecd997243d60362005",
-    "source_commit": "1816f9026b3c99ada88bf6f33bb9cc49cf19483a",
-    "candidate_snapshot_commit": "1816f9026b3c99ada88bf6f33bb9cc49cf19483a",
+    "source_commit": "3eab2373887e91f6644b247cf8b99e6ba178f10a",
+    "candidate_snapshot_commit": "3eab2373887e91f6644b247cf8b99e6ba178f10a",
     "test_checkout_base_commit": "d31111a85de2ef8abe50b2d16007ff353f030296",
     "worktree_snapshot_includes_uncommitted_test_changes": false
   },
