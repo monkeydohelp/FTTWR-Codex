@@ -12929,7 +12929,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HEAVY_MACHINE_GUNNER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_HEAVY_MACHINE_GUNNER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -17621,7 +17621,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HEAVY_GATLING_GUNNER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_HEAVY_GATLING_GUNNER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

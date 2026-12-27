@@ -9,8 +9,8 @@
     "repository": "monkeydohelp/FTTWR-Codex",
     "branch": "main",
     "base_commit": "1bce9f96aa14b149d1a05fecd997243d60362005",
-    "source_commit": "3eab2373887e91f6644b247cf8b99e6ba178f10a",
-    "candidate_snapshot_commit": "3eab2373887e91f6644b247cf8b99e6ba178f10a",
+    "source_commit": "7687ef2868b87bf8dbef2cd13b82f83c08be5654",
+    "candidate_snapshot_commit": "7687ef2868b87bf8dbef2cd13b82f83c08be5654",
     "test_checkout_base_commit": "d31111a85de2ef8abe50b2d16007ff353f030296",
     "worktree_snapshot_includes_uncommitted_test_changes": false
   },
@@ -53,17 +53,17 @@
     "backups"
   ],
   "package": {
-    "file_count": 2765,
-    "runtime_file_count": 2763,
-    "runtime_payload_bytes": 266337080,
+    "file_count": 2769,
+    "runtime_file_count": 2767,
+    "runtime_payload_bytes": 266380470,
     "source_art_files_excluded": 427,
     "devkit_files_excluded": 1,
     "unreferenced_test_assets_excluded": 1
   },
   "validation": {
     "dll_build": "VC7.1 Assert build completed 2026-12-22, compiling 170 translation units; packaged PE32 x86 DLL hash matches the Test candidate.",
-    "xml": "All 231 packaged Assets/XML files parse as well-formed XML. Unit button XML and art references were statically checked after the promotion sync.",
-    "unit_art": "Static check passed: the current Test XML uses 181 custom unit button paths backed by 362 DXT3 DDS assets (64px and 128px for each type). All ArtDefine, UnitInfo, and unit-art-style references resolve; no ArtDefine Type duplicates were found. Heavy Machine Gunner and Heavy Gatling Gunner remain concept-only and use their original art definitions.",
+    "xml": "All 231 packaged Assets/XML files parse as well-formed XML. The two newly updated unit-button XML files and their art references were statically checked after the sync.",
+    "unit_art": "Static check passed: 183 custom unit button paths resolve to 366 DXT3 DDS assets (64px and 128px for each type). All ArtDefine, UnitInfo, and unit-art-style references resolve; no ArtDefine Type duplicates were found. Heavy Machine Gunner and Heavy Gatling Gunner buttons are included from the latest Test build.",
     "identity": "INI, theme resource path, Python modName/displayName, and player-facing lair descriptions use stable identity.",
     "worker_mission_assert": "Test run reached game end without the revised worker-mission assertion recurring.",
     "test_startup": "Pending human confirmation after this unit-button XML and asset sync.",
@@ -76,6 +76,6 @@
     "source_lane": "FTTW-R Test",
     "prepromotion_backup_created": true,
     "backup_retained_until_verification": true,
-    "backup_path": "FTTW-R Test/DevKit/Backups/20261227-unit-button-promotion-predeploy-01/Stable"
+    "backup_path": "FTTW-R Test/DevKit/Backups/20261227-two-unit-buttons-predeploy-01/Stable"
   }
 }
