@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by EXTREME (Firaxis Games) -->
 <!-- Sid Meier's Civilization 4 -->
 <!-- Copyright Firaxis Games 2005 -->
@@ -1810,7 +1810,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PROPHET</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PROPHET_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -2489,8 +2489,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_MERCHANT_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_MERCHANT_DEFAULT_2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -2706,8 +2706,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ENGINEER_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ENGINEER_DEFAULT_2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -2930,8 +2930,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_GREAT_SPY_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_GREAT_SPY_DEFAULT_2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -4059,9 +4059,9 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_GREAT_GENERAL_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_GREAT_GENERAL_DEFAULT_2</LateArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_GREAT_GENERAL_DEFAULT_3</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -7689,8 +7689,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_VINNIE_CEO_2</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_VINNIE_CEO_2</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_VINNIE_S_ANCIENT_WONDERS_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_VINNIE_S_ANCIENT_WONDERS_DEFAULT_1</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -7859,8 +7859,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_IGUANA_BOBS_BITES_CEO_3</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_IGUANA_BOBS_BITES_CEO_3</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_IGUANA_BOB_S_BITES_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_IGUANA_BOB_S_BITES_DEFAULT_1</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -8029,8 +8029,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HUBOLOGISTS_CEO_4</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_HUBOLOGISTS_CEO_4</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_HUBOLOGISTS_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_HUBOLOGISTS_DEFAULT_1</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -8199,8 +8199,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_CEO_5</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CEO_5</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_WANNAMINGO_MINING_CONSORTIUM_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_WANNAMINGO_MINING_CONSORTIUM_DEFAULT_1</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -8369,8 +8369,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_TALON_COMPANY_CEO_6</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_TALON_COMPANY_CEO_6</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_TALON_COMPANY_MERCENARIES_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_TALON_COMPANY_MERCENARIES_DEFAULT_1</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -8539,8 +8539,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_NUKA_COLA_CEO_7</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_NUKA_COLA_CEO_7</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_NEW_CLASSIC_NUKA_COLA_COMPANY_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EXECUTIVE_NEW_CLASSIC_NUKA_COLA_COMPANY_DEFAULT_1</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -8709,7 +8709,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ENVOY_ENCLAVE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ENVOY_ENCLAVE_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -8878,7 +8878,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ENVOY_GHOUL</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ENVOY_GHOUL_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -9047,7 +9047,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ENVOY_BOS</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ENVOY_BOS_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -9216,7 +9216,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ENVOY_MUTANT</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ENVOY_MUTANT_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -9385,7 +9385,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ENVOY_RAIDERS</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ENVOY_RAIDERS_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -9554,7 +9554,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ENVOY_TRIBAL</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ENVOY_TRIBAL_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -9723,7 +9723,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ENVOY_NCR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ENVOY_NCR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -9892,7 +9892,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_TAOIST_POSER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ENVOY_NEW_RENO_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -10061,7 +10061,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_TAOIST_POSER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ENVOY_LEGION_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -10230,7 +10230,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_TAOIST_POSER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ENVOY_VEGAS_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -10754,7 +10754,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ICBM</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ICBM_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_MACHINE</FormationType>
@@ -11010,7 +11010,7 @@
 					<UnitAIType>UNITAI_WORKER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
-
+			
 			</UnitAIs>
 			<NotUnitAIs />
 			<Builds />
@@ -11029,7 +11029,7 @@
 			<PrereqAndCivics>
 
 				<Civic>CIVIC_SCAVENGING</Civic>
-
+			
 			</PrereqAndCivics>
 			<PrereqOrCivics />
 			<iPrereqPopulation>1</iPrereqPopulation>
@@ -11308,7 +11308,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_THIEF_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_SLAVER</FormationType>
@@ -11513,15 +11513,15 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SLAVE_CATCHER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SLAVE_CATCHER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SLAVE_CATCHER_DEFAULT_2</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_SLAVER</FormationType>
@@ -11721,15 +11721,15 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PEOPLE_TRAFFICKER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PEOPLE_TRAFFICKER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PEOPLE_TRAFFICKER_DEFAULT_2</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_SLAVER</FormationType>
@@ -11914,7 +11914,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>8</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WATCH_1</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TOWN_WATCH_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -12123,7 +12123,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_MILITIA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_MILITIA_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -12307,7 +12307,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SHERIFF</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SHERIFF_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_SLAVER</FormationType>
@@ -12515,7 +12515,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_FIGHTER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_FIGHTER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -12731,7 +12731,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SOLDIER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SOLDIER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -13120,7 +13120,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PARTISAN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PARTISAN_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -13316,7 +13316,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PLASMA_MORTAR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PLASMA_MORTAR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -13711,7 +13711,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SNIPER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SNIPER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -13909,7 +13909,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_AMERICAN_NAVY_SEAL</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_COVERT_SNIPER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -14306,7 +14306,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HEAVY_SNIPER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_HEAVY_SNIPER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -14495,7 +14495,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HEAVY_SNIPER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ASSASSIN_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -14702,7 +14702,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SOLDIER_METAL_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SOLDIER_METAL_ARMOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -14902,7 +14902,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_FIGHTER_METAL_ARMORED</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_FIGHTER_METAL_ARMORED_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -15117,7 +15117,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_FIGHTER_COMBAT_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_FIGHTER_COMBAT_ARMOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -15333,7 +15333,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SOLDIER_COMBAT_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SOLDIER_COMBAT_ARMOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -15539,7 +15539,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_STUPID_MUTANT_MACHINE_GUNNER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_STUPID_MUTANT_MACHINE_GUNNER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -15717,7 +15717,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_MEDIC</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_MEDIC_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -15911,7 +15911,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HUMVEE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_HUMVEE_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -16091,7 +16091,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HIGHWAYMAN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_HIGHWAYMAN_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -16269,7 +16269,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_DERIGIBLE_CONVOY</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_DERIGIBLE_CONVOY_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -16467,7 +16467,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SKILLED_FIGHTER_COMBAT_ARMOUR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SKILLED_FIGHTER_COMBAT_ARMOUR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -16657,7 +16657,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_BATTLER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_BATTLER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -16859,7 +16859,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_TALON_COMPANY_MERC</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TALON_COMPANY_MERC_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -17048,7 +17048,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_TALON_COMPANY_MERC</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TALON_COMPANY_KILL_TEAM_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -17830,7 +17830,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_VERTIBIRD_MKI</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_VERTIBIRD_MKI_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -18032,7 +18032,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_VERTIBIRD_MKI</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_POLICE_VERTIBIRD_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -18219,7 +18219,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ELITE_BATTLER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ELITE_BATTLER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -18408,7 +18408,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ELITE_T51B_POWER_ARMOR_WITH_POWER_WEAPONS</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ELITE_T51B_POWER_ARMOR_WITH_POWER_WEAPONS_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -18809,7 +18809,7 @@
 				<iRangedWaveSize>3</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_EMP_SOLDIER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EMP_SOLDIER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -19422,15 +19422,15 @@
 				<iRangedWaveSize>3</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_CITY_GUARD</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_QRF_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_APC_GUARD</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_QRF_DEFAULT_2</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_CITY_GUARD</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_QRF_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -19603,7 +19603,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_DOCTOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_DOCTOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -19843,7 +19843,7 @@
 				<iRangedWaveSize>3</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_LASER_TROOPER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_LASER_TROOPER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -20070,7 +20070,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_LASER_TROOPER_METAL_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_LASER_TROOPER_METAL_ARMOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -20306,7 +20306,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_LASER_TROOPER_COMBAT_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_LASER_TROOPER_COMBAT_ARMOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -20524,7 +20524,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PLASMA_TROOPER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PLASMA_TROOPER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -20742,7 +20742,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PLASMA_TROOPER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SPECIAL_FORCES_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -20926,7 +20926,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HEAVY_GAUSS_GATLING_GUNNER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_HEAVY_GAUSS_GATLING_GUNNER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -21374,15 +21374,15 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_STEALTH_POWER_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_STEALTH_POWER_ARMOR_IN_STEALTH_VERTIBIRD_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_VERTIBIRD_STRIKER_GUNSHIP</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_STEALTH_POWER_ARMOR_IN_STEALTH_VERTIBIRD_DEFAULT_2</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_STEALTH_POWER_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_STEALTH_POWER_ARMOR_IN_STEALTH_VERTIBIRD_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -21579,7 +21579,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PAT52_POWER_ARMOR_WITH_POWER_WEAPON</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PAT52_POWER_ARMOR_WITH_POWER_WEAPON_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -21784,7 +21784,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PAT52_POWER_ARMOR_WITH_MINIGUN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PAT52_POWER_ARMOR_WITH_MINIGUN_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -21984,7 +21984,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PAT52_POWER_ARMOR_WITH_GAUSS_MINIGUN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PAT52_POWER_ARMOR_WITH_GAUSS_MINIGUN_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -22189,7 +22189,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PAT52_POWER_ARMOR_WITH_PLASMA_RIFLE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PAT52_POWER_ARMOR_WITH_PLASMA_RIFLE_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -23221,11 +23221,11 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_VERTIBIRD_TRANSPORT_RANGED</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_VERTIBIRD_TRANSPORT_RANGED_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SOLDIER_REGIMENT_COMBAT_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_VERTIBIRD_TRANSPORT_RANGED_DEFAULT_2</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -23436,11 +23436,11 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_VERTIBIRD_TRANSPORT_MELEE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_VERTIBIRD_TRANSPORT_MELEE_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ELITE_BATTLER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_VERTIBIRD_TRANSPORT_MELEE_DEFAULT_2</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -23655,11 +23655,11 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_VERTIBIRD_TRANSPORT_GUARD</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_VERTIBIRD_TRANSPORT_GUARD_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_TOWN_GUARD_COMBAT_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_VERTIBIRD_TRANSPORT_GUARD_DEFAULT_2</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -23864,7 +23864,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_VERTIBIRD_STRIKER_GUNSHIP</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_VERTIBIRD_STRIKER_GUNSHIP_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -24067,7 +24067,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_LIBERTY_PRIME</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_LIBERTY_PRIME_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -24267,7 +24267,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SOLDIER_REGIMENT_METAL_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SOLDIER_REGIMENT_METAL_ARMOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -24460,7 +24460,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_FIGHTER_METAL_ARMORED</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_FIGHTER_REGIMENT_METAL_ARMOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -24674,7 +24674,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SOLDIER_REGIMENT_COMBAT_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SOLDIER_REGIMENT_COMBAT_ARMOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -24886,7 +24886,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_FIGHTER_COMBAT_ARMOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_FIGHTER_REGIMENT_COMBAT_ARMOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -25071,7 +25071,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PATROL</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PATROL_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_SLAVER</FormationType>
@@ -25253,19 +25253,19 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SOYLENT_GREEN_COLLECTOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_INFANTRY</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SOYLENT_GREEN_COLLECTOR_DEFAULT_2</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_INFANTRY</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SOYLENT_GREEN_COLLECTOR_DEFAULT_2</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SOYLENT_GREEN_COLLECTOR_DEFAULT_3</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_SLAVER</FormationType>
@@ -25468,7 +25468,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PROTECTRON</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PROTECTRON_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -25672,7 +25672,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SENTRY_BOT</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SENTRY_BOT_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -25981,7 +25981,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_MISTER_HANDY</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_MISTER_HANDY_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -26179,7 +26179,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_MISTER_GUTSY</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_MISTER_GUTSY_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -26380,7 +26380,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SECURITRON_MKI</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SECURITRON_MKI_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -26584,7 +26584,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SECURITRON_MKII</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SECURITRON_MKII_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -26766,7 +26766,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_EYEBOT</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_EYEBOT_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -26952,7 +26952,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_DURAFRAME_EYEBOT</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_DURAFRAME_EYEBOT_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27147,7 +27147,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ROBOBRAIN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ROBOBRAIN_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27333,7 +27333,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SUPER_MUTANT_UNARMED</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SUPER_MUTANT_UNARMED_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27532,7 +27532,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_STUPID_MUTANT_FIGHTER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_STUPID_MUTANT_FIGHTER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27729,7 +27729,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_STUPID_MUTANT_FIGHTER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SUPER_MUTANT_FIGHTER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27929,7 +27929,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_STUPID_MUTANT_MACHINE_GUNNER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SUPER_MUTANT_MACHINE_GUNNER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -28126,7 +28126,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_STUPID_MUTANT_PLASMA_GUNNER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SUPER_MUTANT_PLASMA_GUNNER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -28326,7 +28326,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_STUPID_MUTANT_PLASMA_GUNNER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_STUPID_MUTANT_PLASMA_GUNNER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -28523,7 +28523,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_STUPID_MUTANT_MINIGUNNER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_STUPID_MUTANT_MINIGUNNER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -28707,7 +28707,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_STUPID_MUTANT_POWER_WEAPON</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_STUPID_MUTANT_POWER_WEAPON_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -28907,7 +28907,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SUPER_MUTANT_GAUSS_MINIGUN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SUPER_MUTANT_GAUSS_MINIGUN_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -29097,7 +29097,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_AUTO_TURRET_MINIGUN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_AUTO_TURRET_MINIGUN_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -29282,7 +29282,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_AUTO_TURRET_MINIGUN_POPUP</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_AUTO_TURRET_MINIGUN_POPUP_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -29462,7 +29462,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_AUTO_TURRET_GAUSS_MINIGUN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_AUTO_TURRET_GAUSS_MINIGUN_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -29642,7 +29642,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_AUTO_TURRET_GAUSS_MINIGUN_POPUP</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_AUTO_TURRET_GAUSS_MINIGUN_POPUP_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -29834,7 +29834,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_MORTAR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_MORTAR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -30027,7 +30027,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_RPG</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_RPG_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -30228,7 +30228,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_POWER_ARMOR_RPG</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_POWER_ARMOR_RPG_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -30424,7 +30424,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SUPER_MUTANT_RPG</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SUPER_MUTANT_RPG_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -30612,7 +30612,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_MISSILE_LAUNCHER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_MISSILE_LAUNCHER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -30803,7 +30803,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SUPER_MUTANT_MISSILE_LAUNCHER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SUPER_MUTANT_MISSILE_LAUNCHER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -30997,7 +30997,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_POWER_ARMOR_MISSILE_LAUNCHER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_POWER_ARMOR_MISSILE_LAUNCHER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -31183,7 +31183,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_CENTAUR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_CENTAUR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -31394,7 +31394,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_NCRTROOPER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_NCRTROOPER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -31606,7 +31606,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_LEGIONARY</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_LEGIONARY_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -31796,7 +31796,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>8</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_MOBSTER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_MOBSTER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -31969,15 +31969,15 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TRIBAL_SETTLER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TRIBAL_SETTLER_DEFAULT_2</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TRIBAL_SETTLER_DEFAULT_3</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -32171,7 +32171,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_COMBAT_MEDIC_TRUCK</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_COMBAT_MEDIC_TRUCK_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -32386,7 +32386,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_VERTIBIRD_MKI</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_VERTIBIRD_MEDEVAC_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -32577,8 +32577,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TRADE_CARAVAN_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TRADE_CARAVAN_DEFAULT_2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -32785,7 +32785,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SOLDIER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_CARAVAN_GUARD_COMPANY_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -33003,8 +33003,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SPY</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ROYAL_GUARD_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_ROYAL_GUARD_DEFAULT_2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -33210,8 +33210,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SPY</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_CHOSEN_FANATIC_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_CHOSEN_FANATIC_DEFAULT_2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -33426,7 +33426,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_GREAT_POLITICIAN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_GREAT_POLITICIAN_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -33606,8 +33606,8 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_CIVIL_ENGINEER_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_CIVIL_ENGINEER_DEFAULT_2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -33808,8 +33808,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PRIZE_FIGHTER_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PRIZE_FIGHTER_DEFAULT_2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -34014,8 +34014,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PIT_CHAMPION_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_PIT_CHAMPION_DEFAULT_2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -34222,7 +34222,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_NOMAD_BANDIT_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_SLAVER</FormationType>
@@ -34423,7 +34423,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PARTISAN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_RAIDER_LORD_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -34627,7 +34627,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_DOCTOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_MASH_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -34821,9 +34821,9 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</MiddleArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_MILITIA_COMMANDER_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_MILITIA_COMMANDER_DEFAULT_1</LateArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_MILITIA_COMMANDER_DEFAULT_1</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -35013,9 +35013,9 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_DRILL_SERGEANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_DRILL_SERGEANT</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_DRILL_SERGEANT</MiddleArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_DRILL_SERGEANT_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_DRILL_SERGEANT_DEFAULT_1</LateArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_DRILL_SERGEANT_DEFAULT_1</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -35201,7 +35201,7 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_MOBSTER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_GANG_INFILTRATOR_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -35399,7 +35399,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_MOBSTER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_GANG_ENFORCER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_SLAVER</FormationType>
@@ -35587,8 +35587,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SPY</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SECRET_SERVICE_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SECRET_SERVICE_DEFAULT_1</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -35783,7 +35783,7 @@
 				<iRangedWaveSize>3</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_CROSSBOW_ARMED_SURVIVOR</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_SURVIVALISM_HUNTER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -36160,7 +36160,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SHERIFF</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_CITIZEN_POLICE_OFFICER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_SLAVER</FormationType>
@@ -36376,15 +36376,15 @@
 				<iRangedWaveSize>1</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_BOUNTY_HUNTER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVER</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_BOUNTY_HUNTER_DEFAULT_1</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_BOUNTY_HUNTER_DEFAULT_2</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_SLAVER</FormationType>
@@ -36471,7 +36471,7 @@
 					<BuildType>BUILD_SUBJECT_CAGES</BuildType>
 					<bBuild>1</bBuild>
 				</Build>
-
+			
 			</Builds>
 			<ReligionSpreads />
 			<CorporationSpreads />
@@ -36488,7 +36488,7 @@
 			<PrereqAndCivics>
 
 				<Civic>CIVIC_HUMAN_TESTING</Civic>
-
+			
 			</PrereqAndCivics>
 			<PrereqOrCivics />
 			<BonusType>NONE</BonusType>
@@ -36575,8 +36575,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKERMODERN</LateArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TEST_SUBJECT_DEFAULT_1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_BUTTON_UNIT_TEST_SUBJECT_DEFAULT_2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

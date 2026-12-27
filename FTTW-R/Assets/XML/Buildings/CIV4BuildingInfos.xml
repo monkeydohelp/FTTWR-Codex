@@ -13644,7 +13644,7 @@
 			<PrereqTech>TECH_PRINTED_CURRENCY</PrereqTech>
 			<TechTypes />
 			<PrereqAndCivics>
-
+				
 			</PrereqAndCivics>
 			<Bonus>NONE</Bonus>
 			<PrereqBonuses />
@@ -31230,7 +31230,7 @@
 			<PrereqTech>TECH_PRINTED_CURRENCY</PrereqTech>
 			<TechTypes />
 			<PrereqOrCivics>
-
+				
 			</PrereqOrCivics>
 			<Bonus>NONE</Bonus>
 			<PrereqBonuses />
@@ -40746,7 +40746,7 @@
 			<PrereqAndCivics>
 
 				<Civic>CIVIC_HUMAN_TESTING</Civic>
-
+			
 			</PrereqAndCivics>
 			<PrereqVicinityBonuses />
 			<Bonus>NONE</Bonus>
@@ -40854,7 +40854,7 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>5</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceChanges>
 			<ObsoleteSafeCommerceChanges />
 			<CommerceChangeDoubleTimes />
@@ -46259,7 +46259,7 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 		</BuildingInfo>
-
+		
 		<BuildingInfo>
 			<BuildingClass>BUILDINGCLASS_REFUGEE_WORK_CENTER</BuildingClass>
 			<Type>BUILDING_REFUGEE_WORK_CENTER</Type>
@@ -47571,8 +47571,8 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-
-
+					
+						
 			</BuildingInfo>
 	<BuildingInfo>
 			<BuildingClass>BUILDINGCLASS_BOUNTY_OFFICE</BuildingClass>
@@ -47761,8 +47761,8 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-
-
+					
+						
 			</BuildingInfo>
 	<BuildingInfo>
 			<BuildingClass>BUILDINGCLASS_SLAVE_DISTRICT</BuildingClass>
@@ -47950,8 +47950,8 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-
-
+					
+						
 			</BuildingInfo>
 		<BuildingInfo>
 			<BuildingClass>BUILDINGCLASS_SWAP_MEET</BuildingClass>
@@ -50055,7 +50055,7 @@
 			<PrereqAndCivics>
 
 				<Civic>CIVIC_SCAVENGING</Civic>
-
+			
 			</PrereqAndCivics>
 			<PrereqOrCivics />
 			<PrereqVicinityBonuses />
@@ -50165,14 +50165,14 @@
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>2</iYield>
-
+			
 			</YieldChanges>
 			<YieldModifiers>
 
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldModifiers>
 			<CommerceChanges>
 
@@ -50180,7 +50180,7 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceChanges>
 			<ObsoleteSafeCommerceChanges />
 			<CommerceChangeDoubleTimes />
@@ -50190,7 +50190,7 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceModifiers>
 			<GlobalCommerceModifiers />
 			<SpecialistExtraCommerces />
@@ -50272,7 +50272,7 @@
 			<PrereqAndCivics>
 
 				<Civic>CIVIC_SCAVENGING</Civic>
-
+			
 			</PrereqAndCivics>
 			<PrereqOrCivics />
 			<PrereqVicinityBonuses />
@@ -50382,14 +50382,14 @@
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>10</iYield>
-
+			
 			</YieldChanges>
 			<YieldModifiers>
 
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldModifiers>
 			<CommerceChanges>
 
@@ -50397,7 +50397,7 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceChanges>
 			<ObsoleteSafeCommerceChanges />
 			<CommerceChangeDoubleTimes />
@@ -50407,7 +50407,7 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceModifiers>
 			<GlobalCommerceModifiers />
 			<SpecialistExtraCommerces />
@@ -50489,7 +50489,7 @@
 			<PrereqAndCivics>
 
 				<Civic>CIVIC_HUMAN_TESTING</Civic>
-
+			
 			</PrereqAndCivics>
 			<PrereqOrCivics />
 			<PrereqVicinityBonuses />
@@ -50599,14 +50599,14 @@
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldChanges>
 			<YieldModifiers>
 
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldModifiers>
 			<CommerceChanges>
 
@@ -50614,7 +50614,7 @@
 				<iCommerce>4</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceChanges>
 			<ObsoleteSafeCommerceChanges />
 			<CommerceChangeDoubleTimes />
@@ -50624,7 +50624,7 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceModifiers>
 			<GlobalCommerceModifiers />
 			<SpecialistExtraCommerces />
@@ -50717,7 +50717,7 @@
 			<PrereqAndCivics>
 
 				<Civic>CIVIC_SCIENTIFIC_STUDY</Civic>
-
+			
 			</PrereqAndCivics>
 			<PrereqOrCivics />
 			<PrereqVicinityBonuses />
@@ -50827,14 +50827,14 @@
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldChanges>
 			<YieldModifiers>
 
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldModifiers>
 			<CommerceChanges>
 
@@ -50842,7 +50842,7 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceChanges>
 			<ObsoleteSafeCommerceChanges />
 			<CommerceChangeDoubleTimes />
@@ -50852,7 +50852,7 @@
 				<iCommerce>10</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceModifiers>
 			<GlobalCommerceModifiers />
 			<SpecialistExtraCommerces />
@@ -50926,7 +50926,7 @@
 			<PrereqAndCivics>
 
 				<Civic>CIVIC_SCIENTIFIC_STUDY</Civic>
-
+			
 			</PrereqAndCivics>
 			<PrereqOrCivics />
 			<PrereqVicinityBonuses />
@@ -51036,14 +51036,14 @@
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldChanges>
 			<YieldModifiers>
 
 				<iYield>0</iYield>
 				<iYield>10</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldModifiers>
 			<CommerceChanges>
 
@@ -51051,7 +51051,7 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceChanges>
 			<ObsoleteSafeCommerceChanges />
 			<CommerceChangeDoubleTimes />
@@ -51061,7 +51061,7 @@
 				<iCommerce>10</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceModifiers>
 			<GlobalCommerceModifiers />
 			<SpecialistExtraCommerces />
@@ -51139,7 +51139,7 @@
 			<PrereqAndCivics>
 
 				<Civic>CIVIC_MILITARY_SCIENCE</Civic>
-
+			
 			</PrereqAndCivics>
 			<PrereqOrCivics />
 			<PrereqVicinityBonuses />
@@ -51249,14 +51249,14 @@
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldChanges>
 			<YieldModifiers>
 
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldModifiers>
 			<CommerceChanges>
 
@@ -51264,7 +51264,7 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceChanges>
 			<ObsoleteSafeCommerceChanges />
 			<CommerceChangeDoubleTimes />
@@ -51274,7 +51274,7 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceModifiers>
 			<GlobalCommerceModifiers />
 			<SpecialistExtraCommerces />
@@ -51371,7 +51371,7 @@
 			<PrereqAndCivics>
 
 				<Civic>CIVIC_MILITARY_SCIENCE</Civic>
-
+			
 			</PrereqAndCivics>
 			<PrereqOrCivics />
 			<PrereqVicinityBonuses />
@@ -51481,14 +51481,14 @@
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldChanges>
 			<YieldModifiers>
 
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldModifiers>
 			<CommerceChanges>
 
@@ -51496,7 +51496,7 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceChanges>
 			<ObsoleteSafeCommerceChanges />
 			<CommerceChangeDoubleTimes />
@@ -51506,7 +51506,7 @@
 				<iCommerce>20</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceModifiers>
 			<GlobalCommerceModifiers />
 			<SpecialistExtraCommerces />
@@ -51594,7 +51594,7 @@
 			<PrereqAndCivics>
 
 				<Civic>CIVIC_COMPUTER_SIMULATION</Civic>
-
+			
 			</PrereqAndCivics>
 			<PrereqOrCivics />
 			<PrereqVicinityBonuses />
@@ -51704,14 +51704,14 @@
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldChanges>
 			<YieldModifiers>
 
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldModifiers>
 			<CommerceChanges>
 
@@ -51719,7 +51719,7 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceChanges>
 			<ObsoleteSafeCommerceChanges />
 			<CommerceChangeDoubleTimes />
@@ -51729,7 +51729,7 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceModifiers>
 			<GlobalCommerceModifiers />
 			<SpecialistExtraCommerces />
@@ -51813,7 +51813,7 @@
 			<PrereqAndCivics>
 
 				<Civic>CIVIC_COMPUTER_SIMULATION</Civic>
-
+			
 			</PrereqAndCivics>
 			<PrereqOrCivics />
 			<PrereqVicinityBonuses />
@@ -51923,14 +51923,14 @@
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldChanges>
 			<YieldModifiers>
 
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
-
+			
 			</YieldModifiers>
 			<CommerceChanges>
 
@@ -51938,7 +51938,7 @@
 				<iCommerce>10</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceChanges>
 			<ObsoleteSafeCommerceChanges />
 			<CommerceChangeDoubleTimes />
@@ -51948,7 +51948,7 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-
+			
 			</CommerceModifiers>
 			<GlobalCommerceModifiers />
 			<SpecialistExtraCommerces />
