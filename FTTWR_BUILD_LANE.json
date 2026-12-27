@@ -1127,15 +1127,15 @@
   },
   "latest_unit_button_art_candidate": {
     "date": "2026-12-27",
-    "scope": "Promote the complete current Test unit-button set across faction art styles and the custom build popup. Keep Heavy Machine Gunner and Heavy Gatling Gunner concepts out of runtime art.",
-    "static_validation": "231 Assets/XML files parse. 677 unique UnitArtInfo Type values have no duplicates; 181 custom UnitButtonArt paths resolve; 362 DDS files form 181 64px/128px pairs and validate as DXT3. All UnitInfo and unit-art-style references resolve. The two Heavy concept units use their original art definitions.",
-    "runtime_verification": "The game was not launched after this sync. Startup and in-game icon rendering remain pending human validation.",
-    "predeploy_backup": "DevKit/Backups/20261227-unit-button-promotion-predeploy-01"
+    "scope": "Promote two additional unit button sets, Heavy Machine Gunner and Heavy Gatling Gunner, added to the latest Test build. The current runtime set is 183 unit button types across faction art styles and the custom build popup.",
+    "static_validation": "231 Assets/XML files parse. 183 custom UnitButtonArt paths resolve; 366 DDS files form 183 64px/128px pairs and validate as DXT3. All ArtDefine, UnitInfo, and unit-art-style references resolve with no duplicate ArtDefine Type values.",
+    "runtime_verification": "The game was not launched after this sync. Startup and in-game rendering of the two new buttons remain pending human validation.",
+    "predeploy_backup": "DevKit/Backups/20261227-two-unit-buttons-predeploy-01"
   },
   "latest_stable_promotion_candidate": {
     "date": "2026-12-27",
     "candidate_base_commit": "77961b22f02091b454c52dc916a6ce50c7d9fda0",
     "runtime_dll_sha256": "0E19E58159971E64E43C32294F06E49385F4BA92F3603818F2A4D5995B38809D",
-    "promotion_status": "Stable branch and installed Stable package now contain this candidate. GitHub main and stable were updated; the corrected Stable package still needs a human launch check."
+    "promotion_status": "The two additional Test unit buttons are staged for Stable and both GitHub lanes. Static checks pass; Stable startup after this sync remains pending."
   }
 }
