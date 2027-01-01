@@ -86,7 +86,7 @@ class CvPediaLeader:
 		self.top.addPediaPanel(screen,  panelName, CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_CIV", ()), "", False, true, self.X_CIV, self.Y_CIV, self.W_CIV, self.H_CIV, PanelStyles.PANEL_STYLE_MAIN_BLACK50 )
 		for iCiv in xrange(gc.getNumCivilizationInfos()):
 			if gc.getCivilizationInfo(iCiv).isLeaders(self.iLeader):
-				screen.attachImageButton( panelName, "", gc.getCivilizationInfo(iCiv).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIV, iCiv, 1, False )
+				screen.attachImageButton( panelName, "", gc.getCivilizationInfo(iCiv).getButton(), GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIV, iCiv, 1, False )
 													
 	def placeTraits(self):
 		screen = self.top.getScreen()
@@ -104,7 +104,7 @@ class CvPediaLeader:
 			screen.attachImageButton( panelName, "", gc.getCivicInfo(iCivic).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, iCivic, 1, False )
 		iReligion = gc.getLeaderHeadInfo(self.iLeader).getFavoriteReligion()
 		if iReligion > -1:
-			screen.attachImageButton( panelName, "", gc.getReligionInfo(iReligion).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_RELIGION, iReligion, 1, False )
+			screen.attachImageButton( panelName, "", gc.getReligionInfo(iReligion).getButton(), GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_RELIGION, iReligion, 1, False )
 	def placeHistory(self):
 		screen = self.top.getScreen()
 		self.top.addPediaPanel(screen, self.top.getNextWidgetName(), CyTranslator().getText("TXT_KEY_CIVILOPEDIA_HISTORY", ()), "", true, true, self.X_CIV, self.Y_HISTORY, self.W_HISTORY, self.H_HISTORY, PanelStyles.PANEL_STYLE_MAIN_BLACK50 )

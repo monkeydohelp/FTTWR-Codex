@@ -3,13 +3,15 @@ import CvUtil
 import ScreenInput
 gc = CyGlobalContext()
 
-TEXTURE_SIZE = 24
+TEXTURE_SIZE = 36
+TECH_BUTTON_SIZE = 64
+TECH_BUTTON_GAP = 6
 X_START = 6
 X_INCREMENT = TEXTURE_SIZE + X_START /2
 Y_ROW = 32
 PIXEL_INCREMENT = 7
 BOX_WIDTH = 0
-BOX_HEIGHT = TEXTURE_SIZE * 3
+BOX_HEIGHT = TECH_BUTTON_SIZE + TEXTURE_SIZE + 8
 BOX_Y_SPACING = 10		## Min Vertical Panel Spacing
 BOX_X_SPACING = X_INCREMENT * 3
 
@@ -177,7 +179,7 @@ class CvPediaTechTree:
 		iMax = 0
 		for iTech in xrange(gc.getNumTechInfos()):
 			iMax = max(iMax, len(self.TechBenefits[iTech]))
-		iMax += 2
+		iMax += 3
 		BOX_WIDTH = PIXEL_INCREMENT * 3 + (X_INCREMENT * iMax)
 
 	def interfaceScreen(self):
@@ -221,11 +223,11 @@ class CvPediaTechTree:
 				szTechString += CyTranslator().getText(self.Advisors[iAdvisor], ())
 				iAdjustment = 3
 			szTechString += Info.getDescription() + "</font>"
-			screen.setLabelAt(szTechID, szTechRecord, szTechString, CvUtil.FONT_LEFT_JUSTIFY, iX + iAdjustment + (X_INCREMENT * 2), iY + 6, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, i, -1)
+			screen.setLabelAt(szTechID, szTechRecord, szTechString, CvUtil.FONT_LEFT_JUSTIFY, iX + TECH_BUTTON_SIZE + iAdjustment + TECH_BUTTON_GAP, iY + 6, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, i, -1)
 			screen.setActivation( szTechID, ActivationTypes.ACTIVATE_MIMICPARENTFOCUS )
 			szTechButtonID = "TechButtonID" + str(i)
-			screen.addDDSGFCAt( szTechButtonID, szTechRecord, Info.getButton(), iX + 6, iY + 6, TEXTURE_SIZE + X_INCREMENT, TEXTURE_SIZE + X_INCREMENT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, i, -1, False )
-			fX = X_START + (X_INCREMENT * 2)
+			screen.addDDSGFCAt( szTechButtonID, szTechRecord, Info.getButton(), iX + 6, iY + 6, TECH_BUTTON_SIZE, TECH_BUTTON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, i, -1, False )
+			fX = TECH_BUTTON_SIZE + X_START + TECH_BUTTON_GAP
 
 			for j in xrange(len(self.TechBenefits[i])):
 				sType = self.TechBenefits[i][j][0]

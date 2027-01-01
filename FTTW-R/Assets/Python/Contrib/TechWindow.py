@@ -147,7 +147,7 @@ class CvTechSplashScreen:
 		szIconPanel = "IconPanel"
 		screen.addPanel( szIconPanel, "", "", true, true,
 			self.X_ICON_PANEL, self.Y_ICON_PANEL, self.W_UPPER_PANEL-(self.iMarginSpace * 2), self.H_UPPER_PANEL-(self.iMarginSpace * 4), PanelStyles.PANEL_STYLE_MAIN_TAN15 )
-		screen.setStyle(szIconPanel, "Panel_TechDiscover_Style")
+		screen.setStyle(szIconPanel, "Panel_Black25_Style")
 		
 		# Icon Panel
 		szIconPanel = "IconPanelGlow"

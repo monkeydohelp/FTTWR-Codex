@@ -162,7 +162,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_DEATHCLAW_DEN_PEDIA</Tag>
-		<English>A wilderness lair associated with Golden Gecko habitat. The Fallout data configures it to produce barbarian Deathclaws. Lair unit spawning has not yet been confirmed, so map placement and difficulty-based rates remain to be checked.</English>
+		<English>A wilderness lair associated with Golden Gecko habitat. The Fallout data configures it to produce barbarian Deathclaws. FTTW-R has not yet shown lair unit spawns, so map placement and difficulty-based rates remain to be checked.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_FARMSTEAD</Tag>
@@ -310,7 +310,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_RAD_BEAR_DEN_PEDIA</Tag>
-		<English>A wilderness lair associated with Gecko habitat. The Fallout data configures it to produce barbarian Mole Rats, despite the Rad Bear name; this mapping is preserved pending content review. Lair unit spawning has not yet been confirmed, so map placement and difficulty-based rates remain to be checked.</English>
+		<English>A wilderness lair associated with Gecko habitat. The Fallout data configures it to produce barbarian Mole Rats, despite the Rad Bear name; this mapping is preserved pending content review. FTTW-R has not yet shown lair unit spawns, so map placement and difficulty-based rates remain to be checked.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_RAD_SCORPION_DEN</Tag>
@@ -318,7 +318,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_RAD_SCORPION_DEN_PEDIA</Tag>
-		<English>A wilderness lair associated with Fire Gecko habitat. The Fallout data configures it to produce barbarian Rad Scorpions. Lair unit spawning has not yet been confirmed, so map placement and difficulty-based rates remain to be checked.</English>
+		<English>A wilderness lair associated with Fire Gecko habitat. The Fallout data configures it to produce barbarian Rad Scorpions. FTTW-R has not yet shown lair unit spawns, so map placement and difficulty-based rates remain to be checked.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_RAD_SPIDER_DEN</Tag>
@@ -326,7 +326,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_RAD_SPIDER_DEN_PEDIA</Tag>
-		<English>A wilderness lair associated with Iguana habitat. The Fallout data configures it to produce barbarian Giant Ants, despite the Rad Spider name; this mapping is preserved pending content review. Lair unit spawning has not yet been confirmed, so map placement and difficulty-based rates remain to be checked.</English>
+		<English>A wilderness lair associated with Iguana habitat. The Fallout data configures it to produce barbarian Giant Ants, despite the Rad Spider name; this mapping is preserved pending content review. FTTW-R has not yet shown lair unit spawns, so map placement and difficulty-based rates remain to be checked.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_SCAVENGER_BASE</Tag>
@@ -7793,7 +7793,7 @@
 	<TEXT>
 		<!-- Human Testing -->
 		<Tag>TXT_KEY_CIVIC_HUMAN_TESTING_HELP</Tag>
-		<English>Requires Basic Medicine. Human Testing does not allow Slavery: activate Slavery or Penal Labour as well to process captive counts. Testing Facilities provide +4 Research, 5 Scientist and 5 Doctor slots, −2 Health and −2 Happiness, +2 Research per Scientist, and +2 Health per Doctor. Prepare Lab Rat consumes one captive count, grants 100 Research, and creates a Test Subject. Subject Cages generate one Test Subject per 10 worked turns while Human Testing is active.</English>
+		<English>Requires Basic Medicine. Human Testing does not allow Slavery: activate Slavery or Penal Labour as well to process captive counts. Testing Facilities provide +4 Research, 5 Scientist and 5 Doctor slots, -2 Health and -2 Happiness, +2 Research per Scientist, and +2 Health per Doctor. Prepare Lab Rat consumes one captive count, grants 100 Research, and creates a Test Subject. Subject Cages generate one Test Subject per 10 worked turns while Human Testing is active.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_MERCANTILISM_PEDIA</Tag>
@@ -16478,19 +16478,19 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 		<Spanish>Constrúyelo donde sea útil la producción local de especialistas sin hogar o tener puestos de artista. No requiere un centro de ayuda para refugiados.</Spanish>
 	</TEXT>	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LOCAL_SPECIALIST_PER</Tag>
-		<English>per %s in this city</English>
-		<French>par %s dans cette ville</French>
-		<German>pro %s in dieser Stadt</German>
-		<Italian>per %s in questa città</Italian>
-		<Spanish>por %s en esta ciudad</Spanish>
+		<English>per [COLOR_UNIT_TEXT]%s1_SpecialistLink[COLOR_REVERT] in this city</English>
+		<French>par [COLOR_UNIT_TEXT]%s1_SpecialistLink[COLOR_REVERT] dans cette ville</French>
+		<German>pro [COLOR_UNIT_TEXT]%s1_SpecialistLink[COLOR_REVERT] in dieser Stadt</German>
+		<Italian>per [COLOR_UNIT_TEXT]%s1_SpecialistLink[COLOR_REVERT] in questa città</Italian>
+		<Spanish>por [COLOR_UNIT_TEXT]%s1_SpecialistLink[COLOR_REVERT] en esta ciudad</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LOCAL_SPECIALIST_CONTEXT</Tag>
-		<English>%s in this city</English>
-		<French>%s dans cette ville</French>
-		<German>%s in dieser Stadt</German>
-		<Italian>%s in questa città</Italian>
-		<Spanish>%s en esta ciudad</Spanish>
+		<English>[COLOR_UNIT_TEXT]%s1_SpecialistLink[COLOR_REVERT] in this city</English>
+		<French>[COLOR_UNIT_TEXT]%s1_SpecialistLink[COLOR_REVERT] dans cette ville</French>
+		<German>[COLOR_UNIT_TEXT]%s1_SpecialistLink[COLOR_REVERT] in dieser Stadt</German>
+		<Italian>[COLOR_UNIT_TEXT]%s1_SpecialistLink[COLOR_REVERT] in questa città</Italian>
+		<Spanish>[COLOR_UNIT_TEXT]%s1_SpecialistLink[COLOR_REVERT] en esta ciudad</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SURVIVALISM_SMOKEHOUSE</Tag>
@@ -17029,7 +17029,7 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_COMPUTER_SIMULATION_STRATEGY</Tag>
-		<English>Build Neural Simulators to make Homeless specialists productive and pursue the Radio-gated Behavioral Model. Pair with Robotic Armies for a combined +40% Robot unit production modifier.</English>
+		<English>Build Neural Simulators to make Homeless specialists productive and generate connected Behavioural Model resources. Radio unlocks the resource-scaling Neural Command Nexus, which adds +10 Research and +4 Gold per connected copy in its city. Pair with Robotic Armies for a combined +40% Robot unit production modifier.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SIFTERS_YARD</Tag>
@@ -17121,23 +17121,31 @@ The assembled tribes whooped and roared brandishing their weapons as they scatte
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NEURAL_SIMULATOR_PEDIA</Tag>
-		<English>A Computer Simulation facility that adds 5 Research and 5 Gold for every Homeless specialist in the city, at the cost of 1 Happiness per Homeless specialist.</English>
+		<English>A Computer Simulation facility that produces one connected Behavioural Model bonus resource and adds +5 Research and +5 Gold for each Homeless specialist in the city, at the cost of 1 Happiness per Homeless specialist.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NEURAL_SIMULATOR_STRATEGY</Tag>
-		<English>Requires Mass Religion and Computer Simulation. It is available in each city and improves Homeless specialists locally.</English>
+		<English>Requires Mass Religion and Computer Simulation. It can be built in each city and adds one Behavioural Model resource to the connected trade network.</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_BEHAVIORAL_MODEL</Tag>
-		<English>Behavioral Model</English>
+		<Tag>TXT_KEY_BUILDING_NEURAL_COMMAND_NEXUS</Tag>
+		<English>Neural Command Nexus</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_BEHAVIORAL_MODEL_PEDIA</Tag>
-		<English>A Radio-era National Wonder for Computer Simulation that provides +10 Research and +4 Gold.</English>
+		<Tag>TXT_KEY_BUILDING_NEURAL_COMMAND_NEXUS_PEDIA</Tag>
+		<English>A resource-scaling National Wonder for Computer Simulation, available with Radio. Each connected Behavioural Model resource adds +10 Research and +4 Gold in this city. The Nexus can be built before a resource copy is connected and does not consume copies.</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_BEHAVIORAL_MODEL_STRATEGY</Tag>
+		<Tag>TXT_KEY_BUILDING_NEURAL_COMMAND_NEXUS_STRATEGY</Tag>
 		<English>Requires Radio and Computer Simulation. Only one may be built by each player.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_BEHAVIOURAL_MODEL</Tag>
+		<English>Behavioural Model</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_BEHAVIOURAL_MODEL_PEDIA</Tag>
+		<English>A predictive model generated by Neural Simulators and shared through the connected trade network. The resource-scaling Neural Command Nexus gains output for each connected copy and does not consume them.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TEST_SUBJECT</Tag>

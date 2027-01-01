@@ -110,7 +110,7 @@ class CvDawnOfMan:
 		if not isLaterEraStart:
 			szHeaderPanel = "DawnOfManHeaderPanel"
 			screen.addPanel( szHeaderPanel, "", "", true, false,
-				self.X_HEADER_PANEL, self.Y_HEADER_PANEL, self.W_HEADER_PANEL, self.H_HEADER_PANEL, PanelStyles.PANEL_STYLE_DAWNTOP )
+				self.X_HEADER_PANEL, self.Y_HEADER_PANEL, self.W_HEADER_PANEL, self.H_HEADER_PANEL, PanelStyles.PANEL_STYLE_MAIN )
 		
 		# Bottom
 		szTextPanel = "DawnOfManTextPanel"
@@ -122,7 +122,7 @@ class CvDawnOfMan:
 		# Leaderhead graphic
 		szLeaderPanel = "DawnOfManLeaderPanel"
 		screen.addPanel( szLeaderPanel, "", "", true, false,
-			self.X_LEADER_ICON - 3, self.Y_LEADER_ICON - 5, self.W_LEADER_ICON + 6, self.H_LEADER_ICON + 8, PanelStyles.PANEL_STYLE_DAWNTOP )
+			self.X_LEADER_ICON - 3, self.Y_LEADER_ICON - 5, self.W_LEADER_ICON + 6, self.H_LEADER_ICON + 8, PanelStyles.PANEL_STYLE_MAIN )
 		screen.addLeaderheadGFC("LeaderHead", self.player.getLeaderType(), AttitudeTypes.ATTITUDE_PLEASED,
 			self.X_LEADER_ICON + 5, self.Y_LEADER_ICON + 5, self.W_LEADER_ICON - 10, self.H_LEADER_ICON - 10, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		
@@ -139,9 +139,12 @@ class CvDawnOfMan:
 			screen.addPanel( "HeaderText3", "", "", false, true,
 				 self.X_STATS_TEXT, self.Y_STATS_TEXT+30, self.W_TECH, self.H_TECH, PanelStyles.PANEL_STYLE_EMPTY )
 		
+			iTechButton = 0
 			for iTech in range(gc.getNumTechInfos()):
 				if (gc.getCivilizationInfo(self.player.getCivilizationType()).isCivilizationFreeTechs(iTech)):
-					screen.attachImageButton( "HeaderText3", "", gc.getTechInfo(iTech).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, iTech, 1, False )
+					szTechButton = "DawnTechButton" + str(iTech)
+					screen.addDDSGFCAt(szTechButton, "HeaderText3", gc.getTechInfo(iTech).getButton(), iTechButton * 72, 8, 64, 64, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, iTech, 1, False )
+					iTechButton += 1
 			
 		self.Text_BoxText = CyGameTextMgr().parseCivInfos(self.player.getCivilizationType(), True)
 		

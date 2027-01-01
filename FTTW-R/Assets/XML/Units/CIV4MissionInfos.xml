@@ -59,7 +59,7 @@
 			<!-- advc.004k: was 13 -->
 			<iOrderPriority>11</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>Art\Interface\Buttons\Actions\skip.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_SKIP_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_SLEEP</Type>
@@ -83,7 +83,7 @@
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<iOrderPriority>15</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>Art\Interface\Buttons\Actions\sleep.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_SLEEP_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_FORTIFY</Type>
@@ -107,7 +107,7 @@
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<iOrderPriority>15</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>Art\Interface\Buttons\Actions\fortify_mint_noframe_test_20261019.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_FORTIFY_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_PLUNDER</Type>
@@ -130,7 +130,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>Art\Interface\Buttons\Actions\pillage.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_PLUNDER_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_AIRPATROL</Type>
@@ -155,7 +155,7 @@
 			<!-- advc.004k: was 14 -->
 			<iOrderPriority>12</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/Intercept.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,3,2</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_AIRPATROL_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_SEAPATROL</Type>
@@ -180,7 +180,7 @@
 			<!--iOrderPriority>12</iOrderPriority-->
 			<iOrderPriority>12</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,6,16</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_SEAPATROL_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_HEAL</Type>
@@ -205,7 +205,7 @@
 			<!-- advc.004k: was 11 -->
 			<iOrderPriority>14</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>Art\Interface\Buttons\Actions\Heal.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_HEAL_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_SENTRY</Type>
@@ -225,7 +225,7 @@
 			<!-- advc.004k: was 12 -->
 			<iOrderPriority>13</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>Art\Interface\Buttons\Actions\sentry.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_SENTRY_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_AIRLIFT</Type>
@@ -236,7 +236,7 @@
 			<bTarget>0</bTarget>
 			<bBuild>0</bBuild>
 			<bSound>1</bSound>
-			<Button>,Art/Interface/Buttons/Actions/Airlift.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,4,5</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_AIRLIFT_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_NUKE</Type>
@@ -250,7 +250,7 @@
 			<bTarget>0</bTarget>
 			<bBuild>0</bBuild>
 			<bSound>1</bSound>
-			<Button>,Art/Interface/Buttons/Actions/Nuke.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,2</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_NUKE_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_RECON</Type>
@@ -263,7 +263,7 @@
 			<bTarget>0</bTarget>
 			<bBuild>0</bBuild>
 			<bSound>1</bSound>
-			<Button>,Art/Interface/Buttons/Actions/Recon.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,3,6</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_RECON_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_PARADROP</Type>
@@ -275,7 +275,7 @@
 			<bTarget>0</bTarget>
 			<bBuild>0</bBuild>
 			<bSound>1</bSound>
-			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,5,16</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_PARADROP_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_AIRBOMB</Type>
@@ -293,7 +293,7 @@
 				 (Civ4InterfaceModeInfos.xml) gets used. Still, to be
 				 consistent with that file, I'm removing the atlas path
 				 Actions_Builds_LeaderHeads_Specialists_Atlas.dds,5,6. -->
-			<Button>,Art/Interface/Buttons/Actions/Airbomb.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_AIRBOMB_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_RANGE_ATTACK</Type>
@@ -316,7 +316,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/Bombard.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,1</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_RANGE_ATTACK_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_BOMBARD</Type>
@@ -339,7 +339,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/Bombard.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,1</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_RANGE_ATTACK_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_PILLAGE</Type>
@@ -362,7 +362,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>Art\Interface\Buttons\Actions\pillage.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_PLUNDER_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_SABOTAGE</Type>
@@ -385,7 +385,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/Sabotage.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,8,4</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_SABOTAGE_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_DESTROY</Type>
@@ -408,7 +408,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/Destroy.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,6,1</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_DESTROY_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_STEAL_PLANS</Type>
@@ -431,7 +431,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/StealPlans.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,5,5</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_STEAL_PLANS_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_FOUND</Type>
@@ -456,7 +456,7 @@
 			<!-- advc.004k: To keep this button all the way to the right -->
 			<iOrderPriority>4</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/FoundCity.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,1,4</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_FOUND_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_SPREAD</Type>
@@ -523,7 +523,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/Discover.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,1</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_DISCOVER_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_HURRY</Type>
@@ -546,7 +546,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/Hurry.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,3</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_HURRY_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_TRADE</Type>
@@ -569,7 +569,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/Trade.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,3,3</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_TRADE_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_GREAT_WORK</Type>
@@ -592,7 +592,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/GreatWork.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,4,3</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_GREAT_WORK_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_INFILTRATE</Type>
@@ -615,7 +615,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,7,16</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_INFILTRATE_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_GOLDEN_AGE</Type>
@@ -638,7 +638,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/GoldenAge.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,3,4</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_GOLDEN_AGE_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_BUILD</Type>
@@ -671,7 +671,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/TechTree/Nationalism.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,5,10</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_LEAD_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_ESPIONAGE</Type>
@@ -694,7 +694,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,16</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_ESPIONAGE_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_DIE_ANIMATION</Type>
@@ -717,7 +717,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Actions/Bombard.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,1</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_RANGE_ATTACK_64.dds</Button>
 		</MissionInfo>
 		<!--The following missions are simply to link to entity events-->
 		<MissionInfo>
@@ -855,7 +855,7 @@
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<iOrderPriority>12</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>Art/Interface/Buttons/Actions/sell_slave.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_SELL_SLAVE_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_SENTRY_HEAL</Type>
@@ -880,7 +880,7 @@
 			<!-- (advc.004k: Same as HEAL) -->
 			<iOrderPriority>14</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>Art/Interface/Buttons/Actions/Heal.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_HEAL_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_REMOVE_AUTHORITY</Type>
@@ -904,7 +904,7 @@
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<iOrderPriority>13</iOrderPriority>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/Unit_Resource_Atlas.dds,1,7</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_REMOVE_AUTHORITY_64.dds</Button>
 		</MissionInfo>
 	
 		<MissionInfo>
@@ -928,7 +928,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,7,16</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_INFILTRATE_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_PURGE_GANGSTER</Type>
@@ -951,7 +951,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>Art/Interface/Buttons/Promotions/security.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_PURGE_GANGSTER_64.dds</Button>
 		</MissionInfo>
 		<MissionInfo>
 			<Type>MISSION_FORAGE</Type>
@@ -997,7 +997,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>Art/Interface/Buttons/Actions/sell_slave.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_SELL_SLAVE_64.dds</Button>
 		</MissionInfo>
 	<MissionInfo>
 			<Type>MISSION_PREPARE_LAB_RAT</Type>

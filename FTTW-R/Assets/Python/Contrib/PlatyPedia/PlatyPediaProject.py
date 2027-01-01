@@ -17,6 +17,7 @@ class CvPediaProject:
 			self.top.setPediaCommonWidgets()
 
 		self.H_ICON = 150
+		self.PROJECT_BUTTON_SIZE = 112
 		self.W_MAIN_PANE = (self.top.W_ITEMS_PANE - self.top.W_BORDER)/2
 		self.H_MAIN_PANE = 210
 		self.X_ICON = self.top.X_ITEMS_PANE + 30
@@ -44,7 +45,7 @@ class CvPediaProject:
 		screen.setText(self.top.getNextWidgetName(), "Background", self.top.MENU_TEXT, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, screen.getYResolution() - 42, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_PEDIA_MAIN, self.top.PLATYPEDIA_PROJECT, -1)
 		self.top.addPediaPanel(screen,  self.top.getNextWidgetName(), "", "", False, False, self.top.X_ITEMS_PANE, self.top.Y_ITEMS_PANE, self.W_MAIN_PANE, self.H_MAIN_PANE, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
 		self.top.addPediaPanel(screen, self.top.getNextWidgetName(), "", "", false, false, self.X_ICON, self.Y_ICON, self.H_ICON, self.H_ICON, PanelStyles.PANEL_STYLE_MAIN)
-		screen.addDDSGFC(self.top.getNextWidgetName(), gc.getProjectInfo(self.iProject).getButton(), self.X_ICON + self.H_ICON/2 - 64/2, self.Y_ICON + self.H_ICON/2 - 64/2, 64, 64, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.addDDSGFC(self.top.getNextWidgetName(), gc.getProjectInfo(self.iProject).getButton(), self.X_ICON + self.H_ICON/2 - self.PROJECT_BUTTON_SIZE/2, self.Y_ICON + self.H_ICON/2 - self.PROJECT_BUTTON_SIZE/2, self.PROJECT_BUTTON_SIZE, self.PROJECT_BUTTON_SIZE, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		
 		self.placeStats()
 		self.placeRequires()
@@ -86,7 +87,10 @@ class CvPediaProject:
 		self.top.addPediaPanel(screen,  panelName, CyTranslator().getText("TXT_KEY_PEDIA_REQUIRES", ()), "", false, true, self.top.X_ITEMS_PANE, self.Y_REQUIRES, self.W_MAIN_PANE, self.H_REQUIRES, PanelStyles.PANEL_STYLE_MAIN_BLACK50 )
 		iPrereq = gc.getProjectInfo(self.iProject).getTechPrereq()
 		if iPrereq > -1:
-			screen.attachImageButton( panelName, "", gc.getTechInfo(iPrereq).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, iPrereq, 1, False )
+			szButton = gc.getTechInfo(iPrereq).getButton()
+			if "128px" in szButton:
+				szButton = szButton.replace("128px", "64px")
+			screen.attachImageButton( panelName, "", szButton, GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, iPrereq, 1, False )
 
 	def placeSpecial(self):
 		screen = self.top.getScreen()

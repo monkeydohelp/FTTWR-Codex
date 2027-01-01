@@ -14,7 +14,7 @@
 			<LightType>LIGHT_TYPE_SUN</LightType>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<Button>,Art/Interface/Buttons/TerrainFeatures/Ice.dds,Art/Interface/Buttons/BaseTerrain_TerrainFeatures_Atlas.dds,4,3</Button>
+			<Button>Art/Interface/Buttons/TerrainFeatureButtonArt/FEATURE_ICE_64.dds</Button>
 			<FeatureVariety>
 				<FeatureArtPieces>
 					<FeatureArtPiece>
@@ -203,7 +203,7 @@
 			<LightType>LIGHT_TYPE_SUN</LightType>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<Button>,Art/Interface/Buttons/TerrainFeatures/Oasis.dds,Art/Interface/Buttons/BaseTerrain_TerrainFeatures_Atlas.dds,6,3</Button>
+			<Button>Art/Interface/Buttons/TerrainFeatureButtonArt/FEATURE_OASIS_64.dds</Button>
 			<FeatureVariety>
 				<FeatureArtPieces>
 					<FeatureArtPiece>
@@ -245,7 +245,7 @@
 			<LightType>LIGHT_TYPE_SUN</LightType>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<Button>,Art/Interface/Buttons/TerrainFeatures/Forest.dds,Art/Interface/Buttons/BaseTerrain_TerrainFeatures_Atlas.dds,3,3</Button>
+			<Button>Art/Interface/Buttons/TerrainFeatureButtonArt/FEATURE_FOREST_64.dds</Button>
 			<FeatureVariety>
 				<FeatureArtPieces>
 					<FeatureArtPiece>
@@ -456,7 +456,7 @@
 			<LightType>LIGHT_TYPE_SUN</LightType>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<Button>,Art/Interface/Buttons/TerrainFeatures/Fallout.dds,Art/Interface/Buttons/BaseTerrain_TerrainFeatures_Atlas.dds,1,3</Button>
+			<Button>Art/Interface/Buttons/TerrainFeatureButtonArt/FEATURE_FALLOUT_64.dds</Button>
 			<FeatureVariety>
 				<FeatureArtPieces>
 					<FeatureArtPiece>
@@ -477,7 +477,7 @@
 			<LightType>LIGHT_TYPE_SUN</LightType>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<Button>,Art/Interface/Buttons/TerrainFeatures/FloodPlains.dds,Art/Interface/Buttons/BaseTerrain_TerrainFeatures_Atlas.dds,2,3</Button>
+			<Button>Art/Interface/Buttons/TerrainFeatureButtonArt/FEATURE_RAD_WASTE_64.dds</Button>
 			<FeatureVariety>
 				<FeatureArtPieces>
 					<FeatureArtPiece>
@@ -498,7 +498,7 @@
 			<LightType>LIGHT_TYPE_SUN</LightType>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<Button>,Art/Interface/Buttons/TerrainFeatures/Jungle.dds,Art/Interface/Buttons/BaseTerrain_TerrainFeatures_Atlas.dds,5,3</Button>
+			<Button>Art/Interface/Buttons/TerrainFeatureButtonArt/FEATURE_RAD_WEEDS_64.dds</Button>
 			<FeatureVariety>
 				<FeatureArtPieces>
 					<FeatureArtPiece>
@@ -575,7 +575,7 @@
 			<LightType>LIGHT_TYPE_SUN</LightType>
 			<fScale>0.5</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<Button>,Art/Interface/Buttons/Builds/BuildCityRuins.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,8,9</Button>
+			<Button>Art/Interface/Buttons/TerrainFeatureButtonArt/FEATURE_RUINS_64.dds</Button>
 			<FeatureVariety>
 				<FeatureArtPieces>
 					<FeatureArtPiece>
@@ -596,7 +596,7 @@
 			<LightType>LIGHT_TYPE_SUN</LightType>
 			<fScale>1.5</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<Button>Art/Interface/Buttons/TerrainFeatures/vault.dds</Button>
+			<Button>Art/Interface/Buttons/TerrainFeatureButtonArt/FEATURE_VAULT_64.dds</Button>
 			<FeatureVariety>
 				<FeatureArtPieces>
 					<FeatureArtPiece>

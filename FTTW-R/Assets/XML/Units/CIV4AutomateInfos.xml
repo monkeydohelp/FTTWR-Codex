@@ -23,7 +23,7 @@
 			<Command>COMMAND_AUTOMATE</Command>
 			<Automate>AUTOMATE_BUILD</Automate>
 			<bVisible>1</bVisible>
-			<Button>Art/Interface/Buttons/Actions/Automate.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_COMMAND_AUTOMATE_64.dds</Button>
 		</AutomateInfo>
 		<AutomateInfo>
 			<Description>TXT_KEY_ACTION_AUTOMATE_NETWORK</Description>
@@ -41,7 +41,7 @@
 			<Command>COMMAND_AUTOMATE</Command>
 			<Automate>AUTOMATE_NETWORK</Automate>
 			<bVisible>1</bVisible>
-			<Button>Art/Interface/Buttons/Actions/AutomateNetwork.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_AUTOMATE_NETWORK_64.dds</Button>
 		</AutomateInfo>
 		<AutomateInfo>
 			<Description>TXT_KEY_ACTION_AUTOMATE_CITY</Description>
@@ -59,7 +59,7 @@
 			<Command>COMMAND_AUTOMATE</Command>
 			<Automate>AUTOMATE_CITY</Automate>
 			<bVisible>1</bVisible>
-			<Button>Art/Interface/Buttons/Actions/AutomateCity.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_AUTOMATE_CITY_64.dds</Button>
 		</AutomateInfo>
 		<AutomateInfo>
 			<Description>TXT_KEY_ACTION_AUTOMATE_EXPLORE</Description>
@@ -77,7 +77,7 @@
 			<Command>COMMAND_AUTOMATE</Command>
 			<Automate>AUTOMATE_EXPLORE</Automate>
 			<bVisible>1</bVisible>
-			<Button>Art/Interface/Buttons/Actions/Explore.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_AUTOMATE_EXPLORE_64.dds</Button>
 		</AutomateInfo>
 		<AutomateInfo>
 			<Description>TXT_KEY_ACTION_AUTOMATE_RELIGION</Description>
@@ -95,7 +95,7 @@
 			<Command>COMMAND_AUTOMATE</Command>
 			<Automate>AUTOMATE_RELIGION</Automate>
 			<bVisible>1</bVisible>
-			<Button>Art/Interface/Buttons/Actions/Automate.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_COMMAND_AUTOMATE_64.dds</Button>
 		</AutomateInfo>
 		<AutomateInfo>
 			<Description>TXT_KEY_ACTION_AUTOMATE_HUNT</Description>
@@ -113,7 +113,7 @@
 			<Command>COMMAND_AUTOMATE</Command>
 			<Automate>AUTOMATE_HUNT</Automate>
 			<bVisible>1</bVisible>
-			<Button>Art/Interface/Buttons/Actions/Hunt.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_AUTOMATE_HUNT_64.dds</Button>
 		</AutomateInfo>
 	</AutomateInfos>
 </Civ4AutomateInfos>

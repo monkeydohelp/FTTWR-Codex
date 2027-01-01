@@ -18,6 +18,7 @@ class CvPediaTech(CvPediaScreen.CvPediaScreen):
 			self.top.setPediaCommonWidgets()
 
 		self.H_ICON = 150
+		self.TECH_BUTTON_SIZE = 112
 		self.W_MAIN_PANE = (self.top.W_ITEMS_PANE - self.top.W_BORDER)/2
 		self.H_MAIN_PANE = 210
 		self.X_ICON = self.top.X_ITEMS_PANE + 30
@@ -30,14 +31,18 @@ class CvPediaTech(CvPediaScreen.CvPediaScreen):
 
 		self.X_PREREQ = self.top.X_ITEMS_PANE + self.W_MAIN_PANE + self.top.W_BORDER
 		self.Y_PREREQ = self.top.Y_ITEMS_PANE - 20
-		self.H_PREREQ = 110
+		self.H_PREREQ = self.getPrereqPanelHeight()
+		self.H_LEADS_TO = self.getLeadsToPanelHeight()
+		self.H_ENABLED = 110
 
 		self.Y_LEADS_TO = self.Y_PREREQ + self.H_PREREQ + 10
-		self.Y_UNIT_PANE = screen.getYResolution() - self.top.Y_ITEMS_PANE - self.H_PREREQ
+		self.Y_UNIT_PANE = screen.getYResolution() - self.top.Y_ITEMS_PANE - self.H_ENABLED
 		self.Y_QUOTE = self.top.Y_ITEMS_PANE + self.H_MAIN_PANE + 10
-		self.H_HISTORY = self.Y_UNIT_PANE - self.Y_QUOTE - 10
-		self.H_SPECIAL = (self.H_HISTORY - 10) /2
+		self.H_LEFT_STACK = self.Y_UNIT_PANE - self.Y_QUOTE - 10
+		self.H_SPECIAL = (self.H_LEFT_STACK - 10) /2
 		self.Y_SPECIAL = self.Y_QUOTE + self.H_SPECIAL + 10
+		self.Y_HISTORY = self.Y_LEADS_TO + self.H_LEADS_TO + 10
+		self.H_HISTORY = self.Y_UNIT_PANE - self.Y_HISTORY - 10
 
 		szHeader = gc.getTechInfo(self.iTech).getDescription().upper()
 		szHeader = u"<font=4b>" + self.top.color4 + CyTranslator().getText(self.top.sTechIcon, ()) + szHeader + " " + CyTranslator().getText(self.top.sTechIcon, ()) + "</color></font>"
@@ -46,7 +51,7 @@ class CvPediaTech(CvPediaScreen.CvPediaScreen):
 		screen.setText(self.top.getNextWidgetName(), "Background", self.top.MENU_TEXT, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, screen.getYResolution() - 42, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_PEDIA_MAIN, self.top.PLATYPEDIA_TECH, -1)
 		self.top.addPediaPanel(screen,  self.top.getNextWidgetName(), "", "", False, False, self.top.X_ITEMS_PANE, self.top.Y_ITEMS_PANE, self.W_MAIN_PANE, self.H_MAIN_PANE, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
 		self.top.addPediaPanel(screen, self.top.getNextWidgetName(), "", "", false, false, self.X_ICON, self.Y_ICON, self.H_ICON, self.H_ICON, PanelStyles.PANEL_STYLE_MAIN)
-		screen.addDDSGFC(self.top.getNextWidgetName(), gc.getTechInfo(self.iTech).getButton(), self.X_ICON + self.H_ICON/2 - 64/2, self.Y_ICON + self.H_ICON/2 - 64/2, 64, 64, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.addDDSGFC(self.top.getNextWidgetName(), gc.getTechInfo(self.iTech).getButton(), self.X_ICON + self.H_ICON/2 - self.TECH_BUTTON_SIZE/2, self.Y_ICON + self.H_ICON/2 - self.TECH_BUTTON_SIZE/2, self.TECH_BUTTON_SIZE, self.TECH_BUTTON_SIZE, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		
 		self.placeStats()		
 		self.placePrereqs()
@@ -58,6 +63,34 @@ class CvPediaTech(CvPediaScreen.CvPediaScreen):
 		self.placeHistory()
 		self.placeLinks(self.top.iLastScreen == CvScreenEnums.PEDIA_TECH and screen.isActive())
 		self.top.iLastScreen = CvScreenEnums.PEDIA_TECH
+
+	def getTechButtonPanelHeight(self, iButtonCount):
+		if iButtonCount <= 0:
+			return 45
+		iButtonsPerRow = max(1, (self.W_MAIN_PANE - 20) / 150)
+		iRows = (iButtonCount + iButtonsPerRow - 1) / iButtonsPerRow
+		return 150 + (iRows - 1) * 128
+
+	def getPrereqPanelHeight(self):
+		iCount = 0
+		for j in xrange(gc.getNUM_AND_TECH_PREREQS()):
+			if gc.getTechInfo(self.iTech).getPrereqAndTechs(j) > -1:
+				iCount += 1
+		for j in xrange(gc.getNUM_OR_TECH_PREREQS()):
+			if gc.getTechInfo(self.iTech).getPrereqOrTechs(j) > -1:
+				iCount += 1
+		return self.getTechButtonPanelHeight(iCount)
+
+	def getLeadsToPanelHeight(self):
+		iCount = 0
+		for j in xrange(gc.getNumTechInfos()):
+			for k in xrange(gc.getNUM_OR_TECH_PREREQS()):
+				if gc.getTechInfo(j).getPrereqOrTechs(k) == self.iTech:
+					iCount += 1
+			for k in xrange(gc.getNUM_AND_TECH_PREREQS()):
+				if gc.getTechInfo(j).getPrereqAndTechs(k) == self.iTech:
+					iCount += 1
+		return self.getTechButtonPanelHeight(iCount)
 
 	def placeQuote(self):
 		screen = self.top.getScreen()
@@ -94,7 +127,7 @@ class CvPediaTech(CvPediaScreen.CvPediaScreen):
 	def placeLeadsTo(self):
 		screen = self.top.getScreen()
 		panelName = self.top.getNextWidgetName()
-		self.top.addPediaPanel(screen, panelName, CyTranslator().getText("TXT_KEY_PEDIA_LEADS_TO", ()), "", false, true, self.X_PREREQ, self.Y_LEADS_TO, self.W_MAIN_PANE, self.H_PREREQ, PanelStyles.PANEL_STYLE_MAIN_BLACK50 )
+		self.top.addPediaPanel(screen, panelName, CyTranslator().getText("TXT_KEY_PEDIA_LEADS_TO", ()), "", false, true, self.X_PREREQ, self.Y_LEADS_TO, self.W_MAIN_PANE, self.H_LEADS_TO, PanelStyles.PANEL_STYLE_MAIN_BLACK50 )
 		for j in xrange(gc.getNumTechInfos()):
 			for k in range(gc.getNUM_OR_TECH_PREREQS()):
 				iPrereq = gc.getTechInfo(j).getPrereqOrTechs(k)
@@ -151,7 +184,7 @@ class CvPediaTech(CvPediaScreen.CvPediaScreen):
 	def placeUnits(self):
 		screen = self.top.getScreen()
 		panelName = self.top.getNextWidgetName()
-		self.top.addPediaPanel(screen,  panelName, CyTranslator().getText("TXT_KEY_PEDIA_UNITS_ENABLED", ()), "", false, true, self.top.X_ITEMS_PANE, self.Y_UNIT_PANE, self.W_MAIN_PANE, self.H_PREREQ, PanelStyles.PANEL_STYLE_MAIN_BLACK50 )
+		self.top.addPediaPanel(screen,  panelName, CyTranslator().getText("TXT_KEY_PEDIA_UNITS_ENABLED", ()), "", false, true, self.top.X_ITEMS_PANE, self.Y_UNIT_PANE, self.W_MAIN_PANE, self.H_ENABLED, PanelStyles.PANEL_STYLE_MAIN_BLACK50 )
 		for eLoopUnit in xrange(gc.getNumUnitInfos()):
 			if isTechRequiredForUnit(self.iTech, eLoopUnit):
 				szButton = gc.getUnitInfo(eLoopUnit).getButton()
@@ -162,7 +195,7 @@ class CvPediaTech(CvPediaScreen.CvPediaScreen):
 	def placeBuildings(self):
 		screen = self.top.getScreen()
 		panelName = self.top.getNextWidgetName()
-		self.top.addPediaPanel(screen,  panelName, CyTranslator().getText("TXT_KEY_PEDIA_BUILDINGS_ENABLED", ()), "", false, true, self.X_PREREQ, self.Y_UNIT_PANE, self.W_MAIN_PANE, self.H_PREREQ, PanelStyles.PANEL_STYLE_MAIN_BLACK50 )
+		self.top.addPediaPanel(screen,  panelName, CyTranslator().getText("TXT_KEY_PEDIA_BUILDINGS_ENABLED", ()), "", false, true, self.X_PREREQ, self.Y_UNIT_PANE, self.W_MAIN_PANE, self.H_ENABLED, PanelStyles.PANEL_STYLE_MAIN_BLACK50 )
 		for eLoopBuilding in xrange(gc.getNumBuildingInfos()):
 			if isTechRequiredForBuilding(self.iTech, eLoopBuilding):
         				screen.attachImageButton(panelName, "", gc.getBuildingInfo(eLoopBuilding).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, eLoopBuilding, 1, False )
@@ -179,7 +212,7 @@ class CvPediaTech(CvPediaScreen.CvPediaScreen):
 
 	def placeHistory(self):
 		screen = self.top.getScreen()
-		self.top.addPediaPanel(screen, self.top.getNextWidgetName(), CyTranslator().getText("TXT_KEY_CIVILOPEDIA_HISTORY", ()), "", true, true, self.X_PREREQ, self.Y_QUOTE, self.W_MAIN_PANE, self.H_HISTORY, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
+		self.top.addPediaPanel(screen, self.top.getNextWidgetName(), CyTranslator().getText("TXT_KEY_CIVILOPEDIA_HISTORY", ()), "", true, true, self.X_PREREQ, self.Y_HISTORY, self.W_MAIN_PANE, self.H_HISTORY, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
 		szText = ""
 		sStrategy = gc.getTechInfo(self.iTech).getStrategy()
 		if len(sStrategy) and sStrategy.find("TXT_KEY") == -1:
@@ -189,7 +222,7 @@ class CvPediaTech(CvPediaScreen.CvPediaScreen):
 		sPedia = gc.getTechInfo(self.iTech).getCivilopedia()
 		if sPedia.find("TXT_KEY") == -1:
 			szText += sPedia
-		self.top.addPediaBodyText(screen, self.top.getNextWidgetName(), szText, self.X_PREREQ + 10, self.Y_QUOTE + 30, self.W_MAIN_PANE - 20, self.H_HISTORY - 30, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+		self.top.addPediaBodyText(screen, self.top.getNextWidgetName(), szText, self.X_PREREQ + 10, self.Y_HISTORY + 30, self.W_MAIN_PANE - 20, self.H_HISTORY - 30, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 		
 	def placeLinks(self, bRedraw):
 		screen = self.top.getScreen()

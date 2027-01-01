@@ -17,6 +17,7 @@ class CvPediaFeature:
 			self.top.setPediaCommonWidgets()
 
 		self.H_ICON = 150
+		self.SIZE_ICON_BUTTON = 112
 		self.W_MAIN_PANE = (self.top.W_ITEMS_PANE - self.top.W_BORDER)/2
 		self.H_MAIN_PANE = 210
 		self.X_ICON = self.top.X_ITEMS_PANE + 30
@@ -36,8 +37,9 @@ class CvPediaFeature:
 		self.Y_IMPROVEMENT = self.Y_SPECIAL + self.H_SPECIAL + 10
 		self.X_TERRAIN = self.top.X_ITEMS_PANE + self.W_MAIN_PANE + self.top.W_BORDER
 		self.H_TERRAIN = 110
+		self.H_RESOURCE = min(150, max(110, screen.getYResolution() / 7))
 		self.Y_BONUS = self.Y_IMPROVEMENT + self.H_TERRAIN + 10
-		self.Y_HISTORY_PANE = self.Y_BONUS + self.H_TERRAIN + 10
+		self.Y_HISTORY_PANE = self.Y_BONUS + self.H_RESOURCE + 10
 		self.H_HISTORY_PANE = screen.getYResolution() - self.Y_HISTORY_PANE - self.top.Y_ITEMS_PANE
 
 		szHeader = gc.getFeatureInfo(self.iFeature).getDescription().upper()
@@ -47,7 +49,7 @@ class CvPediaFeature:
 		screen.setText(self.top.getNextWidgetName(), "Background", self.top.MENU_TEXT, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, screen.getYResolution() - 42, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_PEDIA_MAIN, self.top.PLATYPEDIA_FEATURE, -1)
 		self.top.addPediaPanel(screen,  self.top.getNextWidgetName(), "", "", False, False, self.top.X_ITEMS_PANE, self.top.Y_ITEMS_PANE, self.W_MAIN_PANE, self.H_MAIN_PANE, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
 		self.top.addPediaPanel(screen, self.top.getNextWidgetName(), "", "", false, false, self.X_ICON, self.Y_ICON, self.H_ICON, self.H_ICON, PanelStyles.PANEL_STYLE_MAIN)
-		screen.addDDSGFC(self.top.getNextWidgetName(), gc.getFeatureInfo(self.iFeature).getButton(), self.X_ICON + self.H_ICON/2 - 64/2, self.Y_ICON + self.H_ICON/2 - 64/2, 64, 64, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.addDDSGFC(self.top.getNextWidgetName(), gc.getFeatureInfo(self.iFeature).getButton(), self.X_ICON + self.H_ICON/2 - self.SIZE_ICON_BUTTON/2, self.Y_ICON + self.H_ICON/2 - self.SIZE_ICON_BUTTON/2, self.SIZE_ICON_BUTTON, self.SIZE_ICON_BUTTON, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		self.placeAnimation(screen)
 
 		self.placeStats()
@@ -78,9 +80,9 @@ class CvPediaFeature:
 		iAnimationInset = self.top.addPediaAnimationFrame(screen, self.top.getNextWidgetName(), self.X_ANIMATION, self.Y_ANIMATION, self.W_MAIN_PANE, self.H_ANIMATION)
 		pPlot = self.getFeaturePreviewPlot()
 		if pPlot:
-			screen.addPlotGraphicGFC(self.top.getNextWidgetName(), self.X_ANIMATION + iAnimationInset, self.Y_ANIMATION + iAnimationInset, self.W_MAIN_PANE - 2 * iAnimationInset, self.H_ANIMATION - 2 * iAnimationInset, pPlot, 300, False, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.addPlotGraphicGFC(self.top.getNextWidgetName(), self.X_ANIMATION + iAnimationInset, self.Y_ANIMATION + iAnimationInset, self.W_MAIN_PANE - 2 * iAnimationInset, self.H_ANIMATION - 2 * iAnimationInset, pPlot, 450, False, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		else:
-			iIconSize = min(96, self.H_ANIMATION - 2 * iAnimationInset)
+			iIconSize = min(128, self.H_ANIMATION - 2 * iAnimationInset)
 			screen.addDDSGFC(self.top.getNextWidgetName(), gc.getFeatureInfo(self.iFeature).getButton(), self.X_ANIMATION + (self.W_MAIN_PANE - iIconSize) / 2, self.Y_ANIMATION + (self.H_ANIMATION - iIconSize) / 2, iIconSize, iIconSize, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 	def getFeaturePreviewPlot(self):
@@ -129,7 +131,7 @@ class CvPediaFeature:
 	def placeBonus(self):
 		screen = self.top.getScreen()
 		panelName = self.top.getNextWidgetName()
-		self.top.addPediaPanel(screen,  panelName, CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_BONUS", ()), "", false, true, self.top.X_ITEMS_PANE, self.Y_BONUS, self.top.W_ITEMS_PANE, self.H_TERRAIN, PanelStyles.PANEL_STYLE_MAIN_BLACK50 )
+		self.top.addPediaPanel(screen,  panelName, CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_BONUS", ()), "", false, true, self.top.X_ITEMS_PANE, self.Y_BONUS, self.top.W_ITEMS_PANE, self.H_RESOURCE, PanelStyles.PANEL_STYLE_MAIN_BLACK50 )
 		for iBonus in xrange(gc.getNumBonusInfos()):
 			BonusInfo = gc.getBonusInfo(iBonus)
 			if BonusInfo.isFeature(self.iFeature):

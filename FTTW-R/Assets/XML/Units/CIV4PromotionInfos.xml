@@ -103,7 +103,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Combat1.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Combat1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_COMBAT2</Type>
@@ -202,7 +202,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Combat2.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Combat2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_COMBAT3</Type>
@@ -301,7 +301,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Combat3.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Combat3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_COMBAT4</Type>
@@ -400,7 +400,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Combat4.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Combat4_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_COMBAT5</Type>
@@ -499,7 +499,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Combat5.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Combat5_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_LEADER</Type>
@@ -598,7 +598,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>,Art/Interface/Buttons/Promotions/Combat5.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,5,10</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PROMOTION_LEADER_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_FIELD_COMMANDER</Type>
@@ -697,7 +697,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_field_commander_128.dds</Button>
 		</PromotionInfo>
 		<!-- K-Mod, special penalty promotion.
 			 advc.905a: iMovesChange set to -1
@@ -845,7 +845,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/tag.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_tag_small_guns_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CITY_GARRISON1</Type>
@@ -916,7 +916,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/CityGarrison1.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/CityGarrison1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_DRILL1</Type>
@@ -1004,7 +1004,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Drill1.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Drill1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BONUS_HTH_DAMAGE_1</Type>
@@ -1091,7 +1091,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Bonus_HtH_Damage_I.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Bonus_HtH_Damage_I_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BONUS_HTH_DAMAGE_2</Type>
@@ -1174,7 +1174,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Bonus_HtH_Damage_II.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Bonus_HtH_Damage_II_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BONUS_HTH_DAMAGE_3</Type>
@@ -1257,7 +1257,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Bonus_HtH_Damage_III.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Bonus_HtH_Damage_III_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BONUS_HTH_ATTACKS_1</Type>
@@ -1345,7 +1345,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/bonus_hth_attacks.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/bonus_hth_attacks_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BONUS_HTH_ATTACKS_2</Type>
@@ -1432,7 +1432,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/bonus_hth_attacks.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/bonus_hth_attacks_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BONUS_HTH_ATTACKS_3</Type>
@@ -1519,7 +1519,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/bonus_hth_attacks.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/bonus_hth_attacks_3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BRUISER</Type>
@@ -1606,7 +1606,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/bruiser.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_bruiser_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_HTH_EVADE_1</Type>
@@ -1714,7 +1714,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/hth_evade.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_hth_evade_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_HTH_EVADE_2</Type>
@@ -1822,7 +1822,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/hth_evade.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_hth_evade_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_HTH_EVADE_3</Type>
@@ -1934,7 +1934,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/hth_evade.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_hth_evade_3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SLAYER</Type>
@@ -2023,7 +2023,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/slayer.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/slayer_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_GRIM_REAPER_S_SPIRIT</Type>
@@ -2111,7 +2111,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/grim_reaper_s_spirit.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/grim_reaper_s_spirit_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BONUS_RNG_DAMAGE_1</Type>
@@ -2199,7 +2199,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/bonus_rng_damage.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_bonus_rng_damage_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BONUS_RNG_DAMAGE_2</Type>
@@ -2286,7 +2286,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/bonus_rng_damage.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_bonus_rng_damage_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BONUS_RNG_DAMAGE_3</Type>
@@ -2373,7 +2373,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/bonus_rng_damage.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_bonus_rng_damage_3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BONUS_RNG_ATTACKS_1</Type>
@@ -2465,7 +2465,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/bonus_rng_attacks.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/bonus_rng_attacks_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BONUS_RNG_ATTACKS_2</Type>
@@ -2557,7 +2557,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/bonus_rng_attacks.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/bonus_rng_attacks_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BONUS_RNG_ATTACKS_3</Type>
@@ -2649,7 +2649,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/bonus_rng_attacks.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/bonus_rng_attacks_3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_DODGER</Type>
@@ -2741,7 +2741,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/dodger.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_dodger_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SHARPSHOOTER</Type>
@@ -2825,7 +2825,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/sharpshooter.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/sharpshooter_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SNIPER</Type>
@@ -2910,7 +2910,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/sniper.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/sniper_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CENTER_MASS</Type>
@@ -2989,7 +2989,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/center_mass.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/center_mass_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_NERVES_OF_STEEL</Type>
@@ -3068,7 +3068,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/nerves_of_steel.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/nerves_of_steel_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_THE_PROFESSIONAL</Type>
@@ -3147,7 +3147,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/the_professional.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/the_professional_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BLOODY_MESS</Type>
@@ -3226,7 +3226,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/bloody_mess.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/bloody_mess_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_RAPID_RELOAD</Type>
@@ -3305,7 +3305,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/rapid_reload.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/rapid_reload_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_URBAN_WARRIOR</Type>
@@ -3384,7 +3384,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/urban_warrior.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/urban_warrior_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_THE_MAYOR</Type>
@@ -3463,7 +3463,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/the_mayor.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/the_mayor_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_TOUGHNESS_1</Type>
@@ -3550,7 +3550,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/toughness_1.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/toughness_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_TOUGHNESS_2</Type>
@@ -3637,7 +3637,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/toughness_2.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/toughness_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_TOUGHNESS_3</Type>
@@ -3724,7 +3724,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/toughness_3.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/toughness_3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BONUS_MOVE_1</Type>
@@ -3811,7 +3811,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/bonus_move.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_bonus_move_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BONUS_MOVE_2</Type>
@@ -3898,7 +3898,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/bonus_move.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_bonus_move_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_PATH_FINDER</Type>
@@ -3985,7 +3985,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/pathfinder.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/pathfinder_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SCOUT</Type>
@@ -4072,7 +4072,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/scout.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/scout_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_EXPLORER</Type>
@@ -4159,7 +4159,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/explorer.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/explorer_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_ENTAMOLOGIST</Type>
@@ -4262,7 +4262,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/entamologist.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/entamologist_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_KAMIKAZE</Type>
@@ -4362,7 +4362,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/kamikaze.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/kamikaze_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SHOCK</Type>
@@ -4458,7 +4458,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/bruiser.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_shock_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_PINCH</Type>
@@ -4550,7 +4550,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/dodger.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_pinch_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_TEAM_PLAYER</Type>
@@ -4646,7 +4646,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/team_player.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/team_player_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CRAZY_BOMBER</Type>
@@ -4738,7 +4738,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/crazy_bomber.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/crazy_bomber_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_DEMOLITION_EXPERT</Type>
@@ -4834,7 +4834,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/demolition_expert.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/demolition_expert_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_AMPHIBIOUS</Type>
@@ -4929,7 +4929,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/amphibious.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/amphibious_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SURVIVALIST</Type>
@@ -5029,7 +5029,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/survivalist.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/survivalist_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BLITZ</Type>
@@ -5104,7 +5104,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/blitz.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/blitz_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_GHOST</Type>
@@ -5191,7 +5191,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/ghost.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/ghost_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_FIRST_AID</Type>
@@ -5286,7 +5286,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/first_aid.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_first_aid_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_DOCTOR</Type>
@@ -5381,7 +5381,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/doctor.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_doctor_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_RANGER_1</Type>
@@ -5476,7 +5476,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/ranger_1.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/ranger_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_RANGER_2</Type>
@@ -5571,7 +5571,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/ranger_2.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/ranger_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_RANGER_3</Type>
@@ -5662,7 +5662,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/ranger_3.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/ranger_3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CAUTIOUS_NATURE</Type>
@@ -5762,7 +5762,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/cautious_nature.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/cautious_nature_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_AWARENESS</Type>
@@ -5871,7 +5871,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/awareness.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/awareness_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SILENT_DEATH</Type>
@@ -5971,7 +5971,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/silent_death.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/silent_death_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BETRAYER</Type>
@@ -6062,7 +6062,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Betrayer.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Betrayer_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SWORD_OF_DESPAIR</Type>
@@ -6157,7 +6157,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/SwordOfDespair.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/SwordOfDespair_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SCOUURGE_OF_THE_WASTES</Type>
@@ -6257,7 +6257,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/ScourgeOfTheWastes.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/ScourgeOfTheWastes_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_DEFENDER</Type>
@@ -6352,7 +6352,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Defender.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Defender_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SHIELD_OF_HOPE</Type>
@@ -6447,7 +6447,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/ShieldOfHope.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/ShieldOfHope_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_GUARDIAN_OF_THE_WASTES</Type>
@@ -6547,7 +6547,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/GuardianOfTheWastes.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/GuardianOfTheWastes_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_ACTION_BOY_1</Type>
@@ -6642,7 +6642,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/action_boy_1.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/action_boy_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_ACTION_BOY_2</Type>
@@ -6737,7 +6737,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/action_boy_2.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/action_boy_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_ACTION_BOY_3</Type>
@@ -6832,7 +6832,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/action_boy_3.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/action_boy_3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_ACTION_BOY_4</Type>
@@ -6932,7 +6932,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/action_boy_4.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/action_boy_4_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_WEAPON_HANDLING_1</Type>
@@ -7019,7 +7019,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/weapon_handling_1.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/weapon_handling_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_WEAPON_HANDLING_2</Type>
@@ -7111,7 +7111,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/weapon_handling_2.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/weapon_handling_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_WEAPON_HANDLING_3</Type>
@@ -7203,7 +7203,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/weapon_handling_3.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/weapon_handling_3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_ACCURACY</Type>
@@ -7270,7 +7270,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Accuracy.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Accuracy_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_FLANKING_1</Type>
@@ -7345,7 +7345,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Flanking1.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Flanking1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_FLANKING_2</Type>
@@ -7420,7 +7420,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Flanking2.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Flanking2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SENTRY</Type>
@@ -7520,7 +7520,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Sentry.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Sentry_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_MOBILITY</Type>
@@ -7591,7 +7591,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Mobility1.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Mobility1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_NAVIGATION_I</Type>
@@ -7666,7 +7666,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Navigation1.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Navigation1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_NAVIGATION_II</Type>
@@ -7741,7 +7741,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Navigation2.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Navigation2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_LEADERSHIP</Type>
@@ -7836,7 +7836,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_leadership_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SILENT_RUNNER</Type>
@@ -7931,7 +7931,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/silent_runner.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/silent_runner_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_BONUS_MOVE</Type>
@@ -8026,7 +8026,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/bonus_move.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_bonus_move_3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_LIFE_GIVER</Type>
@@ -8125,7 +8125,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/life_giver.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/life_giver_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_RANGE1</Type>
@@ -8193,7 +8193,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Range1.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Range1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_RANGE2</Type>
@@ -8260,7 +8260,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Range2.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Range2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_RANGE3</Type>
@@ -8327,7 +8327,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Range3.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Range3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_INTERCEPTION1</Type>
@@ -8394,7 +8394,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Interception1.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Interception1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_INTERCEPTION2</Type>
@@ -8461,7 +8461,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Interception2.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Interception2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_INTERCEPTION3</Type>
@@ -8528,7 +8528,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Interception3.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Interception3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_ACE</Type>
@@ -8595,7 +8595,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Ace.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Ace_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_DISORGANIZED</Type>
@@ -8657,7 +8657,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Disorganized.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Disorganized_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SKILLED_I</Type>
@@ -8725,7 +8725,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Skilled_I.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_skilled_i_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SKILLED_II</Type>
@@ -8793,7 +8793,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Skilled_II.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Skilled_II_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SKILLED_III</Type>
@@ -8861,7 +8861,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Skilled_III.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Skilled_III_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SKILLED_IV</Type>
@@ -8929,7 +8929,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Skilled_IV.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Skilled_IV_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SKILLED_V</Type>
@@ -8997,7 +8997,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Skilled_V.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Skilled_V_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SLAVER_1</Type>
@@ -9089,7 +9089,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Slaver_I.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Slaver_I_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SLAVER_2</Type>
@@ -9157,7 +9157,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Slaver_II.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Slaver_II_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SLAVER_3</Type>
@@ -9225,7 +9225,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Slaver_III.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Slaver_III_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CANNIBAL</Type>
@@ -9325,7 +9325,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Cannibal.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Cannibal_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_TAG_BIG_GUNS</Type>
@@ -9397,7 +9397,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/tag.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_tag_big_guns_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_TAG_ENERGY_WEAPONS</Type>
@@ -9460,7 +9460,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/tag.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_tag_energy_weapons_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_TAG_UNARMED</Type>
@@ -9540,7 +9540,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/tag.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_tag_unarmed_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_TAG_MELEE_WEAPONS</Type>
@@ -9616,7 +9616,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/tag.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_tag_melee_weapons_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_TAG_EXPLOSIVES</Type>
@@ -9704,7 +9704,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/tag.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_tag_explosives_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_TAG_OUTDOORSMAN</Type>
@@ -9792,7 +9792,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/tag.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_tag_outdoorsman_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_TAG_FINESSE</Type>
@@ -9855,7 +9855,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/tag.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_tag_finesse_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_TAG_GOOD_NATURED</Type>
@@ -9952,7 +9952,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/tag.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_tag_good_natured_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_TAG_GRUNT</Type>
@@ -10037,7 +10037,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/tag.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_tag_grunt_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_GHOUL_HUNTER_1</Type>
@@ -10142,7 +10142,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/ghoul.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/ghoul_Hunter_T1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_GHOUL_HUNTER_2</Type>
@@ -10247,7 +10247,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/ghoul.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/ghoul_Hunter_T2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_GHOUL_HUNTER_3</Type>
@@ -10352,7 +10352,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/ghoul.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/ghoul_Hunter_T3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_HUMAN_HUNTER_1</Type>
@@ -10457,7 +10457,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/human.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_human_hunter_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_HUMAN_HUNTER_2</Type>
@@ -10562,7 +10562,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/human.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_human_hunter_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_HUMAN_HUNTER_3</Type>
@@ -10667,7 +10667,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/human.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_human_hunter_3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SUPER_MUTANT_HUNTER_1</Type>
@@ -10772,7 +10772,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/sm.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/super_mutant_Hunter_T1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SUPER_MUTANT_HUNTER_2</Type>
@@ -10877,7 +10877,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/sm.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/super_mutant_Hunter_T2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SUPER_MUTANT_HUNTER_3</Type>
@@ -10982,7 +10982,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/sm.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/super_mutant_Hunter_T3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_DEATHCLAW_HUNTER_1</Type>
@@ -11087,7 +11087,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/dl.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/deathclaw_Hunter_T1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_DEATHCLAW_HUNTER_2</Type>
@@ -11192,7 +11192,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/dl.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/deathclaw_Hunter_T2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_DEATHCLAW_HUNTER_3</Type>
@@ -11297,7 +11297,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/dl.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/deathclaw_Hunter_T3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_ANIMAL_HUNTER_1</Type>
@@ -11402,7 +11402,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/animal.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/animal_Hunter_T1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_ANIMAL_HUNTER_2</Type>
@@ -11507,7 +11507,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/animal.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/animal_Hunter_T2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_ANIMAL_HUNTER_3</Type>
@@ -11612,7 +11612,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/animal.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/animal_Hunter_T3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SECURITY</Type>
@@ -11722,7 +11722,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/security.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_security_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_OPERATIVE</Type>
@@ -11832,7 +11832,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/security.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_operative_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_MILITARY</Type>
@@ -11942,7 +11942,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/security.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_military_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_TREE_HUGGER_COTTAGE</Type>
@@ -12019,7 +12019,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/treehugger_cottage.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/treehugger_cottage_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_TREE_HUGGER_GARDEN</Type>
@@ -12096,7 +12096,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/treehugger_farm.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/treehugger_farm_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_TREE_HUGGER_MINE</Type>
@@ -12173,7 +12173,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/treehugger_mine.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/treehugger_mine_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_DEMORALIZER</Type>
@@ -12251,7 +12251,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Demoralizer.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Demoralizer_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_INDUSTRIAL_ESPIONAGE</Type>
@@ -12329,7 +12329,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/IndustryEspionage.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/IndustryEspionage_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_MARAUDER</Type>
@@ -12407,7 +12407,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Marauder.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Marauder_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_ROAMING_BANDIT</Type>
@@ -12493,7 +12493,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/RoamingBandit.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/RoamingBandit_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SNEAK</Type>
@@ -12571,7 +12571,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Sneak.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/Sneak_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_MURDEROUS_BANDIT</Type>
@@ -12649,7 +12649,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/thug.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_murderous_bandit_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_COMBAT6</Type>
@@ -12748,7 +12748,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Combat6.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/PipBoy_Combat6_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_FORWARD_TRIAGE_I</Type>
@@ -12818,7 +12818,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/first_aid.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_forward_triage_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_FORWARD_TRIAGE_II</Type>
@@ -12888,7 +12888,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/first_aid.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_forward_triage_2_128.dds</Button>
 		</PromotionInfo>
 <PromotionInfo>
 			<Type>PROMOTION_COMBAT_SURGERY_I</Type>
@@ -12958,7 +12958,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/first_aid.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/combat_surgery_1_128.dds</Button>
 		</PromotionInfo>
 <PromotionInfo>
 			<Type>PROMOTION_COMBAT_SURGERY_II</Type>
@@ -13028,7 +13028,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/first_aid.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/combat_surgery_2_128.dds</Button>
 		</PromotionInfo>
 <PromotionInfo>
 			<Type>PROMOTION_COMBAT_SURGERY_III</Type>
@@ -13098,7 +13098,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/first_aid.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/combat_surgery_3_128.dds</Button>
 		</PromotionInfo>
 	<PromotionInfo>
 			<Type>PROMOTION_RAIDERS_INSTINCT</Type>
@@ -13164,7 +13164,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/tag.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_raiders_instinct_128.dds</Button>
 		</PromotionInfo>
 
 		<PromotionInfo>
@@ -13235,7 +13235,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/thug.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_raiders_cut_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_RADIO_RELAY_I</Type>
@@ -13304,7 +13304,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_radio_relay_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_RADIO_RELAY_II</Type>
@@ -13373,7 +13373,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_radio_relay_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_EXPANDED_COMMAND_STAFF_I</Type>
@@ -13442,7 +13442,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_expanded_command_staff_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_EXPANDED_COMMAND_STAFF_II</Type>
@@ -13511,7 +13511,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_expanded_command_staff_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_EXPANDED_COMMAND_STAFF_III</Type>
@@ -13580,7 +13580,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_expanded_command_staff_3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_EXPANDED_COMMAND_STAFF_IV</Type>
@@ -13649,7 +13649,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_expanded_command_staff_4_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_COORDINATED_FIRE_I</Type>
@@ -13718,7 +13718,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_coordinated_fire_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_COORDINATED_FIRE_II</Type>
@@ -13787,7 +13787,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_coordinated_fire_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_COORDINATED_FIRE_III</Type>
@@ -13856,7 +13856,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_coordinated_fire_3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_FORWARD_INSTRUCTION</Type>
@@ -13925,7 +13925,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_forward_instruction_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_FIELD_EXERCISES_I</Type>
@@ -13994,7 +13994,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/field_exercises_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_FIELD_EXERCISES_II</Type>
@@ -14063,7 +14063,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/field_exercises_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_FIELD_EXERCISES_III</Type>
@@ -14132,7 +14132,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Leadership.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/field_exercises_3_128.dds</Button>
 		</PromotionInfo>
 
 		<PromotionInfo>
@@ -14218,7 +14218,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/thug.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_blood_money_128.dds</Button>
 		</PromotionInfo>
 
 		<PromotionInfo>
@@ -14304,7 +14304,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/thug.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_hard_bargain_128.dds</Button>
 		</PromotionInfo>
 
 		<PromotionInfo>
@@ -14390,7 +14390,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/thug.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_protection_racket_128.dds</Button>
 		</PromotionInfo>
 
 		<PromotionInfo>
@@ -14476,7 +14476,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/thug.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_claim_the_block_128.dds</Button>
 		</PromotionInfo>
 
 		<PromotionInfo>
@@ -14562,7 +14562,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/thug.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_persuasion_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_GANG_BUSTING_1</Type>
@@ -14684,7 +14684,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Combat1.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/gang_busting_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_GANG_BUSTING_2</Type>
@@ -14806,7 +14806,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Combat1.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/gang_busting_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_GANG_BUSTING_3</Type>
@@ -14928,7 +14928,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Combat1.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/gang_busting_3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SURVIVALISM_HUNTER_GATE</Type>
@@ -14996,7 +14996,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/tag.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_survivalism_hunter_gate_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_HUNTERS_HARVEST_I</Type>
@@ -15064,7 +15064,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/tag.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_hunters_harvest_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_HUNTERS_HARVEST_II</Type>
@@ -15132,7 +15132,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/tag.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_hunters_harvest_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_HUNTERS_HARVEST_III</Type>
@@ -15200,7 +15200,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/tag.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_hunters_harvest_3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_PUBLIC_CONFIDENCE</Type>
@@ -15270,7 +15270,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/tag.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_public_confidence_128.dds</Button>
 		</PromotionInfo>
 	
 		<PromotionInfo>
@@ -15340,7 +15340,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Skilled_I.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_efficient_labour_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_EFFICIENT_LABOUR_II</Type>
@@ -15409,7 +15409,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Skilled_I.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_efficient_labour_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_EFFICIENT_LABOUR_III</Type>
@@ -15478,7 +15478,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/PipBoy_Skilled_I.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_efficient_labour_3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SUPPLY_NETWORK_I</Type>
@@ -15573,7 +15573,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/doctor.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/supply_network_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SUPPLY_NETWORK_II</Type>
@@ -15668,7 +15668,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/doctor.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/supply_network_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SUPPLY_NETWORK_III</Type>
@@ -15763,7 +15763,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/doctor.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/supply_network_3_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_FORWARD_LOGISTICS_I</Type>
@@ -15858,7 +15858,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/doctor.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_forward_logistics_1_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_FORWARD_LOGISTICS_II</Type>
@@ -15953,7 +15953,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/doctor.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_forward_logistics_2_128.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_FORWARD_LOGISTICS_III</Type>
@@ -16048,6 +16048,6 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/doctor.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/PromotionButtonArt/shared_v1_forward_logistics_3_128.dds</Button>
 		</PromotionInfo>
 	</PromotionInfos></Civ4PromotionInfos>

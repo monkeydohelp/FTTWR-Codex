@@ -39,7 +39,9 @@ class CvPediaUnit:
 		self.H_HISTORY_PANE = max(1, (self.H_LOWER_PANE - 8) / 2)
 		self.H_PROMO_PANE = max(1, self.H_LOWER_PANE - self.H_HISTORY_PANE - 8)
 
-		self.PROMOTION_ICON_SIZE = 32
+		self.UNIT_BUTTON_SIZE = 112
+		self.UNIT_COMBAT_ICON_SIZE = 32
+		self.PROMOTION_ICON_SIZE = 40
 
 		self.X_STATS_PANE = self.X_ICON + self.H_ICON
 		self.Y_STATS_PANE = self.Y_ICON + self.H_ICON /4
@@ -59,7 +61,7 @@ class CvPediaUnit:
 		szButton = gc.getUnitInfo(self.iUnit).getButton()
 		if self.top.iActivePlayer > -1:
 			szButton = gc.getPlayer(self.top.iActivePlayer).getUnitButton(self.iUnit)
-		screen.addDDSGFC(self.top.getNextWidgetName(), szButton, self.X_ICON + self.H_ICON/2 - 64/2, self.Y_ICON + self.H_ICON/2 - 64/2, 64, 64, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.addDDSGFC(self.top.getNextWidgetName(), szButton, self.X_ICON + self.H_ICON/2 - self.UNIT_BUTTON_SIZE/2, self.Y_ICON + self.H_ICON/2 - self.UNIT_BUTTON_SIZE/2, self.UNIT_BUTTON_SIZE, self.UNIT_BUTTON_SIZE, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		iAnimationInset = self.top.addPediaAnimationFrame(screen, self.top.getNextWidgetName(), self.X_ANIMATION, self.Y_ANIMATION, self.W_ANIMATION, self.H_ANIMATION)
 		screen.addUnitGraphicGFC(self.top.getNextWidgetName(), self.iUnit, self.X_ANIMATION + iAnimationInset, self.Y_ANIMATION + iAnimationInset, self.W_ANIMATION - 2 * iAnimationInset, self.H_ANIMATION - 2 * iAnimationInset, WidgetTypes.WIDGET_GENERAL, -1, -1, self.X_ROTATION_ANIMATION, self.Z_ROTATION_ANIMATION, self.SCALE_ANIMATION, True)
 
@@ -77,7 +79,7 @@ class CvPediaUnit:
 		
 		iCombatType = gc.getUnitInfo(self.iUnit).getUnitCombatType()
 		if iCombatType > -1:
-			screen.setImageButton(self.top.getNextWidgetName(), gc.getUnitCombatInfo(iCombatType).getButton(), self.X_STATS_PANE + 5, self.Y_STATS_PANE - 34, self.PROMOTION_ICON_SIZE, self.PROMOTION_ICON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT_COMBAT, iCombatType, 0)
+			screen.setImageButton(self.top.getNextWidgetName(), gc.getUnitCombatInfo(iCombatType).getButton(), self.X_STATS_PANE + 5, self.Y_STATS_PANE - 34, self.UNIT_COMBAT_ICON_SIZE, self.UNIT_COMBAT_ICON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT_COMBAT, iCombatType, 0)
 			screen.setText(self.top.getNextWidgetName(), "", self.top.formatPediaBodyText(gc.getUnitCombatInfo(iCombatType).getDescription(), 4), CvUtil.FONT_LEFT_JUSTIFY, self.X_STATS_PANE + 42, self.Y_STATS_PANE - 30, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT_COMBAT, iCombatType, 0)
 
 		panelName = self.top.getNextWidgetName()
@@ -156,12 +158,18 @@ class CvPediaUnit:
 		
 		iPrereq = gc.getUnitInfo(self.iUnit).getPrereqAndTech()
 		if iPrereq > -1:
-			screen.attachImageButton( panelName, "", gc.getTechInfo(iPrereq).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, iPrereq, 1, False )
+			szButton = gc.getTechInfo(iPrereq).getButton()
+			if "128px" in szButton:
+				szButton = szButton.replace("128px", "64px")
+			screen.attachImageButton( panelName, "", szButton, GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, iPrereq, 1, False )
 				
 		for j in xrange(gc.getDefineINT("NUM_UNIT_AND_TECH_PREREQS")):
 			iPrereq = gc.getUnitInfo(self.iUnit).getPrereqAndTechs(j)
 			if iPrereq > -1:
-				screen.attachImageButton( panelName, "", gc.getTechInfo(iPrereq).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, iPrereq, -1, False )
+				szButton = gc.getTechInfo(iPrereq).getButton()
+				if "128px" in szButton:
+					szButton = szButton.replace("128px", "64px")
+				screen.attachImageButton( panelName, "", szButton, GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, iPrereq, -1, False )
 
 		bFirst = True
 		iPrereq = gc.getUnitInfo(self.iUnit).getPrereqAndBonus()

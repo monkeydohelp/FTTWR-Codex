@@ -7,9 +7,16 @@ import CvScreenEnums
 import CvScreensInterface
 
 TEXTURE_SIZE = 24
+TECH_BENEFIT_SIZE = 36
+TECH_BUTTON_SIZE = 96
+TECH_LABEL_GAP = 12
 X_START = 6
 X_INCREMENT = 27
 Y_ROW = 32
+TECH_BENEFIT_COLUMNS = 7
+TECH_BENEFIT_INCREMENT = TECH_BENEFIT_SIZE + 3
+TECH_BENEFIT_START_X = TECH_BUTTON_SIZE + X_START + TECH_LABEL_GAP
+TECH_BENEFIT_ROW_SPACING = TECH_BENEFIT_SIZE + 2
 
 CIV_HAS_TECH = 0
 CIV_IS_RESEARCHING = 1
@@ -139,9 +146,9 @@ class CvTechChooser:
 # BUG - GP Tech Prefs - end
 
 		self.PIXEL_INCREMENT = 7
-		self.BOX_INCREMENT_WIDTH = 27 # Used to be 33 #Should be a multiple of 3...
-		self.BOX_INCREMENT_HEIGHT = 9 #Should be a multiple of 3...
-		self.BOX_INCREMENT_Y_SPACING = 6 #Should be a multiple of 3...
+		self.BOX_INCREMENT_WIDTH = 33 #Should be a multiple of 3...
+		self.BOX_INCREMENT_HEIGHT = 15 #Should be a multiple of 3...
+		self.BOX_INCREMENT_Y_SPACING = 9 #Should be a multiple of 3...
 		self.BOX_INCREMENT_X_SPACING = 9 #Should be a multiple of 3...
 
 	def getScreen(self):
@@ -220,13 +227,17 @@ class CvTechChooser:
 		else:
 			xPanelWidth = 1024
 		yPanelHeight = 768
+		# Expand upward into the top gap and downward when screen height allows.
+		iVerticalExpansion = min(108, max(0, (screen.getYResolution() - 768) / 2))
+		iBottomExpansion = min(24, max(0, (screen.getYResolution() - 768) / 10))
+		yPanelHeight += iVerticalExpansion + iBottomExpansion
 
 		screen.showWindowBackground( False )
-		screen.setDimensions((screen.getXResolution() - xPanelWidth) / 2, screen.centerY(0), xPanelWidth, yPanelHeight)
+		screen.setDimensions((screen.getXResolution() - xPanelWidth) / 2, screen.centerY(0) - iVerticalExpansion, xPanelWidth, yPanelHeight)
 # BUG - Tech Screen Resolution - end
 
 		screen.addPanel( "TechTopPanel", u"", u"", True, False, 0, 0, xPanelWidth, 55, PanelStyles.PANEL_STYLE_TOPBAR )
-		screen.addDDSGFC("TechBG", ArtFileMgr.getInterfaceArtInfo("SCREEN_BG_OPAQUE").getPath(), 0, 51, xPanelWidth, yPanelHeight - 96, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.addDDSGFC("TechBG", "Art/Interface/Screens/TechChooser/TechChooserBG_DarkGreen_v1.dds", 0, 51, xPanelWidth, yPanelHeight - 96, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		screen.addPanel( "TechBottomPanel", u"", u"", True, False, 0, yPanelHeight - 55, xPanelWidth, 55, PanelStyles.PANEL_STYLE_BOTTOMBAR )
 		screen.setText( "TechChooserExit", "Background", u"<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, xPanelWidth - 30, yPanelHeight - 42, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
 		screen.setActivation( "TechChooserExit", ActivationTypes.ACTIVATE_MIMICPARENTFOCUS )
@@ -262,7 +273,7 @@ class CvTechChooser:
 # BUG - GP Tech Prefs - end
 
 		# Add the Highlight
-		#screen.addDDSGFC( "TechHighlight", ArtFileMgr.getInterfaceArtInfo("TECH_HIGHLIGHT").getPath(), 0, 0, self.getXStart() + 6, 12 + ( self.BOX_INCREMENT_HEIGHT * self.PIXEL_INCREMENT ), WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		#screen.addDDSGFC( "TechHighlight", ArtFileMgr.getInterfaceArtInfo("TECH_HIGHLIGHT").getPath(), 0, 0, self.getXStart() + 6, 16 + ( self.BOX_INCREMENT_HEIGHT * self.PIXEL_INCREMENT ), WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		#screen.hide( "TechHighlight" )
 
 		self.X_SELECT_TAB = 30
@@ -288,12 +299,12 @@ class CvTechChooser:
 
 		screen = self.getScreen()
 
-		self.BOX_INCREMENT_WIDTH = 27 # Used to be 33 #Should be a multiple of 3...
+		self.BOX_INCREMENT_WIDTH = self.getDynamicTechBoxIncrementWidth()
 		self.DrawTechChooser(screen, self.TabPanels[0], True, True, True, True, True, True)
 
 		self.BOX_INCREMENT_WIDTH = 12 # Used to be 33 #Should be a multiple of 3...
 		self.DrawTechChooser(screen, self.TabPanels[1], True, False, True, False, False, True)
-		self.BOX_INCREMENT_WIDTH = 27 # Used to be 33 #Should be a multiple of 3...
+		self.BOX_INCREMENT_WIDTH = self.getDynamicTechBoxIncrementWidth()
 
 	def ShowTab(self):
 #		BugUtil.debug("cvTechChooser: ShowTab")
@@ -371,34 +382,45 @@ class CvTechChooser:
 # BUG - Tech Era Colors - start
 			szTechRecordShadow = sPanelWidget + "TechRecordShadow" + str(i)
 			iShadowOffset = 9
-			screen.attachPanelAt( sPanel, szTechRecordShadow, u"", u"", True, False, PanelStyles.PANEL_STYLE_TECH, iX - 6 + iShadowOffset, iY - 6 + iShadowOffset, self.getXStart() + 6, 12 + ( self.BOX_INCREMENT_HEIGHT * self.PIXEL_INCREMENT ), WidgetTypes.WIDGET_TECH_CHOOSER_ERA, gc.getTechInfo(i).getEra(), -1 )
+			screen.attachPanelAt( sPanel, szTechRecordShadow, u"", u"", True, False, PanelStyles.PANEL_STYLE_MAIN_BLACK50, iX - 6 + iShadowOffset, iY - 6 + iShadowOffset, self.getXStart() + 6, 16 + ( self.BOX_INCREMENT_HEIGHT * self.PIXEL_INCREMENT ), WidgetTypes.WIDGET_TECH_CHOOSER_ERA, gc.getTechInfo(i).getEra(), -1 )
 			self.setTechPanelShadowColor(screen, szTechRecordShadow, gc.getTechInfo(i).getEra())
 			screen.hide( szTechRecordShadow )
 # BUG - Tech Era Colors - end
 
-			screen.attachPanelAt( sPanel, szTechRecord, u"", u"", True, False, PanelStyles.PANEL_STYLE_TECH, iX - 6, iY - 6, self.getXStart() + 6, 12 + ( self.BOX_INCREMENT_HEIGHT * self.PIXEL_INCREMENT ), WidgetTypes.WIDGET_TECH_TREE, i, -1 )
+			screen.attachPanelAt( sPanel, szTechRecord, u"", u"", True, False, PanelStyles.PANEL_STYLE_MAIN_BLACK50, iX - 6, iY - 6, self.getXStart() + 6, 16 + ( self.BOX_INCREMENT_HEIGHT * self.PIXEL_INCREMENT ), WidgetTypes.WIDGET_TECH_TREE, i, -1 )
 			screen.setActivation( szTechRecord, ActivationTypes.ACTIVATE_MIMICPARENTFOCUS)
 			screen.hide( szTechRecord )
+			szTechRecordLearnedFill = sPanelWidget + "TechRecordLearnedFill" + str(i)
+			szTechRecordUnlearnedFill = sPanelWidget + "TechRecordUnlearnedFill" + str(i)
+			iTechFillWidth = self.getXStart() + 6
+			iTechFillHeight = 16 + ( self.BOX_INCREMENT_HEIGHT * self.PIXEL_INCREMENT )
+			screen.addDDSGFCAt( szTechRecordLearnedFill, szTechRecord, "Art/Interface/Screens/TechChooser/TechBox_LearnedFill_v1.dds", 0, 0, iTechFillWidth, iTechFillHeight, WidgetTypes.WIDGET_TECH_TREE, i, -1, False )
+			screen.addDDSGFCAt( szTechRecordUnlearnedFill, szTechRecord, "Art/Interface/Screens/TechChooser/TechBox_UnlearnedFill_v1.dds", 0, 0, iTechFillWidth, iTechFillHeight, WidgetTypes.WIDGET_TECH_TREE, i, -1, False )
+			screen.setActivation( szTechRecordLearnedFill, ActivationTypes.ACTIVATE_MIMICPARENTFOCUS )
+			screen.setActivation( szTechRecordUnlearnedFill, ActivationTypes.ACTIVATE_MIMICPARENTFOCUS )
+			screen.hide( szTechRecordLearnedFill )
+			screen.hide( szTechRecordUnlearnedFill )
 
 			#reset so that it offsets from the tech record's panel
 			iX = 6
 			iY = 6
 
 			if ( gc.getTeam(gc.getPlayer(self.iCivSelected).getTeam()).isHasTech(i) ):
-				screen.setPanelColor(szTechRecord, 85, 150, 87)
+				screen.setPanelColor(szTechRecord, 27, 118, 43)
 				self.aiCurrentState.append(CIV_HAS_TECH)
 			elif ( gc.getPlayer(self.iCivSelected).getCurrentResearch() == i ):
-				screen.setPanelColor(szTechRecord, 104, 158, 165)
+				screen.setPanelColor(szTechRecord, 43, 91, 49)
 				self.aiCurrentState.append(CIV_IS_RESEARCHING)
 			elif ( gc.getPlayer(self.iCivSelected).isResearchingTech(i) ):
-				screen.setPanelColor(szTechRecord, 104, 158, 165)
+				screen.setPanelColor(szTechRecord, 43, 91, 49)
 				self.aiCurrentState.append(CIV_IS_RESEARCHING)
 			elif ( gc.getPlayer(self.iCivSelected).canEverResearch(i) ):
-				screen.setPanelColor(szTechRecord, 100, 104, 160)
+				screen.setPanelColor(szTechRecord, 18, 43, 27)
 				self.aiCurrentState.append(CIV_NO_RESEARCH)
 			else:
-				screen.setPanelColor(szTechRecord, 206, 65, 69)
+				screen.setPanelColor(szTechRecord, 12, 30, 19)
 				self.aiCurrentState.append(CIV_TECH_AVAILABLE)
+			self.setTechBoxFill(screen, sPanelWidget, i, self.aiCurrentState[-1] == CIV_HAS_TECH)
 
 			if bTechName:
 				szTechID = sPanelWidget + "TechID" + str(i)
@@ -407,7 +429,7 @@ class CvTechChooser:
 					szTechString = szTechString + str(gc.getPlayer(self.iCivSelected).getQueuePosition(i)) + ". "
 				szTechString += gc.getTechInfo(i).getDescription()
 				szTechString = szTechString + "</font>"
-				screen.setTextAt( szTechID, szTechRecord, szTechString, CvUtil.FONT_LEFT_JUSTIFY, iX + 6 + X_INCREMENT, iY + 6, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_TECH_TREE, i, -1 )
+				screen.setTextAt( szTechID, szTechRecord, szTechString, CvUtil.FONT_LEFT_JUSTIFY, iX + 6 + TECH_BUTTON_SIZE + TECH_LABEL_GAP, iY + 6, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_TECH_TREE, i, -1 )
 				screen.setActivation( szTechID, ActivationTypes.ACTIVATE_MIMICPARENTFOCUS )
 
 			if bTechIcon:
@@ -426,10 +448,10 @@ class CvTechChooser:
 				#if iReligions == 1:
 				#	szButton = szTechReligionButton
 				# </advc.096>
-				screen.addDDSGFCAt( szTechButtonID, szTechRecord, szButton, iX + 6, iY + 6, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_TECH_TREE, i, -1, False )
+				screen.addDDSGFCAt( szTechButtonID, szTechRecord, szButton, iX + 6, iY + 6, TECH_BUTTON_SIZE, TECH_BUTTON_SIZE, WidgetTypes.WIDGET_TECH_TREE, i, -1, False )
 
 			if bTechDetails:
-				self.addIconsToTechPanel(screen, i, X_START, iX, iY, szTechRecord)
+				self.addIconsToTechPanel(screen, i, TECH_BENEFIT_START_X, iX, iY, szTechRecord)
 
 			if bTechPanel:
 				if BugOpt.isShowTechEra():
@@ -457,8 +479,8 @@ class CvTechChooser:
 			if (eLoopUnit != -1):
 				if (gc.getUnitInfo(eLoopUnit).getPrereqAndTech() == i):
 					szUnitButton = self.getNextWidgetName("Unit")
-					screen.addDDSGFCAt( szUnitButton, szTechRecord, gc.getPlayer(gc.getGame().getActivePlayer()).getUnitButton(eLoopUnit), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, eLoopUnit, 1, True )
-					fX += X_INCREMENT
+					screen.addDDSGFCAt( szUnitButton, szTechRecord, gc.getPlayer(gc.getGame().getActivePlayer()).getUnitButton(eLoopUnit), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, eLoopUnit, 1, True )
+					fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -471,8 +493,8 @@ class CvTechChooser:
 			if (eLoopBuilding != -1):
 				if (gc.getBuildingInfo(eLoopBuilding).getPrereqAndTech() == i):
 					szBuildingButton = self.getNextWidgetName("Building")
-					screen.addDDSGFCAt( szBuildingButton, szTechRecord, gc.getBuildingInfo(eLoopBuilding).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, eLoopBuilding, 1, True )
-					fX += X_INCREMENT
+					screen.addDDSGFCAt( szBuildingButton, szTechRecord, gc.getBuildingInfo(eLoopBuilding).getButton(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, eLoopBuilding, 1, True )
+					fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -486,9 +508,9 @@ class CvTechChooser:
 					# Add obsolete picture here...
 					szObsoleteButton = self.getNextWidgetName("Obsolete")
 					szObsoleteX = self.getNextWidgetName("ObsoleteX")
-					screen.addDDSGFCAt( szObsoleteButton, szTechRecord, gc.getBuildingInfo(eLoopBuilding).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_OBSOLETE, eLoopBuilding, -1, False )
-					screen.addDDSGFCAt( szObsoleteX, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_RED_X").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_OBSOLETE, eLoopBuilding, -1, False )
-					fX += X_INCREMENT
+					screen.addDDSGFCAt( szObsoleteButton, szTechRecord, gc.getBuildingInfo(eLoopBuilding).getButton(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_OBSOLETE, eLoopBuilding, -1, False )
+					screen.addDDSGFCAt( szObsoleteX, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_RED_X").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_OBSOLETE, eLoopBuilding, -1, False )
+					fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -499,9 +521,9 @@ class CvTechChooser:
 				# Add obsolete picture here...
 				szObsoleteButton = self.getNextWidgetName("ObsoleteBonus")
 				szObsoleteX = self.getNextWidgetName("ObsoleteXBonus")
-				screen.addDDSGFCAt( szObsoleteButton, szTechRecord, gc.getBonusInfo(j).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_OBSOLETE_BONUS, j, -1, False )
-				screen.addDDSGFCAt( szObsoleteX, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_RED_X").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_OBSOLETE_BONUS, j, -1, False )
-				fX += X_INCREMENT
+				screen.addDDSGFCAt( szObsoleteButton, szTechRecord, gc.getBonusInfo(j).getButton(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_OBSOLETE_BONUS, j, -1, False )
+				screen.addDDSGFCAt( szObsoleteX, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_RED_X").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_OBSOLETE_BONUS, j, -1, False )
+				fX += TECH_BENEFIT_INCREMENT
 					
 		j = 0
 		k = 0
@@ -512,9 +534,9 @@ class CvTechChooser:
 					# Add obsolete picture here...
 					szObsoleteSpecialButton = self.getNextWidgetName("ObsoleteSpecial")
 					szObsoleteSpecialX = self.getNextWidgetName("ObsoleteSpecialX")
-					screen.addDDSGFCAt( szObsoleteSpecialButton, szTechRecord, gc.getSpecialBuildingInfo(j).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_OBSOLETE_SPECIAL, j, -1, False )
-					screen.addDDSGFCAt( szObsoleteSpecialX, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_RED_X").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_OBSOLETE_SPECIAL, j, -1, False )
-					fX += X_INCREMENT
+					screen.addDDSGFCAt( szObsoleteSpecialButton, szTechRecord, gc.getSpecialBuildingInfo(j).getButton(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_OBSOLETE_SPECIAL, j, -1, False )
+					screen.addDDSGFCAt( szObsoleteSpecialX, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_RED_X").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_OBSOLETE_SPECIAL, j, -1, False )
+					fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -523,8 +545,8 @@ class CvTechChooser:
 		for j in range(gc.getNumRouteInfos()):
 			if ( gc.getRouteInfo(j).getTechMovementChange(i) != 0 ):
 				szMoveButton = self.getNextWidgetName("Move")
-				screen.addDDSGFCAt( szMoveButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_MOVE_BONUS").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_MOVE_BONUS, i, -1, False )
-				fX += X_INCREMENT
+				screen.addDDSGFCAt( szMoveButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_MOVE_BONUS").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_MOVE_BONUS, i, -1, False )
+				fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -533,8 +555,8 @@ class CvTechChooser:
 		for j in range( gc.getNumPromotionInfos() ):
 			if ( gc.getPromotionInfo(j).getTechPrereq() == i ):
 				szPromotionButton = self.getNextWidgetName("Promotion")
-				screen.addDDSGFCAt( szPromotionButton, szTechRecord, gc.getPromotionInfo(j).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_PROMOTION, j, -1, False )
-				fX += X_INCREMENT
+				screen.addDDSGFCAt( szPromotionButton, szTechRecord, gc.getPromotionInfo(j).getButton(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_PROMOTION, j, -1, False )
+				fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -548,8 +570,8 @@ class CvTechChooser:
 				# CvUnitInfo.getEspionagePoints() was added in 319
 				if (GameUtil.getVersion() < 319 or gc.getUnitInfo(eLoopUnit).getEspionagePoints() == 0 or not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_ESPIONAGE)):				
 # BUG - 3.19 No Espionage - end
-					screen.addDDSGFCAt( szFreeUnitButton, szTechRecord, gc.getPlayer(gc.getGame().getActivePlayer()).getUnitButton(eLoopUnit), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_FREE_UNIT, eLoopUnit, i, False )
-					fX += X_INCREMENT
+					screen.addDDSGFCAt( szFreeUnitButton, szTechRecord, gc.getPlayer(gc.getGame().getActivePlayer()).getUnitButton(eLoopUnit), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_FREE_UNIT, eLoopUnit, i, False )
+					fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -557,8 +579,8 @@ class CvTechChooser:
 		# Feature production modifier
 		if ( gc.getTechInfo(i).getFeatureProductionModifier() != 0 ):
 			szFeatureProductionButton = self.getNextWidgetName("FeatureProduction")
-			screen.addDDSGFCAt( szFeatureProductionButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_FEATURE_PRODUCTION").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_FEATURE_PRODUCTION, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szFeatureProductionButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_FEATURE_PRODUCTION").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_FEATURE_PRODUCTION, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -566,8 +588,8 @@ class CvTechChooser:
 		# Worker speed
 		if ( gc.getTechInfo(i).getWorkerSpeedModifier() != 0 ):
 			szWorkerModifierButton = self.getNextWidgetName("Worker")
-			screen.addDDSGFCAt( szWorkerModifierButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_WORKER_SPEED").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_WORKER_RATE, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szWorkerModifierButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_WORKER_SPEED").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_WORKER_RATE, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -575,8 +597,8 @@ class CvTechChooser:
 		# Trade Routes per City change
 		if ( gc.getTechInfo(i).getTradeRoutes() != 0 ):
 			szTradeRouteButton = self.getNextWidgetName("TradeRoutes")
-			screen.addDDSGFCAt( szTradeRouteButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_TRADE_ROUTES").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_TRADE_ROUTES, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szTradeRouteButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_TRADE_ROUTES").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_TRADE_ROUTES, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -584,8 +606,8 @@ class CvTechChooser:
 		# Health Rate bonus from this tech...
 		if ( gc.getTechInfo(i).getHealth() != 0 ):
 			szHealthRateButton = self.getNextWidgetName("HealthRate")
-			screen.addDDSGFCAt( szHealthRateButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_HEALTH").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_HEALTH_RATE, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szHealthRateButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_HEALTH").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_HEALTH_RATE, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -593,8 +615,8 @@ class CvTechChooser:
 		# Happiness Rate bonus from this tech...
 		if ( gc.getTechInfo(i).getHappiness() != 0 ):
 			szHappinessRateButton = self.getNextWidgetName("HappinessRate")
-			screen.addDDSGFCAt( szHappinessRateButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_HAPPINESS").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_HAPPINESS_RATE, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szHappinessRateButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_HAPPINESS").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_HAPPINESS_RATE, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -610,8 +632,8 @@ class CvTechChooser:
 					szFileName = ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_ESPIONAGE").getPath()
 				else:
 					szFileName = ArtFileMgr.getInterfaceArtInfo("INTERFACE_GENERAL_QUESTIONMARK").getPath()
-				screen.addDDSGFCAt( szAdjustButton, szTechRecord, szFileName, iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_ADJUST, i, j, False )
-				fX += X_INCREMENT
+				screen.addDDSGFCAt( szAdjustButton, szTechRecord, szFileName, iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_ADJUST, i, j, False )
+				fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -619,8 +641,8 @@ class CvTechChooser:
 		# Free Techs
 		if ( gc.getTechInfo(i).getFirstFreeTechs() > 0 ):
 			szFreeTechButton = self.getNextWidgetName("FreeTech")
-			screen.addDDSGFCAt( szFreeTechButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_FREETECH").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_FREE_TECH, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szFreeTechButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_FREETECH").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_FREE_TECH, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -629,15 +651,15 @@ class CvTechChooser:
 		if ( gc.getTechInfo(i).isNoFearForSafety() ):
 			screen.addDDSGFCAt("FearForSafety" + str(i), szTechRecord,
 					gc.getMissionInfo(MissionTypes.MISSION_FORTIFY).getButton(),
-					iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE,
+					iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE,
 					WidgetTypes.WIDGET_HELP_NO_FEAR_FOR_SAFETY, i, -1, False )
-			fX += X_INCREMENT
+			fX += TECH_BENEFIT_INCREMENT
 		# </advc.550c>
 		# Line of Sight bonus...
 		if ( gc.getTechInfo(i).isExtraWaterSeeFrom() ):
 			szLOSButton = self.getNextWidgetName("LOS")
-			screen.addDDSGFCAt( szLOSButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_LOS").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_LOS_BONUS, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szLOSButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_LOS").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_LOS_BONUS, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -645,8 +667,8 @@ class CvTechChooser:
 		# Map Center Bonus...
 		if ( gc.getTechInfo(i).isMapCentering() ):
 			szMapCenterButton = self.getNextWidgetName("MapCenter")
-			screen.addDDSGFCAt( szMapCenterButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_MAPCENTER").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_MAP_CENTER, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szMapCenterButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_MAPCENTER").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_MAP_CENTER, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -654,8 +676,8 @@ class CvTechChooser:
 		# Map Reveal...
 		if ( gc.getTechInfo(i).isMapVisible() ):
 			szMapRevealButton = self.getNextWidgetName("MapReveal")
-			screen.addDDSGFCAt( szMapRevealButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_MAPREVEAL").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_MAP_REVEAL, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szMapRevealButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_MAPREVEAL").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_MAP_REVEAL, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -663,8 +685,8 @@ class CvTechChooser:
 		# Map Trading
 		if ( gc.getTechInfo(i).isMapTrading() == True ):
 			szMapTradeButton = self.getNextWidgetName("MapTrade")
-			screen.addDDSGFCAt( szMapTradeButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_MAPTRADING").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_MAP_TRADE, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szMapTradeButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_MAPTRADING").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_MAP_TRADE, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -672,8 +694,8 @@ class CvTechChooser:
 		# Tech Trading
 		if ( gc.getTechInfo(i).isTechTrading() ):
 			szTechTradeButton = self.getNextWidgetName("TechTrade")
-			screen.addDDSGFCAt( szTechTradeButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_TECHTRADING").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_TECH_TRADE, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szTechTradeButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_TECHTRADING").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_TECH_TRADE, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -681,8 +703,8 @@ class CvTechChooser:
 		# Gold Trading
 		if ( gc.getTechInfo(i).isGoldTrading() ):
 			szGoldTradeButton = self.getNextWidgetName("GoldTrade")
-			screen.addDDSGFCAt( szGoldTradeButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_GOLDTRADING").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_GOLD_TRADE, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szGoldTradeButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_GOLDTRADING").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_GOLD_TRADE, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -690,8 +712,8 @@ class CvTechChooser:
 		# Open Borders
 		if ( gc.getTechInfo(i).isOpenBordersTrading() ):
 			szOpenBordersButton = self.getNextWidgetName("OpenBorders")
-			screen.addDDSGFCAt( szOpenBordersButton , szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_OPENBORDERS").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_OPEN_BORDERS, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szOpenBordersButton , szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_OPENBORDERS").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_OPEN_BORDERS, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -699,8 +721,8 @@ class CvTechChooser:
 		# Defensive Pact
 		if ( gc.getTechInfo(i).isDefensivePactTrading() ):
 			szDefensivePactButton = self.getNextWidgetName("DefensivePact")
-			screen.addDDSGFCAt( szDefensivePactButton , szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_DEFENSIVEPACT").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_DEFENSIVE_PACT, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szDefensivePactButton , szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_DEFENSIVEPACT").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_DEFENSIVE_PACT, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -708,8 +730,8 @@ class CvTechChooser:
 		# Permanent Alliance
 		if ( gc.getTechInfo(i).isPermanentAllianceTrading() ):
 			szPermanentAllianceButton = self.getNextWidgetName("PermanentAlliance")
-			screen.addDDSGFCAt( szPermanentAllianceButton , szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_PERMALLIANCE").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_PERMANENT_ALLIANCE, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szPermanentAllianceButton , szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_PERMALLIANCE").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_PERMANENT_ALLIANCE, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -717,8 +739,8 @@ class CvTechChooser:
 		# Vassal States
 		if ( gc.getTechInfo(i).isVassalStateTrading() ):
 			szVassalStateButton = self.getNextWidgetName("VassalState")
-			screen.addDDSGFCAt( szVassalStateButton , szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_VASSAL").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_VASSAL_STATE, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szVassalStateButton , szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_VASSAL").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_VASSAL_STATE, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -726,8 +748,8 @@ class CvTechChooser:
 		# Bridge Building
 		if ( gc.getTechInfo(i).isBridgeBuilding() ):
 			szBuildBridgeButton = self.getNextWidgetName("BuildBridge")
-			screen.addDDSGFCAt( szBuildBridgeButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_BRIDGEBUILDING").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_BUILD_BRIDGE, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szBuildBridgeButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_BRIDGEBUILDING").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_BUILD_BRIDGE, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -735,8 +757,8 @@ class CvTechChooser:
 		# Irrigation unlocked...
 		if ( gc.getTechInfo(i).isIrrigation() ):
 			szIrrigationButton = self.getNextWidgetName("Irrigation")
-			screen.addDDSGFCAt( szIrrigationButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_IRRIGATION").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_IRRIGATION, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szIrrigationButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_IRRIGATION").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_IRRIGATION, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -744,8 +766,8 @@ class CvTechChooser:
 		# Ignore Irrigation unlocked...
 		if ( gc.getTechInfo(i).isIgnoreIrrigation() ):
 			szIgnoreIrrigationButton = self.getNextWidgetName("IgnoreIrrigation")
-			screen.addDDSGFCAt( szIgnoreIrrigationButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_NOIRRIGATION").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_IGNORE_IRRIGATION, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szIgnoreIrrigationButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_NOIRRIGATION").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_IGNORE_IRRIGATION, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -753,8 +775,8 @@ class CvTechChooser:
 		# Coastal Work unlocked...
 		if ( gc.getTechInfo(i).isWaterWork() ):
 			szWaterWorkButton = self.getNextWidgetName("WaterWork")
-			screen.addDDSGFCAt( szWaterWorkButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_WATERWORK").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_WATER_WORK, i, -1, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szWaterWorkButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_WATERWORK").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_WATER_WORK, i, -1, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -782,8 +804,8 @@ class CvTechChooser:
 
 			if (bTechFound == 1):
 				szImprovementButton = self.getNextWidgetName("Improvement")
-				screen.addDDSGFCAt( szImprovementButton, szTechRecord, gc.getBuildInfo(j).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_IMPROVEMENT, i, j, False )
-				fX += X_INCREMENT
+				screen.addDDSGFCAt( szImprovementButton, szTechRecord, gc.getBuildInfo(j).getButton(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_IMPROVEMENT, i, j, False )
+				fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -792,8 +814,8 @@ class CvTechChooser:
 		for j in range( DomainTypes.NUM_DOMAIN_TYPES ):
 			if (gc.getTechInfo(i).getDomainExtraMoves(j) != 0):
 				szDomainExtraMovesButton = self.getNextWidgetName("DomainExtraMoves")
-				screen.addDDSGFCAt( szDomainExtraMovesButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_WATERMOVES").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_DOMAIN_EXTRA_MOVES, i, j, False )
-				fX += X_INCREMENT
+				screen.addDDSGFCAt( szDomainExtraMovesButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_WATERMOVES").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_DOMAIN_EXTRA_MOVES, i, j, False )
+				fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -802,8 +824,8 @@ class CvTechChooser:
 		for j in range(CommerceTypes.NUM_COMMERCE_TYPES):
 			if (gc.getTechInfo(i).getCommerceModifier(j) > 0):
 				szCommerceModifierButton = self.getNextWidgetName("CommerceModifierButton")
-				screen.addDDSGFCAt( szCommerceModifierButton, szTechRecord, gc.getCommerceInfo(j).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_GLOBAL_COMMERCE_MODIFIER, i, j, False )
-				fX += X_INCREMENT
+				screen.addDDSGFCAt( szCommerceModifierButton, szTechRecord, gc.getCommerceInfo(j).getButton(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_GLOBAL_COMMERCE_MODIFIER, i, j, False )
+				fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -823,8 +845,8 @@ class CvTechChooser:
 				if (bestFitSpecialist != SpecialistTypes.NO_SPECIALIST):
 					# Below: using bestFitSpecialist instead of gc.getDefineINT("DEFAULT_SPECIALIST")</advc.002d>
 					szSpecialistCommerceButtonButton = self.getNextWidgetName("SpecialistCommerceButton")
-					screen.addDDSGFCAt( szSpecialistCommerceButtonButton, szTechRecord, gc.getSpecialistInfo(bestFitSpecialist).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_EXTRA_SPECIALIST_COMMERCE, i, j, False )
-					fX += X_INCREMENT
+					screen.addDDSGFCAt( szSpecialistCommerceButtonButton, szTechRecord, gc.getSpecialistInfo(bestFitSpecialist).getButton(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_EXTRA_SPECIALIST_COMMERCE, i, j, False )
+					fX += TECH_BENEFIT_INCREMENT
 				break
 
 		j = 0
@@ -843,16 +865,16 @@ class CvTechChooser:
 				if j == gc.getDefineINT("DEEP_WATER_TERRAIN"):
 					szArtInfoType = "INTERFACE_TECH_DEEPWATERTRADE"
 				# </advc.002d>
-				screen.addDDSGFCAt( szTerrainTradeButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo(szArtInfoType).getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_TERRAIN_TRADE, i, j, False )
-				fX += X_INCREMENT
+				screen.addDDSGFCAt( szTerrainTradeButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo(szArtInfoType).getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_TERRAIN_TRADE, i, j, False )
+				fX += TECH_BENEFIT_INCREMENT
 
 		j = gc.getNumTerrainInfos()	
 		if gc.getTechInfo(i).isRiverTrade():
 			# advc.124: Ability not used currently, but still, for consistency:
 			#and not (gc.getTeam(gc.getPlayer(self.iCivSelected).getTeam()).isRiverTrade()):
 			szTerrainTradeButton = self.getNextWidgetName("TerrainTradeButton")
-			screen.addDDSGFCAt( szTerrainTradeButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_RIVERTRADE").getPath(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_TERRAIN_TRADE, i, j, False )
-			fX += X_INCREMENT
+			screen.addDDSGFCAt( szTerrainTradeButton, szTechRecord, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TECH_RIVERTRADE").getPath(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_TERRAIN_TRADE, i, j, False )
+			fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -861,8 +883,8 @@ class CvTechChooser:
 		for j in range( gc.getNumSpecialBuildingInfos() ):
 			if (gc.getSpecialBuildingInfo(j).getTechPrereq() == i):
 				szSpecialBuilding = self.getNextWidgetName("SpecialBuildingButton")
-				screen.addDDSGFCAt( szSpecialBuilding, szTechRecord, gc.getSpecialBuildingInfo(j).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_SPECIAL_BUILDING, i, j, False )
-				fX += X_INCREMENT
+				screen.addDDSGFCAt( szSpecialBuilding, szTechRecord, gc.getSpecialBuildingInfo(j).getButton(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_SPECIAL_BUILDING, i, j, False )
+				fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -874,8 +896,8 @@ class CvTechChooser:
 				if (gc.getImprovementInfo(j).getTechYieldChanges(i, k)):
 					if ( bFound == False ):
 						szYieldChange = self.getNextWidgetName("YieldChangeButton")
-						screen.addDDSGFCAt( szYieldChange, szTechRecord, gc.getImprovementInfo(j).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_YIELD_CHANGE, i, j, False )
-						fX += X_INCREMENT
+						screen.addDDSGFCAt( szYieldChange, szTechRecord, gc.getImprovementInfo(j).getButton(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_YIELD_CHANGE, i, j, False )
+						fX += TECH_BENEFIT_INCREMENT
 						bFound = True
 
 		j = 0
@@ -885,8 +907,8 @@ class CvTechChooser:
 		for j in range( gc.getNumBonusInfos() ):
 			if (gc.getBonusInfo(j).getTechReveal() == i):
 				szBonusReveal = self.getNextWidgetName("BonusRevealButton")
-				screen.addDDSGFCAt( szBonusReveal, szTechRecord, gc.getBonusInfo(j).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_BONUS_REVEAL, i, j, False )
-				fX += X_INCREMENT
+				screen.addDDSGFCAt( szBonusReveal, szTechRecord, gc.getBonusInfo(j).getButton(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_BONUS_REVEAL, i, j, False )
+				fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -895,8 +917,8 @@ class CvTechChooser:
 		for j in range( gc.getNumCivicInfos() ):
 			if (gc.getCivicInfo(j).getTechPrereq() == i):
 				szCivicReveal = self.getNextWidgetName("CivicRevealButton")
-				screen.addDDSGFCAt( szCivicReveal, szTechRecord, gc.getCivicInfo(j).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_CIVIC_REVEAL, i, j, False )
-				fX += X_INCREMENT
+				screen.addDDSGFCAt( szCivicReveal, szTechRecord, gc.getCivicInfo(j).getButton(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_CIVIC_REVEAL, i, j, False )
+				fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -905,8 +927,8 @@ class CvTechChooser:
 		for j in range( gc.getNumProjectInfos() ):
 			if (gc.getProjectInfo(j).getTechPrereq() == i):
 				szProjectInfo = self.getNextWidgetName("ProjectInfoButton")
-				screen.addDDSGFCAt( szProjectInfo, szTechRecord, gc.getProjectInfo(j).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_PROJECT, j, 1, False )
-				fX += X_INCREMENT
+				screen.addDDSGFCAt( szProjectInfo, szTechRecord, gc.getProjectInfo(j).getButton(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_PROJECT, j, 1, False )
+				fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -915,8 +937,8 @@ class CvTechChooser:
 		for j in range( gc.getNumProcessInfos() ):
 			if (gc.getProcessInfo(j).getTechPrereq() == i):
 				szProcessInfo = self.getNextWidgetName("ProcessInfoButton")
-				screen.addDDSGFCAt( szProcessInfo, szTechRecord, gc.getProcessInfo(j).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_PROCESS_INFO, i, j, False )
-				fX += X_INCREMENT
+				screen.addDDSGFCAt( szProcessInfo, szTechRecord, gc.getProcessInfo(j).getButton(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_PROCESS_INFO, i, j, False )
+				fX += TECH_BENEFIT_INCREMENT
 
 		j = 0
 		k = 0
@@ -929,14 +951,14 @@ class CvTechChooser:
 					szButton = ArtFileMgr.getInterfaceArtInfo("INTERFACE_POPUPBUTTON_RELIGION").getPath()
 				else:
 					szButton = gc.getReligionInfo(j).getButton()
-				screen.addDDSGFCAt( szFoundReligion, szTechRecord, szButton, iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_FOUND_RELIGION, i, j, False )
-				fX += X_INCREMENT
+				screen.addDDSGFCAt( szFoundReligion, szTechRecord, szButton, iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_FOUND_RELIGION, i, j, False )
+				fX += TECH_BENEFIT_INCREMENT
 
 		for j in range( gc.getNumCorporationInfos() ):
 			if ( gc.getCorporationInfo(j).getTechPrereq() == i ):
 				szFoundCorporation = self.getNextWidgetName("FoundCorporationButton")
-				screen.addDDSGFCAt( szFoundCorporation, szTechRecord, gc.getCorporationInfo(j).getButton(), iX + fX, iY + Y_ROW, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_HELP_FOUND_CORPORATION, i, j, False )
-				fX += X_INCREMENT
+				screen.addDDSGFCAt( szFoundCorporation, szTechRecord, gc.getCorporationInfo(j).getButton(), iX + self.getTechBenefitX(fX), self.getTechBenefitY(iY, fX), TECH_BENEFIT_SIZE, TECH_BENEFIT_SIZE, WidgetTypes.WIDGET_HELP_FOUND_CORPORATION, i, j, False )
+				fX += TECH_BENEFIT_INCREMENT
 
 	# Will update the tech records based on color, researching, researched, queued, etc.
 	def updateTechRecords (self, bForce):
@@ -949,7 +971,7 @@ class CvTechChooser:
 		if (self.sTechTabID == self.sTechSelectTab):
 			bTechName = True
 			sPanel = self.TabPanels[0]
-			self.BOX_INCREMENT_WIDTH = 27 # Used to be 33 #Should be a multiple of 3...
+			self.BOX_INCREMENT_WIDTH = self.getDynamicTechBoxIncrementWidth()
 		else:
 			bTechName = False
 			sPanel = self.TabPanels[1]
@@ -1014,19 +1036,20 @@ class CvTechChooser:
 							szTechString += str(iTurnsLeft)
 							szTechString += ")"
 					szTechString = szTechString + "</font>"
-					screen.setTextAt( szTechID, sPanel, szTechString, CvUtil.FONT_LEFT_JUSTIFY, iX + 6 + X_INCREMENT, iY + 6, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_TECH_TREE, i, -1 )
+					screen.setTextAt( szTechID, sPanel, szTechString, CvUtil.FONT_LEFT_JUSTIFY, iX + 6 + TECH_BUTTON_SIZE + TECH_LABEL_GAP, iY + 6, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_TECH_TREE, i, -1 )
 					screen.setActivation( szTechID, ActivationTypes.ACTIVATE_MIMICPARENTFOCUS )
 
 				if ( gc.getTeam(gc.getPlayer(self.iCivSelected).getTeam()).isHasTech(i) ):
-					screen.setPanelColor(szTechRecord, 85, 150, 87)
+					screen.setPanelColor(szTechRecord, 27, 118, 43)
 				elif ( gc.getPlayer(self.iCivSelected).getCurrentResearch() == i ):
-					screen.setPanelColor(szTechRecord, 104, 158, 165)
+					screen.setPanelColor(szTechRecord, 43, 91, 49)
 				elif ( gc.getPlayer(self.iCivSelected).isResearchingTech(i) ):
-					screen.setPanelColor(szTechRecord, 104, 158, 165)
+					screen.setPanelColor(szTechRecord, 43, 91, 49)
 				elif ( gc.getPlayer(self.iCivSelected).canEverResearch(i) ):
-					screen.setPanelColor(szTechRecord, 100, 104, 160)
+					screen.setPanelColor(szTechRecord, 18, 43, 27)
 				else:
-					screen.setPanelColor(szTechRecord, 206, 65, 69)
+					screen.setPanelColor(szTechRecord, 12, 30, 19)
+				self.setTechBoxFill(screen, "", i, gc.getTeam(gc.getPlayer(self.iCivSelected).getTeam()).isHasTech(i))
 
 # BUG - GP Tech Prefs - start
 		self.updateTechPrefs()
@@ -1330,6 +1353,35 @@ class CvTechChooser:
 
 
 
+	def setTechBoxFill(self, screen, sPanelWidget, iTech, bLearned):
+		szLearnedFill = sPanelWidget + "TechRecordLearnedFill" + str(iTech)
+		szUnlearnedFill = sPanelWidget + "TechRecordUnlearnedFill" + str(iTech)
+		if bLearned:
+			screen.show( szLearnedFill )
+			screen.hide( szUnlearnedFill )
+		else:
+			screen.hide( szLearnedFill )
+			screen.show( szUnlearnedFill )
+	def getDynamicTechBoxIncrementWidth(self):
+		iMaxTextLength = 0
+		for iTech in range(gc.getNumTechInfos()):
+			iMaxTextLength = max(iMaxTextLength, len(gc.getTechInfo(iTech).getDescription()))
+
+		# Reserve space for research queue/turn text, plus a little font-width margin.
+		iTitleStart = X_START + 6 + TECH_BUTTON_SIZE + TECH_LABEL_GAP
+		iTitleWidth = iTitleStart + ((iMaxTextLength + 8) * 8) + 18
+		iBenefitWidth = X_START + TECH_BENEFIT_START_X + ((TECH_BENEFIT_COLUMNS - 1) * TECH_BENEFIT_INCREMENT) + TECH_BENEFIT_SIZE + 12
+		iRequiredWidth = max(33 * self.PIXEL_INCREMENT + 6, iTitleWidth, iBenefitWidth)
+		iWidthIncrement = (iRequiredWidth - 6 + self.PIXEL_INCREMENT - 1) // self.PIXEL_INCREMENT
+		return max(33, ((iWidthIncrement + 2) // 3) * 3)
+
+	def getTechBenefitX(self, fX):
+		iIndex = (fX - TECH_BENEFIT_START_X) // TECH_BENEFIT_INCREMENT
+		return TECH_BENEFIT_START_X + ((iIndex % TECH_BENEFIT_COLUMNS) * TECH_BENEFIT_INCREMENT)
+
+	def getTechBenefitY(self, iY, fX):
+		iIndex = (fX - TECH_BENEFIT_START_X) // TECH_BENEFIT_INCREMENT
+		return iY + Y_ROW + ((iIndex // TECH_BENEFIT_COLUMNS) * TECH_BENEFIT_ROW_SPACING)
 	def getXStart(self):
 		return ( self.BOX_INCREMENT_WIDTH * self.PIXEL_INCREMENT )
 

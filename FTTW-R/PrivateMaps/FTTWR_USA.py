@@ -266,6 +266,33 @@ FOOD_RESOURCE_POIS = (
                                     ("BONUS_BRAHMIN", 1)))
 )
 
+# Gold placement follows documented mining districts across the continental
+# U.S. through the 1950s. Alaska is outside this map's land mask. Counts favor
+# the largest producing regions; searches allow room to find eligible hills.
+GOLD_RESOURCE_POIS = (
+    ("Grass Valley-Nevada City, California", 8, 22, (("BONUS_GOLD", 2),)),
+    ("Mother Lode, California", 8, 28, (("BONUS_GOLD", 3),)),
+    ("Bodie-Mono County, California", 13, 29, (("BONUS_GOLD", 1),)),
+    ("Comstock-Virginia City, Nevada", 13, 25, (("BONUS_GOLD", 1),)),
+    ("Tonopah-Goldfield, Nevada", 18, 32, (("BONUS_GOLD", 1),)),
+    ("Lead-Black Hills, South Dakota", 54, 24, (("BONUS_GOLD", 3),)),
+    ("Bingham, Utah", 22, 29, (("BONUS_GOLD", 2),)),
+    ("Tintic, Utah", 25, 34, (("BONUS_GOLD", 1),)),
+    ("Cripple Creek, Colorado", 40, 34, (("BONUS_GOLD", 2),)),
+    ("Leadville, Colorado", 37, 29, (("BONUS_GOLD", 1),)),
+    ("Bisbee-Warren, Arizona", 28, 47, (("BONUS_GOLD", 2),)),
+    ("Oatman, Arizona", 16, 37, (("BONUS_GOLD", 1),)),
+    ("Boise Basin, Idaho", 19, 20, (("BONUS_GOLD", 2),)),
+    ("Butte, Montana", 28, 13, (("BONUS_GOLD", 1),)),
+    ("Virginia City-Alder Gulch, Montana", 34, 19, (("BONUS_GOLD", 1),)),
+    ("Republic, Washington", 20, 7, (("BONUS_GOLD", 1),)),
+    ("Wenatchee, Washington", 17, 10, (("BONUS_GOLD", 1),)),
+    ("Baker County-Sumpter, Oregon", 15, 13, (("BONUS_GOLD", 1),)),
+    ("Ortiz district, New Mexico", 40, 39, (("BONUS_GOLD", 1),)),
+    ("Dahlonega, Georgia", 77, 39, (("BONUS_GOLD", 1),)),
+    ("Carolina gold belt", 82, 34, (("BONUS_GOLD", 1),))
+)
+
 # Source-grid landforms and inland waters. Lakes replace only interior land
 # tiles; the accepted outer footprint is unchanged.
 MOUNTAIN_RANGES = (
@@ -1296,9 +1323,18 @@ def normalizeAddExtras():
 
     # Strategic sites are placed first so broad urban/food clusters cannot
     # consume their scarce ruins-compatible tiles.
-    poiGroups = (FACILITY_RESOURCE_POIS + URBAN_RESOURCE_POIS +
-                 FOOD_RESOURCE_POIS)
+    poiGroups = FACILITY_RESOURCE_POIS + URBAN_RESOURCE_POIS
     for poiName, sourceX, sourceY, packages in poiGroups:
+        _placeResourcePoiCluster(gameMap, gc, mapRand, poiName, sourceX,
+                                 sourceY, packages, scale, placedPlots)
+
+    # Gold districts are geographically spread and Gold is hills-only, so use
+    # a wider local search to find legal plots around each historical region.
+    for poiName, sourceX, sourceY, packages in GOLD_RESOURCE_POIS:
+        _placeResourcePoiCluster(gameMap, gc, mapRand, poiName, sourceX,
+                                 sourceY, packages, scale, placedPlots, 8)
+
+    for poiName, sourceX, sourceY, packages in FOOD_RESOURCE_POIS:
         _placeResourcePoiCluster(gameMap, gc, mapRand, poiName, sourceX,
                                  sourceY, packages, scale, placedPlots)
 
@@ -1311,6 +1347,9 @@ def normalizeAddExtras():
                                  "BONUS_FUSION_CELLS", 48, scale,
                                  FACILITY_RESOURCE_POIS + URBAN_RESOURCE_POIS,
                                  placedPlots, aliveStarts)
+    _placeStrategicResourceFloor(gameMap, gc, mapRand,
+                                 "BONUS_GOLD", 30, scale,
+                                 GOLD_RESOURCE_POIS, placedPlots, aliveStarts)
 
     # Coal and Uranium remain available for production, but their default map
     # abundance no longer crowds out the late-game strategic resources.

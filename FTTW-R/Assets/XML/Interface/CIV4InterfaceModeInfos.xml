@@ -96,7 +96,7 @@
 			<bHighlightPlot>0</bHighlightPlot>
 			<bSelectType>0</bSelectType>
 			<bSelectAll>0</bSelectAll>
-			<Button>Art/Interface/Buttons/Actions/GoTo.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_INTERFACEMODE_GO_TO_64.dds</Button>
 		</InterfaceModeInfo>
 		<InterfaceModeInfo>
 			<Type>INTERFACEMODE_GO_TO_TYPE</Type>
@@ -119,7 +119,7 @@
 			<bHighlightPlot>0</bHighlightPlot>
 			<bSelectType>1</bSelectType>
 			<bSelectAll>0</bSelectAll>
-			<Button>,Art/Interface/Buttons/Actions/GoToType.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,8,5</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_INTERFACEMODE_GO_TO_TYPE_64.dds</Button>
 		</InterfaceModeInfo>
 		<InterfaceModeInfo>
 			<Type>INTERFACEMODE_GO_TO_ALL</Type>
@@ -142,7 +142,7 @@
 			<bHighlightPlot>0</bHighlightPlot>
 			<bSelectType>0</bSelectType>
 			<bSelectAll>1</bSelectAll>
-			<Button>,Art/Interface/Buttons/Actions/GoToAll.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,1,6</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_INTERFACEMODE_GO_TO_ALL_64.dds</Button>
 		</InterfaceModeInfo>
 		<InterfaceModeInfo>
 			<Type>INTERFACEMODE_ROUTE_TO</Type>
@@ -165,7 +165,7 @@
 			<bHighlightPlot>0</bHighlightPlot>
 			<bSelectType>0</bSelectType>
 			<bSelectAll>0</bSelectAll>
-			<Button>,Art/Interface/Buttons/Actions/RouteTo.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,6,3</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_INTERFACEMODE_ROUTE_TO_64.dds</Button>
 		</InterfaceModeInfo>
 		<InterfaceModeInfo>
 			<Type>INTERFACEMODE_AIRLIFT</Type>
@@ -188,7 +188,7 @@
 			<bHighlightPlot>1</bHighlightPlot>
 			<bSelectType>0</bSelectType>
 			<bSelectAll>0</bSelectAll>
-			<Button>,Art/Interface/Buttons/Actions/Airlift.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,4,5</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_AIRLIFT_64.dds</Button>
 		</InterfaceModeInfo>
 		<InterfaceModeInfo>
 			<Type>INTERFACEMODE_NUKE</Type>
@@ -211,7 +211,7 @@
 			<bHighlightPlot>1</bHighlightPlot>
 			<bSelectType>0</bSelectType>
 			<bSelectAll>0</bSelectAll>
-			<Button>,Art/Interface/Buttons/Actions/Nuke.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,2</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_NUKE_64.dds</Button>
 		</InterfaceModeInfo>
 		<InterfaceModeInfo>
 			<Type>INTERFACEMODE_RECON</Type>
@@ -234,7 +234,7 @@
 			<bHighlightPlot>1</bHighlightPlot>
 			<bSelectType>0</bSelectType>
 			<bSelectAll>0</bSelectAll>
-			<Button>,Art/Interface/Buttons/Actions/Recon.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,3,6</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_RECON_64.dds</Button>
 		</InterfaceModeInfo>
 		<InterfaceModeInfo>
 			<Type>INTERFACEMODE_PARADROP</Type>
@@ -257,7 +257,7 @@
 			<bHighlightPlot>1</bHighlightPlot>
 			<bSelectType>0</bSelectType>
 			<bSelectAll>0</bSelectAll>
-			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,5,16</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_PARADROP_64.dds</Button>
 		</InterfaceModeInfo>
 		<InterfaceModeInfo>
 			<Type>INTERFACEMODE_AIRBOMB</Type>
@@ -282,7 +282,7 @@
 			<bSelectAll>0</bSelectAll>
 			<!-- advc.004c: Don't load from Actions_Builds_LeaderHeads_Specialists_Atlas,5,6;
 				 load the individual button that I've modified. -->
-			<Button>,Art/Interface/Buttons/Actions/Airbomb.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_AIRBOMB_64.dds</Button>
 		</InterfaceModeInfo>
 		<InterfaceModeInfo>
 			<Type>INTERFACEMODE_RANGE_ATTACK</Type>
@@ -305,7 +305,7 @@
 			<bHighlightPlot>1</bHighlightPlot>
 			<bSelectType>0</bSelectType>
 			<bSelectAll>0</bSelectAll>
-			<Button>,Art/Interface/Buttons/Actions/Bombard.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,1</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_MISSION_RANGE_ATTACK_64.dds</Button>
 		</InterfaceModeInfo>
 		<InterfaceModeInfo>
 			<Type>INTERFACEMODE_AIRSTRIKE</Type>
@@ -328,7 +328,7 @@
 			<bHighlightPlot>1</bHighlightPlot>
 			<bSelectType>0</bSelectType>
 			<bSelectAll>0</bSelectAll>
-			<Button>,Art/Interface/Buttons/Actions/Airstrike.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,4,6</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_INTERFACEMODE_AIRSTRIKE_64.dds</Button>
 		</InterfaceModeInfo>
 		<InterfaceModeInfo>
 			<Type>INTERFACEMODE_REBASE</Type>
@@ -351,7 +351,7 @@
 			<bHighlightPlot>1</bHighlightPlot>
 			<bSelectType>0</bSelectType>
 			<bSelectAll>0</bSelectAll>
-			<Button>,Art/Interface/Buttons/Actions/Rebase.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,6</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_INTERFACEMODE_REBASE_64.dds</Button>
 		</InterfaceModeInfo>
 		<InterfaceModeInfo>
 			<Type>INTERFACEMODE_PYTHON_PICK_PLOT</Type>

@@ -458,7 +458,7 @@
 			<Description>TXT_KEY_BONUS_RECRUITS_ADVANCED</Description>
 			<Civilopedia>TXT_KEY_BONUS_RECRUITS_ADVANCED_PEDIA</Civilopedia>
 			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
-			<ArtDefineTag>ART_DEF_BONUS_MOVIES</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BONUS_RECRUITS_ADVANCED</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
@@ -497,7 +497,7 @@
 			<Description>TXT_KEY_BONUS_RECRUITS_VETERAN</Description>
 			<Civilopedia>TXT_KEY_BONUS_RECRUITS_VETERAN_PEDIA</Civilopedia>
 			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
-			<ArtDefineTag>ART_DEF_BONUS_MOVIES</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BONUS_RECRUITS_VETERAN</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
@@ -1923,7 +1923,7 @@
 			<Description>TXT_KEY_BONUS_TRIBUTE</Description>
 			<Civilopedia>TXT_KEY_BONUS_TRIBUTE_PEDIA</Civilopedia>
 			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
-			<ArtDefineTag>ART_DEF_BONUS_GOLD</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BONUS_TRIBUTE</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
@@ -2003,7 +2003,7 @@
 			<Description>TXT_KEY_BONUS_SENATOR</Description>
 			<Civilopedia>TXT_KEY_BONUS_SENATOR_PEDIA</Civilopedia>
 			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
-			<ArtDefineTag>ART_DEF_BONUS_GOLD</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BONUS_SENATOR</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
@@ -2043,7 +2043,7 @@
 			<Description>TXT_KEY_BONUS_SAFETY_STANDARDS</Description>
 			<Civilopedia>TXT_KEY_BONUS_SAFETY_STANDARDS_PEDIA</Civilopedia>
 			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
-			<ArtDefineTag>ART_DEF_BONUS_BOOKS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BONUS_SAFETY_STANDARDS</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
@@ -2083,7 +2083,7 @@
 			<Description>TXT_KEY_BONUS_EDUCATION</Description>
 			<Civilopedia>TXT_KEY_BONUS_EDUCATION_PEDIA</Civilopedia>
 			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
-			<ArtDefineTag>ART_DEF_BONUS_BOOKS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BONUS_EDUCATION</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
@@ -2123,7 +2123,7 @@
 			<Description>TXT_KEY_BONUS_MUNICIPAL_SUPPLY</Description>
 			<Civilopedia>TXT_KEY_BONUS_MUNICIPAL_SUPPLY_PEDIA</Civilopedia>
 			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
-			<ArtDefineTag>ART_DEF_BONUS_CANNED_FOOD</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BONUS_MUNICIPAL_SUPPLY</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
@@ -2163,7 +2163,7 @@
 			<Description>TXT_KEY_BONUS_CHAMPION</Description>
 			<Civilopedia>TXT_KEY_BONUS_CHAMPION_PEDIA</Civilopedia>
 			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
-			<ArtDefineTag>ART_DEF_BONUS_GOLD</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BONUS_CHAMPION</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
@@ -2243,7 +2243,7 @@
 			<Description>TXT_KEY_BONUS_CITIZEN_POLICE</Description>
 			<Civilopedia>TXT_KEY_BONUS_CITIZEN_POLICE_PEDIA</Civilopedia>
 			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
-			<ArtDefineTag>ART_DEF_BONUS_BOOKS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BONUS_CITIZEN_POLICE</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
@@ -2283,7 +2283,7 @@
 			<Description>TXT_KEY_BONUS_BOUNTY_HUNTER</Description>
 			<Civilopedia>TXT_KEY_BONUS_BOUNTY_HUNTER_PEDIA</Civilopedia>
 			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
-			<ArtDefineTag>ART_DEF_BONUS_BOOKS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BONUS_BOUNTY_HUNTER</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
@@ -2323,7 +2323,7 @@
 			<Description>TXT_KEY_BONUS_BOTTLE_CAPS</Description>
 			<Civilopedia>TXT_KEY_BONUS_BOTTLE_CAPS_PEDIA</Civilopedia>
 			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
-			<ArtDefineTag>ART_DEF_BONUS_GOLD</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BONUS_BOTTLE_CAPS</ArtDefineTag>
 			<TechReveal>TECH_LOCAL_BUSINESS</TechReveal>
 			<TechCityTrade>TECH_LOCAL_BUSINESS</TechCityTrade>
 			<YieldChanges>
@@ -2366,7 +2366,7 @@
 			<Description>TXT_KEY_BONUS_PRINTED_CURRENCY</Description>
 			<Civilopedia>TXT_KEY_BONUS_PRINTED_CURRENCY_PEDIA</Civilopedia>
 			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
-			<ArtDefineTag>ART_DEF_BONUS_GOLD</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BONUS_PRINTED_CURRENCY</ArtDefineTag>
 			<TechReveal>TECH_PRINTED_CURRENCY</TechReveal>
 			<TechCityTrade>TECH_PRINTED_CURRENCY</TechCityTrade>
 			<YieldChanges>
@@ -2409,7 +2409,7 @@
 			<Description>TXT_KEY_BONUS_CURRENCY_TRUST</Description>
 			<Civilopedia>TXT_KEY_BONUS_CURRENCY_TRUST_PEDIA</Civilopedia>
 			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
-			<ArtDefineTag>ART_DEF_BONUS_GOLD</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BONUS_CURRENCY_TRUST</ArtDefineTag>
 			<TechReveal>TECH_PRINTED_CURRENCY</TechReveal>
 			<TechCityTrade>TECH_PRINTED_CURRENCY</TechCityTrade>
 			<YieldChanges>
@@ -2446,6 +2446,46 @@
 			<FeatureBooleans></FeatureBooleans>
 			<FeatureTerrainBooleans></FeatureTerrainBooleans>
 			<!-- Nuka-Cola (SUGAR) -->
+		</BonusInfo>
+		<BonusInfo>
+			<Type>BONUS_BEHAVIOURAL_MODEL</Type>
+			<Description>TXT_KEY_BONUS_BEHAVIOURAL_MODEL</Description>
+			<Civilopedia>TXT_KEY_BONUS_BEHAVIOURAL_MODEL_PEDIA</Civilopedia>
+			<BonusClassType>BONUSCLASS_GENERAL</BonusClassType>
+			<ArtDefineTag>ART_DEF_BONUS_BEHAVIOURAL_MODEL</ArtDefineTag>
+			<TechReveal>NONE</TechReveal>
+			<TechCityTrade>NONE</TechCityTrade>
+			<TechObsolete>NONE</TechObsolete>
+			<YieldChanges />
+			<iAITradeModifier>0</iAITradeModifier>
+			<iAIObjective>0</iAIObjective>
+			<iHealth>0</iHealth>
+			<iHappiness>0</iHappiness>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
+			<iMinAreaSize>-1</iMinAreaSize>
+			<iMinLatitude>0</iMinLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
+			<Rands>
+				<iRandApp1>0</iRandApp1>
+				<iRandApp2>0</iRandApp2>
+				<iRandApp3>0</iRandApp3>
+				<iRandApp4>0</iRandApp4>
+			</Rands>
+			<iPlayer>0</iPlayer>
+			<iTilesPer>0</iTilesPer>
+			<iMinLandPercent>0</iMinLandPercent>
+			<iUnique>0</iUnique>
+			<iGroupRange>0</iGroupRange>
+			<iGroupRand>0</iGroupRand>
+			<bArea>0</bArea>
+			<bHills>0</bHills>
+			<bFlatlands>0</bFlatlands>
+			<bNoRiverSide>0</bNoRiverSide>
+			<bNormalize>0</bNormalize>
+			<TerrainBooleans />
+			<FeatureBooleans />
+			<FeatureTerrainBooleans />
 		</BonusInfo>
 	</BonusInfos>
 

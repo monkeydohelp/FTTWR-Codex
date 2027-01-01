@@ -13,7 +13,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_SLAVERY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_SLAVERY_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_SLAVERY_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Slavery.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,8,2</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_SLAVERY_128.dds</Button>
 			<TechPrereq>TECH_SLAVERY</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_MEDIUM</Upkeep>
@@ -103,7 +103,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_MILITIA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_MILITIA_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_MILITIA_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Vassalage.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,1,4</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_MILITIA_128.dds</Button>
 			<TechPrereq>TECH_DEFENSE</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_MEDIUM</Upkeep>
@@ -178,7 +178,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_DESPOTISM_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_DESPOTISM_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_CHOSEN_ONE_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Despotism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,5,1</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_CHOSEN_ONE_128.dds</Button>
 			<TechPrereq>NONE</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_HIGH</Upkeep>
@@ -253,7 +253,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_HEREDITARY_RULE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_HEREDITARY_RULE_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_STRENGTH_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Hereditary_Rule.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,3,3</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_STRENGTH_128.dds</Button>
 			<TechPrereq>TECH_LAW_OF_THE_GUN</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_LOW</Upkeep>
@@ -390,7 +390,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_REPRESENTATION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_REPRESENTATION_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_WEALTH_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Representation.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,6,2</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_WEALTH_128.dds</Button>
 			<TechPrereq>TECH_LOCAL_BUSINESS</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_HIGH</Upkeep>
@@ -499,7 +499,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_POLICE_STATE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_POLICE_STATE_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_MILITARY_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Police_State.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,5,2</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_MILITARY_128.dds</Button>
 			<TechPrereq>TECH_CONQUEST</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_HIGH</Upkeep>
@@ -614,7 +614,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_UNIVERSAL_SUFFRAGE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_UNIVERSAL_SUFFRAGE_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_DEMOCRATIC_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Universal_Sufferage.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,8,3</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_DEMOCRATIC_128.dds</Button>
 			<TechPrereq>TECH_DEMOCRATIC_LEADERSHIP</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_HIGH</Upkeep>
@@ -710,7 +710,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_GANG_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_GANG_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_GANG_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Barbarism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,1,1</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_GANG_128.dds</Button>
 			<TechPrereq>NONE</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_LOW</Upkeep>
@@ -814,7 +814,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_BANDITRY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_BANDITRY_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_BANDITRY_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Bureaucracy.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,2,1</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_BANDITRY_128.dds</Button>
 			<TechPrereq>TECH_GUERILLA_WARFARE</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_LOW</Upkeep>
@@ -901,7 +901,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_PROFESSIONAL_MILITARY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_PROFESSIONAL_MILITARY_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_PROFESSIONAL_MILITARY_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Nationhood.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,1,2</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_PROFESSIONAL_MILITARY_128.dds</Button>
 			<TechPrereq>TECH_MILITARY_OUT_POSTS</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_HIGH</Upkeep>
@@ -1004,7 +1004,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_ROBOTIC_ARMIES_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_ROBOTIC_ARMIES_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_ROBOTIC_ARMIES_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Free_Speech.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,2,3</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_ROBOTIC_ARMIES_128.dds</Button>
 			<TechPrereq>TECH_DEMOCRATIC_LEADERSHIP</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_HIGH</Upkeep>
@@ -1112,7 +1112,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_TRIBALISM_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_TRIBALISM_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_SURVIVALISM_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Tribalism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,7,3</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_SURVIVALISM_128.dds</Button>
 			<TechPrereq>NONE</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_LOW</Upkeep>
@@ -1208,7 +1208,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_SERFDOM_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_SERFDOM_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_REFUGE_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Serfdom.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,7,2</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_REFUGE_128.dds</Button>
 			<TechPrereq>TECH_SAFE_HAVEN</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_LOW</Upkeep>
@@ -1299,7 +1299,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_CASTE_SYSTEM_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_CASTE_SYSTEM_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_PENAL_SYSTEM_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Caste_System.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,3,1</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_PENAL_SYSTEM_128.dds</Button>
 			<TechPrereq>TECH_PENAL_SYSTEM</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_MEDIUM</Upkeep>
@@ -1396,7 +1396,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_EMANCIPATION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_EMANCIPATION_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_CITIZENSHIP_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Emancipation.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,6,1</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_CITIZENSHIP_128.dds</Button>
 			<TechPrereq>TECH_DEMOCRATIC_LEADERSHIP</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_HIGH</Upkeep>
@@ -1500,7 +1500,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_BARTER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_BARTER_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_BARTER_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Decentralization.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,4,1</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_BARTER_128.dds</Button>
 			<TechPrereq>NONE</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_LOW</Upkeep>
@@ -1617,7 +1617,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_BOTTLE_CAPS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_BOTTLE_CAPS_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_BOTTLE_CAPS_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Mercantilism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,4,3</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_BOTTLE_CAPS_128.dds</Button>
 			<TechPrereq>TECH_BARTERING</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_LOW</Upkeep>
@@ -1716,7 +1716,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_STOCKS_AND_SHARES_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_STOCKS_AND_SHARES_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_STOCKS_AND_SHARES_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Free_Market.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,8,1</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_STOCKS_AND_SHARES_128.dds</Button>
 			<TechPrereq>TECH_MINING_COMPANIES</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_MEDIUM</Upkeep>
@@ -1884,7 +1884,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_MILITARY_CONTROL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_MILITARY_CONTROL_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_MILITARY_CONTROL_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/State_Property.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,5,3</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_MILITARY_CONTROL_128.dds</Button>
 			<TechPrereq>TECH_CONQUEST</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_LOW</Upkeep>
@@ -2001,7 +2001,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_PRINTED_CURRENCY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_PRINTED_CURRENCY_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_PRINTED_CURRENCY_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Environmentalism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,7,1</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_PRINTED_CURRENCY_128.dds</Button>
 			<TechPrereq>TECH_BOOK_PUBLISHING</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_HIGH</Upkeep>
@@ -2104,7 +2104,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_SCAVENGING_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_SCAVENGING_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_SCAVENGING_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Paganism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,4,2</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_SCAVENGING_128.dds</Button>
 			<TechPrereq>NONE</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_LOW</Upkeep>
@@ -2214,7 +2214,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_HUMAN_TESTING_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_HUMAN_TESTING_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_HUMAN_TESTING_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Organized_Religion.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,2,2</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_HUMAN_TESTING_128.dds</Button>
 			<TechPrereq>TECH_BASIC_MEDICINE</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_HIGH</Upkeep>
@@ -2407,7 +2407,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_SCIENTIFIC_STUDY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_SCIENTIFIC_STUDY_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_SCIENTIFIC_STUDY_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Theocracy.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,6,3</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_SCIENTIFIC_STUDY_128.dds</Button>
 			<TechPrereq>TECH_HOSPITALITY</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_HIGH</Upkeep>
@@ -2539,7 +2539,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_MILITARY_SCIENCE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_MILITARY_SCIENCE_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_MILITARY_SCIENCE_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Pacifism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,3,2</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_MILITARY_SCIENCE_128.dds</Button>
 			<TechPrereq>TECH_CONQUEST</TechPrereq>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>NONE</Upkeep>
@@ -2653,7 +2653,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_COMPUTER_SIMULATION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_COMPUTER_SIMULATION_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_COMPUTER_SIMULATION_HELP</Help>
-			<Button>,Art/Interface/Buttons/Civics/Free_Religion.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,1,3</Button>
+			<Button>Art/Interface/Buttons/Civics/CIVIC_COMPUTER_SIMULATION_128.dds</Button>
 			<TechPrereq>TECH_MASS_RELIGION</TechPrereq>
 			<iAnarchyLength>3</iAnarchyLength>
 			<Upkeep>UPKEEP_HIGH</Upkeep>

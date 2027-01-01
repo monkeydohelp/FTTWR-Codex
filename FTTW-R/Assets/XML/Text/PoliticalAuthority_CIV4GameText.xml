@@ -6,11 +6,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CAPITAL_GROUNDS_PEDIA</Tag>
-		<English>The protected seat of a vault civilization's government. Capital Grounds replaces the Palace for the Vault Test civilization.</English>
+		<English>The protected seat of a civilization's government. Capital Grounds is the Palace-class building for every playable faction.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CAPITAL_GROUNDS_STRATEGY</Tag>
-		<English>Required by the National Capital. This building is the foundation of the vault civilization's political authority.</English>
+		<English>Required by the National Capital. This building is the foundation of a civilization's political authority.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NATIONAL_CAPITAL</Tag>
@@ -22,7 +22,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NATIONAL_CAPITAL_STRATEGY</Tag>
-		<English>Requires Capital Grounds and Currency. Establishes the civilization's political authority using its FoundingReligion identity, with the leader's FavoriteReligion as a compatibility fallback; the identity is stored through the normal religion and Holy City system.</English>
+		<English>Requires Capital Grounds and the Capital City technology. Establishes the civilization's political authority using its FoundingReligion identity, with the leader's FavoriteReligion as a compatibility fallback; the identity is stored through the normal religion and Holy City system.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FOUND_RELIGION</Tag>

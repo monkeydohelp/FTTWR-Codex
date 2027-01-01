@@ -48,7 +48,7 @@
             <bIgnoreIrrigation>0</bIgnoreIrrigation>
             <bWaterWork>0</bWaterWork>
             <iGridX>1</iGridX>
-            <iGridY>2</iGridY>
+            <iGridY>3</iGridY>
             <DomainExtraMoves />
             <CommerceFlexible />
             <TerrainTrades />
@@ -72,7 +72,7 @@
             <Quote>TXT_KEY_TECH_IMPROVISED_WEAPONS_QUOTE</Quote>
             <Sound>AS2D_TECH_IMPROVISED_WEAPONS</Sound>
             <SoundMP>AS2D_TECH_MP_BRONZEWORK</SoundMP>
-            <Button>Art/Interface/Buttons/TechTree/improvised_weapons.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_IMPROVISED_WEAPONS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_MISSILE_WEAPONS</Type>
@@ -115,7 +115,7 @@
             <bIgnoreIrrigation>0</bIgnoreIrrigation>
             <bWaterWork>0</bWaterWork>
             <iGridX>2</iGridX>
-            <iGridY>2</iGridY>
+            <iGridY>3</iGridY>
             <DomainExtraMoves />
             <CommerceFlexible />
             <TerrainTrades />
@@ -141,7 +141,7 @@
             <Quote>TXT_KEY_TECH_MISSILE_WEAPONS_QUOTE</Quote>
             <Sound>AS2D_TECH_MISSILE_WEAPONS</Sound>
             <SoundMP>AS2D_TECH_MP_BRONZEWORK</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/missile.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_MISSILE_WEAPONS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_BANDING_TOGETHER</Type>
@@ -212,7 +212,7 @@
             <Quote>TXT_KEY_TECH_BANDING_TOGETHER_QUOTE</Quote>
             <Sound>AS2D_TECH_BRONZEWORK</Sound>
             <SoundMP>AS2D_TECH_MP_FISHING</SoundMP>
-            <Button>Art/Interface/Buttons/TechTree/band.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_BANDING_TOGETHER_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_FORAGING</Type>
@@ -275,7 +275,7 @@
             <Quote>TXT_KEY_TECH_FORAGING_QUOTE</Quote>
             <Sound>AS2D_TECH_FORAGING</Sound>
             <SoundMP>AS2D_TECH_MP_AGRICULTURE</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/foraging.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_FORAGING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_TRAPPING</Type>
@@ -334,7 +334,7 @@
             <Quote>TXT_KEY_TECH_TRAPPING_QUOTE</Quote>
             <Sound>AS2D_TECH_TRAPPING</Sound>
             <SoundMP>AS2D_TECH_MP_HUNTING</SoundMP>
-            <Button>Art/Interface/Buttons/TechTree/trapping.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_TRAPPING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_SHELTER</Type>
@@ -397,7 +397,7 @@
             <Quote>TXT_KEY_TECH_SHELTER_QUOTE</Quote>
             <Sound>AS2D_TECH_SHELTER</Sound>
             <SoundMP>AS2D_TECH_MP_MYSTICISM</SoundMP>
-            <Button>Art/Interface/Buttons/TechTree/shelter.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_SHELTER_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_GATHERING</Type>
@@ -464,7 +464,7 @@
             <Quote>TXT_KEY_TECH_GATHERING_QUOTE</Quote>
             <Sound>AS2D_TECH_GATHERING</Sound>
             <SoundMP>AS2D_TECH_MP_MINING</SoundMP>
-            <Button>Art/Interface/Buttons/TechTree/gathering.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_GATHERING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ASSIGNED_TASKS</Type>
@@ -542,7 +542,7 @@
             <Quote>TXT_KEY_TECH_ASSIGNED_TASKS_QUOTE</Quote>
             <Sound>AS2D_TECH_ASSIGNED_TASKS</Sound>
             <SoundMP>AS2D_TECH_MP_BRONZEWORK</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/tasks.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ASSIGNED_TASKS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_EDIBLE_YUM_YUMS</Type>
@@ -611,7 +611,7 @@
             <Quote>TXT_KEY_TECH_EDIBLE_YUM_YUMS_QUOTE</Quote>
             <Sound>AS2D_TECH_KNOWLEDGE_EYY</Sound>
             <SoundMP>AS2D_TECH_MP_MEDITATION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/yumyums.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_EDIBLE_YUM_YUMS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_DOMESTICATED_ANIMALS</Type>
@@ -678,7 +678,7 @@
             <Quote>TXT_KEY_TECH_DOMESTICATED_ANIMALS_QUOTE</Quote>
             <Sound>AS2D_TECH_ANIMALHUSB</Sound>
             <SoundMP>AS2D_TECH_MP_ANIMALHUSB</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Domestic.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_DOMESTICATED_ANIMALS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_BUILDING</Type>
@@ -743,7 +743,7 @@
             <Quote>TXT_KEY_TECH_BUILDING_QUOTE</Quote>
             <Sound>AS2D_TECH_BUILDING</Sound>
             <SoundMP>AS2D_TECH_MP_POLYTHEISM</SoundMP>
-            <Button>Art/Interface/Buttons/TechTree/building.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_BUILDING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_BASIC_TOOLS</Type>
@@ -813,7 +813,7 @@
             <Quote>TXT_KEY_TECH_BASIC_TOOLS_QUOTE</Quote>
             <Sound>AS2D_TECH_BASIC_TOOLS</Sound>
             <SoundMP>AS2D_TECH_MP_MASONRY</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/basictools.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_BASIC_TOOLS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_LEADERSHIP</Type>
@@ -884,7 +884,7 @@
             <Quote>TXT_KEY_TECH_LEADERSHIP_QUOTE</Quote>
             <Sound>AS2D_TECH_KNOWLEDGE_EYY</Sound>
             <SoundMP>AS2D_TECH_MP_MEDITATION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Leadership.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_LEADERSHIP_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_IMPROVISED_ARMOUR</Type>
@@ -955,7 +955,7 @@
             <Quote>TXT_KEY_TECH_IMPROVISED_ARMOUR_QUOTE</Quote>
             <Sound>AS2D_TECH_KNOWLEDGE_EYY</Sound>
             <SoundMP>AS2D_TECH_MP_MEDITATION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/armour.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_IMPROVISED_ARMOUR_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_FOOD_STORAGE</Type>
@@ -1018,7 +1018,7 @@
             <Quote>TXT_KEY_TECH_FOOD_STORAGE_QUOTE</Quote>
             <Sound>AS2D_TECH_KNOWLEDGE_EYY</Sound>
             <SoundMP>AS2D_TECH_MP_MEDITATION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/foodstorage.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_FOOD_STORAGE_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ANIMAL_LABOUR</Type>
@@ -1091,7 +1091,7 @@
             <Quote>TXT_KEY_TECH_ANIMAL_LABOUR_QUOTE</Quote>
             <Sound>AS2D_TECH_HORSERIDING</Sound>
             <SoundMP>AS2D_TECH_MP_HORSERIDING</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/ALabour.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ANIMAL_LABOUR_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_WORKSHOP</Type>
@@ -1158,7 +1158,7 @@
             <Quote>TXT_KEY_TECH_WORKSHOP_QUOTE</Quote>
             <Sound>AS2D_TECH_WORKSHOP</Sound>
             <SoundMP>AS2D_TECH_MP_MONOTHEISM</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Workshop.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_WORKSHOP_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_SCAVENGING</Type>
@@ -1227,7 +1227,7 @@
             <Quote>TXT_KEY_TECH_SCAVENGING_QUOTE</Quote>
             <Sound>AS2D_TECH_KNOWLEDGE_EYY</Sound>
             <SoundMP>AS2D_TECH_MP_MEDITATION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/scavenging.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_SCAVENGING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ORGANISATION</Type>
@@ -1288,7 +1288,7 @@
             <Quote>TXT_KEY_TECH_ORGANISATION_QUOTE</Quote>
             <Sound>AS2D_TECH_KNOWLEDGE_EYY</Sound>
             <SoundMP>AS2D_TECH_MP_MEDITATION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/organisation.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ORGANISATION_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_SMALL_ARMS</Type>
@@ -1359,7 +1359,7 @@
             <Quote>TXT_KEY_TECH_SMALL_ARMS_QUOTE</Quote>
             <Sound>AS2D_TECH_KNOWLEDGE_EYY</Sound>
             <SoundMP>AS2D_TECH_MP_MEDITATION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/smallarms.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_SMALL_ARMS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_CULTIVATION</Type>
@@ -1420,7 +1420,7 @@
             <Quote>TXT_KEY_TECH_CULTIVATION_QUOTE</Quote>
             <Sound>AS2D_TECH_KNOWLEDGE_EYY</Sound>
             <SoundMP>AS2D_TECH_MP_MEDITATION</SoundMP>
-            <Button>Art/Interface/Buttons/TechTree/cultivation.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_CULTIVATION_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_HUNTING</Type>
@@ -1491,7 +1491,7 @@
             <Quote>TXT_KEY_FTTWR_TECH_HUNTING_QUOTE</Quote>
             <Sound>AS2D_TECH_KNOWLEDGE_EYY</Sound>
             <SoundMP>AS2D_TECH_MP_MEDITATION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/hunting.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_HUNTING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_INITIAL_INFRASTRUCTURE</Type>
@@ -1552,7 +1552,7 @@
             <Quote>TXT_KEY_TECH_INITIAL_INFRASTRUCTURE_QUOTE</Quote>
             <Sound>AS2D_TECH_KNOWLEDGE_EYY</Sound>
             <SoundMP>AS2D_TECH_MP_MEDITATION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Istructure.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_INITIAL_INFRASTRUCTURE_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_FIDDLING</Type>
@@ -1619,7 +1619,7 @@
             <Quote>TXT_KEY_TECH_FIDDLING_QUOTE</Quote>
             <Sound>AS2D_TECH_KNOWLEDGE_EYY</Sound>
             <SoundMP>AS2D_TECH_MP_MEDITATION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/fiddling.dds</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_FIDDLING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_WRITING</Type>
@@ -1680,7 +1680,7 @@
             <Quote>TXT_KEY_TECH_WRITING_QUOTE</Quote>
             <Sound>AS2D_TECH_WRITING</Sound>
             <SoundMP>AS2D_TECH_MP_WRITING</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Writing.dds,Art/Interface/Buttons/TechTree_Atlas.dds,6,12</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_WRITING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_LAW_OF_THE_GUN</Type>
@@ -1753,7 +1753,7 @@
             <Quote>TXT_KEY_TECH_LAW_OF_THE_GUN_QUOTE</Quote>
             <Sound>AS2D_TECH_LAW_GUN</Sound>
             <SoundMP>AS2D_TECH_MP_MONARCHY</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Monarchy.dds,Art/Interface/Buttons/TechTree_Atlas.dds,1,11</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_LAW_OF_THE_GUN_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_GARDENING</Type>
@@ -1814,7 +1814,7 @@
             <Quote>TXT_KEY_TECH_GARDENING_QUOTE</Quote>
             <Sound>AS2D_TECH_GARDENING</Sound>
             <SoundMP>AS2D_TECH_MP_ALPHABET</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Alphabet.dds,Art/Interface/Buttons/TechTree_Atlas.dds,2,1</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_GARDENING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_WAR_ANIMALS</Type>
@@ -1879,7 +1879,7 @@
             <Quote>TXT_KEY_TECH_WAR_ANIMALS_QUOTE</Quote>
             <Sound>AS2D_TECH_WAR_ANIMALS</Sound>
             <SoundMP>AS2D_TECH_MP_COMPASS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Compass.dds,Art/Interface/Buttons/TechTree_Atlas.dds,5,2</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_WAR_ANIMALS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_BARTERING</Type>
@@ -1950,7 +1950,7 @@
             <Quote>TXT_KEY_TECH_BARTERING_QUOTE</Quote>
             <Sound>AS2D_TECH_BARTERING</Sound>
             <SoundMP>AS2D_TECH_MP_MATHEMATICS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Mathematics.dds,Art/Interface/Buttons/TechTree_Atlas.dds,3,5</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_BARTERING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_DEFENSE</Type>
@@ -2021,7 +2021,7 @@
             <Quote>TXT_KEY_TECH_DEFENSE_QUOTE</Quote>
             <Sound>AS2D_TECH_BARTERING</Sound>
             <SoundMP>AS2D_TECH_MP_MATHEMATICS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Mathematics.dds,Art/Interface/Buttons/TechTree_Atlas.dds,3,5</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_DEFENSE_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_NEW_FRONTIERS</Type>
@@ -2092,7 +2092,7 @@
             <Quote>TXT_KEY_TECH_NEW_FRONTIERS_QUOTE</Quote>
             <Sound>AS2D_TECH_BRONZEWORK</Sound>
             <SoundMP>AS2D_TECH_MP_BRONZEWORK</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Bronze Working.dds,Art/Interface/Buttons/TechTree_Atlas.dds,2,9</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_NEW_FRONTIERS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_PROTECTORS</Type>
@@ -2163,7 +2163,7 @@
             <Quote>TXT_KEY_TECH_PROTECTORS_QUOTE</Quote>
             <Sound>AS2D_TECH_BRONZEWORK</Sound>
             <SoundMP>AS2D_TECH_MP_BRONZEWORK</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Bronze Working.dds,Art/Interface/Buttons/TechTree_Atlas.dds,2,9</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_PROTECTORS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_SLAVERY</Type>
@@ -2239,7 +2239,7 @@
             <Quote>TXT_KEY_TECH_SLAVERY_QUOTE</Quote>
             <Sound>AS2D_TECH_BRONZEWORK</Sound>
             <SoundMP>AS2D_TECH_MP_BRONZEWORK</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Bronze Working.dds,Art/Interface/Buttons/TechTree_Atlas.dds,2,9</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_SLAVERY_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_BRAWLING</Type>
@@ -2308,7 +2308,7 @@
             <Quote>TXT_KEY_TECH_BRAWLING_QUOTE</Quote>
             <Sound>AS2D_TECH_METALCAST</Sound>
             <SoundMP>AS2D_TECH_MP_METALCAST</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Metal Casting.dds,Art/Interface/Buttons/TechTree_Atlas.dds,6,5</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_BRAWLING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_LOCAL_BUSINESS</Type>
@@ -2379,7 +2379,7 @@
             <Quote>TXT_KEY_TECH_LOCAL_BUSINESS_QUOTE</Quote>
             <Sound>AS2D_TECH_LOCAL_BUSINESS</Sound>
             <SoundMP>AS2D_TECH_MP_CURRENCY</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Currency.dds,Art/Interface/Buttons/TechTree_Atlas.dds,7,9</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_LOCAL_BUSINESS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_HERBAL_LORE</Type>
@@ -2444,7 +2444,7 @@
             <Quote>TXT_KEY_TECH_HERBAL_LORE_QUOTE</Quote>
             <Sound>AS2D_TECH_HERBAL_LORE</Sound>
             <SoundMP>AS2D_TECH_MP_CONSTRUCTION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Construction.dds,Art/Interface/Buttons/TechTree_Atlas.dds,5,9</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_HERBAL_LORE_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_AUTHORITY</Type>
@@ -2523,7 +2523,7 @@
             <Quote>TXT_KEY_TECH_AUTHORITY_QUOTE</Quote>
             <Sound>AS2D_TECH_AUTHORITY</Sound>
             <SoundMP>AS2D_TECH_MP_DRAMA</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Drama.dds,Art/Interface/Buttons/TechTree_Atlas.dds,2,3</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_AUTHORITY_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_HUNTING_RIFLES</Type>
@@ -2598,7 +2598,7 @@
             <Quote>TXT_KEY_TECH_HUNTING_RIFLES_QUOTE</Quote>
             <Sound>AS2D_TECH_HUNTING_RIFLES</Sound>
             <SoundMP>AS2D_TECH_MP_ENGINEERING</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Engineering.dds,Art/Interface/Buttons/TechTree_Atlas.dds,7,3</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_HUNTING_RIFLES_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_BOOK_GATHERING</Type>
@@ -2677,7 +2677,7 @@
             <Quote>TXT_KEY_TECH_BOOK_GATHERING_QUOTE</Quote>
             <Sound>AS2D_TECH_BOOK_GATHERING</Sound>
             <SoundMP>AS2D_TECH_MP_CODE_OF_LAWS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Code of Laws.dds,Art/Interface/Buttons/TechTree_Atlas.dds,2,2</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_BOOK_GATHERING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_MELEE_WEAPONS</Type>
@@ -2746,7 +2746,7 @@
             <Quote>TXT_KEY_TECH_MELEE_WEAPONS_QUOTE</Quote>
             <Sound>AS2D_TECH_MELEE_WEAPONS</Sound>
             <SoundMP>AS2D_TECH_MP_FEUDALISM</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Feudalism.dds,Art/Interface/Buttons/TechTree_Atlas.dds,1,10</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_MELEE_WEAPONS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_SEARCH_PARTIES</Type>
@@ -2821,7 +2821,7 @@
             <Quote>TXT_KEY_TECH_SEARCH_PARTIES_QUOTE</Quote>
             <Sound>AS2D_TECH_SEARCH_PARTIES</Sound>
             <SoundMP>AS2D_TECH_MP_OPTICS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Optics.dds,Art/Interface/Buttons/TechTree_Atlas.dds,2,6</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_SEARCH_PARTIES_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_BASIC_MEDICINE</Type>
@@ -2890,7 +2890,7 @@
             <Quote>TXT_KEY_TECH_BASIC_MEDICINE_QUOTE</Quote>
             <Sound>AS2D_TECH_SEARCH_PARTIES</Sound>
             <SoundMP>AS2D_TECH_MP_OPTICS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Optics.dds,Art/Interface/Buttons/TechTree_Atlas.dds,2,6</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_BASIC_MEDICINE_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_SAFE_HAVEN</Type>
@@ -2965,7 +2965,7 @@
             <Quote>TXT_KEY_TECH_SAFE_HAVEN_QUOTE</Quote>
             <Sound>AS2D_TECH_SAFE_HAVEN</Sound>
             <SoundMP>AS2D_TECH_MP_MUSIC</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Music.dds,Art/Interface/Buttons/TechTree_Atlas.dds,3,11</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_SAFE_HAVEN_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ASSAULT_RIFLES</Type>
@@ -3036,7 +3036,7 @@
             <Quote>TXT_KEY_TECH_ASSAULT_RIFLES_QUOTE</Quote>
             <Sound>AS2D_TECH_ASSAULT_RIFLES</Sound>
             <SoundMP>AS2D_TECH_MP_PHILOSOPHY</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Philosophy.dds,Art/Interface/Buttons/TechTree_Atlas.dds,4,6</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ASSAULT_RIFLES_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_HOUSING</Type>
@@ -3121,7 +3121,7 @@
             <Quote>TXT_KEY_TECH_HOUSING_QUOTE</Quote>
             <Sound>AS2D_TECH_HOUSING</Sound>
             <SoundMP>AS2D_TECH_MP_CIVIL_SERVICE</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Civil Service.dds,Art/Interface/Buttons/TechTree_Atlas.dds,1,2</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_HOUSING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_GAMBLING</Type>
@@ -3192,7 +3192,7 @@
             <Quote>TXT_KEY_TECH_GAMBLING_QUOTE</Quote>
             <Sound>AS2D_TECH_HOSPITALITY</Sound>
             <SoundMP>AS2D_TECH_MP_THEOLOGY</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Theology.dds,Art/Interface/Buttons/TechTree_Atlas.dds,5,12</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_GAMBLING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_VAULT_DISCOVERY</Type>
@@ -3261,7 +3261,7 @@
             <Quote>TXT_KEY_TECH_VAULT_DISCOVERY_QUOTE</Quote>
             <Sound>AS2D_TECH_HOSPITALITY</Sound>
             <SoundMP>AS2D_TECH_MP_THEOLOGY</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Theology.dds,Art/Interface/Buttons/TechTree_Atlas.dds,5,12</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_VAULT_DISCOVERY_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_HOSPITALITY</Type>
@@ -3332,7 +3332,7 @@
             <Quote>TXT_KEY_TECH_HOSPITALITY_QUOTE</Quote>
             <Sound>AS2D_TECH_HOSPITALITY</Sound>
             <SoundMP>AS2D_TECH_MP_THEOLOGY</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Theology.dds,Art/Interface/Buttons/TechTree_Atlas.dds,5,12</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_HOSPITALITY_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_LASER_WEAPONS</Type>
@@ -3407,7 +3407,7 @@
             <Quote>TXT_KEY_TECH_LASER_WEAPONS_QUOTE</Quote>
             <Sound>AS2D_TECH_METAL_ARMOUR</Sound>
             <SoundMP>AS2D_TECH_MP_GUILDS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Guilds.dds,Art/Interface/Buttons/TechTree_Atlas.dds,4,4</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_LASER_WEAPONS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_AUTOMATIC_WEAPONS</Type>
@@ -3486,7 +3486,7 @@
             <Quote>TXT_KEY_TECH_AUTOMATIC_WEAPONS_QUOTE</Quote>
             <Sound>AS2D_TECH_AUTOMATIC_WEAPONS</Sound>
             <SoundMP>AS2D_TECH_MP_CALENDAR</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Calendar.dds,Art/Interface/Buttons/TechTree_Atlas.dds,3,9</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_AUTOMATIC_WEAPONS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_TRADE_CARAVANS</Type>
@@ -3561,7 +3561,7 @@
             <Quote>TXT_KEY_TECH_TRADE_CARAVANS_QUOTE</Quote>
             <Sound>AS2D_TECH_TRADE_CARAVANS</Sound>
             <SoundMP>AS2D_TECH_MP_DIVINE_RIGHT</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Divine Right.dds,Art/Interface/Buttons/TechTree_Atlas.dds,1,3</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_TRADE_CARAVANS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_GUERILLA_WARFARE</Type>
@@ -3636,7 +3636,7 @@
             <Quote>TXT_KEY_TECH_GUERILLA_WARFARE_QUOTE</Quote>
             <Sound>AS2D_TECH_GUERILLA_WARFARE</Sound>
             <SoundMP>AS2D_TECH_MP_PAPER</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Paper.dds,Art/Interface/Buttons/TechTree_Atlas.dds,3,6</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_GUERILLA_WARFARE_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ARTEFACT_STUDYING</Type>
@@ -3711,7 +3711,7 @@
             <Quote>TXT_KEY_TECH_ARTEFACT_STUDYING_QUOTE</Quote>
             <Sound>AS2D_TECH_ARTEFACT_STUDYING</Sound>
             <SoundMP>AS2D_TECH_MP_MACHINERY</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Machinery.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,10</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ARTEFACT_STUDYING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_METAL_ARMOUR</Type>
@@ -3786,7 +3786,7 @@
             <Quote>TXT_KEY_TECH_METAL_ARMOUR_QUOTE</Quote>
             <Sound>AS2D_TECH_METAL_ARMOUR</Sound>
             <SoundMP>AS2D_TECH_MP_GUILDS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Guilds.dds,Art/Interface/Buttons/TechTree_Atlas.dds,4,4</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_METAL_ARMOUR_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_PLASMA_WEAPONS</Type>
@@ -3853,7 +3853,7 @@
             <Quote>TXT_KEY_TECH_PLASMA_WEAPONS_QUOTE</Quote>
             <Sound>AS2D_TECH_HEAVY_WEAPONS</Sound>
             <SoundMP>AS2D_TECH_MP_BANKING</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Banking.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,1</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_PLASMA_WEAPONS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_PRE_WAR_ARMOUR</Type>
@@ -3932,7 +3932,7 @@
             <Quote>TXT_KEY_TECH_PRE_WAR_ARMOUR_QUOTE</Quote>
             <Sound>AS2D_TECH_PREWAR_ARMOUR</Sound>
             <SoundMP>AS2D_TECH_MP_NATIONALISM</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Nationalism.dds,Art/Interface/Buttons/TechTree_Atlas.dds,1,6</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_PRE_WAR_ARMOUR_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_CROP_ROTATION</Type>
@@ -4007,7 +4007,7 @@
             <Quote>TXT_KEY_TECH_CROP_ROTATION_QUOTE</Quote>
             <Sound>AS2D_TECH_PRINTPRESS</Sound>
             <SoundMP>AS2D_TECH_MP_PRINTPRESS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Printing Press.dds,Art/Interface/Buttons/TechTree_Atlas.dds,6,11</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_CROP_ROTATION_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_COMBAT_OPTICS</Type>
@@ -4074,7 +4074,7 @@
             <Quote>TXT_KEY_TECH_COMBAT_OPTICS_QUOTE</Quote>
             <Sound>AS2D_TECH_HEAVY_WEAPONS</Sound>
             <SoundMP>AS2D_TECH_MP_BANKING</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Banking.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,1</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_COMBAT_OPTICS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_COMBAT_MEDICINE</Type>
@@ -4141,7 +4141,7 @@
             <Quote>TXT_KEY_TECH_COMBAT_MEDICINE_QUOTE</Quote>
             <Sound>AS2D_TECH_COMBAT_MEDICINE</Sound>
             <SoundMP>AS2D_TECH_MP_EDUCATION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Education.dds,Art/Interface/Buttons/TechTree_Atlas.dds,5,3</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_COMBAT_MEDICINE_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_HEAVY_WEAPONS</Type>
@@ -4208,7 +4208,7 @@
             <Quote>TXT_KEY_TECH_HEAVY_WEAPONS_QUOTE</Quote>
             <Sound>AS2D_TECH_HEAVY_WEAPONS</Sound>
             <SoundMP>AS2D_TECH_MP_BANKING</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Banking.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,1</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_HEAVY_WEAPONS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_CAPITAL_CITY</Type>
@@ -4283,7 +4283,7 @@
             <Quote>TXT_KEY_TECH_CAPITAL_CITY_QUOTE</Quote>
             <Sound>AS2D_TECH_CAPITAL_CITY</Sound>
             <SoundMP>AS2D_TECH_MP_CONSTITUTION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Constitution.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,2</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_CAPITAL_CITY_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_CONQUEST</Type>
@@ -4354,7 +4354,7 @@
             <Quote>TXT_KEY_TECH_CONQUEST_QUOTE</Quote>
             <Sound>AS2D_TECH_CONQUEST</Sound>
             <SoundMP>AS2D_TECH_MP_MILITARY_TRADITION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,1,16</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_CONQUEST_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_FUSION_BATTERIES</Type>
@@ -4430,7 +4430,7 @@
             <Quote>TXT_KEY_TECH_MEGA_COMBAT_ROBOT_BATTERIES_QUOTE</Quote>
             <Sound>AS2D_TECH_REPLACE_PARTS</Sound>
             <SoundMP>AS2D_TECH_MP_REPLACE_PARTS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Replaceable Parts.dds,Art/Interface/Buttons/TechTree_Atlas.dds,2,7</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_FUSION_BATTERIES_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_MASS_RELIGION</Type>
@@ -4501,7 +4501,7 @@
             <Quote>TXT_KEY_TECH_MASS_RELIGION_QUOTE</Quote>
             <Sound>AS2D_TECH_MASS_RELIGION</Sound>
             <SoundMP>AS2D_TECH_MP_LIBERALISM</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Liberalism.dds,Art/Interface/Buttons/TechTree_Atlas.dds,6,10</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_MASS_RELIGION_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ENTERTAINMENT</Type>
@@ -4577,7 +4577,7 @@
             <Quote>TXT_KEY_TECH_ENTERTAINMENT_QUOTE</Quote>
             <Sound>AS2D_TECH_ENTERTAINMENT</Sound>
             <SoundMP>AS2D_TECH_MP_ECONOMICS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Economics.dds,Art/Interface/Buttons/TechTree_Atlas.dds,4,3</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ENTERTAINMENT_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_DRUGS</Type>
@@ -4646,7 +4646,7 @@
             <Quote>TXT_KEY_TECH_DRUGS_QUOTE</Quote>
             <Sound>AS2D_TECH_DRUGS</Sound>
             <SoundMP>AS2D_TECH_MP_GUNPOWDER</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Gunpowder.dds,Art/Interface/Buttons/TechTree_Atlas.dds,5,4</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_DRUGS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_DEMOCRATIC_LEADERSHIP</Type>
@@ -4713,7 +4713,7 @@
             <Quote>TXT_KEY_TECH_DEMOCRATIC_LEADERSHIP_QUOTE</Quote>
             <Sound>AS2D_TECH_DEMOCRATIC_LEADERSHIP</Sound>
             <SoundMP>AS2D_TECH_MP_DEMOCRACY</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Democracy.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,9</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_DEMOCRATIC_LEADERSHIP_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ELECTRIC_ENGINES</Type>
@@ -4784,7 +4784,7 @@
             <Quote>TXT_KEY_TECH_ELECTRIC_ENGINES_QUOTE</Quote>
             <Sound>AS2D_TECH_ELECTRIC_ENGINES</Sound>
             <SoundMP>AS2D_TECH_MP_RIFLING</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Rifling.dds,Art/Interface/Buttons/TechTree_Atlas.dds,3,7</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ELECTRIC_ENGINES_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_LIGHTER_THAN_AIR_FLIGHT</Type>
@@ -4859,7 +4859,7 @@
             <Quote>TXT_KEY_TECH_LIGHTER_THAN_AIR_FLIGHT_QUOTE</Quote>
             <Sound>AS2D_TECH_LTAF</Sound>
             <SoundMP>AS2D_TECH_MP_ASTRONOMY</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Astronomy.dds,Art/Interface/Buttons/TechTree_Atlas.dds,7,1</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_LIGHTER_THAN_AIR_FLIGHT_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_MILITARY_OUT_POSTS</Type>
@@ -4934,7 +4934,7 @@
             <Quote>TXT_KEY_TECH_MILITARY_OUT_POSTS_QUOTE</Quote>
             <Sound>AS2D_TECH_MILITARY_OUTPOSTS</Sound>
             <SoundMP>AS2D_TECH_MP_CORPORATION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/TechTree_Atlas.dds,6,9</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_MILITARY_OUT_POSTS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_PUGILISM</Type>
@@ -5002,7 +5002,7 @@
             <Quote>TXT_KEY_TECH_PUGILISM_QUOTE</Quote>
             <Sound>AS2D_TECH_PUGILISM</Sound>
             <SoundMP>AS2D_TECH_MP_CHEMISTRY</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Chemistry.dds,Art/Interface/Buttons/TechTree_Atlas.dds,4,9</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_PUGILISM_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_RADIO</Type>
@@ -5071,7 +5071,7 @@
             <Quote>TXT_KEY_TECH_RADIO_QUOTE</Quote>
             <Sound>AS2D_TECH_RADIO</Sound>
             <SoundMP>AS2D_TECH_MP_RADIO</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Radio.dds,Art/Interface/Buttons/TechTree_Atlas.dds,7,11</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_RADIO_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_BILL_O_RIGHTS</Type>
@@ -5140,7 +5140,7 @@
             <Quote>TXT_KEY_TECH_BILL_O_RIGHTS_QUOTE</Quote>
             <Sound>AS2D_TECH_RADIO</Sound>
             <SoundMP>AS2D_TECH_MP_RADIO</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Radio.dds,Art/Interface/Buttons/TechTree_Atlas.dds,7,11</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_BILL_O_RIGHTS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ROTARY_WEAPONS</Type>
@@ -5211,7 +5211,7 @@
             <Quote>TXT_KEY_TECH_ROTARY_WEAPONS_QUOTE</Quote>
             <Sound>AS2D_TECH_RADIO</Sound>
             <SoundMP>AS2D_TECH_MP_RADIO</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Radio.dds,Art/Interface/Buttons/TechTree_Atlas.dds,7,11</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ROTARY_WEAPONS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ROTARY_FLIGHT</Type>
@@ -5290,7 +5290,7 @@
             <Quote>TXT_KEY_TECH_ROTARY_FLIGHT_QUOTE</Quote>
             <Sound>AS2D_TECH_STEAMPOWER</Sound>
             <SoundMP>AS2D_TECH_MP_STEAMPOWER</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Steam Power.dds,Art/Interface/Buttons/TechTree_Atlas.dds,1,12</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ROTARY_FLIGHT_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_PRINTED_CURRENCY</Type>
@@ -5359,7 +5359,7 @@
             <Quote>TXT_KEY_TECH_PRINTED_CURRENCY_QUOTE</Quote>
             <Sound>AS2D_TECH_PRINTED_CURRENCY</Sound>
             <SoundMP>AS2D_TECH_MP_STEEL</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Steel.dds,Art/Interface/Buttons/TechTree_Atlas.dds,2,12</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_PRINTED_CURRENCY_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_POWER_WEAPONS</Type>
@@ -5427,7 +5427,7 @@
             <Quote>TXT_KEY_TECH_POWER_WEAPONS_QUOTE</Quote>
             <Sound>AS2D_TECH_POWER_WEAPONS</Sound>
             <SoundMP>AS2D_TECH_MP_MILITARY_SCIENCE</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Military Tradition.dds,Art/Interface/Buttons/TechTree_Atlas.dds,7,5</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_POWER_WEAPONS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_FILM</Type>
@@ -5498,7 +5498,7 @@
             <Quote>TXT_KEY_TECH_FILM_QUOTE</Quote>
             <Sound>AS2D_TECH_SCIMETHOD</Sound>
             <SoundMP>AS2D_TECH_MP_SCIMETHOD</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Scientific Method.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,7</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_FILM_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ABOLITION_OF_SLAVERY</Type>
@@ -5567,7 +5567,7 @@
             <Quote>TXT_KEY_TECH_ABOLITION_OF_SLAVERY_QUOTE</Quote>
             <Sound>AS2D_TECH_ASSEMBLINE</Sound>
             <SoundMP>AS2D_TECH_MP_ASSEMBLINE</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Assembly Line.dds,Art/Interface/Buttons/TechTree_Atlas.dds,6,1</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ABOLITION_OF_SLAVERY_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ESCORTED_CARAVANS</Type>
@@ -5642,7 +5642,7 @@
             <Quote>TXT_KEY_TECH_ESCORTED_CARAVANS_QUOTE</Quote>
             <Sound>AS2D_TECH_ESCORTED_CARAVANS</Sound>
             <SoundMP>AS2D_TECH_MP_UTOPIA</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Communism.dds,Art/Interface/Buttons/TechTree_Atlas.dds,4,2</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ESCORTED_CARAVANS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_NUCLEAR_POWER</Type>
@@ -5713,7 +5713,7 @@
             <Quote>TXT_KEY_TECH_NUCLEAR_POWER_QUOTE</Quote>
             <Sound>AS2D_TECH_NUCLEAR_POWER</Sound>
             <SoundMP>AS2D_TECH_MP_PHYSICS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Physics.dds,Art/Interface/Buttons/TechTree_Atlas.dds,5,6</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_NUCLEAR_POWER_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_MARTIAL_ARTS</Type>
@@ -5784,7 +5784,7 @@
             <Quote>TXT_KEY_TECH_MARTIAL_ARTS_QUOTE</Quote>
             <Sound>AS2D_TECH_MARTIAL_ARTS</Sound>
             <SoundMP>AS2D_TECH_MP_BIOLOGY</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Biology.dds,Art/Interface/Buttons/TechTree_Atlas.dds,1,9</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_MARTIAL_ARTS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_COMBAT_VEHICLES</Type>
@@ -5863,7 +5863,7 @@
             <Quote>TXT_KEY_TECH_COMBAT_VEHICLES_QUOTE</Quote>
             <Sound>AS2D_TECH_COMBAT_VEHICLES</Sound>
             <SoundMP>AS2D_TECH_MP_RAILROAD</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Railroad.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,11</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_COMBAT_VEHICLES_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_POWER_ARMOUR</Type>
@@ -5942,7 +5942,7 @@
             <Quote>TXT_KEY_TECH_POWER_ARMOUR_QUOTE</Quote>
             <Sound>AS2D_TECH_COMBAT_VEHICLES</Sound>
             <SoundMP>AS2D_TECH_MP_RAILROAD</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Railroad.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,11</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_POWER_ARMOUR_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_HEAVY_VEHICLES</Type>
@@ -6020,7 +6020,7 @@
             <Quote>TXT_KEY_TECH_HEAVY_VEHICLES_QUOTE</Quote>
             <Sound>AS2D_TECH_HEAVY_VEHICLES</Sound>
             <SoundMP>AS2D_TECH_MP_FLIGHT</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Flight.dds,Art/Interface/Buttons/TechTree_Atlas.dds,4,10</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_HEAVY_VEHICLES_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_MINING_COMPANIES</Type>
@@ -6093,7 +6093,7 @@
             <Quote>TXT_KEY_TECH_MINING_COMPANIES_QUOTE</Quote>
             <Sound>AS2D_TECH_MINING_COMPANIES</Sound>
             <SoundMP>AS2D_TECH_MP_ELECTRICITY</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Electricity.dds,Art/Interface/Buttons/TechTree_Atlas.dds,6,3</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_MINING_COMPANIES_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_EMP_WEAPONS</Type>
@@ -6161,7 +6161,7 @@
             <Quote>TXT_KEY_TECH_EMP_WEAPONS_QUOTE</Quote>
             <Sound>AS2D_TECH_EMP_WEAPONS</Sound>
             <SoundMP>AS2D_TECH_MP_ARTILLERY</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Artillery.dds,Art/Interface/Buttons/TechTree_Atlas.dds,5,1</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_EMP_WEAPONS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_GAUSS_WEAPONS</Type>
@@ -6240,7 +6240,7 @@
             <Quote>TXT_KEY_TECH_GAUSS_WEAPONS_QUOTE</Quote>
             <Sound>AS2D_TECH_GAUSS_WEAPONS</Sound>
             <SoundMP>AS2D_TECH_MP_FASCISM</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Fascism.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,3</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_GAUSS_WEAPONS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ASSAULT_VEHICLES</Type>
@@ -6309,7 +6309,7 @@
             <Quote>TXT_KEY_TECH_ASSAULT_VEHICLES_QUOTE</Quote>
             <Sound>AS2D_TECH_ASSAULT_VEHICLES</Sound>
             <SoundMP>AS2D_TECH_MP_COMBUSTION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Combustion.dds,Art/Interface/Buttons/TechTree_Atlas.dds,3,2</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ASSAULT_VEHICLES_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ADV_POWER_ARMOUR</Type>
@@ -6388,7 +6388,7 @@
             <Quote>TXT_KEY_TECH_ADV_POWER_ARMOUR_QUOTE</Quote>
             <Sound>AS2D_TECH_COMBAT_VEHICLES</Sound>
             <SoundMP>AS2D_TECH_MP_RAILROAD</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Railroad.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,11</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ADV_POWER_ARMOUR_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_BOOK_PUBLISHING</Type>
@@ -6462,7 +6462,7 @@
             <Quote>TXT_KEY_TECH_BOOK_PUBLISHING_QUOTE</Quote>
             <Sound>AS2D_TECH_BOOK_PUBLISHING</Sound>
             <SoundMP>AS2D_TECH_MP_REFRIGERATION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Refrigeration.dds,Art/Interface/Buttons/TechTree_Atlas.dds,1,7</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_BOOK_PUBLISHING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_HIGH_EXPLOSIVES</Type>
@@ -6529,7 +6529,7 @@
             <Quote>TXT_KEY_TECH_HIGH_EXPLOSIVES_QUOTE</Quote>
             <Sound>AS2D_TECH_HIGH_EXPLOSIVES</Sound>
             <SoundMP>AS2D_TECH_MP_ROCKETRY</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Rocketry.dds,Art/Interface/Buttons/TechTree_Atlas.dds,5,7</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_HIGH_EXPLOSIVES_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ADV_MILITARY_TRAINING</Type>
@@ -6604,7 +6604,7 @@
             <Quote>TXT_KEY_TECH_ADV_MILITARY_TRAINING_QUOTE</Quote>
             <Sound>AS2D_TECH_ADV_MILITARY_TRAINING</Sound>
             <SoundMP>AS2D_TECH_MP_INDUSTRIALISM</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Industrialism.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,4</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ADV_MILITARY_TRAINING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ADV_MEDICINE</Type>
@@ -6683,7 +6683,7 @@
             <Quote>TXT_KEY_TECH_ADV_MEDICINE_QUOTE</Quote>
             <Sound>AS2D_TECH_ADV_MEDICINE</Sound>
             <SoundMP>AS2D_TECH_MP_MEDICINE</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Medicine.dds,Art/Interface/Buttons/TechTree_Atlas.dds,4,5</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ADV_MEDICINE_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_PENAL_SYSTEM</Type>
@@ -6763,7 +6763,7 @@
             <Quote>TXT_KEY_TECH_PENAL_SYSTEM_QUOTE</Quote>
             <Sound>AS2D_TECH_ADV_MEDICINE</Sound>
             <SoundMP>AS2D_TECH_MP_MEDICINE</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Medicine.dds,Art/Interface/Buttons/TechTree_Atlas.dds,4,5</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_PENAL_SYSTEM_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_PROSPECTING</Type>
@@ -6842,7 +6842,7 @@
             <Quote>TXT_KEY_TECH_PROSPECTING_QUOTE</Quote>
             <Sound>AS2D_TECH_ADV_MEDICINE</Sound>
             <SoundMP>AS2D_TECH_MP_MEDICINE</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Medicine.dds,Art/Interface/Buttons/TechTree_Atlas.dds,4,5</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_PROSPECTING_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_TRADE_CONVOYS</Type>
@@ -6913,7 +6913,7 @@
             <Quote>TXT_KEY_TECH_TRADE_CONVOYS_QUOTE</Quote>
             <Sound>AS2D_TECH_TRADE_CONVOYS</Sound>
             <SoundMP>AS2D_TECH_MP_SATELLITES</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Satellites.dds,Art/Interface/Buttons/TechTree_Atlas.dds,7,7</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_TRADE_CONVOYS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_TRANSPORT_NETWORKS</Type>
@@ -6984,7 +6984,7 @@
             <Quote>TXT_KEY_TECH_TRANSPORT_NETWORKS_QUOTE</Quote>
             <Sound>AS2D_TECH_TRANSPORT_NETWORKS</Sound>
             <SoundMP>AS2D_TECH_MP_PLASTICS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Plastics.dds,Art/Interface/Buttons/TechTree_Atlas.dds,6,6</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_TRANSPORT_NETWORKS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ADVANCED_OUTPOSTS</Type>
@@ -7059,7 +7059,7 @@
             <Quote>TXT_KEY_TECH_ADVANCED_OUTPOSTS_QUOTE</Quote>
             <Sound>AS2D_TECH_ADVANCED_OUTPOSTS</Sound>
             <SoundMP>AS2D_TECH_MP_MASS_MEDIA</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/MassMedia.dds,Art/Interface/Buttons/TechTree_Atlas.dds,2,5</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ADVANCED_OUTPOSTS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_PLASMA_RIFLES</Type>
@@ -7134,7 +7134,7 @@
             <Quote>TXT_KEY_TECH_PLASMA_RIFLES_QUOTE</Quote>
             <Sound>AS2D_TECH_ENERGY_DEFENSES</Sound>
             <SoundMP>AS2D_TECH_MP_COMPUTERS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Computers.dds,Art/Interface/Buttons/TechTree_Atlas.dds,7,2</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_PLASMA_RIFLES_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ENERGY_DEFENSES</Type>
@@ -7209,7 +7209,7 @@
             <Quote>TXT_KEY_TECH_ENERGY_DEFENSES_QUOTE</Quote>
             <Sound>AS2D_TECH_ENERGY_DEFENSES</Sound>
             <SoundMP>AS2D_TECH_MP_COMPUTERS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Computers.dds,Art/Interface/Buttons/TechTree_Atlas.dds,7,2</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ENERGY_DEFENSES_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ADV_ROTARY_WEAPONS</Type>
@@ -7284,7 +7284,7 @@
             <Quote>TXT_KEY_TECH_ADV_ROTARY_WEAPONS_QUOTE</Quote>
             <Sound>AS2D_TECH_ENERGY_DEFENSES</Sound>
             <SoundMP>AS2D_TECH_MP_COMPUTERS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Computers.dds,Art/Interface/Buttons/TechTree_Atlas.dds,7,2</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ADV_ROTARY_WEAPONS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_V_T_O_L</Type>
@@ -7352,7 +7352,7 @@
             <Quote>TXT_KEY_TECH_V_T_O_L_QUOTE</Quote>
             <Sound>AS2D_TECH_VTOL</Sound>
             <SoundMP>AS2D_TECH_MP_ADVANCED_FLIGHT</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,3,16</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_V_T_O_L_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_SPECIAL_FORCES</Type>
@@ -7419,7 +7419,7 @@
             <Quote>TXT_KEY_TECH_SPECIAL_FORCES_QUOTE</Quote>
             <Sound>AS2D_TECH_SPECIAL_FORCES</Sound>
             <SoundMP>AS2D_TECH_MP_LASER</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,4,16</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_SPECIAL_FORCES_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_AIR_TRANSPORTATION</Type>
@@ -7487,7 +7487,7 @@
             <Quote>TXT_KEY_TECH_AIR_TRANSPORTATION_QUOTE</Quote>
             <Sound>AS2D_TECH_AIR_TRANSPORT</Sound>
             <SoundMP>AS2D_TECH_MP_COMPOSITES</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Composites.dds,Art/Interface/Buttons/TechTree_Atlas.dds,6,2</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_AIR_TRANSPORTATION_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_HYDRO_POWER</Type>
@@ -7559,7 +7559,7 @@
             <Quote>TXT_KEY_TECH_HYDRO_POWER_QUOTE</Quote>
             <Sound>AS2D_TECH_HYDRO_POWER</Sound>
             <SoundMP>AS2D_TECH_MP_ECOLOGY</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Ecology.dds,Art/Interface/Buttons/TechTree_Atlas.dds,3,3</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_HYDRO_POWER_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_MANUFACTURING_ROBOTICS</Type>
@@ -7627,7 +7627,7 @@
             <Quote>TXT_KEY_TECH_MANUFACTURING_ROBOTICS_QUOTE</Quote>
             <Sound>AS2D_TECH_SUPERCONDUCTOR</Sound>
             <SoundMP>AS2D_TECH_MP_SUPERCONDUCTOR</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Superconductor.dds,Art/Interface/Buttons/TechTree_Atlas.dds,3,12</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_MANUFACTURING_ROBOTICS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_NUCLEAR_WEAPONS</Type>
@@ -7698,7 +7698,7 @@
             <Quote>TXT_KEY_TECH_NUCLEAR_WEAPONS_QUOTE</Quote>
             <Sound>AS2D_TECH_NUCLEAR_WEAPONS</Sound>
             <SoundMP>AS2D_TECH_MP_FISSION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Fission.dds,Art/Interface/Buttons/TechTree_Atlas.dds,3,10</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_NUCLEAR_WEAPONS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_STEALTH_ARMOUR</Type>
@@ -7765,7 +7765,7 @@
             <Quote>TXT_KEY_TECH_STEALTH_ARMOUR_QUOTE</Quote>
             <Sound>AS2D_TECH_STEALTH</Sound>
             <SoundMP>AS2D_TECH_MP_STEALTH</SoundMP>
-            <Button>,Art/Interface/Buttons/Units/StealthBomber.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,8,10</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_STEALTH_ARMOUR_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ADVANCED_A_I</Type>
@@ -7831,7 +7831,7 @@
             <Quote>TXT_KEY_TECH_ADVANCED_A_I_QUOTE</Quote>
             <Sound>AS2D_TECH_ADV_AI</Sound>
             <SoundMP>AS2D_TECH_MP_FIBER_OPTICS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/FiberOptics.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,8</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ADVANCED_A_I_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ADVANCED_F_E_V</Type>
@@ -7902,7 +7902,7 @@
             <Quote>TXT_KEY_TECH_ADVANCED_F_E_V_QUOTE</Quote>
             <Sound>AS2D_TECH_ADV_FEV</Sound>
             <SoundMP>AS2D_TECH_MP_GENETICS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Genetics.dds,Art/Interface/Buttons/TechTree_Atlas.dds,3,4</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ADVANCED_F_E_V_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_WATER_PURIFICATION</Type>
@@ -7970,7 +7970,7 @@
             <Quote>TXT_KEY_TECH_WATER_PURIFICATION_QUOTE</Quote>
             <Sound>AS2D_TECH_ADV_AI</Sound>
             <SoundMP>AS2D_TECH_MP_FIBER_OPTICS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/FiberOptics.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,8</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_WATER_PURIFICATION_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_ADVANCED_ROBOTICS</Type>
@@ -8046,7 +8046,7 @@
             <Quote>TXT_KEY_TECH_ADVANCED_ROBOTICS_QUOTE</Quote>
             <Sound>AS2D_TECH_ADV_ROBOTICS</Sound>
             <SoundMP>AS2D_TECH_MP_ROBOTICS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Robotics.dds,Art/Interface/Buttons/TechTree_Atlas.dds,4,7</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_ADVANCED_ROBOTICS_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_PORTABLE_NUKES</Type>
@@ -8113,7 +8113,7 @@
             <Quote>TXT_KEY_TECH_PORTABLE_NUKES_QUOTE</Quote>
             <Sound>AS2D_TECH_ADV_AI</Sound>
             <SoundMP>AS2D_TECH_MP_FIBER_OPTICS</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/FiberOptics.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,8</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_PORTABLE_NUKES_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_MEGA_COMBAT_ROBOT</Type>
@@ -8181,7 +8181,7 @@
             <Quote>TXT_KEY_TECH_MEGA_COMBAT_ROBOT_QUOTE</Quote>
             <Sound>AS2D_TECH_FUSION</Sound>
             <SoundMP>AS2D_TECH_MP_FUSION</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Fusion.dds,Art/Interface/Buttons/TechTree_Atlas.dds,1,4</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_MEGA_COMBAT_ROBOT_BUTTON_v1.dds</Button>
         </TechInfo>
         <TechInfo>
             <Type>TECH_WASTELAND_RENAISSANCE</Type>
@@ -8264,7 +8264,7 @@
             <Quote>TXT_KEY_TECH_WASTELAND_RENAISSANCE_QUOTE</Quote>
             <Sound>AS2D_TECH_FUTURE</Sound>
             <SoundMP>AS2D_TECH_MP_FUTURE</SoundMP>
-            <Button>,Art/Interface/Buttons/TechTree/Future Tech.dds,Art/Interface/Buttons/TechTree_Atlas.dds,2,4</Button>
+            <Button>Art/Interface/Buttons/TechTree/TechButtonArt/CustomTechButtons/v1/128px/TECH_WASTELAND_RENAISSANCE_BUTTON_v1.dds</Button>
         </TechInfo>
     </TechInfos>
 </Civ4TechInfos>
