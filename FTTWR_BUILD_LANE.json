@@ -1133,9 +1133,17 @@
     "predeploy_backup": "DevKit/Backups/20261227-two-unit-buttons-predeploy-01"
   },
   "latest_stable_promotion_candidate": {
-    "date": "2026-12-27",
-    "candidate_base_commit": "77961b22f02091b454c52dc916a6ce50c7d9fda0",
+    "date": "2027-01-01",
+    "source_test_checkout_base": "d31111a85de2ef8abe50b2d16007ff353f030296",
+    "source_github_main_parent": "7687ef2868b87bf8dbef2cd13b82f83c08be5654",
+    "source_github_main_commit": "4e2c65217ef52146934b4f21124adfca4646ce42",
+    "github_stable_commit": "d13e8996bb330ed12b365ecf8f6b58f8d51148b8",
     "runtime_dll_sha256": "0E19E58159971E64E43C32294F06E49385F4BA92F3603818F2A4D5995B38809D",
-    "promotion_status": "The two additional Test unit buttons are staged for Stable and both GitHub lanes. Static checks pass; Stable startup after this sync remains pending."
+    "stable_package_files": 4343,
+    "unit_button_types": 183,
+    "unit_button_dds_files": 366,
+    "static_validation": "262 XML files parsed; 183 custom unit button types with 64px/128px DXT3 pairs; all active UnitButtonArt refs were previously verified; 47 improvement 128px DDS files; only three FTTW map scripts retained; installed Stable matches the staged file list and SHA-256 hashes.",
+    "prepromotion_backup": "DevKit/Backups/20270101-stable-prepromotion-01",
+    "promotion_status": "Installed Stable and GitHub stable are updated from the same staged package. GitHub main contains the Test candidate. Final Pedia layout and art sync still need a human runtime launch/save-load check."
   }
 }
