@@ -13,7 +13,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_BARRACKS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BARRACKS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BARRACKS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_BARRACKS</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -28,7 +28,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<PrereqTech>TECH_ELECTRIC_ENGINES</PrereqTech>
+			<PrereqTech>TECH_CONQUEST</PrereqTech>
 			<TechTypes />
 			<Bonus>NONE</Bonus>
 			<PrereqBonuses />
@@ -97,14 +97,9 @@
 			<iAirlift>0</iAirlift>
 			<iAirModifier>0</iAirModifier>
 			<iAirUnitCapacity>0</iAirUnitCapacity>
-			<!-- RESOURCE-CAPACITY-TEST-MULTI-02: two connected BONUS_CORN copies
-				supply +1 food and +2 science per copy. Queue reservation must
-				change the visible totals from two copies to one. -->
-			<ResourceCapacityOutputs>BONUS_SILVER:YIELD_PRODUCTION:1;BONUS_CORN:YIELD_FOOD:1;BONUS_CORN:COMMERCE_SCIENCE:2;BONUS_MUNITIONS:COMMERCE_CULTURE:2;BONUS_JUNK:COMMERCE_CULTURE:3;BONUS_ADVANCED_MUNITIONS:COMMERCE_CULTURE:4;BONUS_COMBAT_DRUGS:COMMERCE_CULTURE:4;BONUS_FUSION_CELLS:COMMERCE_CULTURE:4;BONUS_MUNITIONS:YIELD_PRODUCTION:1;BONUS_JUNK:YIELD_PRODUCTION:1;BONUS_ADVANCED_MUNITIONS:YIELD_PRODUCTION:2;BONUS_COMBAT_DRUGS:YIELD_PRODUCTION:3;BONUS_FUSION_CELLS:YIELD_PRODUCTION:2</ResourceCapacityOutputs>
-			<!-- ACBASE-TEST-BUILDING-COST-01: Barracks leases one Corn while it
-				exists and permanently consumes one population on completion. -->
-			<ResourceCapacityCosts>BONUS_CORN:1</ResourceCapacityCosts>
-			<PopulationCapacityCost>1</PopulationCapacityCost>
+			<ResourceCapacityOutputs>BONUS_MUNITIONS:COMMERCE_CULTURE:2;BONUS_JUNK:COMMERCE_CULTURE:3;BONUS_ADVANCED_MUNITIONS:COMMERCE_CULTURE:4;BONUS_COMBAT_DRUGS:COMMERCE_CULTURE:4;BONUS_FUSION_CELLS:COMMERCE_CULTURE:4;BONUS_MUNITIONS:YIELD_PRODUCTION:1;BONUS_JUNK:YIELD_PRODUCTION:1;BONUS_ADVANCED_MUNITIONS:YIELD_PRODUCTION:2;BONUS_COMBAT_DRUGS:YIELD_PRODUCTION:3;BONUS_FUSION_CELLS:YIELD_PRODUCTION:2</ResourceCapacityOutputs>
+			<ResourceCapacityCosts />
+			<PopulationCapacityCost>0</PopulationCapacityCost>
 			<iNukeModifier>0</iNukeModifier>
 			<iNukeExplosionRand>0</iNukeExplosionRand>
 			<iFreeSpecialist>0</iFreeSpecialist>
@@ -200,7 +195,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_GRANARY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_GRANARY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GRANARY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_GRANARY</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -387,7 +382,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_COLOSSEUM_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_COLOSSEUM_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_COLOSSEUM</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_COLOSSEUM</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -570,7 +565,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_MARKET_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MARKET_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_MARKET</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -760,7 +755,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_COURTHOUSE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_COURTHOUSE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_COURTHOUSE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_COURTHOUSE</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -953,7 +948,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_JAIL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_JAIL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_JAIL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_JAIL</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -1149,7 +1144,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CAPITAL_GROUNDS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CAPITAL_GROUNDS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_PALACE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CAPITAL_GROUNDS</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -1320,7 +1315,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_NATIONAL_CAPITAL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_NATIONAL_CAPITAL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GREAT_PALACE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_NATIONAL_CAPITAL</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -1337,23 +1332,14 @@
 			<ObsoleteTech>NONE</ObsoleteTech>
 			<PrereqTech>TECH_CAPITAL_CITY</PrereqTech>
 			<TechTypes />
-			<!-- ACBase prerequisite fixture: these fields exercise the generic
-			     local-city, population, culture, building-class and vassal gates
-			     on the Vault Test civilization's National Capital. -->
 			<PrereqAndCivics />
 			<PrereqOrCivics />
 			<PrereqVicinityImprovements />
-			<PrereqVicinityFeatures>
-				<FeatureType>FEATURE_VAULT</FeatureType>
-			</PrereqVicinityFeatures>
 			<PrereqOrBuildingClasses>
 				<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			</PrereqOrBuildingClasses>
-			<PrereqNotBuildingClasses>
-				<BuildingClassType>BUILDINGCLASS_GREAT_PALACE</BuildingClassType>
-			</PrereqNotBuildingClasses>
-			<iPrereqPopulation>1</iPrereqPopulation>
-			<PrereqCultureLevel>CULTURELEVEL_POOR</PrereqCultureLevel>
+			<iPrereqPopulation>15</iPrereqPopulation>
+			<PrereqCultureLevel>CULTURELEVEL_FLEDGLING</PrereqCultureLevel>
 			<Bonus>NONE</Bonus>
 			<PrereqBonuses />
 			<ProductionTraits />
@@ -1395,7 +1381,7 @@
 			<bPrereqReligion>0</bPrereqReligion>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>250</iCost>
+			<iCost>1250</iCost>
 			<iHurryCostModifier>50</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -1523,7 +1509,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_LIBRARY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_LIBRARY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_LIBRARY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_LIBRARY</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -1718,7 +1704,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_GREAT_PALACE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_GREAT_PALACE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GREAT_PALACE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_GREAT_PALACE</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -1920,7 +1906,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_MILITARY_ACADEMY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_THIRD_ROUND_BUILDING_MILITARY_ACADEMY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MILITARY_ACADEMY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_MILITARY_ACADEMY</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -2110,7 +2096,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_WAR_COUNCIL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_WAR_COUNCIL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MILITARY_ACADEMY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_WAR_COUNCIL</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -2295,7 +2281,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_QUARTERMASTER_DEPOT_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_QUARTERMASTER_DEPOT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MILITARY_BASE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_QUARTERMASTER_DEPOT</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -2472,7 +2458,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_MAYOR_S_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MAYOR_S_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAPITAL_GROUNDS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_MAYOR_S_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -2663,7 +2649,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_NO_GO_ZONE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_NO_GO_ZONE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAPITAL_GROUNDS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_NO_GO_ZONE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -2848,7 +2834,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_BARRICADE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BARRICADE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BARRICADE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_BARRICADE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -3036,7 +3022,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_STABLE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_STABLE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_STABLE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_STABLE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -3224,7 +3210,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_BUNKER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BUNKER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BUNKER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_BUNKER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -3411,7 +3397,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_BOMB_SHELTER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BOMB_SHELTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOMB_SHELTER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_BOMB_SHELTER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -3594,7 +3580,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_HOSPITAL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_HOSPITAL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_HOSPITAL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_HOSPITAL</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -3781,7 +3767,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_RECYCLING_CENTER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_RECYCLING_CENTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_RECYCLING_CENTER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_RECYCLING_CENTER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -3968,7 +3954,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_FORGE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_FORGE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_FORGE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -4174,7 +4160,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_FACTORY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_FACTORY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_FACTORY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -4385,7 +4371,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_COAL_PLANT_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_COAL_PLANT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_COAL_PLANT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_COAL_PLANT</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -4463,7 +4449,7 @@
 			<iAirlift>0</iAirlift>
 			<iAirModifier>0</iAirModifier>
 			<iAirUnitCapacity>0</iAirUnitCapacity>
-			<ResourceCapacityOutputs>BONUS_COAL:YIELD_PRODUCTION:1;BONUS_COAL:YIELD_COMMERCE:1;BONUS_OIL:YIELD_PRODUCTION:1;BONUS_OIL:YIELD_COMMERCE:1;BONUS_FUSION_CELLS:YIELD_PRODUCTION:2;BONUS_FUSION_CELLS:YIELD_COMMERCE:2;BONUS_COAL:COMMERCE_RESEARCH:50</ResourceCapacityOutputs>
+			<ResourceCapacityOutputs>BONUS_COAL:YIELD_PRODUCTION:1;BONUS_COAL:YIELD_COMMERCE:1;BONUS_OIL:YIELD_PRODUCTION:1;BONUS_OIL:YIELD_COMMERCE:1;BONUS_FUSION_CELLS:YIELD_PRODUCTION:2;BONUS_FUSION_CELLS:YIELD_COMMERCE:2;BONUS_COAL:COMMERCE_RESEARCH:5</ResourceCapacityOutputs>
 			<iNukeModifier>0</iNukeModifier>
 			<iNukeExplosionRand>0</iNukeExplosionRand>
 			<iFreeSpecialist>0</iFreeSpecialist>
@@ -4572,7 +4558,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_NUCLEAR_PLANT_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_NUCLEAR_PLANT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_NUCLEAR_PLANT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_NUCLEAR_PLANT</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -4771,7 +4757,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ACADEMY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ACADEMY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ACADEMY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_ACADEMY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -4786,7 +4772,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<PrereqTech>NONE</PrereqTech>
+			<PrereqTech>TECH_HOSPITALITY</PrereqTech>
 			<TechTypes />
 			<PrereqAndCivics>
 				<Civic>CIVIC_SCIENTIFIC_STUDY</Civic>
@@ -4968,7 +4954,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_LABORATORY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_LABORATORY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_LABORATORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_LABORATORY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -5157,7 +5143,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_GROCER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_GROCER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GROCER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_GROCER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -5361,7 +5347,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_BANK_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BANK_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BANK</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_BANK</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -5546,7 +5532,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_INTELLIGENCE_AGENCY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_INTELLIGENCE_AGENCY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_INTELLIGENCE_AGENCY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_INTELLIGENCE_AGENCY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -5739,7 +5725,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_NATIONAL_SECURITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_NATIONAL_SECURITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_NATIONAL_SECURITY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_NATIONAL_SECURITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -5932,7 +5918,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_RED_CROSS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_RED_CROSS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_RED_CROSS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_RED_CROSS</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -6123,7 +6109,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_STONEHENGE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_STONEHENGE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_STONEHENGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_STONEHENGE</ArtDefineTag>
 			<MovieDefineTag>ART_DEF_MOVIE_STONEHENGE</MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -6312,7 +6298,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_EIFFEL_TOWER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_EIFFEL_TOWER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_EIFFEL_TOWER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_EIFFEL_TOWER</ArtDefineTag>
 			<MovieDefineTag>ART_DEF_MOVIE_EIFFEL_TOWER</MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -6511,7 +6497,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_SLAVER_S_GUILD_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SLAVER_S_GUILD_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_SLAVER_S_GUILD</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_SLAVER_S_GUILD</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -6711,7 +6697,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_SLAVER_S_GUILD_HQ_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SLAVER_S_GUILD_HQ_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_SLAVER_S_GUILD_HQ</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_SLAVER_S_GUILD_HQ</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -6913,7 +6899,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CAMPFIRE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CAMPFIRE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CAMPFIRE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -7091,7 +7077,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_GATHERING_HUT_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_GATHERING_HUT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_GATHERING_HUT</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -7264,7 +7250,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_FORAGING_HUT_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_FORAGING_HUT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_FORAGING_HUT</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -7437,7 +7423,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_SNARE_TRAPS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SNARE_TRAPS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_SNARE_TRAPS</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -7610,7 +7596,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CRUDE_SHELTER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CRUDE_SHELTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CRUDE_SHELTER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -7792,7 +7778,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_WOODEN_SHACK_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_WOODEN_SHACK_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_WOODEN_SHACK</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -7983,7 +7969,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_A_WORK_BENCH_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_A_WORK_BENCH_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_A_WORK_BENCH</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -8174,7 +8160,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_OUTHOUSE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_OUTHOUSE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_OUTHOUSE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -8357,7 +8343,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_WORKSHOP_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_WORKSHOP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_WORKSHOP</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -8567,7 +8553,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_SCIENCE_BENCH_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SCIENCE_BENCH_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_SCIENCE_BENCH</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -8746,7 +8732,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_SHERIFF_S_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SHERIFF_S_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_SHERIFF_S_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -8933,7 +8919,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_BOXING_RING_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BOXING_RING_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOXING_RING</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_BOXING_RING</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -9129,7 +9115,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_GUNSTORE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_GUNSTORE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GUNSTORE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_GUNSTORE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -9323,7 +9309,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_DOCTOR_S_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_DOCTOR_S_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_DOCTOR_S_OFFICE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_DOCTOR_S_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -9515,7 +9501,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_BOOK_REPOSITORY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BOOK_REPOSITORY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -9710,7 +9696,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_GAMBLING_DEN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_GAMBLING_DEN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GAMBLING_DEN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_GAMBLING_DEN</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -9905,7 +9891,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_REFUGEE_CENTRE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_REFUGEE_CENTRE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_REFUGEE_CENTRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_REFUGEE_CENTRE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -10109,7 +10095,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CRASH_HOUSE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CRASH_HOUSE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CRASH_HOUSE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CRASH_HOUSE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -10300,7 +10286,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_DINER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_DINER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_DINER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_DINER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -10495,7 +10481,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_PERMANENT_DWELLING_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_PERMANENT_DWELLING_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_PERMANENT_DWELLING</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_PERMANENT_DWELLING</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -10686,7 +10672,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ENGINEERS_WORKSHOP_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ENGINEERS_WORKSHOP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ENGINEERS_WORKSHOP</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_ENGINEERS_WORKSHOP</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -10886,7 +10872,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CARAVANSERAI_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CARAVANSERAI_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CARAVANSERAI</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CARAVANSERAI</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -11077,7 +11063,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_TRIAGE_CENTER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_TRIAGE_CENTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_TRIAGE_CENTER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_TRIAGE_CENTER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -11260,7 +11246,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CARAVAN_MARKET_FOOD_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CARAVAN_MARKET_FOOD_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CARAVAN_MARKET_FOOD</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CARAVAN_MARKET_FOOD</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -11459,7 +11445,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CARAVAN_MARKET_TECHNOLOGY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CARAVAN_MARKET_TECHNOLOGY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CARAVAN_MARKET_TECHNOLOGY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CARAVAN_MARKET_TECHNOLOGY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -11658,7 +11644,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CARAVAN_MARKET_GOODS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CARAVAN_MARKET_GOODS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CARAVAN_MARKET_GOODS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CARAVAN_MARKET_GOODS</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -11857,7 +11843,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_HEAVY_WALLS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_HEAVY_WALLS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_HEAVY_WALLS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_HEAVY_WALLS</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -12044,7 +12030,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_FORTIFICATIONS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_FORTIFICATIONS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FORTIFICATIONS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_FORTIFICATIONS</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -12231,7 +12217,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_GARAGE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_GARAGE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GARAGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_GARAGE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -12432,7 +12418,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_STAGE_SHOW_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_STAGE_SHOW_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_STAGE_SHOW</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_STAGE_SHOW</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -12636,7 +12622,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_TEMPLE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_TEMPLE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_TEMPLE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_TEMPLE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -12819,7 +12805,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_BROADCAST_TOWER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BROADCAST_TOWER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BROADCAST_TOWER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_BROADCAST_TOWER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -13018,7 +13004,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_POLLING_STATION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_POLLING_STATION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_POLLING_STATION</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_POLLING_STATION</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -13216,7 +13202,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_FIGHT_CAGE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_FIGHT_CAGE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FIGHT_CAGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_FIGHT_CAGE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -13417,7 +13403,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_AIR_BASE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_AIR_BASE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_AIR_BASE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_AIR_BASE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -13626,7 +13612,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CASH_PRINTER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CASH_PRINTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CASH_PRINTER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CASH_PRINTER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -13707,7 +13693,7 @@
 			<iAirlift>0</iAirlift>
 			<iAirModifier>0</iAirModifier>
 			<iAirUnitCapacity>0</iAirUnitCapacity>
-			<ResourceCapacityOutputs>BONUS_BOOKS:YIELD_COMMERCE:1;BONUS_BOOKS:COMMERCE_GOLD:20</ResourceCapacityOutputs>
+			<ResourceCapacityOutputs>BONUS_BOOKS:YIELD_COMMERCE:1;BONUS_BOOKS:COMMERCE_GOLD:20;BONUS_BOOKS:COMMERCE_RESEARCH:-5</ResourceCapacityOutputs>
 			<iNukeModifier>0</iNukeModifier>
 			<iNukeExplosionRand>0</iNukeExplosionRand>
 			<iFreeSpecialist>0</iFreeSpecialist>
@@ -13820,7 +13806,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CINEMA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CINEMA_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CINEMA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CINEMA</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -14020,7 +14006,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_DOJO_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_DOJO_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_DOJO</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_DOJO</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -14216,7 +14202,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_MOTOR_POOL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MOTOR_POOL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MOTOR_POOL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_MOTOR_POOL</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -14417,7 +14403,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ARMOR_FACTORY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ARMOR_FACTORY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ARMOR_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_ARMOR_FACTORY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -14613,7 +14599,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ADVANCED_ARMOR_FACTORY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ADVANCED_ARMOR_FACTORY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ADVANCED_ARMOR_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_ADVANCED_ARMOR_FACTORY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -14817,7 +14803,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_PROSPECTORS_GUILD_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_PROSPECTORS_GUILD_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_PROSPECTORS_GUILD</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_PROSPECTORS_GUILD</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -15017,7 +15003,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_PRISON_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_PRISON_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_PRISON</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_PRISON</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -15201,7 +15187,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_BOOK_PRINTER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BOOK_PRINTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOOK_PRINTER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_BOOK_PRINTER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -15401,7 +15387,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_MILITARY_BASE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MILITARY_BASE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MILITARY_BASE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_MILITARY_BASE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -15609,7 +15595,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_AIR_FIELD_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_AIR_FIELD_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_AIR_FIELD</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_AIR_FIELD</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -15818,7 +15804,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_WEAPON_FACTORY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_WEAPON_FACTORY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_WEAPON_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_WEAPON_FACTORY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -16015,7 +16001,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ADVANCED_WEAPON_FACTORY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ADVANCED_WEAPON_FACTORY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ADVANCED_WEAPON_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_ADVANCED_WEAPON_FACTORY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -16220,7 +16206,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_TRANSPORT_COMPANY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_TRANSPORT_COMPANY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_TRANSPORT_COMPANY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_TRANSPORT_COMPANY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -16419,7 +16405,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ARMOR_LAB_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ARMOR_LAB_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ARMOR_LAB</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_ARMOR_LAB</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -16614,7 +16600,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_MINING_COMPANY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MINING_COMPANY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MINING_COMPANY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_MINING_COMPANY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -16695,7 +16681,7 @@
 			<iAirlift>0</iAirlift>
 			<iAirModifier>0</iAirModifier>
 			<iAirUnitCapacity>0</iAirUnitCapacity>
-			<ResourceCapacityOutputs>BONUS_GOLD:YIELD_PRODUCTION:2:VICINITY;BONUS_GOLD:YIELD_COMMERCE:5:VICINITY;BONUS_SILVER:YIELD_PRODUCTION:2:VICINITY;BONUS_SILVER:YIELD_COMMERCE:4:VICINITY;BONUS_URANIUM:YIELD_PRODUCTION:6:VICINITY;BONUS_URANIUM:YIELD_COMMERCE:2:VICINITY;BONUS_COAL:YIELD_PRODUCTION:3:VICINITY;BONUS_COAL:YIELD_COMMERCE:1:VICINITY;BONUS_COAL:HEALTH:-2:VICINITY;BONUS_GOLD:COMMERCE_GOLD:10:VICINITY;BONUS_SILVER:COMMERCE_GOLD:7:VICINITY;BONUS_URANIUM:COMMERCE_GOLD:5:VICINITY;BONUS_GOLD:COMMERCE_GOLD:3:VICINITY</ResourceCapacityOutputs>
+			<ResourceCapacityOutputs>BONUS_GOLD:YIELD_PRODUCTION:2:VICINITY;BONUS_GOLD:YIELD_COMMERCE:5:VICINITY;BONUS_SILVER:YIELD_PRODUCTION:2:VICINITY;BONUS_SILVER:YIELD_COMMERCE:4:VICINITY;BONUS_URANIUM:YIELD_PRODUCTION:6:VICINITY;BONUS_URANIUM:YIELD_COMMERCE:2:VICINITY;BONUS_COAL:YIELD_PRODUCTION:3:VICINITY;BONUS_COAL:YIELD_COMMERCE:1:VICINITY;BONUS_COAL:HEALTH:-2:VICINITY;BONUS_GOLD:COMMERCE_GOLD:7:VICINITY;BONUS_GOLD:COMMERCE_GOLD:3;BONUS_SILVER:COMMERCE_GOLD:7:VICINITY;BONUS_URANIUM:COMMERCE_GOLD:5:VICINITY</ResourceCapacityOutputs>
 			<iNukeModifier>0</iNukeModifier>
 			<iNukeExplosionRand>0</iNukeExplosionRand>
 			<iFreeSpecialist>0</iFreeSpecialist>
@@ -16813,7 +16799,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_SPECIAL_FORCES_TRANING_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SPECIAL_FORCES_TRANING_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_SPECIAL_FORCES_TRANING_FACILITY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_SPECIAL_FORCES_TRANING_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -17013,7 +16999,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_HYDRO_DAM_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_HYDRO_DAM_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_HYDRO_PLANT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_HYDRO_DAM</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -17200,7 +17186,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ROBOT_FACTORY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ROBOT_FACTORY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ROBOT_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_ROBOT_FACTORY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -17406,7 +17392,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_AI_LAB_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_AI_LAB_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_AI_LAB</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_AI_LAB</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -17603,7 +17589,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_FEV_FACTORY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_FEV_FACTORY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FEV_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_FEV_FACTORY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -17801,7 +17787,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ADVANCED_FEV_FACTORY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ADVANCED_FEV_FACTORY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ADVANCED_FEV_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_ADVANCED_FEV_FACTORY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -18007,7 +17993,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ADVANCED_FEV_LAB_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ADVANCED_FEV_LAB_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ADVANCED_FEV_LAB</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_ADVANCED_FEV_LAB</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -18201,7 +18187,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_WATER_PURIFIER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_WATER_PURIFIER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_WATER_PURIFIER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_WATER_PURIFIER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -18392,7 +18378,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ADVANCED_ROBOT_FACTORY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ADVANCED_ROBOT_FACTORY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ADVANCED_ROBOT_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_ADVANCED_ROBOT_FACTORY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -18407,7 +18393,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<PrereqTech>NONE</PrereqTech>
+			<PrereqTech>TECH_DEMOCRATIC_LEADERSHIP</PrereqTech>
 			<TechTypes />
 						<PrereqOrCivics>
 				<Civic>CIVIC_ROBOTIC_ARMIES</Civic>
@@ -18609,7 +18595,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ADVANCED_AI_LAB_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ADVANCED_AI_LAB_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ADVANCED_AI_LAB</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_ADVANCED_AI_LAB</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -18624,7 +18610,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<PrereqTech>NONE</PrereqTech>
+			<PrereqTech>TECH_MASS_RELIGION</PrereqTech>
 			<TechTypes />
 						<PrereqOrCivics>
 				<Civic>CIVIC_COMPUTER_SIMULATION</Civic>
@@ -18812,7 +18798,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_NUCLEAR_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_NUCLEAR_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_NUCLEAR_FACILITY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_NUCLEAR_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -19015,7 +19001,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_PRIME_ROBOT_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_PRIME_ROBOT_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_PRIME_ROBOT_FACILITY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_PRIME_ROBOT_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -19224,7 +19210,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_CHARGING_STATION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_CHARGING_STATION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_V_CHARGING_STATION</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_CHARGING_STATION</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -19406,7 +19392,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_VAULT_LOOTERS_AGENCY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_VAULT_LOOTERS_AGENCY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_V_ARMOURY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_VAULT_LOOTERS_AGENCY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -19590,7 +19576,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_OVERSEER_S_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_OVERSEER_S_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAPITAL_GROUNDS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_OVERSEER_S_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -19772,7 +19758,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_OPERATIONAL_VAULT_DOOR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_OPERATIONAL_VAULT_DOOR_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BARRICADE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_OPERATIONAL_VAULT_DOOR</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -19960,7 +19946,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_MILITARY_BILLET_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_MILITARY_BILLET_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BARRACKS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_MILITARY_BILLET</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -19975,7 +19961,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<PrereqTech>TECH_ELECTRIC_ENGINES</PrereqTech>
+			<PrereqTech>TECH_CONQUEST</PrereqTech>
 			<TechTypes />
 			<Bonus>NONE</Bonus>
 			<PrereqBonuses />
@@ -20044,7 +20030,7 @@
 			<iAirlift>0</iAirlift>
 			<iAirModifier>0</iAirModifier>
 			<iAirUnitCapacity>0</iAirUnitCapacity>
-			<ResourceCapacityOutputs>BONUS_MUNITIONS:YIELD_PRODUCTION:1;BONUS_JUNK:YIELD_PRODUCTION:1;BONUS_ADVANCED_MUNITIONS:YIELD_PRODUCTION:2;BONUS_COMBAT_DRUGS:YIELD_PRODUCTION:3;BONUS_FUSION_CELLS:YIELD_PRODUCTION:2;BONUS_COMBAT_DRUGS:YIELD_PRODUCTION:3;BONUS_COMBAT_DRUGS:HEALTH:-2;BONUS_MUNITIONS:COMMERCE_CULTURE:2;BONUS_JUNK:COMMERCE_CULTURE:3;BONUS_ADVANCED_MUNITIONS:COMMERCE_CULTURE:4;BONUS_COMBAT_DRUGS:COMMERCE_CULTURE:4;BONUS_FUSION_CELLS:COMMERCE_CULTURE:4</ResourceCapacityOutputs>
+			<ResourceCapacityOutputs>BONUS_MUNITIONS:YIELD_PRODUCTION:1;BONUS_JUNK:YIELD_PRODUCTION:1;BONUS_ADVANCED_MUNITIONS:YIELD_PRODUCTION:2;BONUS_COMBAT_DRUGS:YIELD_PRODUCTION:6;BONUS_FUSION_CELLS:YIELD_PRODUCTION:2;BONUS_COMBAT_DRUGS:HEALTH:-2;BONUS_MUNITIONS:COMMERCE_CULTURE:2;BONUS_JUNK:COMMERCE_CULTURE:3;BONUS_ADVANCED_MUNITIONS:COMMERCE_CULTURE:4;BONUS_COMBAT_DRUGS:COMMERCE_CULTURE:4;BONUS_FUSION_CELLS:COMMERCE_CULTURE:4</ResourceCapacityOutputs>
 			<iNukeModifier>0</iNukeModifier>
 			<iNukeExplosionRand>0</iNukeExplosionRand>
 			<iFreeSpecialist>0</iFreeSpecialist>
@@ -20158,7 +20144,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_STABLE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_STABLE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_STABLE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_STABLE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -20346,7 +20332,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_SECURE_ZONE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_SECURE_ZONE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BUNKER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_SECURE_ZONE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -20533,7 +20519,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_REINFORCED_SECURE_ZONE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_REINFORCED_SECURE_ZONE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOMB_SHELTER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_REINFORCED_SECURE_ZONE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -20720,7 +20706,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_FOOD_STORAGE_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_FOOD_STORAGE_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GRANARY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_FOOD_STORAGE_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -20925,7 +20911,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_HOSPITAL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_HOSPITAL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_HOSPITAL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_HOSPITAL</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -21112,7 +21098,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_RECYCLING_SYSTEM_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_RECYCLING_SYSTEM_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_RECYCLING_CENTER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_RECYCLING_SYSTEM</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -21299,7 +21285,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_SMELTING_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_SMELTING_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_SMELTING_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -21509,7 +21495,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_PRODUCTION_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_PRODUCTION_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_PRODUCTION_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -21720,7 +21706,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_COAL_GENERATOR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_COAL_GENERATOR_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_COAL_PLANT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_COAL_GENERATOR</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -21798,7 +21784,7 @@
 			<iAirlift>0</iAirlift>
 			<iAirModifier>0</iAirModifier>
 			<iAirUnitCapacity>0</iAirUnitCapacity>
-			<ResourceCapacityOutputs>BONUS_COAL:YIELD_PRODUCTION:1;BONUS_COAL:YIELD_COMMERCE:1;BONUS_OIL:YIELD_PRODUCTION:1;BONUS_OIL:YIELD_COMMERCE:1;BONUS_FUSION_CELLS:YIELD_PRODUCTION:2;BONUS_FUSION_CELLS:YIELD_COMMERCE:2;BONUS_FUSION_CELLS:HEALTH:-1;BONUS_COAL:COMMERCE_RESEARCH:50</ResourceCapacityOutputs>
+			<ResourceCapacityOutputs>BONUS_COAL:YIELD_PRODUCTION:1;BONUS_COAL:YIELD_COMMERCE:1;BONUS_OIL:YIELD_PRODUCTION:1;BONUS_OIL:YIELD_COMMERCE:1;BONUS_FUSION_CELLS:YIELD_PRODUCTION:2;BONUS_FUSION_CELLS:YIELD_COMMERCE:2;BONUS_FUSION_CELLS:HEALTH:-1;BONUS_COAL:COMMERCE_RESEARCH:5</ResourceCapacityOutputs>
 			<iNukeModifier>0</iNukeModifier>
 			<iNukeExplosionRand>0</iNukeExplosionRand>
 			<iFreeSpecialist>0</iFreeSpecialist>
@@ -21911,7 +21897,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_NUCLEAR_GENERATOR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_NUCLEAR_GENERATOR_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_NUCLEAR_PLANT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_NUCLEAR_GENERATOR</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -22102,7 +22088,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ACADEMY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ACADEMY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ACADEMY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ACADEMY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -22117,7 +22103,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<PrereqTech>NONE</PrereqTech>
+			<PrereqTech>TECH_HOSPITALITY</PrereqTech>
 			<TechTypes />
 			<PrereqOrCivics>
 				<Civic>CIVIC_SCIENTIFIC_STUDY</Civic>
@@ -22295,7 +22281,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_DIGITAL_LIBRARY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_DIGITAL_LIBRARY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_LIBRARY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_DIGITAL_LIBRARY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -22378,7 +22364,7 @@
 			<iAirlift>0</iAirlift>
 			<iAirModifier>0</iAirModifier>
 			<iAirUnitCapacity>0</iAirUnitCapacity>
-			<ResourceCapacityOutputs>BONUS_BOOKS:YIELD_COMMERCE:1;BONUS_BOOKS:COMMERCE_RESEARCH:20;BONUS_BOOKS:COMMERCE_RESEARCH:5</ResourceCapacityOutputs>
+			<ResourceCapacityOutputs>BONUS_BOOKS:YIELD_COMMERCE:1;BONUS_BOOKS:COMMERCE_RESEARCH:10</ResourceCapacityOutputs>
 			<iNukeModifier>0</iNukeModifier>
 			<iNukeExplosionRand>0</iNukeExplosionRand>
 			<iFreeSpecialist>0</iFreeSpecialist>
@@ -22498,7 +22484,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_LABORATORY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_LABORATORY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_LABORATORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_LABORATORY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -22695,7 +22681,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_SPORTS_CENTRE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_SPORTS_CENTRE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_COLOSSEUM</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_SPORTS_CENTRE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -22886,7 +22872,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_SUPPLY_VENDOR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_SUPPLY_VENDOR_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_SUPPLY_VENDOR</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -23092,7 +23078,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_FOOD_VENDOR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_FOOD_VENDOR_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GROCER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_FOOD_VENDOR</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -23296,7 +23282,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_CASH_VENDOR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_CASH_VENDOR_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BANK</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_CASH_VENDOR</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -23481,7 +23467,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_COUNCIL_CHAMBER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_COUNCIL_CHAMBER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_COURTHOUSE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_COUNCIL_CHAMBER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -23682,7 +23668,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_BRIG_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_BRIG_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_JAIL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_BRIG</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -23888,7 +23874,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_SURVEILLANCE_SYSTEMS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_SURVEILLANCE_SYSTEMS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_INTELLIGENCE_AGENCY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_SURVEILLANCE_SYSTEMS</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -24081,7 +24067,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_INTERNAL_SECURITY_SCANNERS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_INTERNAL_SECURITY_SCANNERS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_NATIONAL_SECURITY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_INTERNAL_SECURITY_SCANNERS</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -24274,7 +24260,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_AUTOMATED_MEDICAL_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_AUTOMATED_MEDICAL_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_RED_CROSS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_AUTOMATED_MEDICAL_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -24465,7 +24451,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_SLAVE_PROCESSING_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_SLAVE_PROCESSING_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_SLAVER_S_GUILD</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_SLAVE_PROCESSING_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -24674,7 +24660,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_REPAIR_LIGHTING_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_REPAIR_LIGHTING_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_REPAIR_LIGHTING</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -24861,7 +24847,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ACCESS_JANITOR_S_CLOSET_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ACCESS_JANITOR_S_CLOSET_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ACCESS_JANITOR_S_CLOSET</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -25043,7 +25029,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ACCESS_FOOD_STORAGE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ACCESS_FOOD_STORAGE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ACCESS_FOOD_STORAGE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -25225,7 +25211,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_REPAIR_FOOD_PROCESSORS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_REPAIR_FOOD_PROCESSORS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_REPAIR_FOOD_PROCESSORS</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -25407,7 +25393,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_REPAIR_AIR_PROCESSORS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_REPAIR_AIR_PROCESSORS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_REPAIR_AIR_PROCESSORS</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -25589,7 +25575,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_CLEAN_OUT_RAT_INFESTATION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_CLEAN_OUT_RAT_INFESTATION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_CLEAN_OUT_RAT_INFESTATION</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -25780,7 +25766,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_MAINTENANCE_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_MAINTENANCE_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_MAINTENANCE_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -25971,7 +25957,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_REPAIR_ABLUTION_FACILITIES_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_REPAIR_ABLUTION_FACILITIES_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_REPAIR_ABLUTION_FACILITIES</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -26154,7 +26140,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_TOOL_SHOP_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_TOOL_SHOP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_TOOL_SHOP</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -26364,7 +26350,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ACCESS_COMPUTER_SYSTEMS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ACCESS_COMPUTER_SYSTEMS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ACCESS_COMPUTER_SYSTEMS</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -26552,7 +26538,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_SECURITY_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_SECURITY_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_SECURITY_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -26739,7 +26725,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_GYM_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_GYM_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOXING_RING</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_GYM</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -26935,7 +26921,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_QUARTER_MASTER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_QUARTER_MASTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GUNSTORE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_QUARTER_MASTER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -27129,7 +27115,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_SICK_BAY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_SICK_BAY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_DOCTOR_S_OFFICE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_SICK_BAY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -27321,7 +27307,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_DIGITAL_DATA_ARCHIVE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_DIGITAL_DATA_ARCHIVE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_DIGITAL_DATA_ARCHIVE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -27516,7 +27502,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_GAMES_ROOM_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_GAMES_ROOM_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GAMBLING_DEN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_GAMES_ROOM</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -27711,7 +27697,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_VISITOR_ACCOMODATION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_VISITOR_ACCOMODATION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CRASH_HOUSE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_VISITOR_ACCOMODATION</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -27902,7 +27888,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_CANTEEN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_CANTEEN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_DINER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_CANTEEN</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -28097,7 +28083,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_HABITATION_LEVEL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_HABITATION_LEVEL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_PERMANENT_DWELLING</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_HABITATION_LEVEL</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -28284,7 +28270,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ENGINEERING_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ENGINEERING_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ENGINEERS_WORKSHOP</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ENGINEERING_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -28484,7 +28470,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_LOGISTICS_SUPPLY_CENTRE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_LOGISTICS_SUPPLY_CENTRE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CARAVANSERAI</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_LOGISTICS_SUPPLY_CENTRE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -28675,7 +28661,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_TRIAGE_CENTER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_TRIAGE_CENTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_TRIAGE_CENTER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_TRIAGE_CENTER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -28858,7 +28844,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_FOOD_LOGISTIC_CENTRE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_FOOD_LOGISTIC_CENTRE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CARAVAN_MARKET_FOOD</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_FOOD_LOGISTIC_CENTRE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -29057,7 +29043,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_GADGET_VENDOR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_GADGET_VENDOR_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CARAVAN_MARKET_TECHNOLOGY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_GADGET_VENDOR</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -29256,7 +29242,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_GOODS_VENDOR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_GOODS_VENDOR_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CARAVAN_MARKET_GOODS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_GOODS_VENDOR</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -29455,7 +29441,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_REINFORCED_VAULT_DOOR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_REINFORCED_VAULT_DOOR_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_HEAVY_WALLS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_REINFORCED_VAULT_DOOR</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -29638,7 +29624,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ENHANCED_VAULT_DOOR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ENHANCED_VAULT_DOOR_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FORTIFICATIONS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ENHANCED_VAULT_DOOR</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -29821,7 +29807,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_GARAGE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_GARAGE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GARAGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_GARAGE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -30022,7 +30008,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ENTERTAINMENT_CENTRE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ENTERTAINMENT_CENTRE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_STAGE_SHOW</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ENTERTAINMENT_CENTRE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -30226,7 +30212,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_TEMPLE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_TEMPLE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_TEMPLE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_TEMPLE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -30409,7 +30395,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_RADIO_ROOM_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_RADIO_ROOM_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BROADCAST_TOWER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_RADIO_ROOM</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -30608,7 +30594,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_POLLING_STATION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_POLLING_STATION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_POLLING_STATION</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_POLLING_STATION</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -30802,7 +30788,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_SPARRING_GALLERY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_SPARRING_GALLERY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FIGHT_CAGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_SPARRING_GALLERY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -31003,7 +30989,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_MILITARY_HANGAR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_MILITARY_HANGAR_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_AIR_BASE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_MILITARY_HANGAR</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -31212,7 +31198,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_CASH_PRINTING_SYSTEM_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_CASH_PRINTING_SYSTEM_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CASH_PRINTER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_CASH_PRINTING_SYSTEM</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -31293,7 +31279,7 @@
 			<iAirlift>0</iAirlift>
 			<iAirModifier>0</iAirModifier>
 			<iAirUnitCapacity>0</iAirUnitCapacity>
-			<ResourceCapacityOutputs>BONUS_BOOKS:YIELD_COMMERCE:1;BONUS_BOOKS:COMMERCE_GOLD:20</ResourceCapacityOutputs>
+			<ResourceCapacityOutputs>BONUS_BOOKS:YIELD_COMMERCE:1;BONUS_BOOKS:COMMERCE_GOLD:20;BONUS_BOOKS:COMMERCE_RESEARCH:-5</ResourceCapacityOutputs>
 			<iNukeModifier>0</iNukeModifier>
 			<iNukeExplosionRand>0</iNukeExplosionRand>
 			<iFreeSpecialist>0</iFreeSpecialist>
@@ -31406,7 +31392,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_CINEMA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_CINEMA_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CINEMA</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_CINEMA</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -31606,7 +31592,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_DOJO_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_DOJO_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_DOJO</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_DOJO</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -31798,7 +31784,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_MOTOR_POOL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_MOTOR_POOL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MOTOR_POOL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_MOTOR_POOL</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -31999,7 +31985,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ARMOUR_PRODUCTION_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ARMOUR_PRODUCTION_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ARMOR_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ARMOUR_PRODUCTION_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -32195,7 +32181,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ADVANCED_ARMOUR_PRODUCTION_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ADVANCED_ARMOUR_PRODUCTION_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ADVANCED_ARMOR_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ADVANCED_ARMOUR_PRODUCTION_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -32399,7 +32385,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_TECHNOLOGY_RECLAIMATION_OFFICES_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_TECHNOLOGY_RECLAIMATION_OFFICES_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_PROSPECTORS_GUILD</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_TECHNOLOGY_RECLAIMATION_OFFICES</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -32595,7 +32581,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_DETENTION_LEVEL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_DETENTION_LEVEL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_PRISON</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_DETENTION_LEVEL</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -32799,7 +32785,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_DATA_PAD_PRODUCTION_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_DATA_PAD_PRODUCTION_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOOK_PRINTER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_DATA_PAD_PRODUCTION_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -32999,7 +32985,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_MILITARY_COMMAND_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_MILITARY_COMMAND_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MILITARY_BASE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_MILITARY_COMMAND_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -33207,7 +33193,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_HANGAR_BAY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_HANGAR_BAY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_AIR_FIELD</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_HANGAR_BAY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -33416,7 +33402,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_WEAPON_PRODUCTION_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_WEAPON_PRODUCTION_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_WEAPON_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_WEAPON_PRODUCTION_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -33613,7 +33599,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ADVANCED_WEAPON_PRODUCTION_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ADVANCED_WEAPON_PRODUCTION_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ADVANCED_WEAPON_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ADVANCED_WEAPON_PRODUCTION_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -33818,7 +33804,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_TRANSPORT_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_TRANSPORT_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_TRANSPORT_COMPANY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_TRANSPORT_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -34017,7 +34003,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ARMOUR_LAB_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ARMOUR_LAB_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ARMOR_LAB</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ARMOUR_LAB</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -34208,7 +34194,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_MINING_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_MINING_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MINING_COMPANY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_MINING_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -34286,7 +34272,7 @@
 			<iAirlift>0</iAirlift>
 			<iAirModifier>0</iAirModifier>
 			<iAirUnitCapacity>0</iAirUnitCapacity>
-			<ResourceCapacityOutputs>BONUS_GOLD:YIELD_PRODUCTION:2:VICINITY;BONUS_GOLD:YIELD_COMMERCE:5:VICINITY;BONUS_SILVER:YIELD_PRODUCTION:2:VICINITY;BONUS_SILVER:YIELD_COMMERCE:4:VICINITY;BONUS_URANIUM:YIELD_PRODUCTION:6:VICINITY;BONUS_URANIUM:YIELD_COMMERCE:2:VICINITY;BONUS_COAL:YIELD_PRODUCTION:3:VICINITY;BONUS_COAL:YIELD_COMMERCE:1:VICINITY;BONUS_COAL:HEALTH:-2:VICINITY;BONUS_GOLD:COMMERCE_GOLD:10:VICINITY;BONUS_SILVER:COMMERCE_GOLD:7:VICINITY;BONUS_URANIUM:COMMERCE_GOLD:5:VICINITY;BONUS_GOLD:COMMERCE_GOLD:3:VICINITY</ResourceCapacityOutputs>
+			<ResourceCapacityOutputs>BONUS_GOLD:YIELD_PRODUCTION:2:VICINITY;BONUS_GOLD:YIELD_COMMERCE:5:VICINITY;BONUS_SILVER:YIELD_PRODUCTION:2:VICINITY;BONUS_SILVER:YIELD_COMMERCE:4:VICINITY;BONUS_URANIUM:YIELD_PRODUCTION:6:VICINITY;BONUS_URANIUM:YIELD_COMMERCE:2:VICINITY;BONUS_COAL:YIELD_PRODUCTION:3:VICINITY;BONUS_COAL:YIELD_COMMERCE:1:VICINITY;BONUS_COAL:HEALTH:-2:VICINITY;BONUS_GOLD:COMMERCE_GOLD:7:VICINITY;BONUS_GOLD:COMMERCE_GOLD:3;BONUS_SILVER:COMMERCE_GOLD:7:VICINITY;BONUS_URANIUM:COMMERCE_GOLD:5:VICINITY</ResourceCapacityOutputs>
 			<iNukeModifier>0</iNukeModifier>
 			<iNukeExplosionRand>0</iNukeExplosionRand>
 			<iFreeSpecialist>0</iFreeSpecialist>
@@ -34404,7 +34390,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_SPECIAL_FORCES_TRANING_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_SPECIAL_FORCES_TRANING_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_SPECIAL_FORCES_TRANING_FACILITY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_SPECIAL_FORCES_TRANING_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -34600,7 +34586,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_HYDRO_GENERATOR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_HYDRO_GENERATOR_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_HYDRO_PLANT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_HYDRO_GENERATOR</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -34791,7 +34777,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ROBOTIC_PRODUCTION_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ROBOTIC_PRODUCTION_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ROBOT_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ROBOTIC_PRODUCTION_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -34997,7 +34983,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_AI_LAB_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_AI_LAB_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_AI_LAB</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_AI_LAB</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -35194,7 +35180,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_FEV_FACTORY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_FEV_FACTORY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FEV_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_FEV_FACTORY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -35392,7 +35378,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ADVANCED_FEV_FACTORY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ADVANCED_FEV_FACTORY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ADVANCED_FEV_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ADVANCED_FEV_FACTORY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -35598,7 +35584,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ADVANCED_FEV_LAB_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ADVANCED_FEV_LAB_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ADVANCED_FEV_LAB</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ADVANCED_FEV_LAB</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -35792,7 +35778,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_WATER_CHIP_SYSTEM_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_WATER_CHIP_SYSTEM_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_WATER_PURIFIER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_WATER_CHIP_SYSTEM</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -35983,7 +35969,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ADVANCED_ROBOTIC_PRODUCTION_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ADVANCED_ROBOTIC_PRODUCTION_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ADVANCED_ROBOT_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ADVANCED_ROBOTIC_PRODUCTION_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -35998,7 +35984,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<PrereqTech>NONE</PrereqTech>
+			<PrereqTech>TECH_DEMOCRATIC_LEADERSHIP</PrereqTech>
 			<TechTypes />
 						<PrereqOrCivics>
 				<Civic>CIVIC_ROBOTIC_ARMIES</Civic>
@@ -36200,7 +36186,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ADVANCED_AI_LAB_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ADVANCED_AI_LAB_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ADVANCED_AI_LAB</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ADVANCED_AI_LAB</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -36215,7 +36201,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<PrereqTech>NONE</PrereqTech>
+			<PrereqTech>TECH_MASS_RELIGION</PrereqTech>
 			<TechTypes />
 						<PrereqOrCivics>
 				<Civic>CIVIC_COMPUTER_SIMULATION</Civic>
@@ -36403,7 +36389,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_NUCLEAR_LABORATORY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_NUCLEAR_LABORATORY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_NUCLEAR_FACILITY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_NUCLEAR_LABORATORY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -36606,7 +36592,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_GUN_LOCKER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_GUN_LOCKER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_V_GUN_LOCKER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_GUN_LOCKER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -36774,7 +36760,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ADVANCED_GUN_LOCKER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ADVANCED_GUN_LOCKER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_V_ADVANCED_GUN_LOCKER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ADVANCED_GUN_LOCKER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -36947,7 +36933,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_V_ARMOURY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_V_ARMOURY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_V_ARMOURY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_V_ARMOURY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -37124,7 +37110,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ENCLAVE_CAMPAIGN_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ENCLAVE_CAMPAIGN_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_RELIGION</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ENCLAVE_CAMPAIGN_OFFICE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_ENCLAVE_CAMPAIGN_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>RELIGION_ENCLAVE</ReligionType>
@@ -37303,7 +37289,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_GHOUL_CAMPAIGN_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_GHOUL_CAMPAIGN_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_RELIGION</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GHOUL_CAMPAIGN_OFFICE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_GHOUL_CAMPAIGN_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>RELIGION_GHOULS</ReligionType>
@@ -37482,7 +37468,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_BOS_CAMPAIGN_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BOS_CAMPAIGN_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_RELIGION</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOS_CAMPAIGN_OFFICE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_BOS_CAMPAIGN_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>RELIGION_BROTHERHOOD_OF_STEEL</ReligionType>
@@ -37661,7 +37647,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CATHEDRAL_CAMPAIGN_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CATHEDRAL_CAMPAIGN_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_RELIGION</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CATHEDRAL_CAMPAIGN_OFFICE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CATHEDRAL_CAMPAIGN_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>RELIGION_SUPER_MUTANTS</ReligionType>
@@ -37840,7 +37826,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_RENO_CAMPAIGN_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_RENO_CAMPAIGN_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_RELIGION</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_RENO_CAMPAIGN_OFFICE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_RENO_CAMPAIGN_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>RELIGION_NEW_RENO</ReligionType>
@@ -38019,7 +38005,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_RAIDER_S_CAMPAIGN_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_RAIDER_S_CAMPAIGN_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_RELIGION</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_RAIDER_S_CAMPAIGN_OFFICE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_RAIDER_S_CAMPAIGN_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>RELIGION_RAIDERS</ReligionType>
@@ -38198,7 +38184,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_TRIBAL_CAMPAIGN_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_TRIBAL_CAMPAIGN_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_RELIGION</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_TRIBAL_CAMPAIGN_OFFICE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_TRIBAL_CAMPAIGN_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>RELIGION_WASTELAND_TRIBES</ReligionType>
@@ -38377,7 +38363,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_NCR_CAMPAIGN_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_NCR_CAMPAIGN_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_RELIGION</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_NCR_CAMPAIGN_OFFICE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_NCR_CAMPAIGN_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>RELIGION_NEW_CALIFORNIA_REPUBLIC</ReligionType>
@@ -38556,7 +38542,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_LEGION_CAMPAIGN_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_LEGION_CAMPAIGN_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_RELIGION</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_LEGION_CAMPAIGN_OFFICE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_LEGION_CAMPAIGN_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>RELIGION_LEGION</ReligionType>
@@ -38735,7 +38721,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_NEW_VEGAS_CAMPAIGN_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_NEW_VEGAS_CAMPAIGN_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_RELIGION</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_NEW_VEGAS_CAMPAIGN_OFFICE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_NEW_VEGAS_CAMPAIGN_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>RELIGION_NEW_VEGAS</ReligionType>
@@ -38914,7 +38900,7 @@
 			<Civilopedia>TXT_KEY_CORPORATION_GUN_RUNNERS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CORPORATION_1_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GUN_RUNNERS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_GUN_RUNNERS</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -39093,7 +39079,7 @@
 			<Civilopedia>TXT_KEY_CORPORATION_VINNIE_S_ANCIENT_WONDERS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CORPORATION_2_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_VINNIE_S_ANCIENT_WONDERS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_VINNIE_S_ANCIENT_WONDERS</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -39271,7 +39257,7 @@
 			<Civilopedia>TXT_KEY_CORPORATION_IGUANA_BOB_S_BITES_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CORPORATION_3_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_IGUANA_BOB_S_BITES</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_IGUANA_BOB_S_BITES</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -39456,7 +39442,7 @@
 			<Civilopedia>TXT_KEY_CORPORATION_HUBOLOGISTS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CORPORATION_4_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_HUBOLOGISTS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_HUBOLOGISTS</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -39631,7 +39617,7 @@
 			<Civilopedia>TXT_KEY_CORPORATION_WANNAMINGO_MINING_CONSORTIUM_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CORPORATION_5_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_WANNAMINGO_MINING_CONSORTIUM</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_WANNAMINGO_MINING_CONSORTIUM</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -39806,7 +39792,7 @@
 			<Civilopedia>TXT_KEY_CORPORATION_TALON_COMPANY_MERCENARIES_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CORPORATION_6_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_TALON_COMPANY_MERCENARIES</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_TALON_COMPANY_MERCENARIES</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -39991,7 +39977,7 @@
 			<Civilopedia>TXT_KEY_CORPORATION_NEW_CLASSIC_NUKA_COLA_COMPANY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CORPORATION_7_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_NEW_CLASSIC_NUKA_COLA_COMPANY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_NEW_CLASSIC_NUKA_COLA_COMPANY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -40162,7 +40148,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_GUN_MAKER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_GUN_MAKER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_V_GUN_LOCKER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_GUN_MAKER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -40350,7 +40336,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ADVANCED_GUN_MAKER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ADVANCED_GUN_MAKER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_V_GUN_LOCKER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_ADVANCED_GUN_MAKER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -40538,7 +40524,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_JUNK_YARD_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_JUNK_YARD_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_V_GUN_LOCKER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_JUNK_YARD</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -40726,7 +40712,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_JET_LAB_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_JET_LAB_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_V_GUN_LOCKER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_JET_LAB</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -40937,7 +40923,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CDRUGS_LAB_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CDRUGS_LAB_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_V_GUN_LOCKER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_COMBAT_DRUGS_LAB</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -41124,7 +41110,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ELECTRICAL_GOODS_STORE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ELECTRICAL_GOODS_STORE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_V_CHARGING_STATION</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_ELECTRICAL_GOODS_STORE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -41346,7 +41332,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_WATCHFIRE_MUSTER_CAMP_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_WATCHFIRE_MUSTER_CAMP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_WATCHFIRE_MUSTER_CAMP</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -41510,7 +41496,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_VAULT_EMERGENCY_MUSTER_STATION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_VAULT_EMERGENCY_MUSTER_STATION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BUNKER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_VAULT_EMERGENCY_MUSTER_STATION</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -41674,7 +41660,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_TOWN_MILITIA_HALL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_TOWN_MILITIA_HALL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BARRACKS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_TOWN_MILITIA_HALL</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -41837,7 +41823,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_NATIONAL_GUARD_DEPOT_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_NATIONAL_GUARD_DEPOT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MILITARY_BASE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_NATIONAL_GUARD_DEPOT</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -42000,7 +41986,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_UNIFIED_DEFENSE_COMMAND_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_UNIFIED_DEFENSE_COMMAND_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_NATIONAL_SECURITY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_UNIFIED_DEFENSE_COMMAND</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -42163,7 +42149,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_TRADE_HUB_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_TRADE_HUB_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CARAVANSERAI</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_TRADE_HUB</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -42338,7 +42324,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CARAVAN_COMPANY_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CARAVAN_COMPANY_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BANK</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CARAVAN_COMPANY_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -42508,7 +42494,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_SEAT_OF_THE_CHOSEN_ONE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SEAT_OF_THE_CHOSEN_ONE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_PALACE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_SEAT_OF_THE_CHOSEN_ONE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -42679,7 +42665,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_MONUMENT_OF_THE_CHOSEN_ONE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MONUMENT_OF_THE_CHOSEN_ONE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MONUMENT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_MONUMENT_OF_THE_CHOSEN_ONE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -42851,7 +42837,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CATHEDRAL_OF_THE_CHOSEN_ONE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CATHEDRAL_OF_THE_CHOSEN_ONE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GREAT_PALACE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CATHEDRAL_OF_THE_CHOSEN_ONE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -43027,7 +43013,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_TEMPLE_OF_THE_CHOSEN_ONE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_TEMPLE_OF_THE_CHOSEN_ONE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_TEMPLE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_TEMPLE_OF_THE_CHOSEN_ONE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -43204,7 +43190,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_SENATE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SENATE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_COURTHOUSE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_SENATE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -43389,7 +43375,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_TOWN_HALL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_TOWN_HALL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_COURTHOUSE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_TOWN_HALL</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -43568,7 +43554,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CHAMBER_OF_COMMERCE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CHAMBER_OF_COMMERCE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CHAMBER_OF_COMMERCE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -43745,7 +43731,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_TRADE_BUREAU_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_TRADE_BUREAU_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_TRADE_BUREAU</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -43924,7 +43910,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_MINISTRY_OF_EDUCATION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MINISTRY_OF_EDUCATION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GREAT_LIBRARY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_MINISTRY_OF_EDUCATION</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -44101,7 +44087,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_PUBLIC_SCHOOL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_PUBLIC_SCHOOL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_LIBRARY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_PUBLIC_SCHOOL</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -44284,7 +44270,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_DEPARTMENT_OF_WORKER_SAFETY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_DEPARTMENT_OF_WORKER_SAFETY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_COURTHOUSE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_DEPARTMENT_OF_WORKER_SAFETY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -44461,7 +44447,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_EMPLOYMENT_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_EMPLOYMENT_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_EMPLOYMENT_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -44644,7 +44630,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_IRON_HOUSE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_IRON_HOUSE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOXING_RING</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_IRON_HOUSE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -44814,7 +44800,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_PROVING_PIT_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_PROVING_PIT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_FIGHT_CAGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_PROVING_PIT</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -44989,7 +44975,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_AUTOMATED_SCAVENGER_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_AUTOMATED_SCAVENGER_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ROBOT_FACTORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_AUTOMATED_SCAVENGER_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -45169,7 +45155,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_BANDIT_CAMP_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BANDIT_CAMP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_BANDIT_CAMP</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -45184,7 +45170,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<PrereqTech>NONE</PrereqTech>
+			<PrereqTech>TECH_GUERILLA_WARFARE</PrereqTech>
 			<TechTypes />
 			<PrereqAndCivics>
 				<Civic>CIVIC_BANDITRY</Civic>
@@ -45348,7 +45334,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_DEATH_PIT_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_DEATH_PIT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_COLOSSEUM</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_DEATH_PIT</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -45363,7 +45349,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<PrereqTech>NONE</PrereqTech>
+			<PrereqTech>TECH_GUERILLA_WARFARE</PrereqTech>
 			<TechTypes />
 			<PrereqAndCivics>
 				<Civic>CIVIC_BANDITRY</Civic>
@@ -45538,7 +45524,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_STASH_HOUSE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_STASH_HOUSE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_STASH_HOUSE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -45713,7 +45699,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_SPEAKEASY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SPEAKEASY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GROCER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_SPEAKEASY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -45887,7 +45873,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_MILITIA_COMMAND_CENTER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MILITIA_COMMAND_CENTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MILITARY_ACADEMY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_MILITIA_COMMAND_CENTER</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -46077,7 +46063,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_MILITIA_TRAINING_CENTRE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MILITIA_TRAINING_CENTRE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BARRACKS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_MILITIA_TRAINING_CENTRE</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -46268,7 +46254,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_REFUGEE_WORK_CENTER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_REFUGEE_WORK_CENTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_REFUGEE_CENTRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_REFUGEE_WORK_CENTER</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -46461,7 +46447,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CITIZEN_HEALTH_CLINIC_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CITIZEN_HEALTH_CLINIC_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_HOSPITAL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CITIZEN_HEALTH_CLINIC</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -46656,7 +46642,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CITIZEN_BROADCASTING_COMPANY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CITIZEN_BROADCASTING_COMPANY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BROADCAST_TOWER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CITIZEN_BROADCASTING_COMPANY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -46852,7 +46838,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_SURVIVALISM_SMOKEHOUSE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SURVIVALISM_SMOKEHOUSE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GRANARY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_SURVIVALISM_SMOKEHOUSE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -47031,7 +47017,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_SURVIVAL_CAMP_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SURVIVAL_CAMP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_CAMPFIRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_SURVIVAL_CAMP</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -47215,7 +47201,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CITIZEN_ADMINISTRATIVE_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CITIZEN_ADMINISTRATIVE_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_COURTHOUSE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CITIZEN_ADMINISTRATIVE_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -47392,7 +47378,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_PRISON_WORK_CAMP_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_PRISON_WORK_CAMP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_PRISON</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_PRISON_WORK_CAMP</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -47582,7 +47568,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_BOUNTY_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BOUNTY_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_PRISON</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_BOUNTY_OFFICE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -47772,7 +47758,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_SLAVE_DISTRICT_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SLAVE_DISTRICT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_PRISON</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_SLAVE_DISTRICT</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -47961,7 +47947,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_SWAP_MEET_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SWAP_MEET_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_SWAP_MEET</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -48032,7 +48018,7 @@
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
 			<iMinLatitude>0</iMinLatitude>
-			<iMaxLatitude>0</iMaxLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
@@ -48137,7 +48123,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_WASTELAND_CANTEEN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_WASTELAND_CANTEEN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_WASTELAND_CANTEEN</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -48208,7 +48194,7 @@
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
 			<iMinLatitude>0</iMinLatitude>
-			<iMaxLatitude>0</iMaxLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
@@ -48309,7 +48295,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_WATER_STANDARD_EXCHANGE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_WATER_STANDARD_EXCHANGE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_WATER_STANDARD_EXCHANGE</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -48380,7 +48366,7 @@
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
 			<iMinLatitude>0</iMinLatitude>
-			<iMaxLatitude>0</iMaxLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
@@ -48476,7 +48462,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CAP_EXCHANGE_COUNTER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CAP_EXCHANGE_COUNTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CAP_EXCHANGE_COUNTER</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -48547,7 +48533,7 @@
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
 			<iMinLatitude>0</iMinLatitude>
-			<iMaxLatitude>0</iMaxLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
@@ -48652,7 +48638,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_MINERALS_HOLDINGS_COMPANY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MINERALS_HOLDINGS_COMPANY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_MINERALS_HOLDINGS_COMPANY</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -48723,7 +48709,7 @@
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
 			<iMinLatitude>0</iMinLatitude>
-			<iMaxLatitude>0</iMaxLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
@@ -48828,7 +48814,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_WASTELAND_LIVESTOCK_EXCHANGE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_WASTELAND_LIVESTOCK_EXCHANGE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_WASTELAND_LIVESTOCK_EXCHANGE</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -48844,7 +48830,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<PrereqTech>NONE</PrereqTech>
+			<PrereqTech>TECH_MINING_COMPANIES</PrereqTech>
 			<TechTypes />
 			<PrereqAndCivics>
 				<Civic>CIVIC_STOCKS_AND_SHARES</Civic>
@@ -48899,7 +48885,7 @@
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
 			<iMinLatitude>0</iMinLatitude>
-			<iMaxLatitude>0</iMaxLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
@@ -49000,7 +48986,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_BRAHMIN_BARONS_COMBINE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BRAHMIN_BARONS_COMBINE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_BRAHMIN_BARONS_COMBINE</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -49071,7 +49057,7 @@
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
 			<iMinLatitude>0</iMinLatitude>
-			<iMaxLatitude>0</iMaxLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
@@ -49172,7 +49158,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_LOGISTICS_CORP_OFFICE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_LOGISTICS_CORP_OFFICE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_LOGISTICS_CORP_OFFICE</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -49251,7 +49237,7 @@
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
 			<iMinLatitude>0</iMinLatitude>
-			<iMaxLatitude>0</iMaxLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
@@ -49352,7 +49338,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_SUPPLY_DEPOT_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SUPPLY_DEPOT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_SUPPLY_DEPOT</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -49423,7 +49409,7 @@
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
 			<iMinLatitude>0</iMinLatitude>
-			<iMaxLatitude>0</iMaxLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
@@ -49524,7 +49510,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_STRATEGIC_RESERVE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_STRATEGIC_RESERVE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_STRATEGIC_RESERVE</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -49595,7 +49581,7 @@
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
 			<iMinLatitude>0</iMinLatitude>
-			<iMaxLatitude>0</iMaxLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
@@ -49696,7 +49682,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_LEGITIMATE_CURRENCY_AUTHORITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_LEGITIMATE_CURRENCY_AUTHORITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_LEGITIMATE_CURRENCY_AUTHORITY</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -49767,7 +49753,7 @@
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
 			<iMinLatitude>0</iMinLatitude>
-			<iMaxLatitude>0</iMaxLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
@@ -49868,7 +49854,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_CIRCULATION_BUREAU_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CIRCULATION_BUREAU_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_CIRCULATION_BUREAU</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -49939,7 +49925,7 @@
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
 			<iMinLatitude>0</iMinLatitude>
-			<iMaxLatitude>0</iMaxLatitude>
+			<iMaxLatitude>90</iMaxLatitude>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
@@ -50035,7 +50021,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_SIFTERS_YARD_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SIFTERS_YARD_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_SIFTERS_YARD</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -50252,7 +50238,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_OLD_WORLD_CURIOS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_OLD_WORLD_CURIOS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_OLD_WORLD_CURIOS</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -50469,7 +50455,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_TESTING_FACILITY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_TESTING_FACILITY_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_TESTING_FACILITY</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -50484,7 +50470,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<PrereqTech>NONE</PrereqTech>
+			<PrereqTech>TECH_BASIC_MEDICINE</PrereqTech>
 			<TechTypes />
 			<PrereqAndCivics>
 
@@ -50697,7 +50683,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_WASTELAND_RESEARCH_DIRECTORATE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_WASTELAND_RESEARCH_DIRECTORATE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_WASTELAND_RESEARCH_DIRECTORATE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -50906,7 +50892,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_POST_WAR_APPLICATIONS_INSTITUTE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_POST_WAR_APPLICATIONS_INSTITUTE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_POST_WAR_APPLICATIONS_INSTITUTE</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -51119,7 +51105,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_AFTER_ACTION_ANALYSIS_BUREAU_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_AFTER_ACTION_ANALYSIS_BUREAU_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_AFTER_ACTION_ANALYSIS_BUREAU</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -51351,7 +51337,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ORDNANCE_RESEARCH_BUREAU_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ORDNANCE_RESEARCH_BUREAU_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_ORDNANCE_RESEARCH_BUREAU</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -51366,7 +51352,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteTech>NONE</ObsoleteTech>
-			<PrereqTech>NONE</PrereqTech>
+			<PrereqTech>TECH_CONQUEST</PrereqTech>
 			<TechTypes />
 			<PrereqAndCivics>
 
@@ -51574,7 +51560,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_NEURAL_SIMULATOR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_NEURAL_SIMULATOR_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUTTON_BUILDING_NEURAL_SIMULATOR</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -51604,8 +51590,8 @@
 			<HappinessTraits />
 			<NoBonus>NONE</NoBonus>
 			<PowerBonus>NONE</PowerBonus>
-			<FreeBonus>NONE</FreeBonus>
-			<iNumFreeBonuses>0</iNumFreeBonuses>
+			<FreeBonus>BONUS_BEHAVIOURAL_MODEL</FreeBonus>
+			<iNumFreeBonuses>1</iNumFreeBonuses>
 			<FreeBonusGrants />
 			<FreeBuilding></FreeBuilding>
 			<FreePromotion></FreePromotion>
@@ -51654,7 +51640,7 @@
 			<iAnarchyModifier>0</iAnarchyModifier>
 			<iGoldenAgeModifier>0</iGoldenAgeModifier>
 			<iGlobalHurryModifier>0</iGlobalHurryModifier>
-			<iExperience>1</iExperience>
+			<iExperience>0</iExperience>
 			<iGlobalExperience>0</iGlobalExperience>
 			<iFoodKept>0</iFoodKept>
 			<iAirlift>0</iAirlift>
@@ -51786,14 +51772,14 @@
 			<iHotKeyPriority>0</iHotKeyPriority>
 		</BuildingInfo>
 	<BuildingInfo>
-			<BuildingClass>BUILDINGCLASS_BEHAVIORAL_MODEL</BuildingClass>
-			<Type>BUILDING_BEHAVIORAL_MODEL</Type>
+			<BuildingClass>BUILDINGCLASS_NEURAL_COMMAND_NEXUS</BuildingClass>
+			<Type>BUILDING_NEURAL_COMMAND_NEXUS</Type>
 			<SpecialBuildingType>NONE</SpecialBuildingType>
-			<Description>TXT_KEY_BUILDING_BEHAVIORAL_MODEL</Description>
-			<Civilopedia>TXT_KEY_BUILDING_BEHAVIORAL_MODEL_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_BEHAVIORAL_MODEL_STRATEGY</Strategy>
+			<Description>TXT_KEY_BUILDING_NEURAL_COMMAND_NEXUS</Description>
+			<Civilopedia>TXT_KEY_BUILDING_NEURAL_COMMAND_NEXUS_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_NEURAL_COMMAND_NEXUS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOOK_REPOSITORY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_NEURAL_COMMAND_NEXUS</ArtDefineTag>
 			<MovieDefineTag></MovieDefineTag>
 			<HolyCity></HolyCity>
 			<ReligionType>NONE</ReligionType>
@@ -51873,13 +51859,13 @@
 			<iAnarchyModifier>0</iAnarchyModifier>
 			<iGoldenAgeModifier>0</iGoldenAgeModifier>
 			<iGlobalHurryModifier>0</iGlobalHurryModifier>
-			<iExperience>1</iExperience>
+			<iExperience>0</iExperience>
 			<iGlobalExperience>0</iGlobalExperience>
 			<iFoodKept>0</iFoodKept>
 			<iAirlift>0</iAirlift>
 			<iAirModifier>0</iAirModifier>
 			<iAirUnitCapacity>0</iAirUnitCapacity>
-			<ResourceCapacityOutputs />
+			<ResourceCapacityOutputs>BONUS_BEHAVIOURAL_MODEL:COMMERCE_GOLD:4;BONUS_BEHAVIOURAL_MODEL:COMMERCE_RESEARCH:10</ResourceCapacityOutputs>
 			<iNukeModifier>0</iNukeModifier>
 			<iNukeExplosionRand>0</iNukeExplosionRand>
 			<iFreeSpecialist>0</iFreeSpecialist>
@@ -51934,11 +51920,11 @@
 			</YieldModifiers>
 			<CommerceChanges>
 
-				<iCommerce>4</iCommerce>
-				<iCommerce>10</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-			
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+
 			</CommerceChanges>
 			<ObsoleteSafeCommerceChanges />
 			<CommerceChangeDoubleTimes />

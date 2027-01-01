@@ -11,7 +11,7 @@
 			<Type>IMPROVEMENT_LAND_WORKED</Type>
 			<Description>TXT_KEY_IMPROVEMENT_LAND_WORKED</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_LAND_WORKED_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_LAND_WORKED</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_LAND_WORKED_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -49,7 +49,7 @@
 			<Type>IMPROVEMENT_WATER_WORKED</Type>
 			<Description>TXT_KEY_IMPROVEMENT_WATER_WORKED</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_WATER_WORKED_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_WATER_WORKED</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_WATER_WORKED_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -87,7 +87,7 @@
 			<Type>IMPROVEMENT_CITY_RUINS</Type>
 			<Description>TXT_KEY_IMPROVEMENT_CITY_RUINS</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_CITY_RUINS_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_CITY_RUINS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_CITY_RUINS_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -125,7 +125,7 @@
 			<Type>IMPROVEMENT_GOODY_HUT</Type>
 			<Description>TXT_KEY_IMPROVEMENT_GOODY_HUT</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_GOODY_HUT_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_GOODY_HUT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_GOODY_HUT_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -189,7 +189,7 @@
 			<Type>IMPROVEMENT_FARM</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FARM</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_FARM_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARM</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARM_BUTTON_TRIAL</ArtDefineTag>
 			<PrereqNatureYields>
 				<iYield>1</iYield>
 				<iYield>0</iYield>
@@ -263,7 +263,7 @@
 			<Type>IMPROVEMENT_MODERN_FARM</Type>
 			<Description>TXT_KEY_IMPROVEMENT_MODERN_FARM</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_MFARM_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_MODERN_FARM</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_MODERN_FARM_BUTTON_TRIAL</ArtDefineTag>
 			<PrereqNatureYields>
 				<iYield>1</iYield>
 				<iYield>0</iYield>
@@ -345,7 +345,7 @@
 			<Type>IMPROVEMENT_FISHING_BOATS</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FISHING_BOATS</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_FISHING_BOATS_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_FISHING_BOATS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_FISHING_BOATS_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -398,7 +398,7 @@
 			<Type>IMPROVEMENT_MINE</Type>
 			<Description>TXT_KEY_IMPROVEMENT_MINE</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_MINE_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_MINE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_MINE_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
 				<iYieldChange>10</iYieldChange>
@@ -508,7 +508,7 @@
 			<Type>IMPROVEMENT_PASTURE</Type>
 			<Description>TXT_KEY_IMPROVEMENT_PASTURE</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_PASTURE_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_PASTURE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_PASTURE_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -591,7 +591,7 @@
 			<Type>IMPROVEMENT_COTTAGE</Type>
 			<Description>TXT_KEY_IMPROVEMENT_COTTAGE</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_COTTAGE_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_COTTAGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_COTTAGE_BUTTON_TRIAL</ArtDefineTag>
 			<PrereqNatureYields>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
@@ -667,7 +667,7 @@
 			<Type>IMPROVEMENT_HAMLET</Type>
 			<Description>TXT_KEY_IMPROVEMENT_HAMLET</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_HAMLET_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_HAMLET</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_HAMLET_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
 				<iYieldChange>5</iYieldChange>
@@ -717,7 +717,7 @@
 			<Type>IMPROVEMENT_VILLAGE</Type>
 			<Description>TXT_KEY_IMPROVEMENT_VILLAGE</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_VILLAGE_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_VILLAGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_VILLAGE_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
 				<iYieldChange>10</iYieldChange>
@@ -776,7 +776,7 @@
 			<Type>IMPROVEMENT_TOWN</Type>
 			<Description>TXT_KEY_IMPROVEMENT_TOWN</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_TOWN_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_TOWN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_TOWN_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
 				<iYieldChange>20</iYieldChange>
@@ -835,7 +835,7 @@
 			<Type>IMPROVEMENT_FORT</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FORT</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_FORT_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_FORT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_FORT_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>1</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
@@ -917,7 +917,7 @@
 			<Type>IMPROVEMENT_ACBASE_LAIR_TEST</Type>
 			<Description>TXT_KEY_IMPROVEMENT_ACBASE_LAIR_TEST</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_ACBASE_LAIR_TEST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_DEATHCLAW_DEN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_ACBASE_LAIR_TEST_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -980,7 +980,7 @@
 			<Type>IMPROVEMENT_FOREST_PRESERVE</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FOREST_PRESERVE</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_FOREST_PRESERVE_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_FOREST_PRESERVE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_FOREST_PRESERVE_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges/>
 			<RiverSideYieldChange>
 				<iYield>0</iYield>
@@ -1034,7 +1034,7 @@
 			<Type>IMPROVEMENT_SURVIVOR_VILLAGE</Type>
 			<Description>TXT_KEY_IMPROVEMENT_SURVIVOR_VILLAGE</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_GOODY_HUT_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_SURVIVOR_VILLAGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_SURVIVOR_VILLAGE_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -1098,7 +1098,7 @@
 			<Type>IMPROVEMENT_GARDEN</Type>
 			<Description>TXT_KEY_IMPROVEMENT_GARDEN</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_GARDEN_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_GARDEN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_GARDEN_BUTTON_TRIAL</ArtDefineTag>
 			<PrereqNatureYields>
 				<iYield>1</iYield>
 				<iYield>0</iYield>
@@ -1181,7 +1181,7 @@
 			<Type>IMPROVEMENT_GHOUL_FARM</Type>
 			<Description>TXT_KEY_IMPROVEMENT_GHOUL_FARM</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_GHOUL_FARM_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_GARDEN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_GHOUL_FARM_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>5</iYieldChange>
 				<iYieldChange>2</iYieldChange>
@@ -1264,7 +1264,7 @@
 			<Type>IMPROVEMENT_NO_GO_ZONE</Type>
 			<Description>TXT_KEY_IMPROVEMENT_NO_GO_ZONE_ZONE</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_NO_GO_ZONE_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_GARDEN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_NO_GO_ZONE_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
 				<iYieldChange>0</iYieldChange>
@@ -1329,7 +1329,7 @@
 			<Type>IMPROVEMENT_WORKSHOP</Type>
 			<Description>TXT_KEY_IMPROVEMENT_WORKSHOP</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_WORKSHOP_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_WORKSHOP</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_WORKSHOP_BUTTON_TRIAL</ArtDefineTag>
 			<PrereqNatureYields>
 				<iYield>0</iYield>
 				<iYield>0</iYield>
@@ -1415,7 +1415,7 @@
 			<Type>IMPROVEMENT_LOGGING_TEAM</Type>
 			<Description>TXT_KEY_IMPROVEMENT_LOGGING_TEAM</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_LOGGING_TEAM_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_LUMBERMILL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_LOGGING_TEAM_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
 				<iYieldChange>1</iYieldChange>
@@ -1479,7 +1479,7 @@
 			<Type>IMPROVEMENT_LOGGING_CAMP</Type>
 			<Description>TXT_KEY_IMPROVEMENT_LOGGING_CAMP</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_LOGGING_CAMP_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_LUMBERMILL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_LOGGING_CAMP_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
 				<iYieldChange>2</iYieldChange>
@@ -1543,7 +1543,7 @@
 			<Type>IMPROVEMENT_LUMBERMILL</Type>
 			<Description>TXT_KEY_IMPROVEMENT_LUMBERMILL</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_LUMBERMILL_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_LUMBERMILL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_LUMBERMILL_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
 				<iYieldChange>8</iYieldChange>
@@ -1617,7 +1617,7 @@
 			<Type>IMPROVEMENT_WINDMILL</Type>
 			<Description>TXT_KEY_IMPROVEMENT_WINDMILL</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_WINDMILL_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_WINDMILL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_WINDMILL_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>3</iYieldChange>
 				<iYieldChange>1</iYieldChange>
@@ -1685,7 +1685,7 @@
 			<Type>IMPROVEMENT_WATERMILL</Type>
 			<Description>TXT_KEY_IMPROVEMENT_WATERMILL</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_WATERMILL_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_WATERMILL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_WATERMILL_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
 				<iYieldChange>4</iYieldChange>
@@ -1744,7 +1744,7 @@
 			<Type>IMPROVEMENT_FARMSTEAD</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FARMSTEAD</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_FARMSTEAD_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARMSTEAD</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARMSTEAD_BUTTON_TRIAL</ArtDefineTag>
 			<IrrigatedYieldChange>
 				<iYield>5</iYield>
 				<iYield>0</iYield>
@@ -1833,7 +1833,7 @@
 			<Type>IMPROVEMENT_QUARRY</Type>
 			<Description>TXT_KEY_IMPROVEMENT_QUARRY</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_QUARRY_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_QUARRY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_QUARRY_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
 				<iYieldChange>5</iYieldChange>
@@ -1886,7 +1886,7 @@
 			<Type>IMPROVEMENT_CAMP</Type>
 			<Description>TXT_KEY_IMPROVEMENT_CAMP</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_CAMP_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_CAMP</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_CAMP_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -1982,7 +1982,7 @@
 			<Type>IMPROVEMENT_REFUGEE_CAMP</Type>
 			<Description>TXT_KEY_IMPROVEMENT_REFUGEE_CAMP</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_REFUGEE_CAMP_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_CAMP</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_REFUGEE_CAMP_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -2028,7 +2028,7 @@
 			<Type>IMPROVEMENT_WELL</Type>
 			<Description>TXT_KEY_IMPROVEMENT_WELL</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_WELL_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_WELL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_WELL_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -2080,7 +2080,7 @@
 			<Type>IMPROVEMENT_WINERY</Type>
 			<Description>TXT_KEY_IMPROVEMENT_WINERY</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_WINERY_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_WINERY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_WINERY_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -2131,7 +2131,7 @@
 			<Type>IMPROVEMENT_WATCH_TOWER</Type>
 			<Description>TXT_KEY_IMPROVEMENT_WATCH_TOWER</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_WATCH_TOWER_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_FORT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_WATCH_TOWER_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>1</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
@@ -2212,7 +2212,7 @@
 			<Type>IMPROVEMENT_OUTPOST</Type>
 			<Description>TXT_KEY_IMPROVEMENT_OUTPOST</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_OUTPOST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_FORT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_OUTPOST_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>1</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
@@ -2302,7 +2302,7 @@
 			<Type>IMPROVEMENT_ADVANCED_OUTPOST</Type>
 			<Description>TXT_KEY_IMPROVEMENT_ADVANCED_OUTPOST</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_ADVANCED_OUTPOST_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_FORT</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_ADVANCED_OUTPOST_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges/>
 			<bActsAsCity>1</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
@@ -2391,7 +2391,7 @@
 			<Type>IMPROVEMENT_SCAVENGER_CAMP</Type>
 			<Description>TXT_KEY_IMPROVEMENT_SCAVENGER_CAMP</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_SCAVENGER_CAMP_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_SCAVENGER_CAMP</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_SCAVENGER_CAMP_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>1</iYieldChange>
 				<iYieldChange>1</iYieldChange>
@@ -2586,7 +2586,7 @@
 			<Type>IMPROVEMENT_SCAVENGER_BASE</Type>
 			<Description>TXT_KEY_IMPROVEMENT_SCAVENGER_BASE</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_SCAVENGER_BASE_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_SCAVENGER_CAMP</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_SCAVENGER_BASE_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>3</iYieldChange>
 				<iYieldChange>3</iYieldChange>
@@ -2781,7 +2781,7 @@
 			<Type>IMPROVEMENT_PROSPECTOR_SITE</Type>
 			<Description>TXT_KEY_IMPROVEMENT_PROSPECTOR_SITE_SITE</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_PROSPECTOR_SITE_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_SCAVENGER_CAMP</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_PROSPECTOR_SITE_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>5</iYieldChange>
 				<iYieldChange>10</iYieldChange>
@@ -2975,7 +2975,7 @@
 			<Type>IMPROVEMENT_VAULT_EXCAVATION_TEAM</Type>
 			<Description>TXT_KEY_IMPROVEMENT_VAULT_EXCAVATION_TEAM_EXCAVATION_TEAM</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_VAULT_EXCAVATION_TEAM_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_SCAVENGER_CAMP</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_VAULT_EXCAVATION_TEAM_BUTTON_TRIAL</ArtDefineTag>
 			<YieldChanges>
 				<iYieldChange>10</iYieldChange>
 				<iYieldChange>20</iYieldChange>
@@ -3034,7 +3034,7 @@
 		<ImprovementInfo> <Type>IMPROVEMENT_RAD_BEAR_DEN</Type>
 			<Description>TXT_KEY_IMPROVEMENT_RAD_BEAR_DEN</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_RAD_BEAR_DEN_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_RAD_BEAR_DEN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_RAD_BEAR_DEN_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -3084,7 +3084,7 @@
 		<ImprovementInfo> <Type>IMPROVEMENT_DEATHCLAW_DEN</Type>
 			<Description>TXT_KEY_IMPROVEMENT_DEATHCLAW_DEN</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_DEATHCLAW_DEN_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_DEATHCLAW_DEN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_DEATHCLAW_DEN_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -3134,7 +3134,7 @@
 		<ImprovementInfo> <Type>IMPROVEMENT_RAD_SCORPION_DEN</Type>
 			<Description>TXT_KEY_IMPROVEMENT_RAD_SCORPION_DEN</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_RAD_SCORPION_DEN_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_DEATHCLAW_DEN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_RAD_SCORPION_DEN_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -3184,7 +3184,7 @@
 		<ImprovementInfo> <Type>IMPROVEMENT_RAD_SPIDER_DEN</Type>
 			<Description>TXT_KEY_IMPROVEMENT_RAD_SPIDER_DEN</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_RAD_SPIDER_DEN_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_DEATHCLAW_DEN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_RAD_SPIDER_DEN_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
@@ -3234,7 +3234,7 @@
 		<ImprovementInfo> <Type>IMPROVEMENT_SEA_BRIDGE_NS</Type>
 			<Description>TXT_KEY_IMPROVEMENT_SEA_BRIDGE</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_SEA_BRIDGE_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_SEA_BRIDGE_NS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_SEA_BRIDGE_NS_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bSeaBridge>1</bSeaBridge>
 			<bHillsMakesValid>0</bHillsMakesValid>
@@ -3273,7 +3273,7 @@
 		<ImprovementInfo> <Type>IMPROVEMENT_SEA_BRIDGE_EW</Type>
 			<Description>TXT_KEY_IMPROVEMENT_SEA_BRIDGE</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_SEA_BRIDGE_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_SEA_BRIDGE_EW</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_SEA_BRIDGE_EW_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bSeaBridge>1</bSeaBridge>
 			<bHillsMakesValid>0</bHillsMakesValid>
@@ -3312,7 +3312,7 @@
 		<ImprovementInfo> <Type>IMPROVEMENT_SEA_BRIDGE_NWSE</Type>
 			<Description>TXT_KEY_IMPROVEMENT_SEA_BRIDGE</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_SEA_BRIDGE_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_SEA_BRIDGE_NWSE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_SEA_BRIDGE_NWSE_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bSeaBridge>1</bSeaBridge>
 			<bHillsMakesValid>0</bHillsMakesValid>
@@ -3351,7 +3351,7 @@
 		<ImprovementInfo> <Type>IMPROVEMENT_SEA_BRIDGE_NESW</Type>
 			<Description>TXT_KEY_IMPROVEMENT_SEA_BRIDGE</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_SEA_BRIDGE_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_SEA_BRIDGE_NESW</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_SEA_BRIDGE_NESW_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bSeaBridge>1</bSeaBridge>
 			<bHillsMakesValid>0</bHillsMakesValid>
@@ -3391,7 +3391,7 @@
 			<Type>IMPROVEMENT_SUBJECT_CAGES</Type>
 			<Description>TXT_KEY_IMPROVEMENT_SUBJECT_CAGES</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_SUBJECT_CAGES_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_CAMP</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_SUBJECT_CAGES_BUTTON_TRIAL</ArtDefineTag>
 			<bActsAsCity>0</bActsAsCity>
 			<bHillsMakesValid>0</bHillsMakesValid>
 			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>

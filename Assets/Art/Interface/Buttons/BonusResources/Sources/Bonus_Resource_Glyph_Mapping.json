@@ -1,36 +1,14 @@
 {
   "mod": "FTTW-R Test",
-  "source_atlas": "Assets/Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+  "source_atlas": "Assets/Art/Interface/Buttons/BonusResources/BonusButtonArt/*_64.dds",
   "font_codepoint_base": 500,
-  "cell_sequence_offsets_by_file": {
-    "GameFont.tga": [
-      {
-        "from_codepoint": 0,
-        "offset": 69
-      },
-      {
-        "from_codepoint": 415,
-        "offset": 67
-      }
-    ],
-    "GameFont_75.tga": [
-      {
-        "from_codepoint": 0,
-        "offset": 69
-      }
-    ]
-  },
-  "large_atlas_extra_codepoints": [
-    413,
-    414
+  "unique_glyph_count": 49,
+  "bonus_type_count": 49,
+  "assigned_codepoint_range": [
+    500,
+    548
   ],
-  "unique_glyph_count": 32,
-  "bonus_type_count": 35,
-  "unused_font_indices_preserved": [
-    10,
-    15,
-    31
-  ],
+  "unused_font_indices_preserved": [],
   "glyphs": [
     {
       "codepoint": 500,
@@ -41,10 +19,7 @@
       "art_types": [
         "ART_DEF_BONUS_ADVANCED_MUNITIONS"
       ],
-      "button_atlas_cell_1_based": [
-        1,
-        12
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_ADVANCED_MUNITIONS_64.dds",
       "gamefont_cell_interior": [
         1826,
         156,
@@ -59,32 +34,6 @@
       ]
     },
     {
-      "codepoint": 501,
-      "font_button_index": 1,
-      "bonus_types": [
-        "BONUS_COAL"
-      ],
-      "art_types": [
-        "ART_DEF_BONUS_COAL"
-      ],
-      "button_atlas_cell_1_based": [
-        4,
-        12
-      ],
-      "gamefont_cell_interior": [
-        1848,
-        156,
-        21,
-        20
-      ],
-      "gamefont_75_cell_interior": [
-        1428,
-        124,
-        16,
-        16
-      ]
-    },
-    {
       "codepoint": 502,
       "font_button_index": 2,
       "bonus_types": [
@@ -93,10 +42,7 @@
       "art_types": [
         "ART_DEF_BONUS_MUNITIONS"
       ],
-      "button_atlas_cell_1_based": [
-        5,
-        12
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_MUNITIONS_64.dds",
       "gamefont_cell_interior": [
         1870,
         156,
@@ -119,10 +65,7 @@
       "art_types": [
         "ART_DEF_BONUS_HORSE"
       ],
-      "button_atlas_cell_1_based": [
-        4,
-        13
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_HORSE_64.dds",
       "gamefont_cell_interior": [
         1892,
         156,
@@ -137,6 +80,236 @@
       ]
     },
     {
+      "codepoint": 507,
+      "font_button_index": 7,
+      "bonus_types": [
+        "BONUS_SCRAP_METAL"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_SCRAP_METAL"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_SCRAP_METAL_64.dds",
+      "gamefont_cell_interior": [
+        1980,
+        156,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        1530,
+        124,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 511,
+      "font_button_index": 11,
+      "bonus_types": [
+        "BONUS_CORN"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_CORN"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CORN_64.dds",
+      "gamefont_cell_interior": [
+        44,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        34,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 513,
+      "font_button_index": 13,
+      "bonus_types": [
+        "BONUS_CRAB"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_CRAB"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CRAB_64.dds",
+      "gamefont_cell_interior": [
+        88,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        68,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 527,
+      "font_button_index": 27,
+      "bonus_types": [
+        "BONUS_SILVER"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_SILVER"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_SILVER_64.dds",
+      "gamefont_cell_interior": [
+        396,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        306,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 534,
+      "font_button_index": 34,
+      "bonus_types": [
+        "BONUS_RECRUITS"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_MOVIES"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_RECRUITS_64.dds",
+      "gamefont_cell_interior": [
+        550,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        425,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 515,
+      "font_button_index": 15,
+      "bonus_types": [
+        "BONUS_RECRUITS_ADVANCED"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_RECRUITS_ADVANCED"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_RECRUITS_ADVANCED_64.dds",
+      "gamefont_cell_interior": [
+        132,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        102,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 531,
+      "font_button_index": 31,
+      "bonus_types": [
+        "BONUS_RECRUITS_VETERAN"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_RECRUITS_VETERAN"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_RECRUITS_VETERAN_64.dds",
+      "gamefont_cell_interior": [
+        484,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        374,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 519,
+      "font_button_index": 19,
+      "bonus_types": [
+        "BONUS_CABBAGE"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_CABBAGE"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CABBAGE_64.dds",
+      "gamefont_cell_interior": [
+        220,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        170,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 509,
+      "font_button_index": 9,
+      "bonus_types": [
+        "BONUS_WILD_HERBS"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_WILD_HERBS"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_WILD_HERBS_64.dds",
+      "gamefont_cell_interior": [
+        0,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        0,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 523,
+      "font_button_index": 23,
+      "bonus_types": [
+        "BONUS_GOLD"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_GOLD"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_GOLD_64.dds",
+      "gamefont_cell_interior": [
+        308,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        238,
+        141,
+        16,
+        16
+      ]
+    },
+    {
       "codepoint": 504,
       "font_button_index": 4,
       "bonus_types": [
@@ -145,10 +318,7 @@
       "art_types": [
         "ART_DEF_BONUS_JUNK"
       ],
-      "button_atlas_cell_1_based": [
-        6,
-        13
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_JUNK_64.dds",
       "gamefont_cell_interior": [
         1914,
         156,
@@ -171,10 +341,7 @@
       "art_types": [
         "ART_DEF_BONUS_BUILDING_MATERIALS"
       ],
-      "button_atlas_cell_1_based": [
-        8,
-        13
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BUILDING_MATERIALS_64.dds",
       "gamefont_cell_interior": [
         1936,
         156,
@@ -189,6 +356,29 @@
       ]
     },
     {
+      "codepoint": 501,
+      "font_button_index": 1,
+      "bonus_types": [
+        "BONUS_COAL"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_COAL"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_COAL_64.dds",
+      "gamefont_cell_interior": [
+        1848,
+        156,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        1428,
+        124,
+        16,
+        16
+      ]
+    },
+    {
       "codepoint": 506,
       "font_button_index": 6,
       "bonus_types": [
@@ -197,10 +387,7 @@
       "art_types": [
         "ART_DEF_BONUS_OIL"
       ],
-      "button_atlas_cell_1_based": [
-        7,
-        15
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_OIL_64.dds",
       "gamefont_cell_interior": [
         1958,
         156,
@@ -215,32 +402,6 @@
       ]
     },
     {
-      "codepoint": 507,
-      "font_button_index": 7,
-      "bonus_types": [
-        "BONUS_SCRAP_METAL"
-      ],
-      "art_types": [
-        "ART_DEF_BONUS_SCRAP_METAL"
-      ],
-      "button_atlas_cell_1_based": [
-        6,
-        14
-      ],
-      "gamefont_cell_interior": [
-        1980,
-        156,
-        21,
-        20
-      ],
-      "gamefont_75_cell_interior": [
-        1530,
-        124,
-        16,
-        16
-      ]
-    },
-    {
       "codepoint": 508,
       "font_button_index": 8,
       "bonus_types": [
@@ -249,10 +410,7 @@
       "art_types": [
         "ART_DEF_BONUS_URANIUM"
       ],
-      "button_atlas_cell_1_based": [
-        8,
-        14
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_URANIUM_64.dds",
       "gamefont_cell_interior": [
         2002,
         156,
@@ -267,58 +425,6 @@
       ]
     },
     {
-      "codepoint": 509,
-      "font_button_index": 9,
-      "bonus_types": [
-        "BONUS_WILD_HERBS"
-      ],
-      "art_types": [
-        "ART_DEF_BONUS_WILD_HERBS"
-      ],
-      "button_atlas_cell_1_based": [
-        2,
-        12
-      ],
-      "gamefont_cell_interior": [
-        0,
-        177,
-        21,
-        20
-      ],
-      "gamefont_75_cell_interior": [
-        0,
-        141,
-        16,
-        16
-      ]
-    },
-    {
-      "codepoint": 511,
-      "font_button_index": 11,
-      "bonus_types": [
-        "BONUS_CORN"
-      ],
-      "art_types": [
-        "ART_DEF_BONUS_CORN"
-      ],
-      "button_atlas_cell_1_based": [
-        6,
-        12
-      ],
-      "gamefont_cell_interior": [
-        44,
-        177,
-        21,
-        20
-      ],
-      "gamefont_75_cell_interior": [
-        34,
-        141,
-        16,
-        16
-      ]
-    },
-    {
       "codepoint": 512,
       "font_button_index": 12,
       "bonus_types": [
@@ -327,10 +433,7 @@
       "art_types": [
         "ART_DEF_BONUS_BRAHMIN"
       ],
-      "button_atlas_cell_1_based": [
-        7,
-        12
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BRAHMIN_64.dds",
       "gamefont_cell_interior": [
         66,
         177,
@@ -345,32 +448,6 @@
       ]
     },
     {
-      "codepoint": 513,
-      "font_button_index": 13,
-      "bonus_types": [
-        "BONUS_CRAB"
-      ],
-      "art_types": [
-        "ART_DEF_BONUS_CRAB"
-      ],
-      "button_atlas_cell_1_based": [
-        8,
-        12
-      ],
-      "gamefont_cell_interior": [
-        88,
-        177,
-        21,
-        20
-      ],
-      "gamefont_75_cell_interior": [
-        68,
-        141,
-        16,
-        16
-      ]
-    },
-    {
       "codepoint": 514,
       "font_button_index": 14,
       "bonus_types": [
@@ -379,10 +456,7 @@
       "art_types": [
         "ART_DEF_BONUS_GECKO"
       ],
-      "button_atlas_cell_1_based": [
-        1,
-        15
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_GECKO_64.dds",
       "gamefont_cell_interior": [
         110,
         177,
@@ -405,10 +479,7 @@
       "art_types": [
         "ART_DEF_BONUS_IGUANA"
       ],
-      "button_atlas_cell_1_based": [
-        8,
-        15
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_IGUANA_64.dds",
       "gamefont_cell_interior": [
         154,
         177,
@@ -431,10 +502,7 @@
       "art_types": [
         "ART_DEF_BONUS_CANNED_FOOD"
       ],
-      "button_atlas_cell_1_based": [
-        1,
-        14
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CANNED_FOOD_64.dds",
       "gamefont_cell_interior": [
         176,
         177,
@@ -457,10 +525,7 @@
       "art_types": [
         "ART_DEF_BONUS_BIG_HORNER"
       ],
-      "button_atlas_cell_1_based": [
-        2,
-        14
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BIG_HORNER_64.dds",
       "gamefont_cell_interior": [
         198,
         177,
@@ -475,32 +540,6 @@
       ]
     },
     {
-      "codepoint": 519,
-      "font_button_index": 19,
-      "bonus_types": [
-        "BONUS_CABBAGE"
-      ],
-      "art_types": [
-        "ART_DEF_BONUS_CABBAGE"
-      ],
-      "button_atlas_cell_1_based": [
-        2,
-        16
-      ],
-      "gamefont_cell_interior": [
-        220,
-        177,
-        21,
-        20
-      ],
-      "gamefont_75_cell_interior": [
-        170,
-        141,
-        16,
-        16
-      ]
-    },
-    {
       "codepoint": 520,
       "font_button_index": 20,
       "bonus_types": [
@@ -509,10 +548,7 @@
       "art_types": [
         "ART_DEF_BONUS_PRE_WAR_CLOTHING"
       ],
-      "button_atlas_cell_1_based": [
-        3,
-        15
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRE_WAR_CLOTHING_64.dds",
       "gamefont_cell_interior": [
         242,
         177,
@@ -535,10 +571,7 @@
       "art_types": [
         "ART_DEF_BONUS_GOLDEN_GECKO"
       ],
-      "button_atlas_cell_1_based": [
-        1,
-        13
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_GOLDEN_GECKO_64.dds",
       "gamefont_cell_interior": [
         264,
         177,
@@ -561,10 +594,7 @@
       "art_types": [
         "ART_DEF_BONUS_PRE_WAR_TECH"
       ],
-      "button_atlas_cell_1_based": [
-        2,
-        13
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRE_WAR_TECH_64.dds",
       "gamefont_cell_interior": [
         286,
         177,
@@ -579,32 +609,6 @@
       ]
     },
     {
-      "codepoint": 523,
-      "font_button_index": 23,
-      "bonus_types": [
-        "BONUS_GOLD"
-      ],
-      "art_types": [
-        "ART_DEF_BONUS_GOLD"
-      ],
-      "button_atlas_cell_1_based": [
-        3,
-        13
-      ],
-      "gamefont_cell_interior": [
-        308,
-        177,
-        21,
-        20
-      ],
-      "gamefont_75_cell_interior": [
-        238,
-        141,
-        16,
-        16
-      ]
-    },
-    {
       "codepoint": 524,
       "font_button_index": 24,
       "bonus_types": [
@@ -613,10 +617,7 @@
       "art_types": [
         "ART_DEF_BONUS_FUSION_CELLS"
       ],
-      "button_atlas_cell_1_based": [
-        5,
-        13
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_FUSION_CELLS_64.dds",
       "gamefont_cell_interior": [
         330,
         177,
@@ -639,10 +640,7 @@
       "art_types": [
         "ART_DEF_BONUS_FIRE_GECKO"
       ],
-      "button_atlas_cell_1_based": [
-        7,
-        13
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_FIRE_GECKO_64.dds",
       "gamefont_cell_interior": [
         352,
         177,
@@ -665,10 +663,7 @@
       "art_types": [
         "ART_DEF_BONUS_PRE_WAR_GOODS"
       ],
-      "button_atlas_cell_1_based": [
-        3,
-        14
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRE_WAR_GOODS_64.dds",
       "gamefont_cell_interior": [
         374,
         177,
@@ -683,32 +678,6 @@
       ]
     },
     {
-      "codepoint": 527,
-      "font_button_index": 27,
-      "bonus_types": [
-        "BONUS_SILVER"
-      ],
-      "art_types": [
-        "ART_DEF_BONUS_SILVER"
-      ],
-      "button_atlas_cell_1_based": [
-        4,
-        14
-      ],
-      "gamefont_cell_interior": [
-        396,
-        177,
-        21,
-        20
-      ],
-      "gamefont_75_cell_interior": [
-        306,
-        141,
-        16,
-        16
-      ]
-    },
-    {
       "codepoint": 528,
       "font_button_index": 28,
       "bonus_types": [
@@ -717,10 +686,7 @@
       "art_types": [
         "ART_DEF_BONUS_PRE_WAR_BOOZE"
       ],
-      "button_atlas_cell_1_based": [
-        5,
-        14
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRE_WAR_BOOZE_64.dds",
       "gamefont_cell_interior": [
         418,
         177,
@@ -743,10 +709,7 @@
       "art_types": [
         "ART_DEF_BONUS_NUKA_COLA"
       ],
-      "button_atlas_cell_1_based": [
-        7,
-        14
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_NUKA_COLA_64.dds",
       "gamefont_cell_interior": [
         440,
         177,
@@ -769,10 +732,7 @@
       "art_types": [
         "ART_DEF_BONUS_MOONSHINE"
       ],
-      "button_atlas_cell_1_based": [
-        3,
-        16
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_MOONSHINE_64.dds",
       "gamefont_cell_interior": [
         462,
         177,
@@ -795,10 +755,7 @@
       "art_types": [
         "ART_DEF_BONUS_COMBAT_DRUGS"
       ],
-      "button_atlas_cell_1_based": [
-        2,
-        15
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_COMBAT_DRUGS_64.dds",
       "gamefont_cell_interior": [
         506,
         177,
@@ -821,10 +778,7 @@
       "art_types": [
         "ART_DEF_BONUS_JET"
       ],
-      "button_atlas_cell_1_based": [
-        4,
-        16
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_JET_64.dds",
       "gamefont_cell_interior": [
         528,
         177,
@@ -839,30 +793,345 @@
       ]
     },
     {
-      "codepoint": 534,
-      "font_button_index": 34,
+      "codepoint": 535,
+      "font_button_index": 35,
       "bonus_types": [
-        "BONUS_RECRUITS",
-        "BONUS_RECRUITS_ADVANCED",
-        "BONUS_RECRUITS_VETERAN",
         "BONUS_BOOKS"
       ],
       "art_types": [
-        "ART_DEF_BONUS_MOVIES",
         "ART_DEF_BONUS_BOOKS"
       ],
-      "button_atlas_cell_1_based": [
-        5,
-        15
-      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BOOKS_64.dds",
       "gamefont_cell_interior": [
-        550,
+        572,
         177,
         21,
         20
       ],
       "gamefont_75_cell_interior": [
-        425,
+        442,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 536,
+      "font_button_index": 36,
+      "bonus_types": [
+        "BONUS_TRIBUTE"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_TRIBUTE"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_TRIBUTE_64.dds",
+      "gamefont_cell_interior": [
+        594,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        459,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 510,
+      "font_button_index": 10,
+      "bonus_types": [
+        "BONUS_FAITH"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_INCENSE"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_FAITH_64.dds",
+      "gamefont_cell_interior": [
+        22,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        17,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 537,
+      "font_button_index": 37,
+      "bonus_types": [
+        "BONUS_SENATOR"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_SENATOR"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_SENATOR_64.dds",
+      "gamefont_cell_interior": [
+        616,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        476,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 538,
+      "font_button_index": 38,
+      "bonus_types": [
+        "BONUS_SAFETY_STANDARDS"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_SAFETY_STANDARDS"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_SAFETY_STANDARDS_64.dds",
+      "gamefont_cell_interior": [
+        638,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        493,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 539,
+      "font_button_index": 39,
+      "bonus_types": [
+        "BONUS_EDUCATION"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_EDUCATION"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_EDUCATION_64.dds",
+      "gamefont_cell_interior": [
+        660,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        510,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 540,
+      "font_button_index": 40,
+      "bonus_types": [
+        "BONUS_MUNICIPAL_SUPPLY"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_MUNICIPAL_SUPPLY"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_MUNICIPAL_SUPPLY_64.dds",
+      "gamefont_cell_interior": [
+        682,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        527,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 541,
+      "font_button_index": 41,
+      "bonus_types": [
+        "BONUS_CHAMPION"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_CHAMPION"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CHAMPION_64.dds",
+      "gamefont_cell_interior": [
+        704,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        544,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 543,
+      "font_button_index": 43,
+      "bonus_types": [
+        "BONUS_LIBERTY_PRIME_CORE"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_LIBERTY_PRIME_CORE"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_LIBERTY_PRIME_CORE_64.dds",
+      "gamefont_cell_interior": [
+        748,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        578,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 542,
+      "font_button_index": 42,
+      "bonus_types": [
+        "BONUS_CITIZEN_POLICE"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_CITIZEN_POLICE"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CITIZEN_POLICE_64.dds",
+      "gamefont_cell_interior": [
+        726,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        561,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 544,
+      "font_button_index": 44,
+      "bonus_types": [
+        "BONUS_BOUNTY_HUNTER"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_BOUNTY_HUNTER"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BOUNTY_HUNTER_64.dds",
+      "gamefont_cell_interior": [
+        770,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        595,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 545,
+      "font_button_index": 45,
+      "bonus_types": [
+        "BONUS_BOTTLE_CAPS"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_BOTTLE_CAPS"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BOTTLE_CAPS_64.dds",
+      "gamefont_cell_interior": [
+        792,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        612,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 546,
+      "font_button_index": 46,
+      "bonus_types": [
+        "BONUS_PRINTED_CURRENCY"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_PRINTED_CURRENCY"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRINTED_CURRENCY_64.dds",
+      "gamefont_cell_interior": [
+        814,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        629,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 547,
+      "font_button_index": 47,
+      "bonus_types": [
+        "BONUS_CURRENCY_TRUST"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_CURRENCY_TRUST"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CURRENCY_TRUST_64.dds",
+      "gamefont_cell_interior": [
+        836,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        646,
+        141,
+        16,
+        16
+      ]
+    },
+    {
+      "codepoint": 548,
+      "font_button_index": 48,
+      "bonus_types": [
+        "BONUS_BEHAVIOURAL_MODEL"
+      ],
+      "art_types": [
+        "ART_DEF_BONUS_BEHAVIOURAL_MODEL"
+      ],
+      "button_source_path": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BEHAVIOURAL_MODEL_64.dds",
+      "gamefont_cell_interior": [
+        858,
+        177,
+        21,
+        20
+      ],
+      "gamefont_75_cell_interior": [
+        663,
         141,
         16,
         16

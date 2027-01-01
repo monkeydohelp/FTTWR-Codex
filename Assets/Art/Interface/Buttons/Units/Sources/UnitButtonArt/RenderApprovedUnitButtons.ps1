@@ -1,70 +1,31 @@
-param()
+param([string[]]$UnitTypes = @(), [switch]$ReplaceExisting)
 $ErrorActionPreference = 'Stop'
-$sourceRoot = 'C:\Users\johnn\Documents\ChatGPT\FTTW\UnitButtonArt\Concepts'
+$workspaceRoot = 'C:\Users\johnn\Documents\ChatGPT\FTTW'
+$rosterPath = Join-Path $workspaceRoot 'FTTWR_UNIT_BUTTON_REWORK_ROSTER.csv'
 $buttonRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\UnitButtonArt'))
 $previewRoot = Join-Path $PSScriptRoot 'Previews'
 New-Item -ItemType Directory -Force -Path $buttonRoot,$previewRoot | Out-Null
-$concepts = @(
-    @('UNIT_WORKER','UNIT_WORKER_Concept_v4.png'),
-    @('UNIT_AID_WORKER','UNIT_AID_WORKER_Concept_v2.png'),
-    @('UNIT_SURVIVALISM_FORAGER','UNIT_SURVIVALISM_FORAGER_Concept_v1.png'),
-    @('UNIT_SKAVENGER','UNIT_SKAVENGER_Concept_v1.png'),
-    @('UNIT_SETTLER','UNIT_SETTLER_Concept_v2.png'),
-    @('UNIT_SPY','UNIT_SPY_Concept_v1.png'),
-    @('UNIT_ARMED_SURVIVOR','UNIT_ARMED_SURVIVOR_Concept_v1.png'),
-    @('UNIT_CROSSBOW_ARMED_SURVIVOR','UNIT_CROSSBOW_ARMED_SURVIVOR_Concept_v4.png'),
-    @('UNIT_WORKBOAT','UNIT_WORKBOAT_Concept_v1.png'),
-    @('UNIT_ARTIST','UNIT_ARTIST_Concept_v1.png'),
-    @('UNIT_SCIENTIST','UNIT_SCIENTIST_Concept_v2.png'),
-    @('UNIT_SCOUT','UNIT_SCOUT_Concept_v1.png'),
-    @('UNIT_DEATHCLAW','UNIT_DEATHCLAW_Concept_v1.png'),
-    @('UNIT_FIELD_COMMANDER','UNIT_FIELD_COMMANDER_Concept_v1.png'),
-    @('UNIT_TOWN_MILITIA','UNIT_TOWN_MILITIA_Concept_v1.png'),
-    @('UNIT_TOWN_MILITIA_REGIMENT','UNIT_TOWN_MILITIA_REGIMENT_Concept_v2.png'),
-    @('UNIT_TOWN_GUARD_REGIMENT_METAL_ARMOR','UNIT_TOWN_GUARD_REGIMENT_METAL_ARMOR_Concept_v1.png'),
-    @('UNIT_TOWN_GUARD_REGIMENT_COMBAT_ARMOR','UNIT_TOWN_GUARD_REGIMENT_COMBAT_ARMOR_Concept_v1.png'),
-    @('UNIT_CITY_GUARD','UNIT_CITY_GUARD_Concept_v1.png'),
-    @('UNIT_GIANT_ANT','UNIT_GIANT_ANT_Concept_v1.png'),
-    @('UNIT_SURVIVOR','UNIT_SURVIVOR_Concept_v1.png'),
-    @('UNIT_WANDERER','UNIT_WANDERER_Concept_v2.png'),
-    @('UNIT_MOLE_RAT','UNIT_MOLE_RAT_Concept_v1.png'),
-    @('UNIT_RAD_SCORPION','UNIT_RAD_SCORPION_Concept_v2.png'),
-    @('UNIT_APC_GUARD','UNIT_APC_GUARD_Concept_v3.png'),
-    @('UNIT_APC_RANGED','UNIT_APC_RANGED_Concept_v1.png'),
-    @('UNIT_APC_MELEE','UNIT_APC_MELEE_Concept_v1.png'),
-    @('UNIT_SLAVER','UNIT_SLAVER_Concept_v1.png'),
-    @('UNIT_SLAVE','UNIT_SLAVE_Concept_v1.png'),
-    @('UNIT_CHAIN_GANG','UNIT_CHAIN_GANG_Concept_v2.png'),
-    @('UNIT_TOWN_GUARD','UNIT_TOWN_GUARD_Concept_v1.png'),
-    @('UNIT_TOWN_GUARD_METAL_ARMOR','UNIT_TOWN_GUARD_METAL_ARMOR_Concept_v1.png'),
-    @('UNIT_TOWN_GUARD_COMBAT_ARMOR','UNIT_TOWN_GUARD_COMBAT_ARMOR_Concept_v1.png'),
-    @('UNIT_EXECUTIVE_GUN_RUNNERS','UNIT_EXECUTIVE_GUN_RUNNERS_Concept_v1.png'),
-    @('UNIT_TANK','UNIT_TANK_Concept_v1.png'),
-    @('UNIT_TACTICAL_NUKE','UNIT_TACTICAL_NUKE_Concept_v1.png'),
-    @('UNIT_IMMIGRANT','UNIT_IMMIGRANT_Concept_v1.png'),
-    @('UNIT_T51B_POWER_ARMOR','UNIT_T51B_POWER_ARMOR_Concept_v4.png'),
-    @('UNIT_T51B_POWER_ARMOR_WITH_MINIGUN','UNIT_T51B_POWER_ARMOR_WITH_MINIGUN_Concept_v1.png'),
-    @('UNIT_T51B_POWER_ARMOR_WITH_PLASMA_GUN','UNIT_T51B_POWER_ARMOR_WITH_PLASMA_GUN_Concept_v1.png'),
-    @('UNIT_T51B_POWER_ARMOR_WITH_POWER_WEAPONS','UNIT_T51B_POWER_ARMOR_WITH_POWER_WEAPONS_Concept_v3.png'),
-    @('UNIT_ADVANCED_POWER_ARMOR','UNIT_ADVANCED_POWER_ARMOR_Concept_v2.png'),
-    @('UNIT_ADVANCED_POWER_ARMOR_WITH_POWER_WEAPON','UNIT_ADVANCED_POWER_ARMOR_WITH_POWER_WEAPON_Concept_v1.png'),
-    @('UNIT_ADVANCED_POWER_ARMOR_WITH_MINIGUN','UNIT_ADVANCED_POWER_ARMOR_WITH_MINIGUN_Concept_v1.png'),
-    @('UNIT_ADVANCED_POWER_ARMOR_WITH_GAUSS_MINIGUN','UNIT_ADVANCED_POWER_ARMOR_WITH_GAUSS_MINIGUN_Concept_v1.png'),
-    @('UNIT_ADVANCED_POWER_ARMOR_WITH_PLASMA_RIFLE','UNIT_ADVANCED_POWER_ARMOR_WITH_PLASMA_RIFLE_Concept_v1.png'),
-    @('UNIT_STEALTH_POWER_ARMOR','UNIT_STEALTH_POWER_ARMOR_Concept_v1.png')
-)
-if ($concepts.Count -ne 47) { throw "Expected 47 approved concepts, found $($concepts.Count)." }
-foreach ($entry in $concepts) {
-    $unit = $entry[0]
-    $source = Join-Path $sourceRoot $entry[1]
+$roster = @(Import-Csv -LiteralPath $rosterPath)
+$approvedRows = @($roster | Where-Object {$_.ApprovalState -eq 'Approved'})
+if ($UnitTypes.Count -gt 0) { $approvedRows = @($approvedRows | Where-Object {$_.UnitType -in $UnitTypes}) }
+$duplicates = @($approvedRows | Group-Object UnitType | Where-Object {$_.Count -ne 1})
+if ($duplicates.Count -gt 0) { throw "Duplicate approved roster rows: $($duplicates.Name -join ', ')" }
+$concepts = @($approvedRows | ForEach-Object {
+    if (-not $_.ConceptPNG) { throw "Approved unit has no source concept: $($_.UnitType)" }
+    $source = Join-Path $workspaceRoot ($_.ConceptPNG -replace '/', '\\')
     if (-not (Test-Path -LiteralPath $source -PathType Leaf)) { throw "Missing approved source: $source" }
+    [pscustomobject]@{ Unit = $_.UnitType; Source = $source }
+})
+if ($concepts.Count -ne $approvedRows.Count) { throw 'The renderer concept manifest does not match the approved roster.' }
+foreach ($entry in $concepts) {
+    $unit = $entry.Unit
     $existingSizes = 0
     foreach ($size in @(64,128)) {
         $dds = Join-Path $buttonRoot ("{0}_{1}.dds" -f $unit,$size)
         $png = Join-Path $previewRoot ("{0}_{1}_preview.png" -f $unit,$size)
         $hasDds = Test-Path -LiteralPath $dds -PathType Leaf
         $hasPng = Test-Path -LiteralPath $png -PathType Leaf
-        if ($hasDds -ne $hasPng) { throw "Incomplete existing output for $unit at $size px." }
+        if ($hasDds -ne $hasPng -and -not ($ReplaceExisting -and $UnitTypes -contains $unit)) { throw "Incomplete existing output for $unit at $size px." }
         if ($hasDds) { $existingSizes++ }
     }
     if ($existingSizes -notin @(0,2)) { throw "Existing outputs are incomplete for $unit." }
@@ -142,8 +103,8 @@ $coreAssembly = Join-Path (Split-Path $drawingAssembly -Parent) 'System.Private.
 $drawingPrimitives = [System.Drawing.Color].Assembly.Location
 Add-Type -TypeDefinition $cs -ReferencedAssemblies @($drawingAssembly,$gdiAssembly,$coreAssembly,$drawingPrimitives)
 foreach ($entry in $concepts) {
-    $unit = $entry[0]
-    $source = Join-Path $sourceRoot $entry[1]
+    $unit = $entry.Unit
+    $source = $entry.Source
     foreach ($size in @(64,128)) {
         $existingDds = Join-Path $buttonRoot ("{0}_{1}.dds" -f $unit,$size)
         $existingPng = Join-Path $previewRoot ("{0}_{1}_preview.png" -f $unit,$size)

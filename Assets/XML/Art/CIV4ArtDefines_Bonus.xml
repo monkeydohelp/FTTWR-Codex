@@ -21,7 +21,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Coal/Coal.nif</NIF>
 			<KFM>Art/Terrain/Resources/Coal/Coal.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Coal.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,4,12</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_COAL_128.dds</Button>
 			<FontButtonIndex>1</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -40,7 +40,7 @@
 			<NIF>Art/Terrain/Resources/Horse/Horse.nif</NIF>
 			<KFM>Art/Terrain/Resources/Horse/Horse.kfm</KFM>
 			<SHADERNIF>Art/Terrain/Resources/Horse/Horse_FX.nif</SHADERNIF>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Horse.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,4,13</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_HORSE_128.dds</Button>
 			<FontButtonIndex>3</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -67,7 +67,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Oil/Oil.nif</NIF>
 			<KFM>Art/Terrain/Resources/Oil/Oil.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Oil.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,7,15</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_OIL_128.dds</Button>
 			<FontButtonIndex>6</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -85,7 +85,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Uranium/Uranium.nif</NIF>
 			<KFM>Art/Terrain/Resources/Uranium/Uranium.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Uranium.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,8,14</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_URANIUM_128.dds</Button>
 			<FontButtonIndex>8</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -122,7 +122,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Gold/Gold.nif</NIF>
 			<KFM>Art/Terrain/Resources/Gold/Gold.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Gold.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,3,13</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_GOLD_128.dds</Button>
 			<FontButtonIndex>23</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -131,8 +131,8 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Incense/Incense.nif</NIF>
 			<KFM>Art/Terrain/Resources/Incense/Incense.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Incense.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,5,13</Button>
-			<FontButtonIndex>24</FontButtonIndex>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_FAITH_128.dds</Button>
+			<FontButtonIndex>10</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
 			<Type>ART_DEF_BONUS_IVORY</Type>
@@ -159,7 +159,7 @@
 			<fInterfaceScale>.8</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Silver/Silver.nif</NIF>
 			<KFM>Art/Terrain/Resources/Silver/Silver.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Silver.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,4,14</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_SILVER_128.dds</Button>
 			<FontButtonIndex>27</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -222,7 +222,7 @@
 			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Corn/Corn.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Corn.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,6,12</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CORN_128.dds</Button>
 			<FontButtonIndex>11</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -242,7 +242,7 @@
 			<NIF>Art/Terrain/Resources/Crab/Crab.nif</NIF>
 			<KFM>Art/Terrain/Resources/Crab/Crab.kfm</KFM>
 			<SHADERNIF>Art/Terrain/Resources/Crab/Crab_FX.nif</SHADERNIF>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Crab.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,8,12</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CRAB_128.dds</Button>
 			<FontButtonIndex>13</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -327,7 +327,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Wheat/Wheat.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Movies.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,5,15</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_RECRUITS_128.dds</Button>
 			<FontButtonIndex>34</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -408,7 +408,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Amun/depot_ruined.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Aluminum.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,1,12</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_ADVANCED_MUNITIONS_128.dds</Button>
 			<FontButtonIndex>0</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -417,7 +417,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/CM/dock.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Marble.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,8,13</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BUILDING_MATERIALS_128.dds</Button>
 			<FontButtonIndex>5</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -426,7 +426,7 @@
 			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Wheat/Wheat.nif</NIF>
 			<KFM>Art/Terrain/Resources/Wheat/Wheat.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Wheat.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,2,16</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CABBAGE_128.dds</Button>
 			<FontButtonIndex>19</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -435,7 +435,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Iron/Iron.nif</NIF>
 			<KFM>Art/Terrain/Resources/Iron/Iron.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Iron.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,6,13</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_JUNK_128.dds</Button>
 			<FontButtonIndex>4</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -444,7 +444,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Amun/depot_ruined.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Copper.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,5,12</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_MUNITIONS_128.dds</Button>
 			<FontButtonIndex>2</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -453,7 +453,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/CM/dock.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Stone.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,6,14</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_SCRAP_METAL_128.dds</Button>
 			<FontButtonIndex>7</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -462,7 +462,7 @@
 			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Banana/Banana.nif</NIF>
 			<KFM>Art/Terrain/Resources/Banana/Banana.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Banana.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,2,12</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_WILD_HERBS_128.dds</Button>
 			<FontButtonIndex>9</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -471,7 +471,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Goods/warehouse.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Dye.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,3,15</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRE_WAR_CLOTHING_128.dds</Button>
 			<FontButtonIndex>20</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -480,7 +480,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/GGecko/RhakshaHive.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Fur.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,1,13</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_GOLDEN_GECKO_128.dds</Button>
 			<FontButtonIndex>21</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -489,7 +489,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Gems/Gems.nif</NIF>
 			<KFM>Art/Terrain/Resources/Gems/Gems.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Gems.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,2,13</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRE_WAR_TECH_128.dds</Button>
 			<FontButtonIndex>22</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -498,7 +498,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Incense/Incense.nif</NIF>
 			<KFM>Art/Terrain/Resources/Incense/Incense.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Incense.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,5,13</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_FUSION_CELLS_128.dds</Button>
 			<FontButtonIndex>24</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -507,7 +507,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/FGecko/DragonLair.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Ivory.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,7,13</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_FIRE_GECKO_128.dds</Button>
 			<FontButtonIndex>25</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -516,7 +516,7 @@
 			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Goods/warehouse.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Silk.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,3,14</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRE_WAR_GOODS_128.dds</Button>
 			<FontButtonIndex>26</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -525,7 +525,7 @@
 			<fInterfaceScale>1.6</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Spices/Spices.nif</NIF>
 			<KFM>Art/Terrain/Resources/Spices/Spices.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Spices.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,5,14</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRE_WAR_BOOZE_128.dds</Button>
 			<FontButtonIndex>28</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -534,7 +534,7 @@
 			<fInterfaceScale>1.3</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Sugar/Sugar.nif</NIF>
 			<KFM>Art/Terrain/Resources/Sugar/Sugar.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Sugar.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,7,14</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_NUKA_COLA_128.dds</Button>
 			<FontButtonIndex>29</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -543,7 +543,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Wine/Wine.nif</NIF>
 			<KFM>Art/Terrain/Resources/Wine/Wine.kfm</KFM>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Wine.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,3,16</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_MOONSHINE_128.dds</Button>
 			<FontButtonIndex>30</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -553,7 +553,7 @@
 			<NIF>Art/Terrain/Resources/Cow/Cow.nif</NIF>
 			<KFM>Art/Terrain/Resources/Cow/Cow.kfm</KFM>
 			<SHADERNIF>Art/Terrain/Resources/Cow/Cow_FX.nif</SHADERNIF>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Cow.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,7,12</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BRAHMIN_128.dds</Button>
 			<FontButtonIndex>12</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -562,7 +562,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Gecko/RhakshaNest.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Deer.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,1,15</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_GECKO_128.dds</Button>
 			<FontButtonIndex>14</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -571,7 +571,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Iguana/ScorpionNest.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Pig.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,8,15</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_IGUANA_128.dds</Button>
 			<FontButtonIndex>16</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -580,7 +580,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Cans/market.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Rice.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,1,14</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CANNED_FOOD_128.dds</Button>
 			<FontButtonIndex>17</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -590,7 +590,7 @@
 			<NIF>Art/Terrain/Resources/Horner/Cow.nif</NIF>
 			<KFM>Art/Terrain/Resources/Horner/Cow.kfm</KFM>
 			<SHADERNIF>Art/Terrain/Resources/Horner/cow_fx.nif</SHADERNIF>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Sheep.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,2,14</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BIG_HORNER_128.dds</Button>
 			<FontButtonIndex>18</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -599,7 +599,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Wheat/Wheat.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Drama.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,2,15</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_COMBAT_DRUGS_128.dds</Button>
 			<FontButtonIndex>32</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -608,7 +608,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Wheat/Wheat.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Music.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,4,16</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_JET_128.dds</Button>
 			<FontButtonIndex>33</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
@@ -617,8 +617,8 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Wheat/Wheat.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/WorldBuilder/Movies.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,5,15</Button>
-			<FontButtonIndex>34</FontButtonIndex>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BOOKS_128.dds</Button>
+			<FontButtonIndex>35</FontButtonIndex>
 		</BonusArtInfo>
 		<BonusArtInfo>
 			<Type>ART_DEF_BONUS_LIBERTY_PRIME_CORE</Type>
@@ -626,8 +626,134 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Wheat/Wheat.nif</NIF>
 			<KFM/>
-			<Button>Art/Units/robots/libertyprime/libertyprime_button.dds</Button>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_LIBERTY_PRIME_CORE_128.dds</Button>
 			<FontButtonIndex>43</FontButtonIndex>
 		</BonusArtInfo>
-		</BonusArtInfos>
+		<BonusArtInfo>
+			<Type>ART_DEF_BONUS_RECRUITS_ADVANCED</Type>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Wheat/Wheat.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_RECRUITS_ADVANCED_128.dds</Button>
+			<FontButtonIndex>15</FontButtonIndex>
+		</BonusArtInfo>
+<BonusArtInfo>
+			<Type>ART_DEF_BONUS_RECRUITS_VETERAN</Type>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Wheat/Wheat.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_RECRUITS_VETERAN_128.dds</Button>
+			<FontButtonIndex>31</FontButtonIndex>
+		</BonusArtInfo>
+<BonusArtInfo>
+			<Type>ART_DEF_BONUS_TRIBUTE</Type>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Gold/Gold.nif</NIF>
+			<KFM>Art/Terrain/Resources/Gold/Gold.kfm</KFM>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_TRIBUTE_128.dds</Button>
+			<FontButtonIndex>36</FontButtonIndex>
+		</BonusArtInfo>
+<BonusArtInfo>
+			<Type>ART_DEF_BONUS_SENATOR</Type>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Gold/Gold.nif</NIF>
+			<KFM>Art/Terrain/Resources/Gold/Gold.kfm</KFM>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_SENATOR_128.dds</Button>
+			<FontButtonIndex>37</FontButtonIndex>
+		</BonusArtInfo>
+<BonusArtInfo>
+			<Type>ART_DEF_BONUS_SAFETY_STANDARDS</Type>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Wheat/Wheat.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_SAFETY_STANDARDS_128.dds</Button>
+			<FontButtonIndex>38</FontButtonIndex>
+		</BonusArtInfo>
+<BonusArtInfo>
+			<Type>ART_DEF_BONUS_EDUCATION</Type>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Wheat/Wheat.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_EDUCATION_128.dds</Button>
+			<FontButtonIndex>39</FontButtonIndex>
+		</BonusArtInfo>
+<BonusArtInfo>
+			<Type>ART_DEF_BONUS_MUNICIPAL_SUPPLY</Type>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Cans/market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_MUNICIPAL_SUPPLY_128.dds</Button>
+			<FontButtonIndex>40</FontButtonIndex>
+		</BonusArtInfo>
+<BonusArtInfo>
+			<Type>ART_DEF_BONUS_CHAMPION</Type>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Gold/Gold.nif</NIF>
+			<KFM>Art/Terrain/Resources/Gold/Gold.kfm</KFM>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CHAMPION_128.dds</Button>
+			<FontButtonIndex>41</FontButtonIndex>
+		</BonusArtInfo>
+<BonusArtInfo>
+			<Type>ART_DEF_BONUS_CITIZEN_POLICE</Type>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Wheat/Wheat.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CITIZEN_POLICE_128.dds</Button>
+			<FontButtonIndex>42</FontButtonIndex>
+		</BonusArtInfo>
+<BonusArtInfo>
+			<Type>ART_DEF_BONUS_BOUNTY_HUNTER</Type>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Wheat/Wheat.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BOUNTY_HUNTER_128.dds</Button>
+			<FontButtonIndex>44</FontButtonIndex>
+		</BonusArtInfo>
+<BonusArtInfo>
+			<Type>ART_DEF_BONUS_BOTTLE_CAPS</Type>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Gold/Gold.nif</NIF>
+			<KFM>Art/Terrain/Resources/Gold/Gold.kfm</KFM>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BOTTLE_CAPS_128.dds</Button>
+			<FontButtonIndex>45</FontButtonIndex>
+		</BonusArtInfo>
+<BonusArtInfo>
+			<Type>ART_DEF_BONUS_PRINTED_CURRENCY</Type>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Gold/Gold.nif</NIF>
+			<KFM>Art/Terrain/Resources/Gold/Gold.kfm</KFM>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRINTED_CURRENCY_128.dds</Button>
+			<FontButtonIndex>46</FontButtonIndex>
+		</BonusArtInfo>
+<BonusArtInfo>
+			<Type>ART_DEF_BONUS_CURRENCY_TRUST</Type>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Gold/Gold.nif</NIF>
+			<KFM>Art/Terrain/Resources/Gold/Gold.kfm</KFM>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CURRENCY_TRUST_128.dds</Button>
+			<FontButtonIndex>47</FontButtonIndex>
+		</BonusArtInfo>
+<BonusArtInfo>
+			<Type>ART_DEF_BONUS_BEHAVIOURAL_MODEL</Type>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Terrain/Resources/Wheat/Wheat.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BEHAVIOURAL_MODEL_128.dds</Button>
+			<FontButtonIndex>48</FontButtonIndex>
+		</BonusArtInfo>
+</BonusArtInfos>
 </Civ4ArtDefines>

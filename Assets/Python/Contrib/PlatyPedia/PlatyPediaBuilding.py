@@ -17,6 +17,7 @@ class CvPediaBuilding:
 			self.top.setPediaCommonWidgets()
                 
 		self.H_ICON = 150
+		self.BUILDING_BUTTON_SIZE = 112
 		self.W_MAIN_PANE = screen.getXResolution() * 2/5
 		self.H_MAIN_PANE = 210
 		self.X_ICON = self.top.X_ITEMS_PANE + 30
@@ -54,7 +55,7 @@ class CvPediaBuilding:
 		screen.setText(self.top.getNextWidgetName(), "Background", self.top.MENU_TEXT, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, screen.getYResolution() - 42, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_PEDIA_MAIN, link, -1)
 		self.top.addPediaPanel(screen,  self.top.getNextWidgetName(), "", "", False, False, self.top.X_ITEMS_PANE, self.top.Y_ITEMS_PANE, self.W_MAIN_PANE, self.H_MAIN_PANE, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
 		self.top.addPediaPanel(screen, self.top.getNextWidgetName(), "", "", false, false, self.X_ICON, self.Y_ICON, self.H_ICON, self.H_ICON, PanelStyles.PANEL_STYLE_MAIN)
-		screen.addDDSGFC(self.top.getNextWidgetName(), gc.getBuildingInfo(self.iBuilding).getButton(), self.X_ICON + self.H_ICON/2 - 64/2, self.Y_ICON + self.H_ICON/2 - 64/2, 64, 64, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.addDDSGFC(self.top.getNextWidgetName(), gc.getBuildingInfo(self.iBuilding).getButton(), self.X_ICON + self.H_ICON/2 - self.BUILDING_BUTTON_SIZE/2, self.Y_ICON + self.H_ICON/2 - self.BUILDING_BUTTON_SIZE/2, self.BUILDING_BUTTON_SIZE, self.BUILDING_BUTTON_SIZE, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		iAnimationInset = self.top.addPediaAnimationFrame(screen, self.top.getNextWidgetName(), self.X_ANIMATION, self.Y_ANIMATION, self.W_ANIMATION, self.H_ANIMATION)
 		screen.addBuildingGraphicGFC(self.top.getNextWidgetName(), self.iBuilding, self.X_ANIMATION + iAnimationInset, self.Y_ANIMATION + iAnimationInset, self.W_ANIMATION - 2 * iAnimationInset, self.H_ANIMATION - 2 * iAnimationInset, WidgetTypes.WIDGET_GENERAL, -1, -1, self.X_ROTATION_ANIMATION, self.Z_ROTATION_ANIMATION, self.SCALE_ANIMATION, True)
 
@@ -150,7 +151,11 @@ class CvPediaBuilding:
 		Info = gc.getBuildingInfo(self.iBuilding)
 		for iPrereq in xrange(gc.getNumTechInfos()):
 			if isTechRequiredForBuilding(iPrereq, self.iBuilding):
-				screen.attachImageButton( panelName, "", gc.getTechInfo(iPrereq).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, iPrereq, 1, False )
+				sTechButton = gc.getTechInfo(iPrereq).getButton()
+				eTechButtonSize = GenericButtonSizes.BUTTON_SIZE_CUSTOM
+				if "128px" in sTechButton:
+					sTechButton = sTechButton.replace("128px", "64px")
+				screen.attachImageButton( panelName, "", sTechButton, eTechButtonSize, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, iPrereq, 1, False )
 
 		iPrereq = Info.getPrereqAndBonus()
 		if iPrereq > -1:

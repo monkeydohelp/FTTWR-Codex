@@ -25,6 +25,7 @@ class CvPediaCivilization:
 			self.top.setPediaCommonWidgets()
 
 		self.H_ICON = 150
+		self.CIV_BUTTON_SIZE = 112
 		self.H_MAIN_PANE = 210
 		self.X_ICON = (self.H_MAIN_PANE - self.H_ICON)/2 + self.top.X_ITEMS_PANE
 		self.Y_ICON = (self.H_MAIN_PANE - self.H_ICON)/2 + self.top.Y_ITEMS_PANE
@@ -48,7 +49,7 @@ class CvPediaCivilization:
 		screen.setText(self.top.getNextWidgetName(), "Background", self.top.MENU_TEXT, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, screen.getYResolution() - 42, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_PEDIA_MAIN, self.top.PLATYPEDIA_CIV, -1)
 		self.top.addPediaPanel(screen,  self.top.getNextWidgetName(), "", "", False, False, self.top.X_ITEMS_PANE, self.top.Y_ITEMS_PANE, self.H_MAIN_PANE, self.H_MAIN_PANE, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
 		self.top.addPediaPanel(screen, self.top.getNextWidgetName(), "", "", false, false, self.X_ICON, self.Y_ICON, self.H_ICON, self.H_ICON, PanelStyles.PANEL_STYLE_MAIN)
-		screen.addDDSGFC(self.top.getNextWidgetName(), CyArtFileMgr().getCivilizationArtInfo(gc.getCivilizationInfo(self.iCivilization).getArtDefineTag()).getButton(), self.X_ICON + self.H_ICON/2 - 64/2, self.Y_ICON + self.H_ICON/2 - 64/2, 64, 64, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.addDDSGFC(self.top.getNextWidgetName(), CyArtFileMgr().getCivilizationArtInfo(gc.getCivilizationInfo(self.iCivilization).getArtDefineTag()).getButton(), self.X_ICON + self.H_ICON/2 - self.CIV_BUTTON_SIZE/2, self.Y_ICON + self.H_ICON/2 - self.CIV_BUTTON_SIZE/2, self.CIV_BUTTON_SIZE, self.CIV_BUTTON_SIZE, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
 		if self.bDisplayCivic:	
 			self.placeCivics()
@@ -91,7 +92,10 @@ class CvPediaCivilization:
 		self.top.addPediaPanel(screen,  panelName, CyTranslator().getText("TXT_KEY_FREE_TECHS", ()), "", false, true, self.X_TECH, self.Y_UNIT, self.W_BUILDING, self.H_UNIT, PanelStyles.PANEL_STYLE_MAIN_BLACK50 )
 		for iTech in xrange(gc.getNumTechInfos()):
 			if gc.getCivilizationInfo(self.iCivilization).isCivilizationFreeTechs(iTech):
-				screen.attachImageButton(panelName, "", gc.getTechInfo(iTech).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, iTech, 1, False )
+				szButton = gc.getTechInfo(iTech).getButton()
+				if "128px" in szButton:
+					szButton = szButton.replace("128px", "64px")
+				screen.attachImageButton(panelName, "", szButton, GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, iTech, 1, False )
 	
 	def placeBuilding(self):
 		screen = self.top.getScreen()

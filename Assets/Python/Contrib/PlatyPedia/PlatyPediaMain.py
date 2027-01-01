@@ -1627,6 +1627,7 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 			if gc.getDefineINT("CIVILOPEDIA_SHOW_ACTIVE_CIVS_ONLY") and CyGame().isFinalInitialized():
 				if not CyGame().isBuildingEverActive(iItem): continue
 			ItemInfo = gc.getBuildingInfo(iItem)
+			if ItemInfo.getType() == "BUILDING_V_SLAVE_PROCESSING_FACILITY": continue
 			if ItemInfo.isGraphicalOnly() and not CyGame().isDebugMode(): continue
 			if isLimitedWonderClass(ItemInfo.getBuildingClassType()): continue
 			lItems.append([ItemInfo.getDescription(), iItem, ItemInfo.getButton()])

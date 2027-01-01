@@ -1,0 +1,448 @@
+{
+  "mod": "FTTW-R Test",
+  "bonus_type_count": 49,
+  "unique_source_count": 49,
+  "entries": [
+    {
+      "bonus_type": "BONUS_ADVANCED_MUNITIONS",
+      "source_art_type": "ART_DEF_BONUS_ADVANCED_MUNITIONS",
+      "art_type": "ART_DEF_BONUS_ADVANCED_MUNITIONS",
+      "stem": "BONUS_ADVANCED_MUNITIONS",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_ADVANCED_MUNITIONS_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_ADVANCED_MUNITIONS_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_ADVANCED_MUNITIONS_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_MUNITIONS",
+      "source_art_type": "ART_DEF_BONUS_MUNITIONS",
+      "art_type": "ART_DEF_BONUS_MUNITIONS",
+      "stem": "BONUS_MUNITIONS",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_MUNITIONS_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_MUNITIONS_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_MUNITIONS_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_HORSE",
+      "source_art_type": "ART_DEF_BONUS_HORSE",
+      "art_type": "ART_DEF_BONUS_HORSE",
+      "stem": "BONUS_HORSE",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_HORSE_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_HORSE_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_HORSE_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_SCRAP_METAL",
+      "source_art_type": "ART_DEF_BONUS_SCRAP_METAL",
+      "art_type": "ART_DEF_BONUS_SCRAP_METAL",
+      "stem": "BONUS_SCRAP_METAL",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_SCRAP_METAL_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_SCRAP_METAL_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_SCRAP_METAL_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_CORN",
+      "source_art_type": "ART_DEF_BONUS_CORN",
+      "art_type": "ART_DEF_BONUS_CORN",
+      "stem": "BONUS_CORN",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_CORN_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CORN_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CORN_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_CRAB",
+      "source_art_type": "ART_DEF_BONUS_CRAB",
+      "art_type": "ART_DEF_BONUS_CRAB",
+      "stem": "BONUS_CRAB",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_CRAB_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CRAB_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CRAB_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_SILVER",
+      "source_art_type": "ART_DEF_BONUS_SILVER",
+      "art_type": "ART_DEF_BONUS_SILVER",
+      "stem": "BONUS_SILVER",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_SILVER_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_SILVER_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_SILVER_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_RECRUITS",
+      "source_art_type": "ART_DEF_BONUS_MOVIES",
+      "art_type": "ART_DEF_BONUS_MOVIES",
+      "stem": "BONUS_RECRUITS",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_RECRUITS_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_RECRUITS_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_RECRUITS_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_RECRUITS_ADVANCED",
+      "source_art_type": "ART_DEF_BONUS_RECRUITS_ADVANCED",
+      "art_type": "ART_DEF_BONUS_RECRUITS_ADVANCED",
+      "stem": "BONUS_RECRUITS_ADVANCED",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_RECRUITS_ADVANCED_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_RECRUITS_ADVANCED_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_RECRUITS_ADVANCED_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_RECRUITS_VETERAN",
+      "source_art_type": "ART_DEF_BONUS_RECRUITS_VETERAN",
+      "art_type": "ART_DEF_BONUS_RECRUITS_VETERAN",
+      "stem": "BONUS_RECRUITS_VETERAN",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_RECRUITS_VETERAN_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_RECRUITS_VETERAN_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_RECRUITS_VETERAN_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_CABBAGE",
+      "source_art_type": "ART_DEF_BONUS_CABBAGE",
+      "art_type": "ART_DEF_BONUS_CABBAGE",
+      "stem": "BONUS_CABBAGE",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_CABBAGE_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CABBAGE_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CABBAGE_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_WILD_HERBS",
+      "source_art_type": "ART_DEF_BONUS_WILD_HERBS",
+      "art_type": "ART_DEF_BONUS_WILD_HERBS",
+      "stem": "BONUS_WILD_HERBS",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_WILD_HERBS_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_WILD_HERBS_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_WILD_HERBS_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_GOLD",
+      "source_art_type": "ART_DEF_BONUS_GOLD",
+      "art_type": "ART_DEF_BONUS_GOLD",
+      "stem": "BONUS_GOLD",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_GOLD_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_GOLD_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_GOLD_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_JUNK",
+      "source_art_type": "ART_DEF_BONUS_JUNK",
+      "art_type": "ART_DEF_BONUS_JUNK",
+      "stem": "BONUS_JUNK",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_JUNK_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_JUNK_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_JUNK_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_BUILDING_MATERIALS",
+      "source_art_type": "ART_DEF_BONUS_BUILDING_MATERIALS",
+      "art_type": "ART_DEF_BONUS_BUILDING_MATERIALS",
+      "stem": "BONUS_BUILDING_MATERIALS",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_BUILDING_MATERIALS_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BUILDING_MATERIALS_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BUILDING_MATERIALS_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_COAL",
+      "source_art_type": "ART_DEF_BONUS_COAL",
+      "art_type": "ART_DEF_BONUS_COAL",
+      "stem": "BONUS_COAL",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_COAL_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_COAL_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_COAL_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_OIL",
+      "source_art_type": "ART_DEF_BONUS_OIL",
+      "art_type": "ART_DEF_BONUS_OIL",
+      "stem": "BONUS_OIL",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_OIL_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_OIL_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_OIL_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_URANIUM",
+      "source_art_type": "ART_DEF_BONUS_URANIUM",
+      "art_type": "ART_DEF_BONUS_URANIUM",
+      "stem": "BONUS_URANIUM",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_URANIUM_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_URANIUM_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_URANIUM_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_BRAHMIN",
+      "source_art_type": "ART_DEF_BONUS_BRAHMIN",
+      "art_type": "ART_DEF_BONUS_BRAHMIN",
+      "stem": "BONUS_BRAHMIN",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_BRAHMIN_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BRAHMIN_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BRAHMIN_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_GECKO",
+      "source_art_type": "ART_DEF_BONUS_GECKO",
+      "art_type": "ART_DEF_BONUS_GECKO",
+      "stem": "BONUS_GECKO",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_GECKO_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_GECKO_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_GECKO_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_IGUANA",
+      "source_art_type": "ART_DEF_BONUS_IGUANA",
+      "art_type": "ART_DEF_BONUS_IGUANA",
+      "stem": "BONUS_IGUANA",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_IGUANA_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_IGUANA_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_IGUANA_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_CANNED_FOOD",
+      "source_art_type": "ART_DEF_BONUS_CANNED_FOOD",
+      "art_type": "ART_DEF_BONUS_CANNED_FOOD",
+      "stem": "BONUS_CANNED_FOOD",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_CANNED_FOOD_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CANNED_FOOD_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CANNED_FOOD_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_BIG_HORNER",
+      "source_art_type": "ART_DEF_BONUS_BIG_HORNER",
+      "art_type": "ART_DEF_BONUS_BIG_HORNER",
+      "stem": "BONUS_BIG_HORNER",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_BIG_HORNER_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BIG_HORNER_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BIG_HORNER_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_PRE_WAR_CLOTHING",
+      "source_art_type": "ART_DEF_BONUS_PRE_WAR_CLOTHING",
+      "art_type": "ART_DEF_BONUS_PRE_WAR_CLOTHING",
+      "stem": "BONUS_PRE_WAR_CLOTHING",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_PRE_WAR_CLOTHING_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRE_WAR_CLOTHING_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRE_WAR_CLOTHING_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_GOLDEN_GECKO",
+      "source_art_type": "ART_DEF_BONUS_GOLDEN_GECKO",
+      "art_type": "ART_DEF_BONUS_GOLDEN_GECKO",
+      "stem": "BONUS_GOLDEN_GECKO",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_GOLDEN_GECKO_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_GOLDEN_GECKO_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_GOLDEN_GECKO_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_PRE_WAR_TECH",
+      "source_art_type": "ART_DEF_BONUS_PRE_WAR_TECH",
+      "art_type": "ART_DEF_BONUS_PRE_WAR_TECH",
+      "stem": "BONUS_PRE_WAR_TECH",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_PRE_WAR_TECH_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRE_WAR_TECH_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRE_WAR_TECH_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_FUSION_CELLS",
+      "source_art_type": "ART_DEF_BONUS_FUSION_CELLS",
+      "art_type": "ART_DEF_BONUS_FUSION_CELLS",
+      "stem": "BONUS_FUSION_CELLS",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_FUSION_CELLS_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_FUSION_CELLS_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_FUSION_CELLS_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_FIRE_GECKO",
+      "source_art_type": "ART_DEF_BONUS_FIRE_GECKO",
+      "art_type": "ART_DEF_BONUS_FIRE_GECKO",
+      "stem": "BONUS_FIRE_GECKO",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_FIRE_GECKO_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_FIRE_GECKO_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_FIRE_GECKO_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_PRE_WAR_GOODS",
+      "source_art_type": "ART_DEF_BONUS_PRE_WAR_GOODS",
+      "art_type": "ART_DEF_BONUS_PRE_WAR_GOODS",
+      "stem": "BONUS_PRE_WAR_GOODS",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_PRE_WAR_GOODS_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRE_WAR_GOODS_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRE_WAR_GOODS_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_PRE_WAR_BOOZE",
+      "source_art_type": "ART_DEF_BONUS_PRE_WAR_BOOZE",
+      "art_type": "ART_DEF_BONUS_PRE_WAR_BOOZE",
+      "stem": "BONUS_PRE_WAR_BOOZE",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_PRE_WAR_BOOZE_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRE_WAR_BOOZE_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRE_WAR_BOOZE_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_NUKA_COLA",
+      "source_art_type": "ART_DEF_BONUS_NUKA_COLA",
+      "art_type": "ART_DEF_BONUS_NUKA_COLA",
+      "stem": "BONUS_NUKA_COLA",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_NUKA_COLA_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_NUKA_COLA_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_NUKA_COLA_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_MOONSHINE",
+      "source_art_type": "ART_DEF_BONUS_MOONSHINE",
+      "art_type": "ART_DEF_BONUS_MOONSHINE",
+      "stem": "BONUS_MOONSHINE",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_MOONSHINE_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_MOONSHINE_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_MOONSHINE_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_COMBAT_DRUGS",
+      "source_art_type": "ART_DEF_BONUS_COMBAT_DRUGS",
+      "art_type": "ART_DEF_BONUS_COMBAT_DRUGS",
+      "stem": "BONUS_COMBAT_DRUGS",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_COMBAT_DRUGS_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_COMBAT_DRUGS_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_COMBAT_DRUGS_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_JET",
+      "source_art_type": "ART_DEF_BONUS_JET",
+      "art_type": "ART_DEF_BONUS_JET",
+      "stem": "BONUS_JET",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_JET_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_JET_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_JET_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_BOOKS",
+      "source_art_type": "ART_DEF_BONUS_BOOKS",
+      "art_type": "ART_DEF_BONUS_BOOKS",
+      "stem": "BONUS_BOOKS",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_BOOKS_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BOOKS_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BOOKS_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_TRIBUTE",
+      "source_art_type": "ART_DEF_BONUS_TRIBUTE",
+      "art_type": "ART_DEF_BONUS_TRIBUTE",
+      "stem": "BONUS_TRIBUTE",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_TRIBUTE_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_TRIBUTE_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_TRIBUTE_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_FAITH",
+      "source_art_type": "ART_DEF_BONUS_INCENSE",
+      "art_type": "ART_DEF_BONUS_INCENSE",
+      "stem": "BONUS_FAITH",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_FAITH_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_FAITH_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_FAITH_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_SENATOR",
+      "source_art_type": "ART_DEF_BONUS_SENATOR",
+      "art_type": "ART_DEF_BONUS_SENATOR",
+      "stem": "BONUS_SENATOR",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_SENATOR_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_SENATOR_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_SENATOR_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_SAFETY_STANDARDS",
+      "source_art_type": "ART_DEF_BONUS_SAFETY_STANDARDS",
+      "art_type": "ART_DEF_BONUS_SAFETY_STANDARDS",
+      "stem": "BONUS_SAFETY_STANDARDS",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_SAFETY_STANDARDS_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_SAFETY_STANDARDS_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_SAFETY_STANDARDS_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_EDUCATION",
+      "source_art_type": "ART_DEF_BONUS_EDUCATION",
+      "art_type": "ART_DEF_BONUS_EDUCATION",
+      "stem": "BONUS_EDUCATION",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_EDUCATION_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_EDUCATION_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_EDUCATION_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_MUNICIPAL_SUPPLY",
+      "source_art_type": "ART_DEF_BONUS_MUNICIPAL_SUPPLY",
+      "art_type": "ART_DEF_BONUS_MUNICIPAL_SUPPLY",
+      "stem": "BONUS_MUNICIPAL_SUPPLY",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_MUNICIPAL_SUPPLY_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_MUNICIPAL_SUPPLY_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_MUNICIPAL_SUPPLY_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_CHAMPION",
+      "source_art_type": "ART_DEF_BONUS_CHAMPION",
+      "art_type": "ART_DEF_BONUS_CHAMPION",
+      "stem": "BONUS_CHAMPION",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_CHAMPION_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CHAMPION_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CHAMPION_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_LIBERTY_PRIME_CORE",
+      "source_art_type": "ART_DEF_BONUS_LIBERTY_PRIME_CORE",
+      "art_type": "ART_DEF_BONUS_LIBERTY_PRIME_CORE",
+      "stem": "BONUS_LIBERTY_PRIME_CORE",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_LIBERTY_PRIME_CORE_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_LIBERTY_PRIME_CORE_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_LIBERTY_PRIME_CORE_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_CITIZEN_POLICE",
+      "source_art_type": "ART_DEF_BONUS_CITIZEN_POLICE",
+      "art_type": "ART_DEF_BONUS_CITIZEN_POLICE",
+      "stem": "BONUS_CITIZEN_POLICE",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_CITIZEN_POLICE_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CITIZEN_POLICE_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CITIZEN_POLICE_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_BOUNTY_HUNTER",
+      "source_art_type": "ART_DEF_BONUS_BOUNTY_HUNTER",
+      "art_type": "ART_DEF_BONUS_BOUNTY_HUNTER",
+      "stem": "BONUS_BOUNTY_HUNTER",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_BOUNTY_HUNTER_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BOUNTY_HUNTER_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BOUNTY_HUNTER_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_BOTTLE_CAPS",
+      "source_art_type": "ART_DEF_BONUS_BOTTLE_CAPS",
+      "art_type": "ART_DEF_BONUS_BOTTLE_CAPS",
+      "stem": "BONUS_BOTTLE_CAPS",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_BOTTLE_CAPS_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BOTTLE_CAPS_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BOTTLE_CAPS_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_PRINTED_CURRENCY",
+      "source_art_type": "ART_DEF_BONUS_PRINTED_CURRENCY",
+      "art_type": "ART_DEF_BONUS_PRINTED_CURRENCY",
+      "stem": "BONUS_PRINTED_CURRENCY",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_PRINTED_CURRENCY_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRINTED_CURRENCY_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_PRINTED_CURRENCY_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_CURRENCY_TRUST",
+      "source_art_type": "ART_DEF_BONUS_CURRENCY_TRUST",
+      "art_type": "ART_DEF_BONUS_CURRENCY_TRUST",
+      "stem": "BONUS_CURRENCY_TRUST",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_CURRENCY_TRUST_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CURRENCY_TRUST_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_CURRENCY_TRUST_128.dds"
+    },
+    {
+      "bonus_type": "BONUS_BEHAVIOURAL_MODEL",
+      "source_art_type": "ART_DEF_BONUS_BEHAVIOURAL_MODEL",
+      "art_type": "ART_DEF_BONUS_BEHAVIOURAL_MODEL",
+      "stem": "BONUS_BEHAVIOURAL_MODEL",
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusResourceHighQualityPNGs/BONUS_BEHAVIOURAL_MODEL_source.png",
+      "button_64": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BEHAVIOURAL_MODEL_64.dds",
+      "button_128": "Art/Interface/Buttons/BonusResources/BonusButtonArt/BONUS_BEHAVIOURAL_MODEL_128.dds"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+
+************* Preparing the environment for Debugger Extensions Gallery repositories **************
+   ExtensionRepository : Implicit
+   UseExperimentalFeatureForNugetShare : true
+   AllowNugetExeUpdate : true
+   NonInteractiveNuget : true
+   AllowNugetMSCredentialProviderInstall : true
+   AllowParallelInitializationOfLocalRepositories : true
+
+   EnableRedirectToV8JsProvider : false
+
+   -- Configuring repositories
+      ----> Repository : LocalInstalled, Enabled: true
+      ----> Repository : UserExtensions, Enabled: true
+
+>>>>>>>>>>>>> Preparing the environment for Debugger Extensions Gallery repositories completed, duration 0.000 seconds
+
+************* Waiting for Debugger Extensions Gallery to Initialize **************
+
+>>>>>>>>>>>>> Waiting for Debugger Extensions Gallery to Initialize completed, duration 0.032 seconds
+   ----> Repository : UserExtensions, Enabled: true, Packages count: 0
+   ----> Repository : LocalInstalled, Enabled: true, Packages count: 29
+
+Microsoft (R) Windows Debugger Version 10.0.26100.8876 X86
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+
+Loading Dump File [C:\Users\johnn\AppData\Local\Temp\Civ4BeyondSword.exe.dmp]
+User Mini Dump File with Full Memory: Only application data is available
+
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\Beyond the Sword\Mods\FTTW-R Test\Assets
+Symbol search path is: C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\Beyond the Sword\Mods\FTTW-R Test\Assets
+Executable search path is: 
+Windows 8 Version 9200 MP (12 procs) Free x86 compatible
+Product: WinNt, suite: SingleUserTS Personal
+Debug session time: Mon Dec  7 01:32:05.000 2026 (UTC + 0:00)
+System Uptime: 35 days 19:46:17.579
+Process Uptime: 0 days 0:01:52.000
+................................................................
+..............................................................
+
+************* Symbol Loading Error Summary **************
+Module name            Error
+ntdll                  The system cannot find the file specified
+
+You can troubleshoot most symbol related issues by turning on symbol loading diagnostics (!sym noisy) and repeating the command that caused symbols to be loaded.
+You should also verify that your symbol search path (.sympath) is correct.
+This dump file has an exception of interest stored in it.
+The stored exception information can be accessed via .ecxr.
+(32954.31b94): Access violation - code c0000005 (first/second chance not available)
+For analysis of this file, run !analyze -v
+eax=00000000 ebx=426812e8 ecx=00000000 edx=00000000 esi=426812c0 edi=42681318
+eip=77bb91fc esp=001ae044 ebp=001ae050 iopl=0         nv up ei pl nz na pe nc
+cs=0023  ss=002b  ds=002b  es=002b  fs=0053  gs=002b             efl=00000206
+ntdll!ZwGetContextThread+0xc:
+77bb91fc c20800          ret     8
+0:000> cdb: Reading initial command '.ecxr; uf 07e23460; ln 07e234c0; ln 07e234c7; q'
+eax=0ad930a8 ebx=75861e90 ecx=00000000 edx=00000000 esi=0ad93070 edi=00000000
+eip=004bc09a esp=001af180 ebp=00000000 iopl=0         nv up ei pl zr na pe nc
+cs=0023  ss=002b  ds=002b  es=002b  fs=0053  gs=002b             efl=00010246
+Civ4BeyondSword+0xbc09a:
+004bc09a 8b4f54          mov     ecx,dword ptr [edi+54h] ds:002b:00000054=????????
+*** WARNING: Unable to verify checksum for CvGameCoreDLL.dll
+CvGameCoreDLL!CvPlayer::getUnitButton:
+07e23460 53              push    ebx
+07e23461 56              push    esi
+07e23462 57              push    edi
+07e23463 8b3df4674208    mov     edi,dword ptr [CvGameCoreDLL!gGlobals+0x8c (084267f4)]
+07e23469 8bf1            mov     esi,ecx
+07e2346b 8b5e04          mov     ebx,dword ptr [esi+4]
+07e2346e 68004c1808      push    offset CvGameCoreDLL!`string' (08184c00)
+07e23473 53              push    ebx
+07e23474 81c748010000    add     edi,148h
+07e2347a e811e3dfff      call    CvGameCoreDLL!enum_traits_detail::assertEnumBounds<enum PlayerTypes> (07c21790)
+07e2347f 8b0f            mov     ecx,dword ptr [edi]
+07e23481 8bb6ac010000    mov     esi,dword ptr [esi+1ACh]
+07e23487 0fbec3          movsx   eax,bl
+07e2348a 668b0441        mov     ax,word ptr [ecx+eax*2]
+07e2348e 0fbfd0          movsx   edx,ax
+07e23491 83c408          add     esp,8
+07e23494 52              push    edx
+07e23495 b968674208      mov     ecx,offset CvGameCoreDLL!gGlobals (08426768)
+07e2349a e87121e1ff      call    CvGameCoreDLL!CvGlobals::getInfo (07c35610)
+07e2349f 8bc8            mov     ecx,eax
+07e234a1 e83a8cfaff      call    CvGameCoreDLL!CvCivilizationInfo::getUnitArtStyleType (07dcc0e0)
+07e234a6 50              push    eax
+07e234a7 8b442414        mov     eax,dword ptr [esp+14h]
+07e234ab 56              push    esi
+07e234ac 6a00            push    0
+07e234ae 50              push    eax
+07e234af b968674208      mov     ecx,offset CvGameCoreDLL!gGlobals (08426768)
+07e234b4 e8a773e0ff      call    CvGameCoreDLL!CvGlobals::getInfo (07c2a860)
+07e234b9 8bc8            mov     ecx,eax
+07e234bb e8e0d5fcff      call    CvGameCoreDLL!CvUnitInfo::getArtInfo (07df0aa0)
+07e234c0 8b10            mov     edx,dword ptr [eax]
+07e234c2 8bc8            mov     ecx,eax
+07e234c4 ff5208          call    dword ptr [edx+8]
+07e234c7 5f              pop     edi
+07e234c8 5e              pop     esi
+07e234c9 5b              pop     ebx
+07e234ca c20400          ret     4
+(07e23460)   CvGameCoreDLL!CvPlayer::getUnitButton+0x60   |  (07e234d0)   CvGameCoreDLL!CvPlayer::findBestFoundValue
+(07e23460)   CvGameCoreDLL!CvPlayer::getUnitButton+0x67   |  (07e234d0)   CvGameCoreDLL!CvPlayer::findBestFoundValue
+quit:
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\atlmfc.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\ObjectiveC.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\concurrency.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\cpp_rest.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\stl.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\Windows.Data.Json.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\Windows.Media.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\windows.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\winrt.natvis'

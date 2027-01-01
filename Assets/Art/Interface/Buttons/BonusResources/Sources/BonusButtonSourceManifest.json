@@ -1,0 +1,554 @@
+{
+  "mod": "FTTW-R Test",
+  "source_atlas": "Assets/Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+  "source_art_xml": "_CodexBackups/BonusResourceButtons-20261230-223615/CIV4ArtDefines_Bonus.xml",
+  "active_bonus_type_count": 49,
+  "active_art_type_count": 35,
+  "tile_frame_crop_pixels": [
+    8,
+    8,
+    56,
+    56
+  ],
+  "background_removal": {
+    "ART_DEF_BONUS_LIBERTY_PRIME_CORE": "blue-gray sky and gold backdrop color key"
+  },
+  "entries": [
+    {
+      "art_type": "ART_DEF_BONUS_ADVANCED_MUNITIONS",
+      "bonus_types": [
+        "BONUS_ADVANCED_MUNITIONS"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        1,
+        12
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_ADVANCED_MUNITIONS_Source.png",
+      "stem": "BONUS_ADVANCED_MUNITIONS"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_BIG_HORNER",
+      "bonus_types": [
+        "BONUS_BIG_HORNER"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        2,
+        14
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_BIG_HORNER_Source.png",
+      "stem": "BONUS_BIG_HORNER"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_BOOKS",
+      "bonus_types": [
+        "BONUS_BOOKS",
+        "BONUS_SAFETY_STANDARDS",
+        "BONUS_EDUCATION",
+        "BONUS_CITIZEN_POLICE",
+        "BONUS_BOUNTY_HUNTER",
+        "BONUS_BEHAVIOURAL_MODEL"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        5,
+        15
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_BOOKS_Source.png",
+      "stem": "BONUS_BOOKS"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_BRAHMIN",
+      "bonus_types": [
+        "BONUS_BRAHMIN"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        7,
+        12
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_BRAHMIN_Source.png",
+      "stem": "BONUS_BRAHMIN"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_BUILDING_MATERIALS",
+      "bonus_types": [
+        "BONUS_BUILDING_MATERIALS"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        8,
+        13
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_BUILDING_MATERIALS_Source.png",
+      "stem": "BONUS_BUILDING_MATERIALS"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_CABBAGE",
+      "bonus_types": [
+        "BONUS_CABBAGE"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        2,
+        16
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_CABBAGE_Source.png",
+      "stem": "BONUS_CABBAGE"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_CANNED_FOOD",
+      "bonus_types": [
+        "BONUS_CANNED_FOOD",
+        "BONUS_MUNICIPAL_SUPPLY"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        1,
+        14
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_CANNED_FOOD_Source.png",
+      "stem": "BONUS_CANNED_FOOD"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_COAL",
+      "bonus_types": [
+        "BONUS_COAL"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        4,
+        12
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_COAL_Source.png",
+      "stem": "BONUS_COAL"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_COMBAT_DRUGS",
+      "bonus_types": [
+        "BONUS_COMBAT_DRUGS"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        2,
+        15
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_COMBAT_DRUGS_Source.png",
+      "stem": "BONUS_COMBAT_DRUGS"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_CORN",
+      "bonus_types": [
+        "BONUS_CORN"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        6,
+        12
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_CORN_Source.png",
+      "stem": "BONUS_CORN"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_CRAB",
+      "bonus_types": [
+        "BONUS_CRAB"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        8,
+        12
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_CRAB_Source.png",
+      "stem": "BONUS_CRAB"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_FIRE_GECKO",
+      "bonus_types": [
+        "BONUS_FIRE_GECKO"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        7,
+        13
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_FIRE_GECKO_Source.png",
+      "stem": "BONUS_FIRE_GECKO"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_FUSION_CELLS",
+      "bonus_types": [
+        "BONUS_FUSION_CELLS"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        5,
+        13
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_FUSION_CELLS_Source.png",
+      "stem": "BONUS_FUSION_CELLS"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_GECKO",
+      "bonus_types": [
+        "BONUS_GECKO"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        1,
+        15
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_GECKO_Source.png",
+      "stem": "BONUS_GECKO"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_GOLD",
+      "bonus_types": [
+        "BONUS_GOLD",
+        "BONUS_TRIBUTE",
+        "BONUS_SENATOR",
+        "BONUS_CHAMPION",
+        "BONUS_BOTTLE_CAPS",
+        "BONUS_PRINTED_CURRENCY",
+        "BONUS_CURRENCY_TRUST"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        3,
+        13
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_GOLD_Source.png",
+      "stem": "BONUS_GOLD"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_GOLDEN_GECKO",
+      "bonus_types": [
+        "BONUS_GOLDEN_GECKO"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        1,
+        13
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_GOLDEN_GECKO_Source.png",
+      "stem": "BONUS_GOLDEN_GECKO"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_HORSE",
+      "bonus_types": [
+        "BONUS_HORSE"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        4,
+        13
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_HORSE_Source.png",
+      "stem": "BONUS_HORSE"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_IGUANA",
+      "bonus_types": [
+        "BONUS_IGUANA"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        8,
+        15
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_IGUANA_Source.png",
+      "stem": "BONUS_IGUANA"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_INCENSE",
+      "bonus_types": [
+        "BONUS_FAITH"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        5,
+        13
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_INCENSE_Source.png",
+      "stem": "BONUS_INCENSE"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_JET",
+      "bonus_types": [
+        "BONUS_JET"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        4,
+        16
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_JET_Source.png",
+      "stem": "BONUS_JET"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_JUNK",
+      "bonus_types": [
+        "BONUS_JUNK"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        6,
+        13
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_JUNK_Source.png",
+      "stem": "BONUS_JUNK"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_LIBERTY_PRIME_CORE",
+      "bonus_types": [
+        "BONUS_LIBERTY_PRIME_CORE"
+      ],
+      "source_kind": "direct",
+      "source_cell_1_based": null,
+      "source_button_path": "Art/Units/robots/libertyprime/libertyprime_button.dds",
+      "background_pixels_removed": 719,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_LIBERTY_PRIME_CORE_Source.png",
+      "stem": "BONUS_LIBERTY_PRIME_CORE"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_MOONSHINE",
+      "bonus_types": [
+        "BONUS_MOONSHINE"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        3,
+        16
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_MOONSHINE_Source.png",
+      "stem": "BONUS_MOONSHINE"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_MOVIES",
+      "bonus_types": [
+        "BONUS_RECRUITS",
+        "BONUS_RECRUITS_ADVANCED",
+        "BONUS_RECRUITS_VETERAN"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        5,
+        15
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_MOVIES_Source.png",
+      "stem": "BONUS_MOVIES"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_MUNITIONS",
+      "bonus_types": [
+        "BONUS_MUNITIONS"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        5,
+        12
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_MUNITIONS_Source.png",
+      "stem": "BONUS_MUNITIONS"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_NUKA_COLA",
+      "bonus_types": [
+        "BONUS_NUKA_COLA"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        7,
+        14
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_NUKA_COLA_Source.png",
+      "stem": "BONUS_NUKA_COLA"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_OIL",
+      "bonus_types": [
+        "BONUS_OIL"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        7,
+        15
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_OIL_Source.png",
+      "stem": "BONUS_OIL"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_PRE_WAR_BOOZE",
+      "bonus_types": [
+        "BONUS_PRE_WAR_BOOZE"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        5,
+        14
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_PRE_WAR_BOOZE_Source.png",
+      "stem": "BONUS_PRE_WAR_BOOZE"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_PRE_WAR_CLOTHING",
+      "bonus_types": [
+        "BONUS_PRE_WAR_CLOTHING"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        3,
+        15
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_PRE_WAR_CLOTHING_Source.png",
+      "stem": "BONUS_PRE_WAR_CLOTHING"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_PRE_WAR_GOODS",
+      "bonus_types": [
+        "BONUS_PRE_WAR_GOODS"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        3,
+        14
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_PRE_WAR_GOODS_Source.png",
+      "stem": "BONUS_PRE_WAR_GOODS"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_PRE_WAR_TECH",
+      "bonus_types": [
+        "BONUS_PRE_WAR_TECH"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        2,
+        13
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_PRE_WAR_TECH_Source.png",
+      "stem": "BONUS_PRE_WAR_TECH"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_SCRAP_METAL",
+      "bonus_types": [
+        "BONUS_SCRAP_METAL"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        6,
+        14
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_SCRAP_METAL_Source.png",
+      "stem": "BONUS_SCRAP_METAL"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_SILVER",
+      "bonus_types": [
+        "BONUS_SILVER"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        4,
+        14
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_SILVER_Source.png",
+      "stem": "BONUS_SILVER"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_URANIUM",
+      "bonus_types": [
+        "BONUS_URANIUM"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        8,
+        14
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_URANIUM_Source.png",
+      "stem": "BONUS_URANIUM"
+    },
+    {
+      "art_type": "ART_DEF_BONUS_WILD_HERBS",
+      "bonus_types": [
+        "BONUS_WILD_HERBS"
+      ],
+      "source_kind": "atlas",
+      "source_cell_1_based": [
+        2,
+        12
+      ],
+      "source_button_path": "Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+      "background_pixels_removed": 0,
+      "source_png": "Assets/Art/Interface/Buttons/BonusResources/Sources/BonusButtonSourcePNGs/BONUS_WILD_HERBS_Source.png",
+      "stem": "BONUS_WILD_HERBS"
+    }
+  ]
+}

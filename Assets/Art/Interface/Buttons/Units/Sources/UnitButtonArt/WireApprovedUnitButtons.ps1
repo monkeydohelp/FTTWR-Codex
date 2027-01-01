@@ -1,4 +1,4 @@
-param()
+param([string[]]$UnitTypes = @())
 $ErrorActionPreference = 'Stop'
 
 $modRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..\..\..\..\..'))
@@ -22,9 +22,11 @@ $approvedUnits = @(
     'UNIT_T51B_POWER_ARMOR_WITH_POWER_WEAPONS','UNIT_ADVANCED_POWER_ARMOR',
     'UNIT_ADVANCED_POWER_ARMOR_WITH_POWER_WEAPON','UNIT_ADVANCED_POWER_ARMOR_WITH_MINIGUN',
     'UNIT_ADVANCED_POWER_ARMOR_WITH_GAUSS_MINIGUN',
-    'UNIT_ADVANCED_POWER_ARMOR_WITH_PLASMA_RIFLE','UNIT_STEALTH_POWER_ARMOR'
+    'UNIT_ADVANCED_POWER_ARMOR_WITH_PLASMA_RIFLE','UNIT_STEALTH_POWER_ARMOR',
+    'UNIT_HEAVY_MACHINE_GUNNER','UNIT_HEAVY_GATLING_GUNNER'
 )
-if ($approvedUnits.Count -ne 47) { throw "Expected 47 approved units, found $($approvedUnits.Count)." }
+if ($approvedUnits.Count -ne 49) { throw "Expected 49 approved units, found $($approvedUnits.Count)." }
+if ($UnitTypes.Count -gt 0) { $approvedUnits = @($approvedUnits | Where-Object {$_ -in $UnitTypes}) }
 
 function Get-DirectChild([System.Xml.XmlNode]$node, [string]$name) {
     foreach ($child in $node.ChildNodes) {

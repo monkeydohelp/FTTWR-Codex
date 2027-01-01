@@ -96,3 +96,12 @@ The reversed first-pass script `GameFont_Glyph_887_990_898_899_Remap.py` is mark
 - Current atlas hashes: `GameFont.tga` `029e5c4c7e39f826c13928c3412d38584e4117619a9b031ba7c84fcb19d3e553`; `GameFont_75.tga` `b32ac86f3c8063cb05fd380110d6138b2c337e09bf3e5d0190a2b9db56ff6fe9`.
 - Independent read-back validation confirmed CP990 exactly matches the restored CP890 source, only CP990's target cell changed during this correction, and bonus CP500-534 plus the TGA framing/header/footer remain unchanged. The three previously accepted glyphs were untouched by the correction.
 - Runtime status: the user confirmed CP990 now displays CP890's correct Bad Food symbol in FTTW-R Test. Bonus CP500-534 were statically verified unchanged by this cell-only edit; their runtime alignment was not explicitly re-confirmed after this final change.
+
+## Full 49-resource high-quality GameFont sync
+
+- Active bonus FontButtonIndex values are unique across 0-48, mapping one-to-one to CP500-548.
+- Faith uses CP510 and Fusion Cells uses CP524; all other active resources use their own unique glyph slots.
+- Both GameFont atlases were rebuilt from the matching 64px resource button previews.
+- Static checks confirm the TGA header/footer and framed-cell sequence are unchanged, and pixel differences are confined to the 49 target cell interiors in each atlas.
+- Pre-edit XML and atlas copies are preserved in \_CodexBackups/BonusResourceGameFont-HQ-20261231-131713\.
+- Runtime status: pending the user's in-game review.

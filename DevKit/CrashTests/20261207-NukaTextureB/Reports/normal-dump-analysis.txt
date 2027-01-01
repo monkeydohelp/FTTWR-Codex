@@ -1,0 +1,549 @@
+
+************* Preparing the environment for Debugger Extensions Gallery repositories **************
+   ExtensionRepository : Implicit
+   UseExperimentalFeatureForNugetShare : true
+   AllowNugetExeUpdate : true
+   NonInteractiveNuget : true
+   AllowNugetMSCredentialProviderInstall : true
+   AllowParallelInitializationOfLocalRepositories : true
+
+   EnableRedirectToV8JsProvider : false
+
+   -- Configuring repositories
+      ----> Repository : LocalInstalled, Enabled: true
+      ----> Repository : UserExtensions, Enabled: true
+
+>>>>>>>>>>>>> Preparing the environment for Debugger Extensions Gallery repositories completed, duration 0.000 seconds
+
+************* Waiting for Debugger Extensions Gallery to Initialize **************
+
+>>>>>>>>>>>>> Waiting for Debugger Extensions Gallery to Initialize completed, duration 0.015 seconds
+   ----> Repository : UserExtensions, Enabled: true, Packages count: 0
+   ----> Repository : LocalInstalled, Enabled: true, Packages count: 29
+
+Microsoft (R) Windows Debugger Version 10.0.26100.8876 X86
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+
+Loading Dump File [C:\Users\johnn\AppData\Local\Temp\Civ4BeyondSword.exe.dmp]
+User Mini Dump File: Only registers, stack and portions of memory are available
+
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\Beyond the Sword\Mods\FTTW-R Test\Assets
+Symbol search path is: C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\Beyond the Sword\Mods\FTTW-R Test\Assets
+Executable search path is: 
+Windows 8 Version 9200 MP (12 procs) Free x86 compatible
+Product: WinNt, suite: SingleUserTS Personal
+Debug session time: Mon Dec  7 01:19:35.000 2026 (UTC + 0:00)
+System Uptime: not available
+Process Uptime: 0 days 0:05:47.000
+................................................................
+..............................................................
+This dump file has an exception of interest stored in it.
+The stored exception information can be accessed via .ecxr.
+(2e4e0.2e1dc): Access violation - code c0000005 (first/second chance not available)
+For analysis of this file, run !analyze -v
+eax=00000000 ebx=47a33a30 ecx=00000000 edx=00000000 esi=47a33a08 edi=47a33a60
+eip=77bb91fc esp=001ae044 ebp=001ae050 iopl=0         nv up ei pl nz na pe nc
+cs=0023  ss=002b  ds=002b  es=002b  fs=0053  gs=002b             efl=00000206
+ntdll!ZwGetContextThread+0xc:
+77bb91fc c20800          ret     8
+0:000> cdb: Reading initial command '!analyze -v; .ecxr; r; kv; dps @esp L100; lmvm CvGameCoreDLL; q'
+*******************************************************************************
+*                                                                             *
+*                        Exception Analysis                                   *
+*                                                                             *
+*******************************************************************************
+
+*************************************************************************
+***                                                                   ***
+***                                                                   ***
+***    Either you specified an unqualified symbol, or your debugger   ***
+***    doesn't have full symbol information.  Unqualified symbol      ***
+***    resolution is turned off by default. Please either specify a   ***
+***    fully qualified symbol module!symbolname, or enable resolution ***
+***    of unqualified symbols by typing ".symopt- 100". Note that     ***
+***    enabling unqualified symbol resolution with network symbol     ***
+***    server shares in the symbol path may cause the debugger to     ***
+***    appear to hang for long periods of time when an incorrect      ***
+***    symbol name is typed or the network symbol server is down.     ***
+***                                                                   ***
+***    For some commands to work properly, your symbol path           ***
+***    must point to .pdb files that have full type information.      ***
+***                                                                   ***
+***    Certain .pdb files (such as the public OS symbols) do not      ***
+***    contain the required information.  Contact the group that      ***
+***    provided you with these symbols if you need this command to    ***
+***    work.                                                          ***
+***                                                                   ***
+***    Type referenced: $ntdllsym!_CONTEXT                            ***
+***                                                                   ***
+*************************************************************************
+*************************************************************************
+***                                                                   ***
+***                                                                   ***
+***    Either you specified an unqualified symbol, or your debugger   ***
+***    doesn't have full symbol information.  Unqualified symbol      ***
+***    resolution is turned off by default. Please either specify a   ***
+***    fully qualified symbol module!symbolname, or enable resolution ***
+***    of unqualified symbols by typing ".symopt- 100". Note that     ***
+***    enabling unqualified symbol resolution with network symbol     ***
+***    server shares in the symbol path may cause the debugger to     ***
+***    appear to hang for long periods of time when an incorrect      ***
+***    symbol name is typed or the network symbol server is down.     ***
+***                                                                   ***
+***    For some commands to work properly, your symbol path           ***
+***    must point to .pdb files that have full type information.      ***
+***                                                                   ***
+***    Certain .pdb files (such as the public OS symbols) do not      ***
+***    contain the required information.  Contact the group that      ***
+***    provided you with these symbols if you need this command to    ***
+***    work.                                                          ***
+***                                                                   ***
+***    Type referenced: nt!_KTHREAD                                   ***
+***                                                                   ***
+*************************************************************************
+***** OS symbols are WRONG. Please fix symbols to do analysis.
+
+*************************************************************************
+***                                                                   ***
+***                                                                   ***
+***    Either you specified an unqualified symbol, or your debugger   ***
+***    doesn't have full symbol information.  Unqualified symbol      ***
+***    resolution is turned off by default. Please either specify a   ***
+***    fully qualified symbol module!symbolname, or enable resolution ***
+***    of unqualified symbols by typing ".symopt- 100". Note that     ***
+***    enabling unqualified symbol resolution with network symbol     ***
+***    server shares in the symbol path may cause the debugger to     ***
+***    appear to hang for long periods of time when an incorrect      ***
+***    symbol name is typed or the network symbol server is down.     ***
+***                                                                   ***
+***    For some commands to work properly, your symbol path           ***
+***    must point to .pdb files that have full type information.      ***
+***                                                                   ***
+***    Certain .pdb files (such as the public OS symbols) do not      ***
+***    contain the required information.  Contact the group that      ***
+***    provided you with these symbols if you need this command to    ***
+***    work.                                                          ***
+***                                                                   ***
+***    Type referenced: nt!_KTHREAD                                   ***
+***                                                                   ***
+*************************************************************************
+*************************************************************************
+***                                                                   ***
+***                                                                   ***
+***    Either you specified an unqualified symbol, or your debugger   ***
+***    doesn't have full symbol information.  Unqualified symbol      ***
+***    resolution is turned off by default. Please either specify a   ***
+***    fully qualified symbol module!symbolname, or enable resolution ***
+***    of unqualified symbols by typing ".symopt- 100". Note that     ***
+***    enabling unqualified symbol resolution with network symbol     ***
+***    server shares in the symbol path may cause the debugger to     ***
+***    appear to hang for long periods of time when an incorrect      ***
+***    symbol name is typed or the network symbol server is down.     ***
+***                                                                   ***
+***    For some commands to work properly, your symbol path           ***
+***    must point to .pdb files that have full type information.      ***
+***                                                                   ***
+***    Certain .pdb files (such as the public OS symbols) do not      ***
+***    contain the required information.  Contact the group that      ***
+***    provided you with these symbols if you need this command to    ***
+***    work.                                                          ***
+***                                                                   ***
+***    Type referenced: nt!_KTHREAD                                   ***
+***                                                                   ***
+*************************************************************************
+
+KEY_VALUES_STRING: 1
+
+    Key  : Analysis.CPU.mSec
+    Value: 249
+
+    Key  : Analysis.Elapsed.mSec
+    Value: 276
+
+    Key  : Analysis.IO.Other.Mb
+    Value: 2
+
+    Key  : Analysis.IO.Read.Mb
+    Value: 0
+
+    Key  : Analysis.IO.Write.Mb
+    Value: 0
+
+    Key  : Analysis.Init.CPU.mSec
+    Value: 374
+
+    Key  : Analysis.Init.Elapsed.mSec
+    Value: 505
+
+    Key  : Analysis.Memory.CommitPeak.Mb
+    Value: 51
+
+    Key  : Failure.Bucket
+    Value: WRONG_SYMBOLS_X86_10.0.26100.9711_(WinBuild.160101.0800)_TIMESTAMP_770131-082651_C96C22CB_ntdll.wrong.symbols.dll!C96C22CB1C0000
+
+    Key  : Failure.Hash
+    Value: {1aa98a6a-2512-feea-a545-4f7da2485cfd}
+
+    Key  : Timeline.Process.Start.DeltaSec
+    Value: 347
+
+
+FILE_IN_CAB:  Civ4BeyondSword.exe.dmp
+
+CONTEXT:  (.ecxr)
+eax=459271f0 ebx=75861e90 ecx=00000000 edx=00000000 esi=459271b8 edi=00000000
+eip=004bc09a esp=001af180 ebp=00000000 iopl=0         nv up ei pl zr na pe nc
+cs=0023  ss=002b  ds=002b  es=002b  fs=0053  gs=002b             efl=00010246
+Civ4BeyondSword+0xbc09a:
+004bc09a 4d              dec     ebp
+Resetting default scope
+
+EXCEPTION_RECORD:  (.exr -1)
+ExceptionAddress: 004bc09a (Civ4BeyondSword+0x000bc09a)
+   ExceptionCode: c0000005 (Access violation)
+  ExceptionFlags: 00000000
+NumberParameters: 2
+   Parameter[0]: 00000000
+   Parameter[1]: 00000054
+Attempt to read from address 00000054
+
+PROCESS_NAME:  ntdll.wrong.symbols.dll
+
+WRONG_SYMBOLS_TIMESTAMP: c96c22cb
+
+WRONG_SYMBOLS_SIZE: 1c0000
+
+FAULTING_MODULE: 77b40000 ntdll
+
+ADDITIONAL_DEBUG_TEXT:  
+You can run '.symfix; .reload' to try to fix the symbol path and load symbols. ; Followup set based on attribute [Is_ChosenCrashFollowupThread] from Frame:[0] on thread:[PSEUDO_THREAD]
+
+FAULTING_THREAD:  ffffffff
+
+STACK_TEXT:  
+00000000 00000000 WRONG_SYMBOLS!WRONG_SYMBOLS+0x0
+
+
+STACK_COMMAND:  ** Pseudo Context ** ManagedPseudo ** Value: ffffffff ** ; kb
+
+BUGCHECK_CODE:  c96c22cb
+
+EXCEPTION_CODE_STR:  C96C22CB
+
+EXCEPTION_STR:  WRONG_SYMBOLS
+
+IMAGE_NAME:  ntdll.wrong.symbols.dll
+
+MODULE_NAME: ntdll_wrong_symbols
+
+SYMBOL_NAME:  ntdll_wrong_symbols!C96C22CB1C0000
+
+FAILURE_BUCKET_ID:  WRONG_SYMBOLS_X86_10.0.26100.9711_(WinBuild.160101.0800)_TIMESTAMP_770131-082651_C96C22CB_ntdll.wrong.symbols.dll!C96C22CB1C0000
+
+OSPLATFORM_TYPE:  x86
+
+OSNAME:  Windows 8
+
+FAILURE_ID_HASH:  {1aa98a6a-2512-feea-a545-4f7da2485cfd}
+
+Followup:     MachineOwner
+---------
+
+eax=459271f0 ebx=75861e90 ecx=00000000 edx=00000000 esi=459271b8 edi=00000000
+eip=004bc09a esp=001af180 ebp=00000000 iopl=0         nv up ei pl zr na pe nc
+cs=0023  ss=002b  ds=002b  es=002b  fs=0053  gs=002b             efl=00010246
+Civ4BeyondSword+0xbc09a:
+004bc09a 4d              dec     ebp
+Last set context:
+eax=459271f0 ebx=75861e90 ecx=00000000 edx=00000000 esi=459271b8 edi=00000000
+eip=004bc09a esp=001af180 ebp=00000000 iopl=0         nv up ei pl zr na pe nc
+cs=0023  ss=002b  ds=002b  es=002b  fs=0053  gs=002b             efl=00010246
+Civ4BeyondSword+0xbc09a:
+004bc09a 4d              dec     ebp
+  *** Stack trace for last set context - .thread/.cxr resets it
+ChildEBP RetAddr      Args to Child              
+WARNING: Stack unwind information not available. Following frames may be wrong.
+00000000 00000000     00000000 00000000 00000000 Civ4BeyondSword+0xbc09a
+001af180  00000000
+001af184  3768b998
+001af188  3768b998
+001af18c  3aab99a4
+001af190  0000001c
+001af194  1e08039c*** WARNING: Unable to verify checksum for python24.dll
+ python24!PyObject_RichCompareBool+0x2c
+001af198  0889cdc0
+001af19c  0ddbf638
+001af1a0  0000001c
+001af1a4  0da19038
+001af1a8  1e05214e python24!PyWrapper_New+0x54e
+001af1ac  0889cdc0
+001af1b0  0ddbf638
+001af1b4  00000002
+001af1b8  0dd981e0
+001af1bc  0ddbf638
+001af1c0  0dab7e7c
+001af1c4  00000000
+001af1c8  4822d3e8
+001af1cc  00000001
+001af1d0  00000000
+001af1d4  00000000
+001af1d8  0000001f
+001af1dc  00000000
+001af1e0  1e0b9ce0 python24!PyUnicodeUCS2_EncodeDecimal+0x1ce0
+001af1e4  37388b70
+001af1e8  1e0b9cef python24!PyUnicodeUCS2_EncodeDecimal+0x1cef
+001af1ec  1e052e13 python24!PyDict_Next+0x583
+001af1f0  0dd981e0
+001af1f4  0ddbf638
+001af1f8  32e1275c
+001af1fc  459271b8
+001af200  00000000
+001af204  3f800000
+001af208  00000000
+001af20c  3f800000
+001af210  0ddbf638
+001af214  0dd981e0
+001af218  07924f58
+001af21c  0dab7d20
+001af220  00000000
+001af224  1e029a88 python24!PyEval_EvalFrame+0x2208
+001af228  00000002
+001af22c  0dab7d20
+001af230  07924f58
+001af234  1e18fce4 python24!Py_TrueStruct
+001af238  00000000
+001af23c  00000008
+001af240  0db491e9
+001af244  1e18fce4 python24!Py_TrueStruct
+001af248  0dd91670
+001af24c  07924f58
+001af250  00000000
+001af254  0db49184
+001af258  0dab7e7c
+001af25c  1e05e359 python24!PyFrame_New+0xb9
+001af260  0dd9ada0
+001af264  0dab7e78
+001af268  00000002
+001af26c  459271b8
+001af270  07924f58
+001af274  ffffffff
+001af278  ffffffff
+001af27c  07924f58
+001af280  1e18fce4 python24!Py_TrueStruct
+001af284  0dab7d20
+001af288  1e026472 python24!PyEval_GetFuncDesc+0x132
+001af28c  00a896e0 Civ4BeyondSword!initCvPythonExtensions+0x3bf000
+001af290  00000000
+001af294  00a8b398 Civ4BeyondSword!initCvPythonExtensions+0x3c0cb8
+001af298  ffffffff
+001af29c  ffffffff
+001af2a0  00000000
+001af2a4  00000000
+001af2a8  00000000
+001af2ac  020007d0
+001af2b0  00000000
+001af2b4  00000000
+001af2b8  00a88a50 Civ4BeyondSword!initCvPythonExtensions+0x3be370
+001af2bc  00a88908 Civ4BeyondSword!initCvPythonExtensions+0x3be228
+001af2c0  00000000
+001af2c4  00000000
+001af2c8  00010000
+001af2cc  00000000
+001af2d0  00000000
+001af2d4  1e029a00 python24!PyEval_EvalFrame+0x2180
+001af2d8  00000004
+001af2dc  00000000
+001af2e0  36f2f688
+001af2e4  1e18fce4 python24!Py_TrueStruct
+001af2e8  00000000
+001af2ec  00000008
+001af2f0  0dc30c8d
+001af2f4  1e18fce4 python24!Py_TrueStruct
+001af2f8  0e663928
+001af2fc  07924f58
+001af300  00000000
+001af304  0dc30c64
+001af308  36f2f7e4
+001af30c  c179d028
+001af310  0dd3cf60
+001af314  36f2f7e4
+001af318  37278850
+001af31c  0e13d5ac
+001af320  0dd3cf60
+001af324  ffffffff
+001af328  ffffffff
+001af32c  36f2f688
+001af330  00000004
+001af334  07924f58
+001af338  1e02a3dd python24!PyEval_EvalCodeEx+0x6dd
+001af33c  36f2f688
+001af340  0e13d5ac
+001af344  0daef8b0
+001af348  00000000
+001af34c  00000000
+001af350  07924f58
+001af354  00000000
+001af358  00000000
+001af35c  36f2f688
+001af360  1e18fce4 python24!Py_TrueStruct
+001af364  36f2f7e4
+001af368  07924f58
+001af36c  1e05f62f python24!PyFunction_SetClosure+0x94f
+001af370  0dd3cf60
+001af374  00000004
+001af378  00000000
+001af37c  0e13d5ac
+001af380  00000004
+001af384  00000000
+001af388  00000000
+001af38c  0dd956fc
+001af390  00000001
+001af394  00000000
+001af398  0e13d5a0
+001af39c  0df3c450
+001af3a0  08a1c0d8
+001af3a4  0daef8b0
+001af3a8  00000001
+001af3ac  0dd956fc
+001af3b0  1e0193cc python24!PyObject_Call+0x1c
+001af3b4  0daef8b0
+001af3b8  0e13d5a0
+001af3bc  00000000
+001af3c0  0df3c450
+001af3c4  1e02d224 python24!PyMethod_New+0x754
+001af3c8  0daef8b0
+001af3cc  0e13d5a0
+001af3d0  00000000
+001af3d4  001af680
+001af3d8  00000101
+001af3dc  40a12080
+001af3e0  00a88a4c Civ4BeyondSword!initCvPythonExtensions+0x3be36c
+001af3e4  00000000
+001af3e8  00000000
+001af3ec  04000000
+001af3f0  00a88a4c Civ4BeyondSword!initCvPythonExtensions+0x3be36c
+001af3f4  00000000
+001af3f8  00000000
+001af3fc  00010000
+001af400  00000000
+001af404  00000000
+001af408  00000000
+001af40c  00000000
+001af410  00000000
+001af414  00000000
+001af418  00000000
+001af41c  00000000
+001af420  00000000
+001af424  00000000
+001af428  00a88964 Civ4BeyondSword!initCvPythonExtensions+0x3be284
+001af42c  00000025
+001af430  459d9840
+001af434  00000000
+001af438  03197248
+001af43c  0db466b0
+001af440  372654b8
+001af444  00000000
+001af448  37278c60
+001af44c  372654b8
+001af450  0db466b0
+001af454  1e02d237 python24!PyMethod_New+0x767
+001af458  00000000
+001af45c  00000001
+001af460  00000f08
+001af464  00000000
+001af468  00000000
+001af46c  01a60000
+001af470  01a601cc
+001af474  01a609b8
+001af478  38dfe518
+001af47c  001af4b8
+001af480  77bd24e6 ntdll!RtlGetSystemTimeAndBias+0x546
+001af484  00000020
+001af488  77bd2677 ntdll!RtlGetSystemTimeAndBias+0x6d7
+001af48c  00000020
+001af490  00000001
+001af494  001af7c8
+001af498  001af7e0
+001af49c  0d9a27dc
+001af4a0  1e164af6 python24!PyObject_ClearWeakRefs+0xa5276
+001af4a4  00000020
+001af4a8  00000002
+001af4ac  00000000
+001af4b0  00000020
+001af4b4  fffffffe
+001af4b8  001af4ec
+001af4bc  77b7db49 ntdll!RtlAllocateHeap+0xa9
+001af4c0  00000000
+001af4c4  54c03f28
+001af4c8  00000020
+001af4cc  00000020
+001af4d0  00000003
+001af4d4  1e062b14 python24!PyArg_UnpackTuple+0x1484
+001af4d8  1e18fce4 python24!Py_TrueStruct
+001af4dc  001af4f8
+001af4e0  001af5b8
+001af4e4  00000200
+001af4e8  001af524
+001af4ec  00000000
+001af4f0  1e062d62 python24!PyArg_UnpackTuple+0x16d2
+001af4f4  1e18fce4 python24!Py_TrueStruct
+001af4f8  1e164af6 python24!PyObject_ClearWeakRefs+0xa5276
+001af4fc  001af7e0
+001af500  001af538
+001af504  001af5b8
+001af508  00000200
+001af50c  001af524
+001af510  0d9a27d0
+001af514  00000000
+001af518  1e18fc18 python24!PyBool_Type
+001af51c  1e063166 python24!PyArg_UnpackTuple+0x1ad6
+001af520  00000001
+001af524  00000000
+001af528  1e164af7 python24!PyObject_ClearWeakRefs+0xa5277
+001af52c  00000000
+001af530  00000000
+001af534  00000000
+001af538  77b7d0fa ntdll!RtlFreeHeap+0xca
+001af53c  00000000
+001af540  54c03eac
+001af544  48147af8
+001af548  48147af8
+001af54c  39b7fee0
+001af550  001af540
+001af554  7c3a1268 msvcp71+0x1268
+001af558  001af5a0
+001af55c  77bc0c30 ntdll!wcstombs+0x70
+001af560  231f208c
+001af564  fffffffe
+001af568  001af5b0
+001af56c  7c34218a msvcr71!free+0x39
+001af570  00000000
+001af574  00000000
+001af578  7c34218f msvcr71!free+0x3e
+001af57c  48147af8
+start    end        module name
+07c20000 084cf000   CvGameCoreDLL   (deferred)             
+    Mapped memory image file: c:\program files (x86)\steam\steamapps\common\sid meier's civilization iv beyond the sword\beyond the sword\mods\fttw-r test\assets\CvGameCoreDLL.dll
+    Image path: C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\beyond the sword\Mods\FTTW-R Test\Assets\CvGameCoreDLL.dll
+    Image name: CvGameCoreDLL.dll
+    Timestamp:        Sun Dec  6 23:59:30 2026 (6B15F6E2)
+    CheckSum:         00000000
+    ImageSize:        008AF000
+    Translations:     0000.04b0 0000.04e4 0409.04b0 0409.04e4
+    Information from resource tables:
+quit:
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\atlmfc.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\ObjectiveC.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\concurrency.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\cpp_rest.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\stl.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\Windows.Data.Json.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\Windows.Media.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\windows.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\winrt.natvis'

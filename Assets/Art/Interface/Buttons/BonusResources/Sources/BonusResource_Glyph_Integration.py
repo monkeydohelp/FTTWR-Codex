@@ -1,4 +1,4 @@
-"""Derive Fallout bonus-resource GameFont glyphs from their button atlas art.
+"""Derive one-to-one Fallout bonus-resource GameFont glyphs from the current 64px button art.
 
 This is intentionally scoped to FTTW-R Test. It reads the bonus-to-art and
 FontButtonIndex mappings from XML, crops the referenced Unit_Resource_Atlas
@@ -94,6 +94,7 @@ def parse_bonus_mapping() -> tuple[dict[int, dict], list[dict]]:
 
     glyphs: dict[int, dict] = {}
     bonus_types: list[dict] = []
+    supported_font_indices = set(range(49))
     for info in bonus_root.iter():
         if local_name(info) != "BonusInfo":
             continue
@@ -106,22 +107,40 @@ def parse_bonus_mapping() -> tuple[dict[int, dict], list[dict]]:
         font_index = int(child_text(art_info, "FontButtonIndex"))
         button = child_text(art_info, "Button")
         button_fields = [field.strip() for field in button.split(",")]
-        if len(button_fields) < 5 or button_fields[-3].replace("\\", "/") != BUTTON_ATLAS_XML_PATH:
-            raise ValueError(f"Unexpected button atlas reference for {bonus_type}: {button!r}")
-        column, row = int(button_fields[-2]), int(button_fields[-1])
-        if not (1 <= column <= 8 and 1 <= row <= 16):
-            raise ValueError(f"Out-of-range resource atlas cell for {bonus_type}: {column},{row}")
+        button_cell = None
+        button_path = ""
+        if len(button_fields) >= 5 and button_fields[-3].replace("\\", "/") == BUTTON_ATLAS_XML_PATH:
+            column, row = int(button_fields[-2]), int(button_fields[-1])
+            if not (1 <= column <= 8 and 1 <= row <= 16):
+                raise ValueError(f"Out-of-range resource atlas cell for {bonus_type}: {column},{row}")
+            button_cell = (column, row)
+        else:
+            button_path = button_fields[0] if len(button_fields) == 1 else button_fields[-1]
+            if button_path.lower().endswith("_128.dds"):
+                direct_64 = button_path[:-8] + "_64.dds"
+                direct_64_path = MOD_DIR / "Assets" / Path(direct_64.replace("\\", "/"))
+                if direct_64_path.is_file():
+                    button_path = direct_64
+            if not button_path.lower().endswith(".dds"):
+                raise ValueError(f"Unexpected bonus button source for {bonus_type}: {button!r}")
 
         entry = {
             "font_index": font_index,
             "codepoint": BONUS_CHAR_BASE + font_index,
             "bonus_type": bonus_type,
             "art_type": art_type,
-            "button_cell": (column, row),
+            "button_cell": button_cell,
+            "button_path": button_path,
         }
+        bonus_types.append(entry)
+        if font_index not in supported_font_indices:
+            continue
+
         existing = glyphs.get(font_index)
         if existing is not None:
-            if existing["button_cell"] != entry["button_cell"]:
+            if existing["button_cell"] != entry["button_cell"] and not (
+                existing["button_path"] and entry["button_path"]
+            ):
                 raise ValueError(
                     f"FontButtonIndex {font_index} points to conflicting button cells: "
                     f"{existing['button_cell']} and {entry['button_cell']}"
@@ -129,19 +148,20 @@ def parse_bonus_mapping() -> tuple[dict[int, dict], list[dict]]:
             existing["bonus_types"].append(bonus_type)
             if art_type not in existing["art_types"]:
                 existing["art_types"].append(art_type)
+            if entry["button_path"] and entry["button_path"] not in existing["button_paths"]:
+                existing["button_paths"].append(entry["button_path"])
         else:
             glyphs[font_index] = {
                 "font_index": font_index,
                 "codepoint": BONUS_CHAR_BASE + font_index,
                 "bonus_types": [bonus_type],
                 "art_types": [art_type],
-                "button_cell": (column, row),
+                "button_cell": button_cell,
+                "button_path": button_path,
+                "button_paths": [button_path] if button_path else [],
             }
-        bonus_types.append(entry)
 
-    if len(bonus_types) != 35 or len(glyphs) != 32:
-        raise ValueError(f"Expected 35 bonus types and 32 unique glyphs; got {len(bonus_types)} and {len(glyphs)}")
-    if set(glyphs) != (set(range(35)) - {10, 15, 31}):
+    if set(glyphs) != set(range(49)):
         raise ValueError(f"Unexpected bonus FontButtonIndex set: {sorted(glyphs)}")
     return glyphs, bonus_types
 
@@ -191,12 +211,31 @@ def load_slots() -> dict[str, tuple[Image.Image, list[tuple[int, int, int, int]]
     return result
 
 
-def build_glyph(button_atlas: Image.Image, column: int, row: int) -> Image.Image:
-    left = (column - 1) * 64
-    top = (row - 1) * 64
-    tile = button_atlas.crop((left + 8, top + 8, left + 56, top + 56))
+def build_glyph(
+    button_atlas: Image.Image,
+    column: int | None = None,
+    row: int | None = None,
+    button_path: str = "",
+) -> Image.Image:
+    if button_path:
+        source_path = MOD_DIR / "Assets" / Path(button_path.replace("\\", "/"))
+        tile = Image.open(source_path).convert("RGBA")
+        if tile.size != (64, 64):
+            raise ValueError(f"Unexpected direct bonus button size for {button_path}: {tile.size}")
+    else:
+        if column is None or row is None:
+            raise ValueError("A bonus glyph needs either an atlas cell or a direct button path.")
+        left = (column - 1) * 64
+        top = (row - 1) * 64
+        tile = button_atlas.crop((left + 8, top + 8, left + 56, top + 56))
     # Resizing premultiplied RGBA avoids dark fringes around transparent pixels.
     return tile.convert("RGBa").resize((16, 16), Image.Resampling.LANCZOS).convert("RGBA")
+
+
+def build_item_glyph(button_atlas: Image.Image, item: dict) -> Image.Image:
+    if item["button_path"]:
+        return build_glyph(button_atlas, button_path=item["button_path"])
+    return build_glyph(button_atlas, *item["button_cell"])
 
 
 def make_cell(glyph: Image.Image, size: tuple[int, int]) -> Image.Image:
@@ -260,12 +299,12 @@ def validate_raw_pixel_mapping(raw: bytes, image: Image.Image, filename: str) ->
 
 
 def make_preview(glyphs: dict[int, dict], sprites: dict[int, Image.Image]) -> Path:
-    output = SOURCE_DIR / "Bonus_Resource_Glyphs_500-534_QA.png"
+    output = SOURCE_DIR / "Bonus_Resource_Glyphs_500-548_QA.png"
     font_path = Path("C:/Windows/Fonts/arial.ttf")
     label_font = ImageFont.truetype(str(font_path), 14) if font_path.exists() else ImageFont.load_default()
-    canvas = Image.new("RGB", (7 * 174, 5 * 174), (8, 18, 11))
+    canvas = Image.new("RGB", (7 * 174, 7 * 174), (8, 18, 11))
     draw = ImageDraw.Draw(canvas)
-    for number, codepoint in enumerate(range(500, 535)):
+    for number, codepoint in enumerate(range(BONUS_CHAR_BASE, BONUS_CHAR_BASE + 49)):
         x, y = (number % 7) * 174, (number // 7) * 174
         draw.text((x + 2, y + 2), str(codepoint), font=label_font, fill=(255, 255, 255))
         if codepoint not in sprites:
@@ -280,15 +319,15 @@ def make_preview(glyphs: dict[int, dict], sprites: dict[int, Image.Image]) -> Pa
             canvas.paste(background.convert("RGB"), position)
         title = ", ".join(name.replace("BONUS_", "") for name in item["bonus_types"])
         draw.text((x + 2, y + 112), title[:22], font=label_font, fill=(150, 240, 160))
-        col, row = item["button_cell"]
-        draw.text((x + 2, y + 132), f"button {col},{row}", font=label_font, fill=(230, 210, 120))
+        source_label = f"button {item['button_cell'][0]},{item['button_cell'][1]}" if item["button_cell"] else Path(item["button_path"]).name
+        draw.text((x + 2, y + 132), source_label[:24], font=label_font, fill=(230, 210, 120))
     canvas.save(output)
     return output
 
 
 def make_atlas_preview(glyphs: dict[int, dict]) -> Path:
     """Render actual small/large atlas cells beside the source glyph for QA."""
-    output = SOURCE_DIR / "Bonus_Resource_Glyphs_500-534_Atlas_Actual_QA.png"
+    output = SOURCE_DIR / "Bonus_Resource_Glyphs_500-548_Atlas_Actual_QA.png"
     label_font = ImageFont.truetype("C:/Windows/Fonts/arial.ttf", 13)
     title_font = ImageFont.truetype("C:/Windows/Fonts/arial.ttf", 12)
     button_atlas = Image.open(BUTTON_ATLAS_PATH).convert("RGBA")
@@ -301,14 +340,14 @@ def make_atlas_preview(glyphs: dict[int, dict]) -> Path:
         for filename, image in font_images.items()
     }
     sprites = {
-        item["codepoint"]: build_glyph(button_atlas, *item["button_cell"])
+        item["codepoint"]: build_item_glyph(button_atlas, item)
         for item in glyphs.values()
     }
     by_codepoint = {item["codepoint"]: item for item in glyphs.values()}
     tile_width, tile_height = 184, 116
-    canvas = Image.new("RGB", (7 * tile_width, 5 * tile_height), GAME_BACKGROUND[:3])
+    canvas = Image.new("RGB", (7 * tile_width, 7 * tile_height), GAME_BACKGROUND[:3])
     draw = ImageDraw.Draw(canvas)
-    for i, codepoint in enumerate(range(500, 535)):
+    for i, codepoint in enumerate(range(BONUS_CHAR_BASE, BONUS_CHAR_BASE + 49)):
         x, y = (i % 7) * tile_width, (i // 7) * tile_height
         item = by_codepoint.get(codepoint)
         title = item["bonus_types"][0].removeprefix("BONUS_") if item else "UNUSED"
@@ -332,8 +371,8 @@ def make_atlas_preview(glyphs: dict[int, dict]) -> Path:
             preview.alpha_composite(sprites[codepoint].resize((48, 48), Image.Resampling.NEAREST))
             canvas.paste(preview.convert("RGB"), (x + 115, y + 23))
             draw.text((x + 120, y + 75), "Source", font=label_font, fill=(230, 210, 120))
-            col, row = item["button_cell"]
-            draw.text((x + 3, y + 96), f"button atlas {col},{row}", font=label_font, fill=(230, 210, 120))
+            source_label = f"button atlas {item['button_cell'][0]},{item['button_cell'][1]}" if item["button_cell"] else Path(item["button_path"]).name
+            draw.text((x + 3, y + 96), source_label[:28], font=label_font, fill=(230, 210, 120))
         else:
             draw.text((x + 115, y + 75), "No bonus", font=label_font, fill=(160, 180, 160))
     canvas.save(output)
@@ -355,7 +394,7 @@ def create_artifacts(
 
     manifest = {
         "mod": "FTTW-R Test",
-        "source_atlas": "Assets/Art/Interface/Buttons/Unit_Resource_Atlas.dds",
+        "source_atlas": "Assets/Art/Interface/Buttons/BonusResources/BonusButtonArt/*_64.dds",
         "font_codepoint_base": BONUS_CHAR_BASE,
         "cell_sequence_offsets_by_file": {
             filename: [
@@ -367,7 +406,7 @@ def create_artifacts(
         "large_atlas_extra_codepoints": list(LARGE_ATLAS_EXTRA_CODEPOINTS),
         "unique_glyph_count": len(glyphs),
         "bonus_type_count": len(bonus_types),
-        "unused_font_indices_preserved": [10, 15, 31],
+        "unused_font_indices_preserved": [],
         "glyphs": [],
     }
     for font_index, item in sorted(glyphs.items()):
@@ -381,7 +420,8 @@ def create_artifacts(
             "font_button_index": font_index,
             "bonus_types": item["bonus_types"],
             "art_types": item["art_types"],
-            "button_atlas_cell_1_based": list(item["button_cell"]),
+            "button_atlas_cell_1_based": list(item["button_cell"]) if item["button_cell"] else None,
+            "button_source_path": item["button_path"] or None,
             "gamefont_cell_interior": [large_box[0], large_box[1], large_box[2] - large_box[0] + 1, large_box[3] - large_box[1] + 1],
             "gamefont_75_cell_interior": [small_box[0], small_box[1], small_box[2] - small_box[0] + 1, small_box[3] - small_box[1] + 1],
         })
@@ -514,8 +554,7 @@ def main() -> None:
     sprites: dict[int, Image.Image] = {}
     for font_index, item in sorted(glyphs.items()):
         codepoint = item["codepoint"]
-        column, row = item["button_cell"]
-        sprite = build_glyph(button_atlas, column, row)
+        sprite = build_item_glyph(button_atlas, item)
         if sprite.getbbox() is None:
             raise ValueError(f"Button cell produced an empty glyph: codepoint {codepoint}")
         sprites[codepoint] = sprite
@@ -528,7 +567,7 @@ def main() -> None:
     results = integrate(glyphs, sprites, slots)
     print(f"Actual atlas QA: {make_atlas_preview(glyphs)}")
     print(json.dumps(results, indent=2))
-    print("Integrated only assigned bonus glyph interiors. Unused indices 510, 515, and 531 were preserved.")
+    print("Integrated only the 49 assigned bonus glyph interiors across CP500-548.")
 
 
 if __name__ == "__main__":

@@ -1747,6 +1747,16 @@
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Library.dds,Art/Interface/Buttons/Buildings_Atlas.dds,5,4</Button>
 		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_NEURAL_COMMAND_NEXUS</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.58</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Library/Library.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_NEURAL_COMMAND_NEXUS_64.dds</Button>
+		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_BOS_CAMPAIGN_OFFICE</Type>
 			<LSystem>LSYSTEM_3x1</LSystem>
@@ -2379,5 +2389,2719 @@
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Factory.dds,Art/Interface/Buttons/Buildings_Atlas.dds,7,2</Button>
 		</BuildingArtInfo>	
-		</BuildingArtInfos>
+		
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_BARRACKS</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.27</fScale>
+			<fInterfaceScale>0.52</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Barracks/Barracks.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_BARRACKS_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_GRANARY</Type>
+			<LSystem>LSYSTEM_1x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.26</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Granary/Granary.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_GRANARY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_COLOSSEUM</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.63</fScale>
+			<fInterfaceScale>0.52</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Colosseum/Colosseum.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_COLOSSEUM_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_MARKET</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_MARKET_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_COURTHOUSE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.8</fScale>
+			<fInterfaceScale>0.61</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Courthouse/Courthouse.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_COURTHOUSE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_JAIL</Type>
+			<LSystem>LSYSTEM_2x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Jail/Jail.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_JAIL_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CAPITAL_GROUNDS</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.15</fScale>
+			<fInterfaceScale>0.43</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Palace/Palace.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CAPITAL_GROUNDS_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_NATIONAL_CAPITAL</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.1</fScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/ForbiddenPalace/ForbiddenPalace.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_NATIONAL_CAPITAL_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_LIBRARY</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.58</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Library/Library.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_LIBRARY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_GREAT_PALACE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.1</fScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/ForbiddenPalace/ForbiddenPalace.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_GREAT_PALACE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_MILITARY_ACADEMY</Type>
+			<LSystem>LSYSTEM_2x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.3</fScale>
+			<fInterfaceScale>0.43</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Military_Academy/Military_Academy.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_MILITARY_ACADEMY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_WAR_COUNCIL</Type>
+			<LSystem>LSYSTEM_2x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.3</fScale>
+			<fInterfaceScale>0.43</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Military_Academy/Military_Academy.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_WAR_COUNCIL_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_QUARTERMASTER_DEPOT</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.3</fScale>
+			<fInterfaceScale>0.43</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Military_Academy/Military_Academy.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_QUARTERMASTER_DEPOT_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_MAYOR_S_OFFICE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.15</fScale>
+			<fInterfaceScale>0.43</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Palace/Palace.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_MAYOR_S_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_NO_GO_ZONE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.15</fScale>
+			<fInterfaceScale>0.43</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Palace/Palace.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_NO_GO_ZONE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_BARRICADE</Type>
+			<LSystem>LSYSTEM_BARRICADE</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/barricade/barricade.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_BARRICADE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_STABLE</Type>
+			<LSystem>LSYSTEM_2x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.8</fScale>
+			<fInterfaceScale>0.75</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Stable/Stable.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_STABLE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_BUNKER</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.4</fScale>
+			<fInterfaceScale>0.64</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Bunker/Bunker.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_BUNKER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_BOMB_SHELTER</Type>
+			<LSystem>LSYSTEM_2x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.25</fScale>
+			<fInterfaceScale>0.56</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/BombShelters/BombShelters.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_BOMB_SHELTER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_HOSPITAL</Type>
+			<LSystem>LSYSTEM_4x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.52</fScale>
+			<fInterfaceScale>0.53</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Hospital/Hospital.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_HOSPITAL_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_RECYCLING_CENTER</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.73</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/RecyclingCenter/RecyclingCenter.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_RECYCLING_CENTER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_FORGE</Type>
+			<LSystem>LSYSTEM_2x1</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>1.31</fScale>
+			<fInterfaceScale>0.47</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Forge/Forge.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_FORGE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_FACTORY</Type>
+			<LSystem>LSYSTEM_4x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.09</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Factory/Factory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_FACTORY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_COAL_PLANT</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.53</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/CoalPlant/CoalPlant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_COAL_PLANT_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_NUCLEAR_PLANT</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.5</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/NuclearPlant/NuclearPlant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_NUCLEAR_PLANT_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_ACADEMY</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Platos_Academy/Platos_Academy.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_ACADEMY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_LABORATORY</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.15</fScale>
+			<fInterfaceScale>0.52</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Laboratory/Laboratory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_LABORATORY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_GROCER</Type>
+			<LSystem>LSYSTEM_1x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.3</fScale>
+			<fInterfaceScale>0.87</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Grocer/Grocer.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_GROCER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_BANK</Type>
+			<LSystem>LSYSTEM_1x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.58</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Bank/Bank.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_BANK_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_INTELLIGENCE_AGENCY</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.5</fScale>
+			<fInterfaceScale>0.42</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Intelligence_Agency/Intelligence_Agency.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_INTELLIGENCE_AGENCY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_NATIONAL_SECURITY</Type>
+			<LSystem>LSYSTEM_4x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.4</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/NSA_Headquarters/NSA_Headquarters.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_NATIONAL_SECURITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_RED_CROSS</Type>
+			<LSystem>LSYSTEM_2x2_NO_ROTATE</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.66</fScale>
+			<fInterfaceScale>0.48</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/RedCross/RedCross.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_RED_CROSS_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_STONEHENGE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.54</fScale>
+			<fInterfaceScale>0.57</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Stonehenge/Stonehenge.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_STONEHENGE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_EIFFEL_TOWER</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.27</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/EiffelTower/EiffelTower.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_EIFFEL_TOWER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<!-- Slave Market -->
+			<Type>ART_DEF_BUTTON_BUILDING_SLAVER_S_GUILD</Type>
+			<LSystem>LSYSTEM_1x1</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.4</fScale>
+			<fInterfaceScale>1.1</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/slave_market/Hangcage.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_SLAVER_S_GUILD_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<!-- National Slave Auction -->
+			<Type>ART_DEF_BUTTON_BUILDING_SLAVER_S_GUILD_HQ</Type>
+			<LSystem>LSYSTEM_1x1</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.5</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/national_slave_auction/Cell.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_SLAVER_S_GUILD_HQ_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CAMPFIRE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CAMPFIRE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_GATHERING_HUT</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_GATHERING_HUT_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_FORAGING_HUT</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_FORAGING_HUT_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_SNARE_TRAPS</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_SNARE_TRAPS_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CRUDE_SHELTER</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CRUDE_SHELTER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_WOODEN_SHACK</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_WOODEN_SHACK_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_A_WORK_BENCH</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_A_WORK_BENCH_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_OUTHOUSE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_OUTHOUSE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_WORKSHOP</Type>
+			<LSystem>LSYSTEM_2x1</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>1.31</fScale>
+			<fInterfaceScale>0.47</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Forge/Forge.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_WORKSHOP_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_SCIENCE_BENCH</Type>
+			<LSystem>LSYSTEM_2x1</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>1.31</fScale>
+			<fInterfaceScale>0.47</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Forge/Forge.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_SCIENCE_BENCH_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_SHERIFF_S_OFFICE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_SHERIFF_S_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_BOXING_RING</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.26</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Granary/Granary.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_BOXING_RING_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_GUNSTORE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_GUNSTORE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_DOCTOR_S_OFFICE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Hospital/Hospital.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_DOCTOR_S_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_BOOK_REPOSITORY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.58</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Library/Library.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_BOOK_REPOSITORY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_GAMBLING_DEN</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.58</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Bank/Bank.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_GAMBLING_DEN_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_REFUGEE_CENTRE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>			
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Hamlet/Hamlet.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_REFUGEE_CENTRE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CRASH_HOUSE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Cottage/Cottage.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CRASH_HOUSE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_DINER</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.3</fScale>
+			<fInterfaceScale>0.87</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Grocer/Grocer.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_DINER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_PERMANENT_DWELLING</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Hamlet/Hamlet.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_PERMANENT_DWELLING_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_ENGINEERS_WORKSHOP</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>1.31</fScale>
+			<fInterfaceScale>0.47</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Forge/Forge.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_ENGINEERS_WORKSHOP_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CARAVANSERAI</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.3</fScale>
+			<fInterfaceScale>0.87</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Grocer/Grocer.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CARAVANSERAI_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_TRIAGE_CENTER</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.52</fScale>
+			<fInterfaceScale>0.53</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Hospital/Hospital.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_TRIAGE_CENTER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CARAVAN_MARKET_FOOD</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CARAVAN_MARKET_FOOD_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CARAVAN_MARKET_TECHNOLOGY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CARAVAN_MARKET_TECHNOLOGY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CARAVAN_MARKET_GOODS</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CARAVAN_MARKET_GOODS_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_HEAVY_WALLS</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Walls/Walls.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_HEAVY_WALLS_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_FORTIFICATIONS</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Walls/Walls.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_FORTIFICATIONS_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_GARAGE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.8</fScale>
+			<fInterfaceScale>0.75</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Stable/Stable.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_GARAGE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_STAGE_SHOW</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.95</fScale>
+			<fInterfaceScale>1.11</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Theatre/Theatre.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_STAGE_SHOW_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_TEMPLE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>2.0</fScale>
+			<fInterfaceScale>0.45</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Temple/christian/christian temple.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_TEMPLE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_BROADCAST_TOWER</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.8</fScale>
+			<fInterfaceScale>0.38</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/BroadcastTower/BroadcastTower.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_BROADCAST_TOWER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_POLLING_STATION</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Roman Forum/Forum.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_POLLING_STATION_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_FIGHT_CAGE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.26</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Granary/Granary.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_FIGHT_CAGE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_AIR_BASE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.64</fScale>
+			<fInterfaceScale>0.42</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Airport/Airport.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_AIR_BASE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CASH_PRINTER</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>1.32</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Mali Mint/Mali_mint.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CASH_PRINTER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CINEMA</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.33</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Broadway/Broadway.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CINEMA_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_DOJO</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>2.5</fScale>
+			<fInterfaceScale>0.92</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Temple/confucian/confucian_temple.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_DOJO_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_MOTOR_POOL</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.8</fScale>
+			<fInterfaceScale>0.75</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Stable/Stable.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_MOTOR_POOL_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_ARMOR_FACTORY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.53</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/CoalPlant/CoalPlant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_ARMOR_FACTORY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_ADVANCED_ARMOR_FACTORY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.53</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/CoalPlant/CoalPlant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_ADVANCED_ARMOR_FACTORY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_PROSPECTORS_GUILD</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.88</fScale>
+			<fInterfaceScale>0.75</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Yert_ger/Yurt_Ger.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_PROSPECTORS_GUILD_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_PRISON</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Jail/Jail.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_PRISON_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_BOOK_PRINTER</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.35</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/University/University.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_BOOK_PRINTER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_MILITARY_BASE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.3</fScale>
+			<fInterfaceScale>0.43</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Military_Academy/Military_Academy.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_MILITARY_BASE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_AIR_FIELD</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.64</fScale>
+			<fInterfaceScale>0.42</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Airport/Airport.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_AIR_FIELD_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_WEAPON_FACTORY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.09</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Factory/Factory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_WEAPON_FACTORY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_ADVANCED_WEAPON_FACTORY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.09</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Factory/Factory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_ADVANCED_WEAPON_FACTORY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_TRANSPORT_COMPANY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.88</fScale>
+			<fInterfaceScale>0.75</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Yert_ger/Yurt_Ger.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_TRANSPORT_COMPANY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_ARMOR_LAB</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.15</fScale>
+			<fInterfaceScale>0.52</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Laboratory/Laboratory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_ARMOR_LAB_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_MINING_COMPANY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Mine/Mine.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_MINING_COMPANY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_SPECIAL_FORCES_TRANING_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.5</fScale>
+			<fInterfaceScale>0.42</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Intelligence_Agency/Intelligence_Agency.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_SPECIAL_FORCES_TRANING_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_HYDRO_DAM</Type>
+			<LSystem>LSYSTEM_4x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.0</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/HydroPlant/HydroPlant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_HYDRO_DAM_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_ROBOT_FACTORY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.09</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Factory/Factory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_ROBOT_FACTORY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_AI_LAB</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.15</fScale>
+			<fInterfaceScale>0.52</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Laboratory/Laboratory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_AI_LAB_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_FEV_FACTORY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.8</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/German_Assembly_Plant/German_Assembly_Plant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_FEV_FACTORY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_ADVANCED_FEV_FACTORY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.8</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/German_Assembly_Plant/German_Assembly_Plant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_ADVANCED_FEV_FACTORY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_ADVANCED_FEV_LAB</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.3</fScale>
+			<fInterfaceScale>0.77</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Russian Research Institute/Research_Institute.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_ADVANCED_FEV_LAB_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_WATER_PURIFIER</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.0</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/HydroPlant/HydroPlant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_WATER_PURIFIER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_ADVANCED_ROBOT_FACTORY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.9</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/German_Assembly_Plant/German_Assembly_Plant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_ADVANCED_ROBOT_FACTORY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_ADVANCED_AI_LAB</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.15</fScale>
+			<fInterfaceScale>0.52</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Laboratory/Laboratory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_ADVANCED_AI_LAB_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_NUCLEAR_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.4</fScale>
+			<fInterfaceScale>0.64</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Bunker/Bunker.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_NUCLEAR_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_PRIME_ROBOT_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.2</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/German_Assembly_Plant/German_Assembly_Plant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_PRIME_ROBOT_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_CHARGING_STATION</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>			
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Quarry/Quarry.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_CHARGING_STATION_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_VAULT_LOOTERS_AGENCY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Workshop/Workshop.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_VAULT_LOOTERS_AGENCY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_OVERSEER_S_OFFICE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.15</fScale>
+			<fInterfaceScale>0.43</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Palace/Palace.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_OVERSEER_S_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_OPERATIONAL_VAULT_DOOR</Type>
+			<LSystem>LSYSTEM_BARRICADE</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/barricade/barricade.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_OPERATIONAL_VAULT_DOOR_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_MILITARY_BILLET</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.27</fScale>
+			<fInterfaceScale>0.52</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Barracks/Barracks.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_MILITARY_BILLET_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_STABLE</Type>
+			<LSystem>LSYSTEM_2x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.8</fScale>
+			<fInterfaceScale>0.75</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Stable/Stable.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_STABLE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_SECURE_ZONE</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.4</fScale>
+			<fInterfaceScale>0.64</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Bunker/Bunker.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_SECURE_ZONE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_REINFORCED_SECURE_ZONE</Type>
+			<LSystem>LSYSTEM_2x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.25</fScale>
+			<fInterfaceScale>0.56</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/BombShelters/BombShelters.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_REINFORCED_SECURE_ZONE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_FOOD_STORAGE_FACILITY</Type>
+			<LSystem>LSYSTEM_1x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.26</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Granary/Granary.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_FOOD_STORAGE_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_HOSPITAL</Type>
+			<LSystem>LSYSTEM_4x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.52</fScale>
+			<fInterfaceScale>0.53</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Hospital/Hospital.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_HOSPITAL_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_RECYCLING_SYSTEM</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.73</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/RecyclingCenter/RecyclingCenter.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_RECYCLING_SYSTEM_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_SMELTING_FACILITY</Type>
+			<LSystem>LSYSTEM_2x1</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>1.31</fScale>
+			<fInterfaceScale>0.47</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Forge/Forge.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_SMELTING_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_PRODUCTION_FACILITY</Type>
+			<LSystem>LSYSTEM_4x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.09</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Factory/Factory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_PRODUCTION_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_COAL_GENERATOR</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.53</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/CoalPlant/CoalPlant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_COAL_GENERATOR_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_NUCLEAR_GENERATOR</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.5</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/NuclearPlant/NuclearPlant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_NUCLEAR_GENERATOR_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ACADEMY</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Platos_Academy/Platos_Academy.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ACADEMY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_DIGITAL_LIBRARY</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.58</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Library/Library.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_DIGITAL_LIBRARY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_LABORATORY</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.15</fScale>
+			<fInterfaceScale>0.52</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Laboratory/Laboratory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_LABORATORY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_SPORTS_CENTRE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.63</fScale>
+			<fInterfaceScale>0.52</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Colosseum/Colosseum.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_SPORTS_CENTRE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_SUPPLY_VENDOR</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_SUPPLY_VENDOR_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_FOOD_VENDOR</Type>
+			<LSystem>LSYSTEM_1x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.3</fScale>
+			<fInterfaceScale>0.87</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Grocer/Grocer.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_FOOD_VENDOR_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_CASH_VENDOR</Type>
+			<LSystem>LSYSTEM_1x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.58</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Bank/Bank.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_CASH_VENDOR_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_COUNCIL_CHAMBER</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.8</fScale>
+			<fInterfaceScale>0.61</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Courthouse/Courthouse.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_COUNCIL_CHAMBER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_BRIG</Type>
+			<LSystem>LSYSTEM_2x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Jail/Jail.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_BRIG_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_SURVEILLANCE_SYSTEMS</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.5</fScale>
+			<fInterfaceScale>0.42</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Intelligence_Agency/Intelligence_Agency.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_SURVEILLANCE_SYSTEMS_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_INTERNAL_SECURITY_SCANNERS</Type>
+			<LSystem>LSYSTEM_4x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.4</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/NSA_Headquarters/NSA_Headquarters.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_INTERNAL_SECURITY_SCANNERS_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_AUTOMATED_MEDICAL_FACILITY</Type>
+			<LSystem>LSYSTEM_2x2_NO_ROTATE</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.66</fScale>
+			<fInterfaceScale>0.48</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/RedCross/RedCross.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_AUTOMATED_MEDICAL_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<!-- Slave Market -->
+			<Type>ART_DEF_BUTTON_BUILDING_V_SLAVE_PROCESSING_FACILITY</Type>
+			<LSystem>LSYSTEM_1x1</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.4</fScale>
+			<fInterfaceScale>1.1</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/slave_market/Hangcage.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_SLAVE_PROCESSING_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_REPAIR_LIGHTING</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_REPAIR_LIGHTING_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ACCESS_JANITOR_S_CLOSET</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ACCESS_JANITOR_S_CLOSET_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ACCESS_FOOD_STORAGE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ACCESS_FOOD_STORAGE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_REPAIR_FOOD_PROCESSORS</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_REPAIR_FOOD_PROCESSORS_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_REPAIR_AIR_PROCESSORS</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_REPAIR_AIR_PROCESSORS_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_CLEAN_OUT_RAT_INFESTATION</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_CLEAN_OUT_RAT_INFESTATION_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_MAINTENANCE_OFFICE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_MAINTENANCE_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_REPAIR_ABLUTION_FACILITIES</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_REPAIR_ABLUTION_FACILITIES_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_TOOL_SHOP</Type>
+			<LSystem>LSYSTEM_2x1</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>1.31</fScale>
+			<fInterfaceScale>0.47</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Forge/Forge.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_TOOL_SHOP_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ACCESS_COMPUTER_SYSTEMS</Type>
+			<LSystem>LSYSTEM_2x1</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>1.31</fScale>
+			<fInterfaceScale>0.47</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Forge/Forge.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ACCESS_COMPUTER_SYSTEMS_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_SECURITY_OFFICE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_SECURITY_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_GYM</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.26</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Granary/Granary.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_GYM_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_QUARTER_MASTER</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_QUARTER_MASTER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_SICK_BAY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Hospital/Hospital.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_SICK_BAY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_DIGITAL_DATA_ARCHIVE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.58</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Library/Library.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_DIGITAL_DATA_ARCHIVE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_GAMES_ROOM</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.58</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Bank/Bank.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_GAMES_ROOM_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_VISITOR_ACCOMODATION</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Cottage/Cottage.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_VISITOR_ACCOMODATION_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_CANTEEN</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.3</fScale>
+			<fInterfaceScale>0.87</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Grocer/Grocer.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_CANTEEN_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_HABITATION_LEVEL</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Hamlet/Hamlet.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_HABITATION_LEVEL_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ENGINEERING_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>1.31</fScale>
+			<fInterfaceScale>0.47</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Forge/Forge.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ENGINEERING_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_LOGISTICS_SUPPLY_CENTRE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.3</fScale>
+			<fInterfaceScale>0.87</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Grocer/Grocer.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_LOGISTICS_SUPPLY_CENTRE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_TRIAGE_CENTER</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.52</fScale>
+			<fInterfaceScale>0.53</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Hospital/Hospital.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_TRIAGE_CENTER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_FOOD_LOGISTIC_CENTRE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_FOOD_LOGISTIC_CENTRE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_GADGET_VENDOR</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_GADGET_VENDOR_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_GOODS_VENDOR</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_GOODS_VENDOR_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_REINFORCED_VAULT_DOOR</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Walls/Walls.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_REINFORCED_VAULT_DOOR_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ENHANCED_VAULT_DOOR</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Walls/Walls.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ENHANCED_VAULT_DOOR_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_GARAGE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.8</fScale>
+			<fInterfaceScale>0.75</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Stable/Stable.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_GARAGE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ENTERTAINMENT_CENTRE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.95</fScale>
+			<fInterfaceScale>1.11</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Theatre/Theatre.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ENTERTAINMENT_CENTRE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_TEMPLE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>2.0</fScale>
+			<fInterfaceScale>0.45</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Temple/christian/christian temple.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_TEMPLE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_RADIO_ROOM</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.8</fScale>
+			<fInterfaceScale>0.38</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/BroadcastTower/BroadcastTower.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_RADIO_ROOM_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_POLLING_STATION</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Roman Forum/Forum.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_POLLING_STATION_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_SPARRING_GALLERY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.26</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Granary/Granary.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_SPARRING_GALLERY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_MILITARY_HANGAR</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.64</fScale>
+			<fInterfaceScale>0.42</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Airport/Airport.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_MILITARY_HANGAR_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_CASH_PRINTING_SYSTEM</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>1.32</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Mali Mint/Mali_mint.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_CASH_PRINTING_SYSTEM_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_CINEMA</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.33</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Broadway/Broadway.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_CINEMA_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_DOJO</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>2.5</fScale>
+			<fInterfaceScale>0.92</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Temple/confucian/confucian_temple.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_DOJO_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_MOTOR_POOL</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.8</fScale>
+			<fInterfaceScale>0.75</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Stable/Stable.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_MOTOR_POOL_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ARMOUR_PRODUCTION_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.53</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/CoalPlant/CoalPlant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ARMOUR_PRODUCTION_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ADVANCED_ARMOUR_PRODUCTION_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.53</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/CoalPlant/CoalPlant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ADVANCED_ARMOUR_PRODUCTION_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_TECHNOLOGY_RECLAIMATION_OFFICES</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.88</fScale>
+			<fInterfaceScale>0.75</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Yert_ger/Yurt_Ger.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_TECHNOLOGY_RECLAIMATION_OFFICES_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_DETENTION_LEVEL</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Jail/Jail.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_DETENTION_LEVEL_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_DATA_PAD_PRODUCTION_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.35</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/University/University.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_DATA_PAD_PRODUCTION_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_MILITARY_COMMAND_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.3</fScale>
+			<fInterfaceScale>0.43</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Military_Academy/Military_Academy.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_MILITARY_COMMAND_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_HANGAR_BAY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.64</fScale>
+			<fInterfaceScale>0.42</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Airport/Airport.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_HANGAR_BAY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_WEAPON_PRODUCTION_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.09</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Factory/Factory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_WEAPON_PRODUCTION_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ADVANCED_WEAPON_PRODUCTION_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.09</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Factory/Factory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ADVANCED_WEAPON_PRODUCTION_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_TRANSPORT_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.88</fScale>
+			<fInterfaceScale>0.75</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Yert_ger/Yurt_Ger.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_TRANSPORT_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ARMOUR_LAB</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.15</fScale>
+			<fInterfaceScale>0.52</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Laboratory/Laboratory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ARMOUR_LAB_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_MINING_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Mine/Mine.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_MINING_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_SPECIAL_FORCES_TRANING_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.5</fScale>
+			<fInterfaceScale>0.42</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Intelligence_Agency/Intelligence_Agency.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_SPECIAL_FORCES_TRANING_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_HYDRO_GENERATOR</Type>
+			<LSystem>LSYSTEM_4x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.0</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/HydroPlant/HydroPlant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_HYDRO_GENERATOR_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ROBOTIC_PRODUCTION_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.09</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Factory/Factory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ROBOTIC_PRODUCTION_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_AI_LAB</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.15</fScale>
+			<fInterfaceScale>0.52</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Laboratory/Laboratory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_AI_LAB_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_FEV_FACTORY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.8</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/German_Assembly_Plant/German_Assembly_Plant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_FEV_FACTORY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ADVANCED_FEV_FACTORY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.8</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/German_Assembly_Plant/German_Assembly_Plant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ADVANCED_FEV_FACTORY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ADVANCED_FEV_LAB</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.3</fScale>
+			<fInterfaceScale>0.77</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Russian Research Institute/Research_Institute.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ADVANCED_FEV_LAB_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_WATER_CHIP_SYSTEM</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.0</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/HydroPlant/HydroPlant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_WATER_CHIP_SYSTEM_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ADVANCED_ROBOTIC_PRODUCTION_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.9</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/German_Assembly_Plant/German_Assembly_Plant.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ADVANCED_ROBOTIC_PRODUCTION_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ADVANCED_AI_LAB</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.15</fScale>
+			<fInterfaceScale>0.52</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Laboratory/Laboratory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ADVANCED_AI_LAB_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_NUCLEAR_LABORATORY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.4</fScale>
+			<fInterfaceScale>0.64</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Bunker/Bunker.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_NUCLEAR_LABORATORY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_GUN_LOCKER</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Workshop/Workshop.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_GUN_LOCKER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ADVANCED_GUN_LOCKER</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Workshop/Workshop.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ADVANCED_GUN_LOCKER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_V_ARMOURY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Workshop/Workshop.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_V_ARMOURY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_ENCLAVE_CAMPAIGN_OFFICE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>2.25</fScale>
+			<fInterfaceScale>0.71</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Monastery/Jewish/jewish_monastery.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_ENCLAVE_CAMPAIGN_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_GHOUL_CAMPAIGN_OFFICE</Type>
+			<LSystem>LSYSTEM_2x3</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>2.63</fScale>
+			<fInterfaceScale>0.44</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Monastery/Christian/christian monastery.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_GHOUL_CAMPAIGN_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_BOS_CAMPAIGN_OFFICE</Type>
+			<LSystem>LSYSTEM_3x1</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>2.5</fScale>
+			<fInterfaceScale>0.56</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Monastery/Islamic/islamic_monastery.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_BOS_CAMPAIGN_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CATHEDRAL_CAMPAIGN_OFFICE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>2.55</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Monastery/Hindu/Hindu_monastery.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CATHEDRAL_CAMPAIGN_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_RENO_CAMPAIGN_OFFICE</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>2.63</fScale>
+			<fInterfaceScale>0.48</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Monastery/Taoist/Taoist_monastery.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_RENO_CAMPAIGN_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_RAIDER_S_CAMPAIGN_OFFICE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>2.8</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Monastery/Buddhist/Buddhist_monastery.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_RAIDER_S_CAMPAIGN_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_TRIBAL_CAMPAIGN_OFFICE</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>2.5</fScale>
+			<fInterfaceScale>0.56</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Monastery/Confucian/confucian_monastery.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_TRIBAL_CAMPAIGN_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_NCR_CAMPAIGN_OFFICE</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>2.63</fScale>
+			<fInterfaceScale>0.48</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Monastery/Taoist/Taoist_monastery.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_NCR_CAMPAIGN_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_LEGION_CAMPAIGN_OFFICE</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>2.63</fScale>
+			<fInterfaceScale>0.48</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Monastery/Taoist/Taoist_monastery.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_LEGION_CAMPAIGN_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_NEW_VEGAS_CAMPAIGN_OFFICE</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>2.63</fScale>
+			<fInterfaceScale>0.48</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Monastery/Taoist/Taoist_monastery.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_NEW_VEGAS_CAMPAIGN_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_GUN_RUNNERS</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.25</fScale>
+			<fInterfaceScale>0.45</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/CorporationHQ/CorporationHQ_Cereal.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_GUN_RUNNERS_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_VINNIE_S_ANCIENT_WONDERS</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.25</fScale>
+			<fInterfaceScale>0.45</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/CorporationHQ/CorporationHQ_Sushi.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_VINNIE_S_ANCIENT_WONDERS_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_IGUANA_BOB_S_BITES</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.25</fScale>
+			<fInterfaceScale>0.45</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/CorporationHQ/CorporationHQ_Ethanol.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_IGUANA_BOB_S_BITES_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_HUBOLOGISTS</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.25</fScale>
+			<fInterfaceScale>0.45</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/CorporationHQ/CorporationHQ_Construction.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_HUBOLOGISTS_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_WANNAMINGO_MINING_CONSORTIUM</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.25</fScale>
+			<fInterfaceScale>0.45</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/CorporationHQ/CorporationHQ_Mining.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_WANNAMINGO_MINING_CONSORTIUM_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_TALON_COMPANY_MERCENARIES</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.25</fScale>
+			<fInterfaceScale>0.45</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/CorporationHQ/CorporationHQ_Aluminum.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_TALON_COMPANY_MERCENARIES_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_NEW_CLASSIC_NUKA_COLA_COMPANY</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.25</fScale>
+			<fInterfaceScale>0.45</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/CorporationHQ/CorporationHQ_Jewelry.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_NEW_CLASSIC_NUKA_COLA_COMPANY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_GUN_MAKER</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Workshop/Workshop.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_GUN_MAKER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_ADVANCED_GUN_MAKER</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Workshop/Workshop.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_ADVANCED_GUN_MAKER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_JUNK_YARD</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Workshop/Workshop.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_JUNK_YARD_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_JET_LAB</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Workshop/Workshop.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_JET_LAB_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_COMBAT_DRUGS_LAB</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Workshop/Workshop.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_COMBAT_DRUGS_LAB_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_ELECTRICAL_GOODS_STORE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>			
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Quarry/Quarry.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_ELECTRICAL_GOODS_STORE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_WATCHFIRE_MUSTER_CAMP</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_WATCHFIRE_MUSTER_CAMP_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_VAULT_EMERGENCY_MUSTER_STATION</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.4</fScale>
+			<fInterfaceScale>0.64</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Bunker/Bunker.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_VAULT_EMERGENCY_MUSTER_STATION_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_TOWN_MILITIA_HALL</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.27</fScale>
+			<fInterfaceScale>0.52</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Barracks/Barracks.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_TOWN_MILITIA_HALL_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_NATIONAL_GUARD_DEPOT</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.3</fScale>
+			<fInterfaceScale>0.43</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Military_Academy/Military_Academy.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_NATIONAL_GUARD_DEPOT_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_UNIFIED_DEFENSE_COMMAND</Type>
+			<LSystem>LSYSTEM_4x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.4</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/NSA_Headquarters/NSA_Headquarters.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_UNIFIED_DEFENSE_COMMAND_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_TRADE_HUB</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.3</fScale>
+			<fInterfaceScale>0.87</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Grocer/Grocer.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_TRADE_HUB_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CARAVAN_COMPANY_OFFICE</Type>
+			<LSystem>LSYSTEM_1x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.58</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Bank/Bank.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CARAVAN_COMPANY_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_SEAT_OF_THE_CHOSEN_ONE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.15</fScale>
+			<fInterfaceScale>0.43</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Palace/Palace.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_SEAT_OF_THE_CHOSEN_ONE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_MONUMENT_OF_THE_CHOSEN_ONE</Type>
+			<LSystem>LSYSTEM_1x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Monument/Monument.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_MONUMENT_OF_THE_CHOSEN_ONE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CATHEDRAL_OF_THE_CHOSEN_ONE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.1</fScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/ForbiddenPalace/ForbiddenPalace.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CATHEDRAL_OF_THE_CHOSEN_ONE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_TEMPLE_OF_THE_CHOSEN_ONE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>2.0</fScale>
+			<fInterfaceScale>0.45</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Temple/christian/christian temple.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_TEMPLE_OF_THE_CHOSEN_ONE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_SENATE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.8</fScale>
+			<fInterfaceScale>0.61</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Courthouse/Courthouse.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_SENATE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_TOWN_HALL</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.8</fScale>
+			<fInterfaceScale>0.61</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Courthouse/Courthouse.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_TOWN_HALL_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CHAMBER_OF_COMMERCE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CHAMBER_OF_COMMERCE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_TRADE_BUREAU</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_TRADE_BUREAU_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_MINISTRY_OF_EDUCATION</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.43</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GreatLibrary/GreatLibrary.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_MINISTRY_OF_EDUCATION_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_PUBLIC_SCHOOL</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.58</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Library/Library.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_PUBLIC_SCHOOL_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_DEPARTMENT_OF_WORKER_SAFETY</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.8</fScale>
+			<fInterfaceScale>0.61</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Courthouse/Courthouse.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_DEPARTMENT_OF_WORKER_SAFETY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_EMPLOYMENT_OFFICE</Type>
+			<LSystem>LSYSTEM_4x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.09</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Factory/Factory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_EMPLOYMENT_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_IRON_HOUSE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.26</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Granary/Granary.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_IRON_HOUSE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_PROVING_PIT</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.26</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Granary/Granary.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_PROVING_PIT_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_AUTOMATED_SCAVENGER_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.09</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Factory/Factory.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_AUTOMATED_SCAVENGER_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_BANDIT_CAMP</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_BANDIT_CAMP_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_DEATH_PIT</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.63</fScale>
+			<fInterfaceScale>0.52</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Colosseum/Colosseum.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_DEATH_PIT_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_STASH_HOUSE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_STASH_HOUSE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_SPEAKEASY</Type>
+			<LSystem>LSYSTEM_1x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.3</fScale>
+			<fInterfaceScale>0.87</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Grocer/Grocer.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_SPEAKEASY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_MILITIA_COMMAND_CENTER</Type>
+			<LSystem>LSYSTEM_2x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.3</fScale>
+			<fInterfaceScale>0.43</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Military_Academy/Military_Academy.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_MILITIA_COMMAND_CENTER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_MILITIA_TRAINING_CENTRE</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.27</fScale>
+			<fInterfaceScale>0.52</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Barracks/Barracks.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_MILITIA_TRAINING_CENTRE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_REFUGEE_WORK_CENTER</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>			
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Hamlet/Hamlet.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_REFUGEE_WORK_CENTER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CITIZEN_HEALTH_CLINIC</Type>
+			<LSystem>LSYSTEM_4x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>2.52</fScale>
+			<fInterfaceScale>0.53</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Hospital/Hospital.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CITIZEN_HEALTH_CLINIC_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CITIZEN_BROADCASTING_COMPANY</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.8</fScale>
+			<fInterfaceScale>0.38</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/BroadcastTower/BroadcastTower.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CITIZEN_BROADCASTING_COMPANY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_SURVIVALISM_SMOKEHOUSE</Type>
+			<LSystem>LSYSTEM_1x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.26</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Granary/Granary.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_SURVIVALISM_SMOKEHOUSE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_SURVIVAL_CAMP</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Camp/Camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_SURVIVAL_CAMP_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CITIZEN_ADMINISTRATIVE_OFFICE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.8</fScale>
+			<fInterfaceScale>0.61</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Courthouse/Courthouse.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CITIZEN_ADMINISTRATIVE_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_PRISON_WORK_CAMP</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Jail/Jail.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_PRISON_WORK_CAMP_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_BOUNTY_OFFICE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Jail/Jail.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_BOUNTY_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_SLAVE_DISTRICT</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>0.67</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Jail/Jail.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_SLAVE_DISTRICT_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_SWAP_MEET</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_SWAP_MEET_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_WASTELAND_CANTEEN</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_WASTELAND_CANTEEN_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_WATER_STANDARD_EXCHANGE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_WATER_STANDARD_EXCHANGE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CAP_EXCHANGE_COUNTER</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CAP_EXCHANGE_COUNTER_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_MINERALS_HOLDINGS_COMPANY</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_MINERALS_HOLDINGS_COMPANY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_WASTELAND_LIVESTOCK_EXCHANGE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_WASTELAND_LIVESTOCK_EXCHANGE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_BRAHMIN_BARONS_COMBINE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_BRAHMIN_BARONS_COMBINE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_LOGISTICS_CORP_OFFICE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_LOGISTICS_CORP_OFFICE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_SUPPLY_DEPOT</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_SUPPLY_DEPOT_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_STRATEGIC_RESERVE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_STRATEGIC_RESERVE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_LEGITIMATE_CURRENCY_AUTHORITY</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_LEGITIMATE_CURRENCY_AUTHORITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_CIRCULATION_BUREAU</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Market/Market.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_CIRCULATION_BUREAU_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_SIFTERS_YARD</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.58</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Library/Library.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_SIFTERS_YARD_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_OLD_WORLD_CURIOS</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.58</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Library/Library.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_OLD_WORLD_CURIOS_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_TESTING_FACILITY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.58</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Library/Library.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_TESTING_FACILITY_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_WASTELAND_RESEARCH_DIRECTORATE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.58</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Library/Library.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_WASTELAND_RESEARCH_DIRECTORATE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_POST_WAR_APPLICATIONS_INSTITUTE</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.58</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Library/Library.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_POST_WAR_APPLICATIONS_INSTITUTE_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_AFTER_ACTION_ANALYSIS_BUREAU</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.58</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Library/Library.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_AFTER_ACTION_ANALYSIS_BUREAU_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_ORDNANCE_RESEARCH_BUREAU</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.58</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Library/Library.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_ORDNANCE_RESEARCH_BUREAU_64.dds</Button>
+		</BuildingArtInfo>
+<BuildingArtInfo>
+			<Type>ART_DEF_BUTTON_BUILDING_NEURAL_SIMULATOR</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.58</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Library/Library.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/BuildingButtonArt/BUILDING_NEURAL_SIMULATOR_64.dds</Button>
+		</BuildingArtInfo>
+</BuildingArtInfos>
 </Civ4ArtDefines>

@@ -1,0 +1,120 @@
+
+************* Preparing the environment for Debugger Extensions Gallery repositories **************
+   ExtensionRepository : Implicit
+   UseExperimentalFeatureForNugetShare : true
+   AllowNugetExeUpdate : true
+   NonInteractiveNuget : true
+   AllowNugetMSCredentialProviderInstall : true
+   AllowParallelInitializationOfLocalRepositories : true
+
+   EnableRedirectToV8JsProvider : false
+
+   -- Configuring repositories
+      ----> Repository : LocalInstalled, Enabled: true
+      ----> Repository : UserExtensions, Enabled: true
+
+>>>>>>>>>>>>> Preparing the environment for Debugger Extensions Gallery repositories completed, duration 0.000 seconds
+
+************* Waiting for Debugger Extensions Gallery to Initialize **************
+
+>>>>>>>>>>>>> Waiting for Debugger Extensions Gallery to Initialize completed, duration 0.031 seconds
+   ----> Repository : UserExtensions, Enabled: true, Packages count: 0
+   ----> Repository : LocalInstalled, Enabled: true, Packages count: 29
+
+Microsoft (R) Windows Debugger Version 10.0.26100.8876 X86
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+
+Loading Dump File [C:\Users\johnn\AppData\Local\Temp\Civ4BeyondSword.exe.dmp]
+User Mini Dump File: Only registers, stack and portions of memory are available
+
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\Beyond the Sword\Mods\FTTW-R Test\Assets
+Symbol search path is: C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\Beyond the Sword\Mods\FTTW-R Test\Assets
+Executable search path is: 
+Windows 8 Version 9200 MP (12 procs) Free x86 compatible
+Product: WinNt, suite: SingleUserTS Personal
+Debug session time: Mon Dec  7 01:19:35.000 2026 (UTC + 0:00)
+System Uptime: not available
+Process Uptime: 0 days 0:05:47.000
+................................................................
+..............................................................
+This dump file has an exception of interest stored in it.
+The stored exception information can be accessed via .ecxr.
+(2e4e0.2e1dc): Access violation - code c0000005 (first/second chance not available)
+For analysis of this file, run !analyze -v
+eax=00000000 ebx=47a33a30 ecx=00000000 edx=00000000 esi=47a33a08 edi=47a33a60
+eip=77bb91fc esp=001ae044 ebp=001ae050 iopl=0         nv up ei pl nz na pe nc
+cs=0023  ss=002b  ds=002b  es=002b  fs=0053  gs=002b             efl=00000206
+ntdll!ZwGetContextThread+0xc:
+77bb91fc c20800          ret     8
+0:000> cdb: Reading initial command '.ecxr; lmvm Civ4BeyondSword; !lmi Civ4BeyondSword; db 004bc09a L20; u 004bc09a L4; s -a 0 L?7fffffff "NewClassicNukaColaExecutive"; s -a 0 L?7fffffff "TalonCompanyMercenariesExecutive"; q'
+eax=459271f0 ebx=75861e90 ecx=00000000 edx=00000000 esi=459271b8 edi=00000000
+eip=004bc09a esp=001af180 ebp=00000000 iopl=0         nv up ei pl zr na pe nc
+cs=0023  ss=002b  ds=002b  es=002b  fs=0053  gs=002b             efl=00010246
+Civ4BeyondSword+0xbc09a:
+004bc09a 4d              dec     ebp
+start    end        module name
+00400000 01015000   Civ4BeyondSword   (export symbols)       Civ4BeyondSword.exe
+    Loaded symbol image file: Civ4BeyondSword.exe
+    Mapped memory image file: C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\beyond the sword\Civ4BeyondSword.exe
+    Image path: C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\beyond the sword\Civ4BeyondSword.exe
+    Image name: Civ4BeyondSword.exe
+    Timestamp:        Thu May 29 03:28:49 2014 (53869B61)
+    CheckSum:         00B9F741
+    ImageSize:        00C15000
+    File version:     3.1.9.0
+    Product version:  3.1.9.0
+    File flags:       0 (Mask 17)
+    File OS:          4 Unknown Win32
+    File type:        1.0 App
+    File date:        00000000.00000000
+    Translations:     0409.04b0
+    Information from resource tables:
+        CompanyName:      Firaxis Games
+        ProductName:      Sid Meier's Civilization 4 : Beyond The Sword
+        InternalName:     Sid Meier's Civilization 4 : Beyond The Sword
+        OriginalFilename: Civ4BeyondSword.exe
+        ProductVersion:   3, 1, 9, 0, (128100)
+        FileVersion:      3, 1, 9, 0, (128100)
+        FileDescription:  Sid Meier's Civilization 4 : Beyond The Sword
+        LegalCopyright:   Copyright (C) Firaxis Games.  All Rights Reserved.
+        Comments:         Visit us online at www.firaxis.com
+Loaded Module Info: [civ4beyondsword] 
+         Module: Civ4BeyondSword
+   Base Address: 00400000
+     Image Name: Civ4BeyondSword.exe
+   Machine Type: 332 (I386)
+     Time Stamp: 53869b61 Thu May 29 03:28:49 2014
+           Size: c15000
+       CheckSum: b9f741
+Characteristics: 12f  
+Debug Data Dirs: Type  Size     VA  Pointer
+             CODEVIEW    57, 6d11f4,  6d11f4 RSDS - GUID: {04A0D7FF-73D6-431C-8603-1A0DED8230BB}
+               Age: 1, Pdb: d:\Project\Civilization4\Final Release\Civ4BeyondSword.tmp.pdb
+     Image Type: FILE     - Image read successfully from debugger.
+                 Civ4BeyondSword.exe
+    Symbol Type: EXPORT   - PDB not found
+    Load Report: export symbols
+004bc09a  4d cc 73 56 6c dd 46 18-71 11 07 1e 7d 0b f9 cf  M.sVl.F.q...}...
+004bc0aa  a3 7b 2c 17 72 2b 8b da-fd 0e 8e 87 2d 6a 74 47  .{,.r+......-jtG
+Civ4BeyondSword+0xbc09a:
+004bc09a 4d              dec     ebp
+004bc09b cc              int     3
+004bc09c 7356            jae     Civ4BeyondSword+0xbc0f4 (004bc0f4)
+004bc09e 6c              ins     byte ptr es:[edi],dx
+001ae925  4e 65 77 43 6c 61 73 73-69 63 4e 75 6b 61 43 6f  NewClassicNukaCo
+quit:
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\atlmfc.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\ObjectiveC.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\concurrency.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\cpp_rest.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\stl.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\Windows.Data.Json.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\Windows.Media.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\windows.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\winrt.natvis'

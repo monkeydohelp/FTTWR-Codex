@@ -115,3 +115,4 @@ Write-Output ('compiled sources=' + $compiled + ' dll size=' + $dllFile.Length +
 Write-Output ('pdb size=' + $pdbFile.Length + ' sha256=' + $pdbHash)
 Write-Output ('build output=' + $out)
 Write-Output ('build log=' + $log)
+

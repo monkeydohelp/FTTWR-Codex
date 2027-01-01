@@ -18,7 +18,8 @@ class CvPediaImprovement:
 			self.top.setPediaCommonWidgets()
 		
 		self.H_ICON = 150
-		self.H_MAIN_PANE = 210
+		self.SIZE_ICON_BUTTON = 112
+		self.H_MAIN_PANE = min(260, max(210, screen.getYResolution() / 4))
 		self.W_MAIN_PANE = (self.top.W_ITEMS_PANE - self.top.W_BORDER)/2
 		self.X_ICON = self.top.X_ITEMS_PANE + 30
 		self.Y_ICON = (self.H_MAIN_PANE - self.H_ICON)/2 + self.top.Y_ITEMS_PANE
@@ -28,7 +29,7 @@ class CvPediaImprovement:
 		self.W_STATS_PANE = self.W_MAIN_PANE - self.H_ICON - self.top.W_BORDER * 2
 		self.H_STATS_PANE = self.H_MAIN_PANE - self.Y_STATS_PANE + self.top.Y_ITEMS_PANE
 
-		self.H_HISTORY = 110
+		self.H_HISTORY = min(150, max(110, screen.getYResolution() / 7))
 		self.Y_HISTORY = screen.getYResolution() - self.top.Y_ITEMS_PANE - self.H_HISTORY
 		self.Y_IMPROVEMENTS = self.top.Y_ITEMS_PANE + self.H_MAIN_PANE + 10
 		self.H_IMPROVEMENTS = self.Y_HISTORY - self.Y_IMPROVEMENTS - 10
@@ -41,7 +42,7 @@ class CvPediaImprovement:
 		self.H_ANIMATION = self.H_MAIN_PANE - 10
 		self.X_ROTATION_ANIMATION = -20
 		self.Z_ROTATION_ANIMATION = 30
-		self.SCALE_ANIMATION = 0.7
+		self.SCALE_ANIMATION = 1.8
 
 		szHeader = gc.getImprovementInfo(self.iImprovement).getDescription().upper()
 		szHeader = u"<font=4b>" + self.top.color4 + CyTranslator().getText(self.top.sImprovementIcon, ()) + szHeader + " " + CyTranslator().getText(self.top.sImprovementIcon, ()) + "</color></font>"
@@ -50,7 +51,10 @@ class CvPediaImprovement:
 		screen.setText(self.top.getNextWidgetName(), "Background", self.top.MENU_TEXT, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, screen.getYResolution() - 42, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_PEDIA_MAIN, self.top.PLATYPEDIA_IMPROVEMENT, -1)
 		self.top.addPediaPanel(screen, self.top.getNextWidgetName(), "", "", False, False, self.top.X_ITEMS_PANE, self.top.Y_ITEMS_PANE, self.W_MAIN_PANE, self.H_MAIN_PANE, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
 		self.top.addPediaPanel(screen, self.top.getNextWidgetName(), "", "", false, false, self.X_ICON, self.Y_ICON, self.H_ICON, self.H_ICON, PanelStyles.PANEL_STYLE_MAIN)
-		screen.addDDSGFC(self.top.getNextWidgetName(), gc.getImprovementInfo(self.iImprovement).getButton(), self.X_ICON + self.H_ICON/2 - 64/2, self.Y_ICON + self.H_ICON/2 - 64/2, 64, 64, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		szIconButton = gc.getImprovementInfo(self.iImprovement).getButton()
+		if szIconButton.endswith("_64.dds"):
+			szIconButton = szIconButton[:-7] + "_128.dds"
+		screen.addDDSGFC(self.top.getNextWidgetName(), szIconButton, self.X_ICON + self.H_ICON/2 - self.SIZE_ICON_BUTTON/2, self.Y_ICON + self.H_ICON/2 - self.SIZE_ICON_BUTTON/2, self.SIZE_ICON_BUTTON, self.SIZE_ICON_BUTTON, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		iAnimationInset = self.top.addPediaAnimationFrame(screen, self.top.getNextWidgetName(), self.X_ANIMATION, self.Y_ANIMATION, self.W_MAIN_PANE, self.H_ANIMATION)
 		screen.addImprovementGraphicGFC(self.top.getNextWidgetName(), self.iImprovement, self.X_ANIMATION + iAnimationInset, self.Y_ANIMATION + iAnimationInset, self.W_MAIN_PANE - 2 * iAnimationInset, self.H_ANIMATION - 2 * iAnimationInset, WidgetTypes.WIDGET_GENERAL, -1, -1, self.X_ROTATION_ANIMATION, self.Z_ROTATION_ANIMATION, self.SCALE_ANIMATION, True)
 				

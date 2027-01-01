@@ -1,0 +1,132 @@
+
+************* Preparing the environment for Debugger Extensions Gallery repositories **************
+   ExtensionRepository : Implicit
+   UseExperimentalFeatureForNugetShare : true
+   AllowNugetExeUpdate : true
+   NonInteractiveNuget : true
+   AllowNugetMSCredentialProviderInstall : true
+   AllowParallelInitializationOfLocalRepositories : true
+
+   EnableRedirectToV8JsProvider : false
+
+   -- Configuring repositories
+      ----> Repository : LocalInstalled, Enabled: true
+      ----> Repository : UserExtensions, Enabled: true
+
+>>>>>>>>>>>>> Preparing the environment for Debugger Extensions Gallery repositories completed, duration 0.000 seconds
+
+************* Waiting for Debugger Extensions Gallery to Initialize **************
+
+>>>>>>>>>>>>> Waiting for Debugger Extensions Gallery to Initialize completed, duration 0.032 seconds
+   ----> Repository : UserExtensions, Enabled: true, Packages count: 0
+   ----> Repository : LocalInstalled, Enabled: true, Packages count: 29
+
+Microsoft (R) Windows Debugger Version 10.0.26100.8876 X86
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+
+Loading Dump File [C:\Users\johnn\AppData\Local\Temp\Civ4BeyondSword.exe.dmp]
+User Mini Dump File with Full Memory: Only application data is available
+
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\Beyond the Sword\Mods\FTTW-R Test\Assets
+Symbol search path is: C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\Beyond the Sword\Mods\FTTW-R Test\Assets
+Executable search path is: 
+Windows 8 Version 9200 MP (12 procs) Free x86 compatible
+Product: WinNt, suite: SingleUserTS Personal
+Debug session time: Mon Dec  7 01:32:05.000 2026 (UTC + 0:00)
+System Uptime: 35 days 19:46:17.579
+Process Uptime: 0 days 0:01:52.000
+................................................................
+..............................................................
+
+************* Symbol Loading Error Summary **************
+Module name            Error
+ntdll                  The system cannot find the file specified
+
+You can troubleshoot most symbol related issues by turning on symbol loading diagnostics (!sym noisy) and repeating the command that caused symbols to be loaded.
+You should also verify that your symbol search path (.sympath) is correct.
+This dump file has an exception of interest stored in it.
+The stored exception information can be accessed via .ecxr.
+(32954.31b94): Access violation - code c0000005 (first/second chance not available)
+For analysis of this file, run !analyze -v
+eax=00000000 ebx=426812e8 ecx=00000000 edx=00000000 esi=426812c0 edi=42681318
+eip=77bb91fc esp=001ae044 ebp=001ae050 iopl=0         nv up ei pl nz na pe nc
+cs=0023  ss=002b  ds=002b  es=002b  fs=0053  gs=002b             efl=00000206
+ntdll!ZwGetContextThread+0xc:
+77bb91fc c20800          ret     8
+0:000> cdb: Reading initial command '.ecxr; r; dd @esi L20; dps @esi L20; da 00a89b80; da poi(@esi+24); da poi(@esi+28); da poi(@esi+30); da poi(@esi+34); q'
+eax=0ad930a8 ebx=75861e90 ecx=00000000 edx=00000000 esi=0ad93070 edi=00000000
+eip=004bc09a esp=001af180 ebp=00000000 iopl=0         nv up ei pl zr na pe nc
+cs=0023  ss=002b  ds=002b  es=002b  fs=0053  gs=002b             efl=00010246
+Civ4BeyondSword+0xbc09a:
+004bc09a 8b4f54          mov     ecx,dword ptr [edi+54h] ds:002b:00000054=????????
+Last set context:
+eax=0ad930a8 ebx=75861e90 ecx=00000000 edx=00000000 esi=0ad93070 edi=00000000
+eip=004bc09a esp=001af180 ebp=00000000 iopl=0         nv up ei pl zr na pe nc
+cs=0023  ss=002b  ds=002b  es=002b  fs=0053  gs=002b             efl=00010246
+Civ4BeyondSword+0xbc09a:
+004bc09a 8b4f54          mov     ecx,dword ptr [edi+54h] ds:002b:00000054=????????
+0ad93070  00a89b30 00000001 00000000 00000000
+0ad93080  00000000 00000000 00000003 00000003
+0ad93090  00000000 4690c8c0 40e09040 00000000
+0ad930a0  0acc45b0 443190f8 00000000 00000001
+0ad930b0  f93a89d3 8c0354f3 0000001c 04040404
+0ad930c0  00010001 001c001c 00e00054 00ffffff
+0ad930d0  120aca08 00000020 00130002 00000000
+0ad930e0  001f001f 00000000 001c001c 00ffffff
+0ad93070  00a89b30 Civ4BeyondSword!initCvPythonExtensions+0x3bf450
+0ad93074  00000001
+0ad93078  00000000
+0ad9307c  00000000
+0ad93080  00000000
+0ad93084  00000000
+0ad93088  00000003
+0ad9308c  00000003
+0ad93090  00000000
+0ad93094  4690c8c0
+0ad93098  40e09040
+0ad9309c  00000000
+0ad930a0  0acc45b0
+0ad930a4  443190f8
+0ad930a8  00000000
+0ad930ac  00000001
+0ad930b0  f93a89d3
+0ad930b4  8c0354f3
+0ad930b8  0000001c
+0ad930bc  04040404
+0ad930c0  00010001
+0ad930c4  001c001c
+0ad930c8  00e00054 Civ4BeyondSword!initCvPythonExtensions+0x735974
+0ad930cc  00ffffff Civ4BeyondSword!initCvPythonExtensions+0x93591f
+0ad930d0  120aca08
+0ad930d4  00000020
+0ad930d8  00130002
+0ad930dc  00000000
+0ad930e0  001f001f
+0ad930e4  00000000
+0ad930e8  001c001c
+0ad930ec  00ffffff Civ4BeyondSword!initCvPythonExtensions+0x93591f
+00a89b80  "NiSourceTexture"
+4690c8c0  ".=."
+40e09040  "0.."
+0acc45b0  ",Art/Interface/Buttons/Units/Tal"
+0acc45d0  "onCompanyMercenariesExecutive.dd"
+0acc45f0  "s"
+443190f8  ",Art/Interface/Buttons/Units/Tal"
+44319118  "onCompanyMercenariesExecutive.dd"
+44319138  "s"
+quit:
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\atlmfc.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\ObjectiveC.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\concurrency.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\cpp_rest.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\stl.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\Windows.Data.Json.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\Windows.Media.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\windows.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\Visualizers\winrt.natvis'

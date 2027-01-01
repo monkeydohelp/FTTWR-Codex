@@ -1,12 +1,12 @@
 # FTTW-R Test Unit Art Design
 
-**Status:** Design intake
+**Status:** Historical design intake; consult the current roster for button status
 **Source:** Unit names and requested changes supplied by the user
-**Implementation:** Not started in this document
+**Implementation:** Approved button concepts are integrated in FTTW-R Test; model and animation backlog remains separate
 
 ## Purpose
 
-Compile the requested FTTW-R Test unit art fixes and updates into a design list for later work. The entries below record the supplied art direction. They do not claim that an asset exists, that a proposed change is technically feasible, or that any work has been implemented.
+Preserve the original requested FTTW-R Test art directions as design history. This file is not a current queue for recreating button art. Current button approval, exact source version, and Test integration state are recorded in `C:\Users\johnn\Documents\ChatGPT\FTTW\FTTWR_UNIT_BUTTON_REWORK_ROSTER.csv`. The separate model and animation requests below may still need implementation.
 
 ## Status Key
 
@@ -128,3 +128,4 @@ These items need more detail before implementation can be specified:
 3. Map the design to models, textures, animations, buttons, and art-style assignments as needed.
 4. Implement the approved changes.
 5. Review the resulting assets in game.
+

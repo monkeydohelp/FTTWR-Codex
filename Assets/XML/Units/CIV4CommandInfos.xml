@@ -43,13 +43,13 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>Art/Interface/Buttons/Actions/GiveUnits.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_COMMAND_GIFT_64.dds</Button>
 		</CommandInfo>
 		<CommandInfo>
 			<Type>COMMAND_AUTOMATE</Type>
 			<Description>TXT_KEY_COMMAND_AUTOMATE</Description>
 			<Help/>
-			<Button>Art/Interface/Buttons/Actions/Automate.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_COMMAND_AUTOMATE_64.dds</Button>
 		</CommandInfo>
 		<CommandInfo>
 			<Type>COMMAND_WAKE</Type>
@@ -68,7 +68,7 @@
 			<iOrderPriority>15</iOrderPriority>
 			<bVisible>1</bVisible>
 			<bAll>1</bAll>
-			<Button>Art/Interface/Buttons/Actions/Wake.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_COMMAND_WAKE_64.dds</Button>
 		</CommandInfo>
 		<CommandInfo>
 			<Type>COMMAND_CANCEL</Type>
@@ -86,7 +86,7 @@
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
 			<bAll>1</bAll>
-			<Button>Art/Interface/Buttons/Actions/Cancel.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_COMMAND_CANCEL_64.dds</Button>
 		</CommandInfo>
 		<CommandInfo>
 			<Type>COMMAND_CANCEL_ALL</Type>
@@ -104,7 +104,7 @@
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>0</bVisible>
 			<bAll>1</bAll>
-			<Button>Art/Interface/Buttons/Actions/Cancel.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_COMMAND_CANCEL_64.dds</Button>
 		</CommandInfo>
 		<CommandInfo>
 			<Type>COMMAND_STOP_AUTOMATION</Type>
@@ -122,7 +122,7 @@
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
 			<bAll>1</bAll>
-			<Button>Art/Interface/Buttons/Actions/Cancel.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_COMMAND_CANCEL_64.dds</Button>
 		</CommandInfo>
 		<!-- advc.004k: Swapped position of PROMOTION, UPGRADE with
 			 DELETE, GIFT -->
@@ -157,7 +157,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>Art/Interface/Buttons/Actions/Load.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_COMMAND_LOAD_64.dds</Button>
 		</CommandInfo>
 		<CommandInfo>
 			<Type>COMMAND_LOAD_UNIT</Type>
@@ -179,7 +179,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>Art/Interface/Buttons/Actions/Unload.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_COMMAND_UNLOAD_64.dds</Button>
 		</CommandInfo>
 		<CommandInfo>
 			<Type>COMMAND_UNLOAD_ALL</Type>
@@ -196,7 +196,7 @@
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<bVisible>1</bVisible>
-			<Button>Art/Interface/Buttons/Actions/UnloadAll.dds</Button>
+			<Button>Art/Interface/Buttons/UnitActionButtonArt/UNIT_ACTION_COMMAND_UNLOAD_ALL_64.dds</Button>
 		</CommandInfo>
 		<CommandInfo>
 			<Type>COMMAND_HOTKEY</Type>
